@@ -5672,7 +5672,7 @@
       Object.entries(window.appData.groups || {}).forEach(([gId, g]) => { if (copies.some(c => c.g === g)) gIds.add(gId); });
       if (window.syncGroupEntityToCloud) gIds.forEach(id => window.syncGroupEntityToCloud(id));
       if (sda.shared && sda.shareKey && window.publishSharedSda) {
-        try { window.publishSharedSda(sda.shareKey, { title: sda.title, trim: sda.trim, trimWeight: sda.trimWeight, competences: sda.competences, plan: sda.plan, etapa: sda.etapa || "eso" }); } catch (e) {}
+        try { window.publishSharedSda(sda.shareKey, sharedSdaPayload(sda, window.appData.activeGroupId)); } catch (e) {}
       }
       openSdaSessionsModal();
     };
@@ -6134,6 +6134,50 @@
       if (posterSdaRef && posterSdaRef.shared) renderSdaPoster();
     };
 
+    // Dades que es publiquen a la biblioteca: inclouen el nivell i el color perquè tothom la vegi igual
+    function sharedSdaPayload(sda, gId) {
+      const g = gId && window.appData.groups[gId];
+      const lc = window.appData.levelColors || {};
+      const nivell = g ? groupLevelName(g) : '';
+      const color = sda.color || (nivell && lc[nivell]) || null;
+      return { title: sda.title, trim: sda.trim, trimWeight: sda.trimWeight, competences: sda.competences, plan: sda.plan || {}, etapa: sda.etapa || 'eso', nivell, color };
+    }
+    window.sharedSdaPayload = sharedSdaPayload;
+    // Color d'una SdA compartida: el que hi has posat tu > el de l'autor > el del nivell (segons els teus colors) > per defecte
+    function sharedItemColor(i) {
+      const mine = (window.appData.sharedColors || {})[i.key];
+      if (mine && sdaColorHex(mine)) return sdaColorHex(mine);
+      const lc = window.appData.levelColors || {};
+      if (i.nivell && lc[i.nivell] && sdaColorHex(lc[i.nivell])) return sdaColorHex(lc[i.nivell]);
+      if (i.color && sdaColorHex(i.color)) return sdaColorHex(i.color);
+      // Si en tinc una còpia, agafo el color de la meva
+      for (const g of Object.values(window.appData.groups || {})) {
+        const sd = (g.sdas || []).find(x => x.shareKey === i.key || (x.sharedFrom && x.sharedFrom.key === i.key));
+        if (sd) { const h = sdaColorHex(sd.color || lc[groupLevelName(g)]); if (h) return h; }
+      }
+      return '#1d2a5c';
+    }
+    window.libSetSharedColor = function(key, colorId) {
+      if (!window.appData.sharedColors) window.appData.sharedColors = {};
+      if (colorId) window.appData.sharedColors[key] = colorId; else delete window.appData.sharedColors[key];
+      saveToStorage();
+      if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
+      window.appState.libColorOpen = null;
+      renderSdaLibrary();
+    };
+    // Les meves SdA compartides abans d'aquesta versió no tenen nivell: les torno a publicar una vegada
+    let sharedRepublished = false;
+    function republishMySharedWithoutLevel(all) {
+      if (sharedRepublished || !window.publishSharedSda || !window.currentUserInfo) return;
+      sharedRepublished = true;
+      all.filter(i => i.author && i.author.uid === window.currentUserInfo.uid && !i.nivell).forEach(i => {
+        for (const [gId, g] of Object.entries(window.appData.groups || {})) {
+          const sd = (g.sdas || []).find(x => x.shareKey === i.key);
+          if (sd) { window.publishSharedSda(i.key, sharedSdaPayload(sd, gId)).catch(() => {}); break; }
+        }
+      });
+    }
+
     function sharedItems() {
       const lib = window.sharedSdaLibrary || {};
       return Object.keys(lib).map(k => ({ key: k, ...lib[k], competences: lib[k].competences || {}, plan: lib[k].plan || {} }))
@@ -6188,6 +6232,7 @@
 
       const term = (document.getElementById('libSearch').value || '').toLowerCase().trim();
       const all = sharedItems();
+      republishMySharedWithoutLevel(all);
       const items = all.filter(i =>
         (libFilters.trim === 'all' || String(i.trim) === String(libFilters.trim)) &&
         (libFilters.ce === 'all' || (i.competences[libFilters.ce] && i.competences[libFilters.ce].active)) &&
@@ -6227,13 +6272,18 @@
                 const date = i.updatedAt ? new Date(i.updatedAt).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }) : '';
                 return `
                   <div class="bg-white border ${mine ? 'border-indigo-200' : 'border-zinc-200/90'} rounded-3xl shadow-card hover:shadow-float transition flex flex-col overflow-hidden">
-                    <div class="bg-[#1d2a5c] text-white px-4 py-3.5">
-                      <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-200">
-                        <span>SdA · T${i.trim}</span>
+                    <div class="text-white px-4 py-3.5 relative" style="background:${sharedItemColor(i)}">
+                      <button onclick='libToggleColor(${k})' title="Canviar el color (només el veus tu)" class="no-print absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-white/15 hover:bg-white/30 text-white"><i class="fa-solid fa-palette text-[11px]"></i></button>
+                      ${window.appState.libColorOpen === i.key ? `<div class="absolute right-2 bottom-10 z-20 bg-white rounded-xl shadow-float border border-zinc-200 p-2 w-56">
+                        <div class="grid grid-cols-6 gap-1.5">${SDA_COLORS.map(c => `<button onclick='libSetSharedColor(${k}, "${c.id}")' title="${c.name}" class="w-7 h-7 rounded-lg" style="background:${c.hex}"></button>`).join('')}</div>
+                        <button onclick='libSetSharedColor(${k}, null)' class="mt-2 w-full text-[11px] font-semibold text-zinc-600 hover:text-zinc-900 py-1 rounded-lg hover:bg-zinc-100">Color automàtic</button>
+                      </div>` : ''}
+                      <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">
+                        <span>SdA · T${i.trim}${i.nivell ? ' · ' + escapeHtml(i.nivell) : ''}</span>
                         <span class="font-mono tracking-normal text-zinc-300 normal-case">${ses ? ses + ' sessions' : ''}</span>
                       </div>
                       <div class="text-[15px] font-extrabold leading-tight mt-1.5" style="font-family:'Roboto Slab',Georgia,serif">${escapeHtml(i.title)}</div>
-                      ${i.plan.pregunta ? `<div class="text-[11px] text-zinc-300 mt-1 italic">${escapeHtml(i.plan.pregunta)}</div>` : ''}
+                      ${i.plan.pregunta ? `<div class="text-[11px] text-white/80 mt-1 italic pr-8">${escapeHtml(i.plan.pregunta)}</div>` : ''}
                     </div>
                     <div class="p-4 space-y-3 flex-1 flex flex-col">
                       <div class="flex items-center gap-2 text-[11px] text-zinc-600">
@@ -6471,6 +6521,8 @@
       if (!item) return;
       const gIds = new Set();
       item.copies.forEach(c => { if (colorId) c.sda.color = colorId; else delete c.sda.color; gIds.add(c.gId); });
+      const sh = item.copies.find(c => c.sda.shared && c.sda.shareKey);
+      if (sh && window.publishSharedSda) window.publishSharedSda(sh.sda.shareKey, sharedSdaPayload(sh.sda, sh.gId)).catch(() => {});
       saveToStorage();
       if (window.syncGroupEntityToCloud) gIds.forEach(id => window.syncGroupEntityToCloud(id));
       window.appState.libColorOpen = null;
@@ -8073,7 +8125,7 @@
         savedCopies.forEach(c => { c.sda.shareKey = shareKey; c.sda.shared = true; });
         const ref0 = savedCopies[0] ? savedCopies[0].sda : null;
         if (ref0 && window.publishSharedSda) {
-          window.publishSharedSda(shareKey, { title: ref0.title, trim: ref0.trim, trimWeight: ref0.trimWeight, competences: ref0.competences, plan: ref0.plan || {}, etapa: ref0.etapa || "eso" })
+          window.publishSharedSda(shareKey, sharedSdaPayload(ref0, savedCopies[0].gId))
             .catch(err => alert('No s\'ha pogut publicar a la biblioteca del departament.' + (String(err && err.message || '').includes('permission') || String(err && err.code || '').includes('PERMISSION') ? '\n\nCal actualitzar les regles de Firebase (Realtime Database → Reglas).' : '')));
         }
       } else if (wasShared) {
