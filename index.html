@@ -581,6 +581,9 @@
           <p id="libSummary" class="page-sub"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openLevelColors()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-subtle transition">
+            <i class="fa-solid fa-palette text-indigo-500 text-[10px]"></i> Colors
+          </button>
           <button onclick="openProgAnual()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-subtle transition">
             <i class="fa-solid fa-book-open text-amber-500 text-[10px]"></i> Programació anual
           </button>
@@ -1973,6 +1976,23 @@
       <div class="px-6 py-3.5 bg-zinc-50 border-t border-zinc-200 flex justify-end gap-2 text-xs">
         <button onclick="closeDayOffModal()" class="px-3.5 py-1.5 border border-zinc-300 rounded-xl font-semibold text-zinc-600">Cancel·lar</button>
         <button onclick="saveDayOff()" class="px-4 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-xl font-semibold"><i class="fa-solid fa-ban mr-1"></i>Marcar que no es fa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL COLORS PER NIVELL -->
+  <div id="levelColorsModal" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-white rounded-3xl shadow-card max-w-lg w-full flex flex-col overflow-hidden border border-zinc-200">
+      <div class="px-6 py-4 bg-zinc-900 text-white flex justify-between items-center">
+        <h3 class="text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-palette text-amber-400"></i> Colors de les SdA per nivell</h3>
+        <button onclick="closeLevelColors()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-6 text-xs">
+        <p class="text-zinc-500 mb-2">Totes les SdA d'un nivell agafen aquest color. Si a una SdA li poses un color a mà (botó <i class="fa-solid fa-palette"></i> de la targeta), aquest té preferència.</p>
+        <div id="levelColorsList" class="divide-y divide-zinc-100"></div>
+      </div>
+      <div class="px-6 py-3.5 bg-zinc-50 border-t border-zinc-200 flex justify-end text-xs">
+        <button onclick="closeLevelColors()" class="px-4 py-1.5 bg-zinc-900 text-white rounded-xl font-semibold">Fet</button>
       </div>
     </div>
   </div>
@@ -6385,13 +6405,18 @@
                 const nActs = (plan.activitats || []).length;
                 return `
                   <div class="bg-white border border-zinc-200/90 rounded-3xl shadow-card hover:shadow-float transition flex flex-col overflow-hidden">
-                    <div class="bg-[#0e1834] text-white px-4 py-3.5">
-                      <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#e8ad3c]">
+                    <div class="text-white px-4 py-3.5 relative" style="background:${libItemColor(item)}">
+                      <button onclick='libToggleColor(${libKeyAttr(item.key)})' title="Canviar el color d'aquesta SdA" class="no-print absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-white/15 hover:bg-white/30 text-white"><i class="fa-solid fa-palette text-[11px]"></i></button>
+                      ${window.appState.libColorOpen === item.key ? `<div class="absolute right-2 bottom-10 z-20 bg-white rounded-xl shadow-float border border-zinc-200 p-2 w-56">
+                        <div class="grid grid-cols-6 gap-1.5">${SDA_COLORS.map(c => `<button onclick='libSetColor(${libKeyAttr(item.key)}, "${c.id}")' title="${c.name}" class="w-7 h-7 rounded-lg" style="background:${c.hex}"></button>`).join('')}</div>
+                        <button onclick='libSetColor(${libKeyAttr(item.key)}, null)' class="mt-2 w-full text-[11px] font-semibold text-zinc-600 hover:text-zinc-900 py-1 rounded-lg hover:bg-zinc-100">Color del nivell (automàtic)</button>
+                      </div>` : ''}
+                      <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">
                         <span>SdA · T${(item.trims || [item.trim]).join(' / T')}${item.copies.some(c => c.sda.shared) ? ' <span class="ml-1 normal-case tracking-normal text-indigo-200" title="Compartida a la biblioteca del departament"><i class="fa-solid fa-people-group"></i> compartida</span>' : ''}</span>
-                        <span class="font-mono tracking-normal text-zinc-300 normal-case">${ses ? ses + ' sessions' : 'sessions per definir'}</span>
+                        <span class="font-mono tracking-normal text-white/80 normal-case">${ses ? ses + ' sessions' : 'sessions per definir'}</span>
                       </div>
                       <div class="text-[15px] font-extrabold leading-tight mt-1.5" style="font-family:'Roboto Slab',Georgia,serif">${escapeHtml(item.title)}</div>
-                      ${plan.pregunta ? `<div class="text-[11px] text-zinc-300 mt-1 italic">${escapeHtml(plan.pregunta)}</div>` : ''}
+                      ${plan.pregunta ? `<div class="text-[11px] text-white/80 mt-1 italic pr-8">${escapeHtml(plan.pregunta)}</div>` : ''}
                     </div>
                     <div class="p-4 space-y-3 flex-1 flex flex-col">
                       <div class="flex flex-wrap gap-1">${ceChips(item) || '<span class="text-[11px] text-zinc-400 italic">Sense competències</span>'}</div>
@@ -6415,6 +6440,67 @@
           </div>`;
       }).join('');
     };
+
+
+    // ================== COLORS DE LES SdA ==================
+    // Color manual a la SdA (sda.color) > color del nivell (appData.levelColors[nivell]) > blau marí per defecte
+    const SDA_COLORS = [
+      { id: 'navy', name: 'Blau marí', hex: '#0e1834' },
+      { id: 'blue', name: 'Blau', hex: '#1d4ed8' },
+      { id: 'sky', name: 'Blau cel', hex: '#0369a1' },
+      { id: 'teal', name: 'Turquesa', hex: '#0f766e' },
+      { id: 'green', name: 'Verd', hex: '#15803d' },
+      { id: 'lime', name: 'Oliva', hex: '#4d7c0f' },
+      { id: 'amber', name: 'Mostassa', hex: '#b45309' },
+      { id: 'orange', name: 'Taronja', hex: '#c2410c' },
+      { id: 'red', name: 'Vermell', hex: '#b91c1c' },
+      { id: 'pink', name: 'Rosa', hex: '#be185d' },
+      { id: 'purple', name: 'Lila', hex: '#6d28d9' },
+      { id: 'gray', name: 'Gris', hex: '#3f3f46' }
+    ];
+    function sdaColorHex(id) { const c = SDA_COLORS.find(x => x.id === id); return c ? c.hex : null; }
+    function libItemColor(item) {
+      const manual = item.copies.map(c => c.sda.color).find(Boolean);
+      if (manual && sdaColorHex(manual)) return sdaColorHex(manual);
+      const lc = window.appData.levelColors || {};
+      const lvl = item.copies.map(c => groupLevelName(c.group || window.appData.groups[c.gId])).find(l => lc[l]);
+      return (lvl && sdaColorHex(lc[lvl])) || '#0e1834';
+    }
+    window.libSetColor = function(key, colorId) {
+      const item = findLibraryItem(key);
+      if (!item) return;
+      const gIds = new Set();
+      item.copies.forEach(c => { if (colorId) c.sda.color = colorId; else delete c.sda.color; gIds.add(c.gId); });
+      saveToStorage();
+      if (window.syncGroupEntityToCloud) gIds.forEach(id => window.syncGroupEntityToCloud(id));
+      window.appState.libColorOpen = null;
+      renderSdaLibrary();
+    };
+    window.libToggleColor = function(key) {
+      window.appState.libColorOpen = window.appState.libColorOpen === key ? null : key;
+      renderSdaLibrary();
+    };
+    window.openLevelColors = function() {
+      const lv = Object.keys(progAnualLevels()).sort();
+      const lc = window.appData.levelColors || {};
+      document.getElementById('levelColorsList').innerHTML = lv.map(l => `
+        <div class="flex items-center gap-3 py-2">
+          <span class="w-24 shrink-0 font-bold text-zinc-800">${escapeHtml(l)}</span>
+          <div class="flex flex-wrap gap-1.5">
+            ${SDA_COLORS.map(c => `<button type="button" onclick="setLevelColor('${escapeHtml(l).replace(/'/g, "\\'")}','${c.id}')" title="${c.name}" class="w-7 h-7 rounded-lg ${lc[l] === c.id || (!lc[l] && c.id === 'navy') ? 'ring-2 ring-offset-2 ring-zinc-900' : ''}" style="background:${c.hex}"></button>`).join('')}
+          </div>
+        </div>`).join('') || '<div class="text-zinc-400">No tens cap classe.</div>';
+      document.getElementById('levelColorsModal').classList.remove('hidden');
+    };
+    window.setLevelColor = function(level, colorId) {
+      if (!window.appData.levelColors) window.appData.levelColors = {};
+      if (colorId === 'navy') delete window.appData.levelColors[level]; else window.appData.levelColors[level] = colorId;
+      saveToStorage();
+      if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
+      openLevelColors();
+      renderSdaLibrary();
+    };
+    window.closeLevelColors = function() { document.getElementById('levelColorsModal').classList.add('hidden'); };
 
     // ================== GESTIÓ DE CLASSES ==================
 
@@ -8577,14 +8663,74 @@
       if (d.att.SR >= 2) parts.push(`Ha vingut ${d.att.SR} dies sense la roba o el material adequats; cal que ho porti a totes les sessions.`);
       if (d.att.L >= 3) parts.push('Durant una part del trimestre no ha pogut fer pràctica per lesió.');
 
+      // Frases triades pel professor per a aquest alumne
+      getCommentPhrases(group, trim, st.id).forEach(ph => { if (!parts.includes(ph)) parts.push(ph); });
+
       // Tancament
-      const ok = !['NA', 'EPA'].includes(d.lvl.code) && !(d.penalized || (d.att.pct !== null && d.att.pct < d.min));
+      const ok = !['NA', 'EPA'].includes(d.lvl.code) && !practiceFail;
       if (ok && (d.lvl.code === 'AE' || d.lvl.code === 'AN')) parts.push('Continua així!');
       else if (ok) parts.push('Amb més constància pot millorar el resultat.');
       else parts.push('Confiem que el proper trimestre pugui millorar amb més esforç i regularitat.');
       return parts.join(' ');
     }
     window.generateStudentComment = generateStudentComment;
+
+    // ---- Frases predeterminades per als comentaris (es marquen per alumne i trimestre) ----
+    function allCommentPhrases() { return [...OBSERVATION_PHRASES, ...((window.appData.customPhrases) || [])]; }
+    function getCommentPhrases(group, trim, stId) {
+      return (group.commentPhrases && group.commentPhrases[trim] && group.commentPhrases[trim][stId]) || [];
+    }
+    window.toggleCommentPhrase = function(stId, idx) {
+      const g = getCurrentGroup(), t = window.appState.currentTrim;
+      const ph = allCommentPhrases()[idx];
+      if (!ph) return;
+      if (!g.commentPhrases) g.commentPhrases = {};
+      if (!g.commentPhrases[t]) g.commentPhrases[t] = {};
+      const cur = g.commentPhrases[t][stId] || [];
+      const nx = cur.includes(ph) ? cur.filter(x => x !== ph) : [...cur, ph];
+      if (nx.length) g.commentPhrases[t][stId] = nx; else delete g.commentPhrases[t][stId];
+      persistComments();
+      renderAvalView();
+    };
+    window.addCustomPhrase = function(stId, inputId) {
+      const el = document.getElementById(inputId);
+      let ph = (el && el.value || '').trim();
+      if (!ph) return;
+      if (!/[.!?]$/.test(ph)) ph += '.';
+      ph = ph.charAt(0).toUpperCase() + ph.slice(1);
+      if (!window.appData.customPhrases) window.appData.customPhrases = [];
+      if (!allCommentPhrases().includes(ph)) window.appData.customPhrases.push(ph);
+      saveToStorage();
+      if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
+      toggleCommentPhrase(stId, allCommentPhrases().indexOf(ph));
+    };
+    window.deleteCustomPhrase = function(idx) {
+      const base = OBSERVATION_PHRASES.length;
+      const list = window.appData.customPhrases || [];
+      if (idx < base || !list[idx - base]) return;
+      if (!confirm('Esborrar aquesta frase pròpia de la llista?')) return;
+      list.splice(idx - base, 1);
+      saveToStorage();
+      if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
+      renderAvalView();
+    };
+    function renderCommentPhraseChips(g, t, stId) {
+      const sel = getCommentPhrases(g, t, stId);
+      const base = OBSERVATION_PHRASES.length;
+      return `<div class="no-print">
+        <div class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider mb-1">Frases per afegir <span class="normal-case font-normal tracking-normal">(marca-les i prem «Generar»)</span></div>
+        <div class="flex flex-wrap gap-1 max-h-40 overflow-y-auto">
+          ${allCommentPhrases().map((ph, i) => `<span class="inline-flex items-stretch rounded-lg border ${sel.includes(ph) ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-white border-zinc-200 text-zinc-600 hover:border-zinc-400'}">
+            <button type="button" onclick="toggleCommentPhrase(${stId}, ${i})" class="text-[10px] font-medium px-2 py-1 text-left">${sel.includes(ph) ? '<i class="fa-solid fa-check mr-1"></i>' : '+ '}${escapeHtml(ph)}</button>
+            ${i >= base ? `<button type="button" onclick="deleteCustomPhrase(${i})" title="Esborrar la frase de la llista" class="px-1.5 text-zinc-300 hover:text-rose-600 border-l border-zinc-200"><i class="fa-solid fa-xmark text-[9px]"></i></button>` : ''}
+          </span>`).join('')}
+        </div>
+        <div class="flex gap-1.5 mt-1.5">
+          <input id="phNew_${stId}" type="text" placeholder="Escriu una frase pròpia..." onkeydown="if (event.key === 'Enter') addCustomPhrase(${stId}, 'phNew_${stId}')" class="flex-1 min-w-0 text-[11px] border border-zinc-200 rounded-lg px-2 py-1.5 outline-none focus:ring-2 focus:ring-zinc-900">
+          <button type="button" onclick="addCustomPhrase(${stId}, 'phNew_${stId}')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>`;
+    }
 
     function getComment(group, trim, stId) {
       return (group.comments && group.comments[trim] && group.comments[trim][stId]) || '';
@@ -8778,6 +8924,7 @@
             <button onclick="avalRegenerate(${st.id})" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 hover:bg-zinc-200"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>${c ? 'Tornar a generar' : 'Generar'}</button>
             <button onclick="avalCopyOne(${st.id}, this)" ${c ? '' : 'disabled'} class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white border border-zinc-200 text-zinc-700 disabled:opacity-40"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
           </div>
+          ${renderCommentPhraseChips(g, t, st.id)}
           ${obs ? `<div class="text-[11px] text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-lg p-2"><b class="text-zinc-500">Observacions del butlletí:</b> ${escapeHtml(obs)}</div>` : ''}
         </div>
       </div>`;
