@@ -4072,7 +4072,7 @@
               <button onclick="setDiariTask('avaluar')" class="${task === 'avaluar' ? 'active' : ''}"><i class="fa-solid fa-pen-to-square mr-1.5"></i>Avaluar (${[evalCols.length ? evalCols.length : '', attOn ? 'actitud' : ''].filter(Boolean).join(' + ')})</button>
             </div>
           </div>
-          ${task === 'avaluar' && evalCols.length ? renderDiariEvalHeader(sda, evalCols) : ''}` : ''}
+          ${task === 'avaluar' && (evalCols.length || (getAttitudeRule().enabled && getAttitudeRule().mode === 'tres')) ? renderDiariEvalHeader(sda, evalCols) : ''}` : ''}
         <div class="bg-white border border-zinc-200 rounded-2xl shadow-card overflow-hidden divide-y divide-zinc-100">
           ${rows || '<div class="p-6 text-center text-xs text-zinc-400">Cap alumne coincideix amb la cerca.</div>'}
         </div>
@@ -11650,6 +11650,7 @@
     function renderDiariEvalHeader(sda, evalCols) {
       const open = window.appState.diariRubricOpen;
       const mode = window.appState.diariGradeInput;
+      const attOn = getAttitudeRule().enabled && getAttitudeRule().mode === 'tres';
       return `
         <div class="bg-white border border-zinc-200 rounded-2xl p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -11659,12 +11660,27 @@
                 return `<button onclick="toggleDiariRubric('${o.key}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${open === o.key ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'}">
                   <i class="fa-solid fa-table-list text-[10px]"></i><b>${o.short}</b> ${has ? 'Rúbrica' : '<span class="opacity-70">Sense rúbrica</span>'}</button>`;
               }).join('')}
+              ${attOn ? `<button onclick="toggleDiariRubric('__act')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${open === '__act' ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-violet-600 border-violet-200 hover:border-violet-400'}">
+                  <i class="fa-solid fa-hand-holding-heart text-[10px]"></i><b>Actitud</b> Rúbrica</button>` : ''}
             </div>
-            <div class="seg">
+            <div class="seg ${evalCols.length ? '' : 'hidden'}">
               <button onclick="setDiariGradeInput('buttons')" class="${mode === 'buttons' ? 'active' : ''}"><i class="fa-solid fa-hand-pointer mr-1"></i>Botons</button>
               <button onclick="setDiariGradeInput('numbers')" class="${mode === 'numbers' ? 'active' : ''}"><i class="fa-solid fa-keyboard mr-1"></i>Números</button>
             </div>
           </div>
+          ${open === '__act' && attOn ? (() => {
+            const rub = getAttitudeRule().rub;
+            return `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-violet-700">Actitud a classe</span>
+                  <button onclick="goToSettings()" class="font-semibold text-zinc-600 hover:text-zinc-900"><i class="fa-solid fa-pen text-[9px] mr-1"></i>Editar rúbrica</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-1.5">
+                  ${Object.keys(ATT3).map(c => `<div class="rounded-xl border ${ATT3[c].soft} p-2"><div class="text-[11px] font-black">${c}</div><div class="text-[11px] leading-snug mt-0.5 whitespace-pre-line text-zinc-700">${escapeHtml(rub[c] || '')}</div></div>`).join('')}
+                </div>
+              </div>`;
+          })() : ''}
           ${open && evalCols.some(o => o.key === open) ? (() => {
             const o = evalCols.find(x => x.key === open);
             const r = getRubric(sda, o.key) || {};
