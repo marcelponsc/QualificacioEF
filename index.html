@@ -481,7 +481,37 @@
 
         <div class="set-card">
           <h3 class="set-title"><i class="fa-solid fa-hand-holding-heart"></i>Actitud a classe</h3>
-          <p class="text-xs text-zinc-500 mb-3">L'actitud és sempre un <b>percentatge fix</b> de la nota de cada trimestre (i, per tant, de la final). La resta surt de les SdA. La valores al Diari, a <b>Avaluar</b>, amb els botons NA–AE; els <b>+ / −</b> de passar llista hi sumen o resten.</p>
+          <p class="text-xs text-zinc-500 mb-3">L'actitud és sempre un <b>percentatge fix</b> de la nota de cada trimestre (i, per tant, de la final). La resta surt de les SdA. La valores cada sessió al Diari (en passar llista i a <b>Avaluar</b>); la nota del trimestre és la mitjana de totes les sessions.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs mb-3">
+            <label class="font-semibold text-zinc-600 sm:col-span-4">Com la valores
+              <select id="setAttMode" onchange="saveAttitudeRule()" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 font-semibold bg-white outline-none">
+                <option value="tres">NA · AS · AN · AE (amb rúbrica)</option><option value="nivells">Nivells NA–AE i + / −</option>
+              </select>
+            </label>
+          </div>
+          <div class="att3-only space-y-2 mb-3">
+            <div class="flex items-center justify-between"><span class="text-xs font-semibold text-zinc-600">Rúbrica i valor de cada nivell</span><button onclick="resetAttRubric()" class="text-[11px] text-zinc-400 hover:text-zinc-700 font-semibold">Restablir textos</button></div>
+            <div class="flex gap-2 items-start">
+              <div class="w-14 shrink-0"><div class="h-8 rounded-lg flex items-center justify-center text-xs font-black bg-emerald-600 text-white">AE</div>
+                <input type="number" id="setAttVAE" min="0" max="4" step="0.25" onchange="saveAttitudeRule()" title="Valor (0–4)" class="mt-1 w-full border border-zinc-200 rounded-lg p-1 text-center font-mono font-bold text-xs outline-none"></div>
+              <textarea id="setAttRAE" rows="2" onchange="saveAttitudeRule()" class="flex-1 border border-zinc-200 rounded-xl p-2 text-xs outline-none resize-y"></textarea>
+            </div>
+            <div class="flex gap-2 items-start">
+              <div class="w-14 shrink-0"><div class="h-8 rounded-lg flex items-center justify-center text-xs font-black bg-blue-600 text-white">AN</div>
+                <input type="number" id="setAttVAN" min="0" max="4" step="0.25" onchange="saveAttitudeRule()" title="Valor (0–4)" class="mt-1 w-full border border-zinc-200 rounded-lg p-1 text-center font-mono font-bold text-xs outline-none"></div>
+              <textarea id="setAttRAN" rows="2" onchange="saveAttitudeRule()" class="flex-1 border border-zinc-200 rounded-xl p-2 text-xs outline-none resize-y"></textarea>
+            </div>
+            <div class="flex gap-2 items-start">
+              <div class="w-14 shrink-0"><div class="h-8 rounded-lg flex items-center justify-center text-xs font-black bg-yellow-400 text-zinc-900">AS</div>
+                <input type="number" id="setAttVAS" min="0" max="4" step="0.25" onchange="saveAttitudeRule()" title="Valor (0–4)" class="mt-1 w-full border border-zinc-200 rounded-lg p-1 text-center font-mono font-bold text-xs outline-none"></div>
+              <textarea id="setAttRAS" rows="2" onchange="saveAttitudeRule()" class="flex-1 border border-zinc-200 rounded-xl p-2 text-xs outline-none resize-y"></textarea>
+            </div>
+            <div class="flex gap-2 items-start">
+              <div class="w-14 shrink-0"><div class="h-8 rounded-lg flex items-center justify-center text-xs font-black bg-rose-600 text-white">NA</div>
+                <input type="number" id="setAttVNA" min="0" max="4" step="0.25" onchange="saveAttitudeRule()" title="Valor (0–4)" class="mt-1 w-full border border-zinc-200 rounded-lg p-1 text-center font-mono font-bold text-xs outline-none"></div>
+              <textarea id="setAttRNA" rows="2" onchange="saveAttitudeRule()" class="flex-1 border border-zinc-200 rounded-xl p-2 text-xs outline-none resize-y"></textarea>
+            </div>
+          </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <label class="font-semibold text-zinc-600">Actitud
               <select id="setAttEnabled" onchange="saveAttitudeRule()" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 font-semibold bg-white outline-none">
@@ -491,7 +521,7 @@
             <label class="font-semibold text-zinc-600">% de la nota
               <input type="number" id="setAttWeight" min="0" max="100" step="5" onchange="saveAttitudeRule()" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 font-mono font-bold outline-none">
             </label>
-            <label class="font-semibold text-zinc-600">Cada + / − val
+            <label class="att-lvl-only font-semibold text-zinc-600">Cada + / − val
               <input type="number" id="setAttStep" min="0" max="4" step="0.05" onchange="saveAttitudeRule()" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 font-mono font-bold outline-none">
             </label>
             <label class="font-semibold text-zinc-600">Parteix de
@@ -3978,7 +4008,8 @@
                     <button onclick="diariTogglePractice(${st.id}, '${code}')" title="${PRACTICE_CODES[code].label}" class="h-9 px-2 rounded-xl border text-[10px] font-bold transition inline-flex items-center gap-1 ${(code === 'SR' ? r.sr : r.p === code) ? PRACTICE_CODES[code].on : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}"><i class="fa-solid ${PRACTICE_CODES[code].icon} hidden sm:inline"></i><span>${PRACTICE_CODES[code].short}</span></button>
                   `).join('')}
                 </div>
-                <div class="flex items-center gap-1">
+                ${getAttitudeRule().enabled && getAttitudeRule().mode === 'tres' ? `<div class="flex items-center gap-1 ${absent ? 'opacity-30 pointer-events-none' : ''}">${att3Buttons(st.id, r.act, true)}</div>` : ''}
+                <div class="flex items-center gap-1 ${getAttitudeRule().mode === 'tres' ? 'hidden' : ''}">
                   <button onclick="diariAttitude(${st.id}, 'neg', 1)" oncontextmenu="event.preventDefault(); diariAttitude(${st.id}, 'neg', -1)" title="Actitud negativa (clic dret o mantenir per restar)" class="h-9 min-w-[38px] px-2 rounded-xl border text-xs font-black transition ${r.neg ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">−${r.neg > 1 ? r.neg : ''}</button>
                   <button onclick="diariAttitude(${st.id}, 'pos', 1)" oncontextmenu="event.preventDefault(); diariAttitude(${st.id}, 'pos', -1)" title="Actitud positiva (clic dret per restar)" class="h-9 min-w-[38px] px-2 rounded-xl border text-xs font-black transition ${r.pos ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">+${r.pos > 1 ? r.pos : ''}</button>
                   ${r.pos || r.neg ? `<button onclick="updateRecordReset(${st.id})" title="Esborrar actitud d'avui" class="h-9 px-1.5 text-zinc-300 hover:text-zinc-600"><i class="fa-solid fa-rotate-left text-[10px]"></i></button>` : ''}
@@ -7075,10 +7106,69 @@
         enabled: r.enabled !== false,
         weight: r.weight !== undefined ? r.weight : 10,
         step: r.step !== undefined ? r.step : 0.25,
-        base: r.base || 'AN'
+        base: r.base || 'AN',
+        mode: r.mode || 'tres',                       // 'tres' = NA/AS/AN/AE amb rúbrica · 'nivells' = NA–AE i + / −
+        v: { NA: 0.5, AS: 2, AN: 3, AE: 4, DOL: 1, NOR: 3, BON: 4, ...(r.v || {}) },  // valor (0-4) de cada opció
+        rub: { ...ATT_RUBRIC_DEFAULT, ...(r.rub || {}) }
       };
     }
     window.getAttitudeRule = getAttitudeRule;
+    var ATT_RUBRIC_DEFAULT = {
+      NA: "No participa o ho fa de manera passiva. No respecta les normes, els companys o el material. Cal cridar-li l'atenció sovint o interromp la classe.",
+      AS: "Participa, però amb poca implicació. Normalment respecta les normes i els companys, tot i que de vegades cal recordar-les-hi. Té cura del material quan se li demana.",
+      AN: "Participa activament i amb interès en totes les activitats. Respecta les normes, els companys i el material. Treballa bé en equip i s'esforça.",
+      AE: "Molt implicat/da i amb un esforç constant. És un exemple per als companys: ajuda, anima, proposa i col·labora. Respecta i fa respectar les normes i té cura del material sense que calgui demanar-ho."
+    };
+    const ATT3 = {
+      NA: { label: 'No assolit', on: 'bg-rose-600 text-white border-rose-600', soft: 'bg-rose-50 border-rose-200 text-rose-700' },
+      AS: { label: 'Assoliment satisfactori', on: 'bg-yellow-400 text-zinc-900 border-yellow-400', soft: 'bg-yellow-50 border-yellow-200 text-yellow-800' },
+      AN: { label: 'Assoliment notable', on: 'bg-blue-600 text-white border-blue-600', soft: 'bg-blue-50 border-blue-200 text-blue-700' },
+      AE: { label: 'Assoliment excel·lent', on: 'bg-emerald-600 text-white border-emerald-600', soft: 'bg-emerald-50 border-emerald-200 text-emerald-700' }
+    };
+    const ATT_LEGACY = { DOL: 'NA', NOR: 'AN', BON: 'AE' };
+    // Valor numèric de l'actitud d'una sessió (opció, nivell o número importat)
+    function actValue(a) {
+      if (a === undefined || a === null || a === '') return undefined;
+      if (typeof a === 'number') return a;
+      const v = getAttitudeRule().v;
+      if (v[a] !== undefined) return v[a];
+      return levelValue(a);
+    }
+    // Quina opció correspon a una valoració (per marcar el botó)
+    function actAs3(a) {
+      if (ATT3[a]) return a;
+      if (ATT_LEGACY[a]) return ATT_LEGACY[a];
+      const val = actValue(a);
+      if (val === undefined || isNaN(val)) return null;
+      const r = getAttitudeRule().v;
+      return val >= (r.AN + r.AE) / 2 ? 'AE' : val >= (r.AS + r.AN) / 2 ? 'AN' : val >= (r.NA + r.AS) / 2 ? 'AS' : 'NA';
+    }
+    function escAttr(t) { return String(t || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+    function att3Buttons(stId, act, small) {
+      const cur = actAs3(act); const rub = getAttitudeRule().rub;
+      return Object.keys(ATT3).map(k => `<button onclick="diariSetAttitudeLevel(${stId}, '${k}')" title="${k} · ${escAttr(rub[k])}"
+        class="${small ? 'h-9 min-w-[38px] px-1.5 text-[10px]' : 'h-10 min-w-[42px] px-2 text-[11px]'} rounded-xl border font-black transition ${cur === k ? ATT3[k].on : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">${k}</button>`).join('')
+        + `<button onclick="showAttRubric()" title="Rúbrica d'actitud" class="${small ? 'h-9 w-8' : 'h-10 w-9'} rounded-xl text-violet-400 hover:text-violet-700 hover:bg-violet-50 transition"><i class="fa-solid fa-circle-info"></i></button>`;
+    }
+    window.showAttRubric = function() {
+      const old = document.getElementById('attRubricModal'); if (old) old.remove();
+      const rub = getAttitudeRule().rub;
+      const d = document.createElement('div');
+      d.id = 'attRubricModal';
+      d.className = 'fixed inset-0 z-[200] bg-black/40 flex items-end sm:items-center justify-center p-3';
+      d.onclick = e => { if (e.target === d) d.remove(); };
+      d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-black text-lg text-zinc-900"><i class="fa-solid fa-hand-holding-heart text-violet-500 mr-1.5"></i>Rúbrica d'actitud</h3>
+          <button onclick="document.getElementById('attRubricModal').remove()" class="w-9 h-9 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="space-y-2">${Object.keys(ATT3).slice().reverse().map(k => `<div class="rounded-2xl border p-3 ${ATT3[k].soft}">
+          <div class="flex items-center gap-2 mb-1"><span class="inline-flex items-center justify-center h-7 min-w-[38px] px-2 rounded-lg text-xs font-black ${ATT3[k].on}">${k}</span><span class="font-bold text-sm">${ATT3[k].label}</span></div>
+          <p class="text-[13px] leading-snug text-zinc-700">${escAttr(rub[k])}</p></div>`).join('')}</div>
+        <p class="text-[11px] text-zinc-400 mt-3">Pots editar-la a Configuració › Actitud a classe.</p>
+      </div>`;
+      document.body.appendChild(d);
+    };
 
     function attitudeMax() { return Math.max(gradeThresholds.ae, 4); }
 
@@ -7102,7 +7192,7 @@
         const r = (s.records && s.records[stId]) || {};
         const a = r.a || 'P';
         if (isAbsentCode(a)) return;
-        const av = typeof r.act === 'number' ? r.act : (r.act ? levelValue(r.act) : undefined);
+        const av = actValue(r.act);
         if (av !== undefined && av !== null && !isNaN(av)) { sum += av; info.n++; }
         info.pos += r.pos || 0;
         info.neg += r.neg || 0;
@@ -11634,7 +11724,7 @@
         }).join('') + (attRule.enabled ? `<div class="flex flex-col gap-0.5 ${absent ? 'opacity-30 pointer-events-none' : ''} ${evalCols.length ? 'lg:pl-3 lg:border-l lg:border-zinc-200' : ''}">
             <span class="text-[9px] font-bold text-violet-500 leading-none"><i class="fa-solid fa-hand-holding-heart mr-0.5"></i>ACTITUD${typeof r.act === 'number' ? ` <span class="font-mono text-violet-400" title="Importat d'iDoceo">${fs(r.act)}</span>` : ''}${r.pos || r.neg ? ` <span class="font-mono text-zinc-400">+${r.pos || 0}/−${r.neg || 0}</span>` : ''}</span>
             <div class="flex gap-0.5">
-              ${LEVEL_CODES.map(c => { const actCode = typeof r.act === 'number' ? getLevel(r.act).code : r.act; return `<button onclick="diariSetAttitudeLevel(${st.id}, '${c}')" title="Actitud d'avui: ${c} · ${LEVEL_NAMES[c]}"
+              ${attRule.mode === 'tres' ? att3Buttons(st.id, r.act) : LEVEL_CODES.map(c => { const actCode = typeof r.act === 'number' ? getLevel(r.act).code : (ATT3[r.act] ? getLevel(actValue(r.act)).code : r.act); return `<button onclick="diariSetAttitudeLevel(${st.id}, '${c}')" title="Actitud d'avui: ${c} · ${LEVEL_NAMES[c]}"
                 class="h-10 min-w-[40px] px-1.5 rounded-lg border text-[11px] font-black transition ${actCode === c ? LEVEL_ON[c] : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">${c}</button>`; }).join('')}
             </div>
           </div>` : '');
@@ -13413,14 +13503,28 @@
       if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
     };
 
+    window.resetAttRubric = function() {
+      ['NA', 'AS', 'AN', 'AE'].forEach(k => { document.getElementById('setAttR' + k).value = ATT_RUBRIC_DEFAULT[k]; });
+      saveAttitudeRule();
+    };
     window.saveAttitudeRule = function() {
       const s = getSettings();
       s.attitudeRule = {
         enabled: document.getElementById('setAttEnabled').value === 'on',
         weight: Math.max(0, Math.min(100, parseFloat(document.getElementById('setAttWeight').value) || 0)),
         step: Math.max(0, Math.min(4, parseFloat(document.getElementById('setAttStep').value) || 0)),
-        base: document.getElementById('setAttBase').value || 'AN'
+        base: document.getElementById('setAttBase').value || 'AN',
+        mode: document.getElementById('setAttMode').value || 'tres',
+        v: { ...((s.attitudeRule || {}).v || {}) },
+        rub: { ...((s.attitudeRule || {}).rub || {}) }
       };
+      ['NA', 'AS', 'AN', 'AE'].forEach(k => {
+        const v = parseFloat(document.getElementById('setAttV' + k).value);
+        if (!isNaN(v)) s.attitudeRule.v[k] = Math.max(0, Math.min(4, v));
+        const t = document.getElementById('setAttR' + k).value.trim();
+        if (t && t !== ATT_RUBRIC_DEFAULT[k]) s.attitudeRule.rub[k] = t; else delete s.attitudeRule.rub[k];
+      });
+      Object.keys(s.attitudeRule.v).forEach(k => { if (isNaN(s.attitudeRule.v[k])) delete s.attitudeRule.v[k]; });
       saveToStorage();
       if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
       renderSettingsScreen();
@@ -13432,6 +13536,13 @@
       document.getElementById('setAttWeight').value = ar.weight;
       document.getElementById('setAttStep').value = ar.step;
       document.getElementById('setAttBase').value = ar.base;
+      document.getElementById('setAttMode').value = ar.mode;
+      ['NA', 'AS', 'AN', 'AE'].forEach(k => { document.getElementById('setAttV' + k).value = ar.v[k]; document.getElementById('setAttR' + k).value = ar.rub[k]; });
+      document.querySelectorAll('.att3-only').forEach(el => el.classList.toggle('hidden', ar.mode !== 'tres'));
+      document.querySelectorAll('.att-lvl-only').forEach(el => el.classList.toggle('hidden', ar.mode === 'tres'));
+      if (ar.mode === 'tres') { document.getElementById('setAttExample').innerHTML = ar.enabled
+        ? `Cada sessió marques <b>NA</b> (${ar.v.NA}), <b>AS</b> (${ar.v.AS}), <b>AN</b> (${ar.v.AN}) o <b>AE</b> (${ar.v.AE}). L'actitud del trimestre és la mitjana i compta un <b>${ar.weight}%</b> de la nota. Ex.: 6 AN i 2 AE → ${((6 * ar.v.AN + 2 * ar.v.AE) / 8).toFixed(2)}. Qui no té cap valoració parteix de <b>${ar.base}</b>.`
+        : 'Ara l\'actitud no compta: la nota surt només de les SdA.'; return; }
       document.getElementById('setAttExample').innerHTML = ar.enabled
         ? `Exemple: SdA 3,00 i actitud 2,00 → <b>${(3 * (1 - ar.weight / 100) + 2 * ar.weight / 100).toFixed(2)}</b> (${100 - ar.weight}% SdA + ${ar.weight}% actitud). Qui no té valoracions parteix de <b>${ar.base}</b> (${levelValue(ar.base)}) i se li apliquen els +/−. A la pestanya Trimestre pots posar l'actitud a mà.`
         : 'Ara l\'actitud no compta: la nota surt només de les SdA.';
