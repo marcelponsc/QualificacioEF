@@ -8708,7 +8708,7 @@
 
       const practiceFail = d.penalized || (d.att.pct !== null && d.att.pct < d.min && !d.practiceApproved);
       if (practiceFail) {
-        parts.push(`${nom} només ha fet pràctica en el ${Math.round(d.att.pct || 0)}% de les sessions i no arriba al mínim exigit (${d.min}%)${d.penalized ? ', per això no pot superar la matèria aquest trimestre' : ', cosa que pot impedir superar la matèria'}.`);
+        parts.push(`${nom} no ha assolit el percentatge mínim d'assistència a classe${d.penalized ? ', per això no pot superar la matèria aquest trimestre' : ', cosa que pot impedir superar la matèria'}.`);
       } else if (isN10(group)) {
         const n = d.score * 2.5;
         parts.push(n < 5 ? `${nom} no ha superat el ${trimTxt} (${fs(d.score, group).replace('.', ',')}).` : `${nom} ha superat el ${trimTxt} amb una qualificació de ${fs(d.score, group).replace('.', ',')}.`);
