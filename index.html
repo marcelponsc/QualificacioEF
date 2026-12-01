@@ -11716,10 +11716,11 @@
           const hist = sda ? getGradeHist(group, sda.id, st.id, o.key) : null;
           const nH = hist ? Object.keys(hist).length : 0;
           // Si l'objectiu ja s'ha avaluat en altres sessions, aquí es mostra la nota D'AQUESTA sessió
-          const v = hist ? sessionGradeOf(group, sda.id, st.id, o.key, window.appState.diariDate) : avg;
+          // Cada sessió té la seva pròpia nota: aquí només es marca la d'AQUEST dia (la mitjana surt a part)
+          const v = sda ? sessionGradeOf(group, sda.id, st.id, o.key, window.appState.diariDate) : avg;
           const has = v !== undefined && v !== null && v !== '';
           const code = has ? getLevel(v).code : null;
-          const avgTxt = (avg !== undefined && avg !== null && (nH > 1 || (nH === 1 && !has))) ? `mitj. ${fs(avg)}${nH ? ` (${nH})` : ''}` : '';
+          const avgTxt = (avg !== undefined && avg !== null && (nH > 1 || !has)) ? (nH ? `mitj. ${fs(avg, group)} (${nH})` : `actual ${fs(avg, group)}`) : '';
           if (mode === 'numbers') {
             return `<label class="flex flex-col items-center gap-0.5" title="${escapeHtml(o.label)}">
               <span class="text-[9px] font-bold text-zinc-400 leading-none">${o.short}</span>
