@@ -223,6 +223,15 @@
     .cls-row { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #f4f4f5; cursor: pointer; transition: background .1s; }
     .cls-row:hover { background: #fafafa; }
     .cls-row:last-child { border-bottom: none; }
+    /* ===== Tema de Nadal ===== */
+    body.xmas-fons { background-color: #f7f4ee !important; background-image: radial-gradient(#d6e4ee 1.5px, transparent 1.6px); background-size: 22px 22px; }
+    #xmasSnow { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    #xmasSnow .fl { position: absolute; top: -20px; color: #b9d0e1; animation: xmasFall linear infinite; user-select: none; }
+    @keyframes xmasFall { to { transform: translateY(110vh) rotate(220deg); } }
+    .xmas-lt { position: absolute; width: 10px; height: 14px; border-radius: 50% 50% 45% 45%; animation: xmasTw 1.6s ease-in-out infinite; }
+    @keyframes xmasTw { 50% { opacity: .3; } }
+    @media (prefers-reduced-motion: reduce) { #xmasSnow { display: none; } .xmas-lt { animation: none; } }
+    @media print { #xmasSnow, #homeXmasGarland, #homeXmasBanner { display: none !important; } }
   </style>
 </head>
 <body class="min-h-full flex flex-col text-zinc-900 bg-[#fafafa] md:pl-20 lg:pl-64 pb-20 md:pb-0">
@@ -460,6 +469,16 @@
             <button onclick="openThresholdsModal()" class="btn-sec"><i class="fa-solid fa-sliders"></i>Escala de qualificació</button>
             <button onclick="openCriteriaModal()" class="btn-sec"><i class="fa-solid fa-list-check"></i>Catàleg de criteris</button>
           </div>
+        </div>
+
+        <div class="set-card">
+          <h3 class="set-title"><i class="fa-solid fa-snowflake"></i>Tema de Nadal</h3>
+          <p class="text-xs text-zinc-500 mb-3">Neu, garlanda i felicitació a la pantalla d'inici.</p>
+          <select id="setXmas" onchange="saveXmasSetting(this.value)" class="w-full border border-zinc-200 rounded-xl p-2.5 text-sm font-semibold bg-white outline-none">
+            <option value="auto">Automàtic (1 de desembre – 7 de gener)</option>
+            <option value="on">Sempre activat</option>
+            <option value="off">Desactivat</option>
+          </select>
         </div>
 
         <div class="set-card">
@@ -13419,9 +13438,91 @@
       });
       return list;
     };
+
+    // ===== Tema de Nadal (1 de desembre - 7 de gener) =====
+    function xmasSetting() { const s = (window.appData && window.appData.settings) || {}; return s.xmas || 'auto'; }
+    function xmasActive() {
+      const m = xmasSetting();
+      if (m === 'off') return false;
+      if (m === 'on') return true;
+      const d = new Date(); const mo = d.getMonth() + 1, day = d.getDate();
+      return mo === 12 || (mo === 1 && day <= 7);
+    }
+    function xmasSchoolDaysLeft() {
+      const end1 = getTermEnds()[1];
+      const today = todayISO();
+      const y = Number(today.slice(0, 4)), mo = Number(today.slice(5, 7));
+      if (mo !== 12) return null;
+      const endIso = `${y}-${end1}`;
+      if (today > endIso) return 0;
+      let n = 0; const d = isoToDate(today); const e = isoToDate(endIso);
+      for (; d <= e; d.setDate(d.getDate() + 1)) {
+        const wd = d.getDay(); if (wd === 0 || wd === 6) continue;
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        try { if (getHoliday(iso)) continue; } catch (err) {}
+        n++;
+      }
+      return n;
+    }
+    window.applyXmasTheme = function() {
+      const on = xmasActive();
+      document.body.classList.toggle('xmas-fons', on);
+      let snow = document.getElementById('xmasSnow');
+      if (on && !snow) {
+        snow = document.createElement('div'); snow.id = 'xmasSnow'; snow.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 28; i++) {
+          const f = document.createElement('div'); f.className = 'fl'; f.textContent = '❄';
+          f.style.left = (Math.random() * 100) + '%'; f.style.fontSize = (9 + Math.random() * 11) + 'px';
+          f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+          f.style.animationDuration = (9 + Math.random() * 10) + 's'; f.style.animationDelay = (-Math.random() * 18) + 's';
+          snow.appendChild(f);
+        }
+        document.body.appendChild(snow);
+      } else if (!on && snow) snow.remove();
+      renderXmasHome();
+    };
+    function renderXmasHome() {
+      const home = document.getElementById('screenHome');
+      if (!home) return;
+      let gar = document.getElementById('homeXmasGarland'), ban = document.getElementById('homeXmasBanner');
+      if (!xmasActive()) { if (gar) gar.remove(); if (ban) ban.remove(); return; }
+      if (!gar) {
+        gar = document.createElement('div'); gar.id = 'homeXmasGarland'; gar.setAttribute('aria-hidden', 'true');
+        gar.style.cssText = 'position:relative;height:30px;margin-bottom:-12px;overflow:hidden';
+        const C = ['#d9353f', '#f2c14e', '#2f9e5a', '#3a7bd5'];
+        const W = 1000, seg = 125;
+        let path = `M0 4`; for (let x = seg; x <= W; x += seg) path += ` Q${x - seg / 2} 26 ${x} 4`;
+        let lights = '';
+        const nL = Math.max(12, Math.min(40, Math.round((home.clientWidth || 800) / 28))), stepL = W / nL;
+        for (let i = 0; i < nL; i++) { const x = i * stepL + stepL / 3; const ph = (x % seg) / seg; const yy = 2 + Math.sin(ph * Math.PI) * 11; lights += `<div class="xmas-lt" style="left:${(x / W * 100).toFixed(2)}%;top:${yy.toFixed(1)}px;background:${C[i % 4]};animation-delay:${(i % 4) * 0.4}s"></div>`; }
+        gar.innerHTML = `<svg viewBox="0 0 ${W} 30" preserveAspectRatio="none" width="100%" height="30" style="display:block"><path d="${path}" fill="none" stroke="#2f5d3a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>${lights}`;
+        home.insertBefore(gar, home.firstChild);
+      }
+      if (!ban) { ban = document.createElement('div'); ban.id = 'homeXmasBanner'; const head = home.querySelector('.page-head'); head.parentNode.insertBefore(ban, head.nextSibling); }
+      const left = xmasSchoolDaysLeft();
+      const d = new Date();
+      const isNewYear = d.getMonth() === 0;
+      const sub = isNewYear ? 'Bon any nou! Que el 2n trimestre vagi rodat.'
+        : left === null || left === 0 ? 'Bones festes i bon descans!'
+        : `Queden ${left} ${left === 1 ? 'dia' : 'dies'} de classe fins a vacances. Ànims amb les avaluacions!`;
+      ban.innerHTML = `<div style="border-radius:20px;background:#a3262e;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px">
+        <svg width="52" height="60" viewBox="0 0 52 60" aria-hidden="true" style="flex-shrink:0"><polygon points="26,4 44,26 34,26 48,44 4,44 18,26 8,26" fill="#2f7a45"/><rect x="22" y="44" width="8" height="10" fill="#7a4a24"/><polygon points="26,0 28,5 33,5 29,8 30,13 26,10 22,13 23,8 19,5 24,5" fill="#f2c14e"/><circle cx="18" cy="36" r="2.5" fill="#f2c14e"/><circle cx="32" cy="30" r="2.5" fill="#fff"/><circle cx="34" cy="40" r="2.5" fill="#f2c14e"/><circle cx="24" cy="22" r="2" fill="#fff"/></svg>
+        <div><div style="font-size:20px;font-weight:900;letter-spacing:-.01em">${isNewYear ? 'Feliç 2027!'.replace('2027', d.getFullYear()) : 'Bon Nadal!'}</div><div style="font-size:13px;opacity:.92;line-height:1.4">${sub}</div></div>
+      </div>`;
+    }
+    window.saveXmasSetting = function(v) {
+      if (!window.appData.settings) window.appData.settings = {};
+      window.appData.settings.xmas = v;
+      saveToStorage();
+      if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
+      applyXmasTheme();
+    };
+    setTimeout(() => { try { applyXmasTheme(); } catch (e) {} }, 300);
     const _origRenderHome = window.renderHomeScreen;
     window.renderHomeScreen = function() {
+      if (!window.appState.trimAutoDone && window.appData) { window.appState.trimAutoDone = true; window.appState.currentTrim = trimForDate(todayISO()); }
       _origRenderHome();
+      try { applyXmasTheme(); } catch (e) {}
       renderHomeNotices();
       renderHomeAgenda();
       const d = new Date();
@@ -13645,6 +13746,7 @@
     window.renderSettingsScreen = function() {
       renderAttitudeSettings();
       renderTermSettings();
+      const xs = document.getElementById('setXmas'); if (xs) xs.value = xmasSetting();
       const rr = getRobaRule();
       const ceSel = document.getElementById('setRobaCe');
       ceSel.innerHTML = `<option value="off">No restar nota</option>` + CES().map(c => `<option value="${c.id}">${c.id} · ${c.short}</option>`).join('');
