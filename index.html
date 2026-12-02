@@ -242,6 +242,11 @@
     @media (prefers-reduced-motion: reduce) { .xmas-bb { animation: none; } }
     @media (min-width: 768px) { #xmasGarland { left: 5rem; } }
     @media (min-width: 1024px) { #xmasGarland { left: 16rem; } }
+    .xmas-head-deco { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; align-items: flex-end; align-self: stretch; pointer-events: none; }
+    @media (max-width: 767px) { .xmas-head-deco { display: none; } }
+    @media print { .xmas-head-deco { display: none !important; } }
+    .xmas-head-deco svg { width: 100%; max-width: 300px; height: auto; }
+    .xmas-head-deco svg .xm-lt { animation: xmasTw 1.6s ease-in-out infinite; }
     #xmasHat { position: absolute; pointer-events: none; z-index: 2; }
     #xmasSideScene { pointer-events: none; }
     body.xmas-fons #appBottomNav { border-top: 0; box-shadow: none; }
@@ -13499,7 +13504,7 @@
     };
     function renderXmasDecor(on) {
       const ids = ['xmasGarland', 'xmasHat', 'xmasSideScene', 'xmasNavSnow'];
-      if (!on) { ids.forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); return; }
+      if (!on) { ids.forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); document.querySelectorAll('.xmas-head-deco').forEach(e => e.remove()); return; }
       // Garlanda de llums a dalt de totes les pantalles
       if (!document.getElementById('xmasGarland')) {
         const gar = document.createElement('div'); gar.id = 'xmasGarland'; gar.className = 'no-print'; gar.setAttribute('aria-hidden', 'true');
@@ -13535,6 +13540,51 @@
           </svg>${html}`;
         document.body.appendChild(gar);
       }
+      // Escena (ninot de neu, regals, avet...) a l'espai buit de la capçalera de cada pantalla
+      const SCENE = `<svg width="300" height="84" viewBox="0 0 300 84" aria-hidden="true">
+        <path d="M0 80 C50 72 100 78 150 74 C200 70 250 78 300 72 L300 84 L0 84Z" fill="#fff" stroke="#e7e2da"/>
+        <g transform="translate(14 22)">
+          <polygon points="22,0 40,22 31,22 46,40 36,40 50,56 -6,56 8,40 -2,40 13,22 4,22" fill="#2f7a45"/>
+          <rect x="18" y="56" width="8" height="6" fill="#7a4a24"/>
+          <polygon points="22,-6 24,-1 29,-1 25,2 26.5,7 22,4 17.5,7 19,2 15,-1 20,-1" fill="#f2c14e"/>
+          <circle class="xm-lt" cx="14" cy="30" r="2.6" fill="#d9353f"/><circle class="xm-lt" cx="30" cy="34" r="2.6" fill="#3a7bd5" style="animation-delay:.5s"/>
+          <circle class="xm-lt" cx="22" cy="20" r="2.4" fill="#f2c14e" style="animation-delay:.9s"/><circle class="xm-lt" cx="8" cy="48" r="2.6" fill="#f2c14e" style="animation-delay:.3s"/>
+          <circle class="xm-lt" cx="38" cy="47" r="2.6" fill="#d9353f" style="animation-delay:1.1s"/><circle class="xm-lt" cx="24" cy="44" r="2.6" fill="#2f9e5a" style="animation-delay:.7s"/>
+        </g>
+        <g transform="translate(78 54)">
+          <rect x="0" y="6" width="28" height="22" rx="2" fill="#d9353f"/><rect x="11.5" y="6" width="5" height="22" fill="#f2c14e"/><rect x="-2" y="2" width="32" height="7" rx="2" fill="#c8323b"/>
+          <path d="M14 2 C8 -7 2 -2 8 2 M14 2 C20 -7 26 -2 20 2" stroke="#f2c14e" stroke-width="2.2" fill="none"/>
+          <rect x="30" y="12" width="20" height="16" rx="2" fill="#3a7bd5"/><rect x="38" y="12" width="4" height="16" fill="#fff"/><rect x="29" y="9" width="22" height="5" rx="2" fill="#2f6bc0"/>
+        </g>
+        <g transform="translate(150 10)">
+          <circle cx="22" cy="54" r="17" fill="#fff" stroke="#d9d4cb"/>
+          <circle cx="22" cy="28" r="12" fill="#fff" stroke="#d9d4cb"/>
+          <circle cx="22" cy="51" r="1.8" fill="#3a3a3a"/><circle cx="22" cy="58" r="1.8" fill="#3a3a3a"/>
+          <circle cx="18" cy="25" r="1.5" fill="#2b2b2b"/><circle cx="26" cy="25" r="1.5" fill="#2b2b2b"/>
+          <path d="M22 29 L31 31 L22 31.5Z" fill="#e8812f"/>
+          <path d="M18 33 Q22 35.5 26 33" stroke="#2b2b2b" stroke-width="1" fill="none"/>
+          <path d="M11 38 Q22 43 33 38 L33 42 Q22 47 11 42Z" fill="#d9353f"/><rect x="27" y="41" width="5" height="11" rx="1.5" fill="#d9353f"/>
+          <rect x="12" y="15" width="20" height="3" rx="1" fill="#2b2b2b"/><rect x="15" y="3" width="14" height="13" rx="1.5" fill="#2b2b2b"/><rect x="15" y="12" width="14" height="2.5" fill="#d9353f"/>
+          <path d="M8 48 L-4 40 M-1 42 L-4 37" stroke="#7a4a24" stroke-width="2" stroke-linecap="round"/>
+          <path d="M36 48 L47 40 M44 42 L48 38" stroke="#7a4a24" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(212 34)">
+          <path d="M6 44 L6 10 Q6 0 15 0 Q24 0 24 10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M6 44 L6 10 Q6 0 15 0 Q24 0 24 10" stroke="#d9353f" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/>
+        </g>
+        <g transform="translate(244 30)">
+          <polygon points="16,0 28,16 22,16 32,30 0,30 10,16 4,16" fill="#3a8f52"/>
+          <polygon points="16,0 28,16 22,16 32,30 0,30 10,16 4,16" fill="#fff" opacity=".35" transform="translate(0 0) scale(1 .25)"/>
+          <rect x="13" y="30" width="6" height="6" fill="#7a4a24"/>
+          <polygon points="38,10 46,22 42,22 49,33 27,33 34,22 30,22" fill="#2f7a45"/><rect x="36" y="33" width="4" height="5" fill="#7a4a24"/>
+        </g>
+        <g fill="#c9dbe8"><circle cx="66" cy="12" r="2"/><circle cx="136" cy="22" r="1.6"/><circle cx="204" cy="14" r="2.2"/><circle cx="286" cy="20" r="1.8"/><circle cx="112" cy="36" r="1.4"/></g>
+      </svg>`;
+      document.querySelectorAll('.page-head').forEach(h => {
+        if (h.querySelector('.xmas-head-deco') || h.children.length < 2) return;
+        const d = document.createElement('div'); d.className = 'xmas-head-deco'; d.innerHTML = SCENE;
+        h.insertBefore(d, h.children[1]);
+      });
       // Barret de Pare Noel al logo del menú
       const logo = document.getElementById('sidebarLogoBox');
       if (logo && !document.getElementById('xmasHat')) {
