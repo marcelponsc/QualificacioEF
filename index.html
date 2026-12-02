@@ -232,6 +232,16 @@
     @keyframes xmasTw { 50% { opacity: .3; } }
     @media (prefers-reduced-motion: reduce) { #xmasSnow { display: none; } .xmas-lt { animation: none; } }
     @media print { #xmasSnow, #homeXmasGarland, #homeXmasBanner { display: none !important; } }
+    body.xmas-fons main { padding-top: 44px !important; }
+    body.xmas-fons .page-title::after { content: ''; display: inline-block; width: 1.05em; height: .85em; margin-left: .3em; vertical-align: -.02em; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'><path d='M20 18 C14 8 4 10 2 4 C8 6 10 2 12 0 C13 6 18 8 20 18Z' fill='%232f7a45'/><path d='M20 18 C26 8 36 10 38 4 C32 6 30 2 28 0 C27 6 22 8 20 18Z' fill='%233a8f52'/><circle cx='16' cy='22' r='4' fill='%23c8323b'/><circle cx='24' cy='22' r='4' fill='%23d9353f'/><circle cx='20' cy='27' r='4' fill='%23b52a33'/><circle cx='15' cy='21' r='1.2' fill='%23fff' opacity='.6'/></svg>") no-repeat center / contain; }
+    #xmasGarland { position: fixed; top: 0; left: 0; right: 0; height: 30px; z-index: 30; pointer-events: none; overflow: hidden; }
+    @media (min-width: 768px) { #xmasGarland { left: 5rem; } }
+    @media (min-width: 1024px) { #xmasGarland { left: 16rem; } }
+    #xmasHat { position: absolute; pointer-events: none; z-index: 2; }
+    #xmasSideScene { pointer-events: none; }
+    body.xmas-fons #appBottomNav { border-top: 0; box-shadow: none; }
+    #xmasNavSnow { position: absolute; left: 0; right: 0; top: -9px; height: 10px; pointer-events: none; }
+    @media print { #xmasGarland, #xmasHat, #xmasSideScene, #xmasNavSnow { display: none !important; } }
   </style>
 </head>
 <body class="min-h-full flex flex-col text-zinc-900 bg-[#fafafa] md:pl-20 lg:pl-64 pb-20 md:pb-0">
@@ -13479,25 +13489,65 @@
         }
         document.body.appendChild(snow);
       } else if (!on && snow) snow.remove();
+      renderXmasDecor(on);
       renderXmasHome();
     };
+    function renderXmasDecor(on) {
+      const ids = ['xmasGarland', 'xmasHat', 'xmasSideScene', 'xmasNavSnow'];
+      if (!on) { ids.forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); return; }
+      // Garlanda de llums a dalt de totes les pantalles
+      if (!document.getElementById('xmasGarland')) {
+        const gar = document.createElement('div'); gar.id = 'xmasGarland'; gar.className = 'no-print'; gar.setAttribute('aria-hidden', 'true');
+        const C = ['#d9353f', '#f2c14e', '#2f9e5a', '#3a7bd5'];
+        const W = 1000, seg = 125;
+        let path = 'M0 4'; for (let x = seg; x <= W; x += seg) path += ` Q${x - seg / 2} 26 ${x} 4`;
+        const width = window.innerWidth - (window.innerWidth >= 1024 ? 256 : window.innerWidth >= 768 ? 80 : 0);
+        const nL = Math.max(12, Math.min(44, Math.round(width / 28))), stepL = W / nL;
+        let lights = '';
+        for (let i = 0; i < nL; i++) { const x = i * stepL + stepL / 3; const ph = (x % seg) / seg; const yy = 2 + Math.sin(ph * Math.PI) * 11; lights += `<div class="xmas-lt" style="left:${(x / W * 100).toFixed(2)}%;top:${yy.toFixed(1)}px;background:${C[i % 4]};animation-delay:${(i % 4) * 0.4}s"></div>`; }
+        gar.innerHTML = `<svg viewBox="0 0 ${W} 30" preserveAspectRatio="none" width="100%" height="30" style="display:block"><path d="${path}" fill="none" stroke="#2f5d3a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>${lights}`;
+        document.body.appendChild(gar);
+      }
+      // Barret de Pare Noel al logo del menú
+      const logo = document.getElementById('sidebarLogoBox');
+      if (logo && !document.getElementById('xmasHat')) {
+        const btn = logo.parentNode; btn.style.position = 'relative';
+        const hat = document.createElement('div'); hat.id = 'xmasHat'; hat.setAttribute('aria-hidden', 'true');
+        hat.innerHTML = `<svg width="34" height="28" viewBox="0 0 34 28"><path d="M4 22 C6 10 14 2 24 4 C29 5 31 10 30 14 C27 11 22 10 20 12 C24 14 26 18 26 22Z" fill="#d9353f"/><rect x="1" y="19" width="28" height="7" rx="3.5" fill="#fff" stroke="#e7e2da"/><circle cx="30.5" cy="14.5" r="3.5" fill="#fff" stroke="#e7e2da"/></svg>`;
+        btn.appendChild(hat);
+        const place = () => { const r = logo.getBoundingClientRect(), br = btn.getBoundingClientRect(); hat.style.left = (r.left - br.left - 6) + 'px'; hat.style.top = (r.top - br.top - 15) + 'px'; };
+        place(); window.addEventListener('resize', place);
+      }
+      // Paisatge nevat a la part de baix del menú lateral
+      const side = document.getElementById('appSidebar');
+      if (side && !document.getElementById('xmasSideScene')) {
+        const sc = document.createElement('div'); sc.id = 'xmasSideScene'; sc.className = 'hidden lg:block shrink-0'; sc.setAttribute('aria-hidden', 'true');
+        const tree = (x, h, c) => `<g transform="translate(${x} ${70 - h})"><polygon points="${h * 0.32},0 ${h * 0.62},${h * 0.5} ${h * 0.46},${h * 0.5} ${h * 0.7},${h * 0.85} ${-h * 0.06},${h * 0.85} ${h * 0.18},${h * 0.5} ${h * 0.02},${h * 0.5}" fill="${c}"/><rect x="${h * 0.27}" y="${h * 0.85}" width="${h * 0.1}" height="${h * 0.15}" fill="#7a4a24"/></g>`;
+        sc.innerHTML = `<svg viewBox="0 0 256 80" width="100%" height="80" style="display:block">
+          ${tree(28, 46, '#2f7a45')}${tree(62, 34, '#3a8f52')}${tree(180, 52, '#2f7a45')}${tree(214, 36, '#3a8f52')}
+          <polygon points="196,22 198,27 203,27 199,30 200,35 196,32 192,35 193,30 189,27 194,27" fill="#f2c14e" transform="translate(0 -4)"/>
+          <g transform="translate(112 40)"><rect x="0" y="12" width="22" height="18" rx="2" fill="#d9353f"/><rect x="9" y="12" width="4" height="18" fill="#f2c14e"/><rect x="-2" y="8" width="26" height="6" rx="2" fill="#c8323b"/><path d="M11 8 C6 0 2 4 6 8 M11 8 C16 0 20 4 16 8" stroke="#f2c14e" stroke-width="2" fill="none"/></g>
+          <g transform="translate(140 50)"><rect x="0" y="6" width="16" height="14" rx="2" fill="#3a7bd5"/><rect x="6.5" y="6" width="3" height="14" fill="#fff"/><rect x="-1" y="3" width="18" height="5" rx="2" fill="#2f6bc0"/></g>
+          <path d="M0 68 C40 58 80 66 128 62 C176 58 216 66 256 60 L256 80 L0 80Z" fill="#fff" stroke="#e7e2da"/>
+        </svg>`;
+        const bottom = side.querySelector('.border-t.border-zinc-100');
+        if (bottom) side.insertBefore(sc, bottom);
+      }
+      // Capa de neu sobre la barra de navegació del mòbil
+      const nav = document.getElementById('appBottomNav');
+      if (nav && !document.getElementById('xmasNavSnow')) {
+        const sn = document.createElement('div'); sn.id = 'xmasNavSnow'; sn.setAttribute('aria-hidden', 'true');
+        let d = 'M0 10 L0 6'; for (let x = 0; x <= 400; x += 20) d += ` Q${x + 10} ${x % 40 ? 0 : 2} ${x + 20} 6`;
+        sn.innerHTML = `<svg viewBox="0 0 400 10" preserveAspectRatio="none" width="100%" height="10" style="display:block"><path d="${d} L400 10Z" fill="#fff"/></svg>`;
+        nav.appendChild(sn);
+      }
+    }
     function renderXmasHome() {
       const home = document.getElementById('screenHome');
       if (!home) return;
       let gar = document.getElementById('homeXmasGarland'), ban = document.getElementById('homeXmasBanner');
       if (!xmasActive()) { if (gar) gar.remove(); if (ban) ban.remove(); return; }
-      if (!gar) {
-        gar = document.createElement('div'); gar.id = 'homeXmasGarland'; gar.setAttribute('aria-hidden', 'true');
-        gar.style.cssText = 'position:relative;height:30px;margin-bottom:-12px;overflow:hidden';
-        const C = ['#d9353f', '#f2c14e', '#2f9e5a', '#3a7bd5'];
-        const W = 1000, seg = 125;
-        let path = `M0 4`; for (let x = seg; x <= W; x += seg) path += ` Q${x - seg / 2} 26 ${x} 4`;
-        let lights = '';
-        const nL = Math.max(12, Math.min(40, Math.round((home.clientWidth || 800) / 28))), stepL = W / nL;
-        for (let i = 0; i < nL; i++) { const x = i * stepL + stepL / 3; const ph = (x % seg) / seg; const yy = 2 + Math.sin(ph * Math.PI) * 11; lights += `<div class="xmas-lt" style="left:${(x / W * 100).toFixed(2)}%;top:${yy.toFixed(1)}px;background:${C[i % 4]};animation-delay:${(i % 4) * 0.4}s"></div>`; }
-        gar.innerHTML = `<svg viewBox="0 0 ${W} 30" preserveAspectRatio="none" width="100%" height="30" style="display:block"><path d="${path}" fill="none" stroke="#2f5d3a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>${lights}`;
-        home.insertBefore(gar, home.firstChild);
-      }
+      if (gar) gar.remove();
       if (!ban) { ban = document.createElement('div'); ban.id = 'homeXmasBanner'; const head = home.querySelector('.page-head'); head.parentNode.insertBefore(ban, head.nextSibling); }
       const left = xmasSchoolDaysLeft();
       const d = new Date();
