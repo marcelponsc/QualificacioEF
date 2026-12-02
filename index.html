@@ -463,6 +463,21 @@
         </div>
 
         <div class="set-card">
+          <h3 class="set-title"><i class="fa-solid fa-calendar-days"></i>Dates dels trimestres</h3>
+          <p class="text-xs text-zinc-500 mb-3">L'app tria sola el trimestre segons la data: en obrir-la surt el trimestre d'avui, i cada sessió del Diari (assistència i actitud) va al trimestre del seu dia.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label class="font-semibold text-zinc-600">Últim dia del 1r trimestre
+              <input type="date" id="setTermEnd1" onchange="saveTermEnds()" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 font-mono font-bold outline-none">
+            </label>
+            <label class="font-semibold text-zinc-600">Últim dia del 2n trimestre
+              <input type="date" id="setTermEnd2" onchange="saveTermEnds()" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 font-mono font-bold outline-none">
+            </label>
+          </div>
+          <p id="setTermInfo" class="text-[11px] text-zinc-400 mt-2"></p>
+          <div id="setTermFix" class="mt-2"></div>
+        </div>
+
+        <div class="set-card">
           <h3 class="set-title"><i class="fa-solid fa-shirt"></i>Sense roba / material</h3>
           <p class="text-xs text-zinc-500 mb-3">Quan al Diari marques <b>Roba</b>, no es resta del % de pràctica: es resta nota d'un objectiu. A cada SdA es fa servir l'objectiu de la competència triada que parli de material, roba o higiene (o el primer d'aquesta competència).</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -2963,6 +2978,7 @@
       renderRosterTab();
       renderSdaGrid();
       switchView('sda');
+      if (!window.appState.trimAutoDone) { window.appState.trimAutoDone = true; window.appState.currentTrim = trimForDate(todayISO()); }
       setTrim(window.appState.currentTrim);
     };
 
@@ -3566,6 +3582,8 @@
       if (!iso) return;
       window.appState.diariDate = iso;
       window.appState.diariOpenObs = null;
+      const t = trimForDate(iso);
+      if (t !== window.appState.currentTrim) setTrim(t);
       renderDiariView();
     };
 
@@ -3604,15 +3622,74 @@
 
     // ---------- Edició de la sessió ----------
 
+    // ---- Trimestre automàtic per data ----
+    // appData.settings.termEnds = { 1: 'MM-DD', 2: 'MM-DD' } (últim dia del 1r i del 2n trimestre)
+    function getTermEnds() {
+      const s = (window.appData && window.appData.settings) || {};
+      if (s.termEnds && s.termEnds[1] && s.termEnds[2]) return s.termEnds;
+      try { const d = deptData(); if (d && d.termEnds && d.termEnds[1] && d.termEnds[2]) return d.termEnds; } catch (e) {}
+      return { 1: '12-22', 2: '03-27' };
+    }
+    function trimForDate(iso) {
+      if (!iso) return window.appState.currentTrim || 1;
+      const ends = getTermEnds();
+      const md = iso.slice(5), mo = Number(iso.slice(5, 7));
+      if (mo >= 8) return md <= ends[1] ? 1 : 2;
+      return md <= ends[2] ? 2 : 3;
+    }
+    window.trimForDate = trimForDate;
+    function courseStartYear(iso) { const d = iso || todayISO(); const y = Number(d.slice(0, 4)); return Number(d.slice(5, 7)) >= 8 ? y : y - 1; }
+    function mismatchedSessions() {
+      const out = [];
+      Object.entries((window.appData && window.appData.groups) || {}).forEach(([gId, g]) => {
+        Object.entries(g.sessions || {}).forEach(([iso, ss]) => { if (ss && /^\d{4}-\d{2}-\d{2}$/.test(iso) && ss.trim !== trimForDate(iso)) out.push({ gId, iso }); });
+      });
+      return out;
+    }
+    function renderTermSettings() {
+      const ends = getTermEnds(); const y = courseStartYear();
+      const e1 = document.getElementById('setTermEnd1'), e2 = document.getElementById('setTermEnd2');
+      if (!e1) return;
+      e1.value = `${Number(ends[1].slice(0, 2)) >= 8 ? y : y + 1}-${ends[1]}`;
+      e2.value = `${Number(ends[2].slice(0, 2)) >= 8 ? y : y + 1}-${ends[2]}`;
+      const fmt = iso => isoToDate(iso).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long' });
+      const t = trimForDate(todayISO());
+      document.getElementById('setTermInfo').innerHTML = `Avui som al <b>${t}${['', 'r', 'n', 'r'][t]} trimestre</b>. 1r: fins al ${fmt(e1.value)} · 2n: fins al ${fmt(e2.value)} · 3r: la resta del curs.`;
+      const bad = mismatchedSessions();
+      document.getElementById('setTermFix').innerHTML = bad.length
+        ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-800 flex flex-wrap items-center justify-between gap-2"><span><i class="fa-solid fa-triangle-exclamation mr-1"></i><b>${bad.length}</b> sessió(ns) del Diari estan guardades en un trimestre que no coincideix amb la seva data.</span><button onclick="fixSessionTrims()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-white font-bold">Corregir-les</button></div>`
+        : '';
+    }
+    window.saveTermEnds = function() {
+      const v1 = document.getElementById('setTermEnd1').value, v2 = document.getElementById('setTermEnd2').value;
+      if (!v1 || !v2) return;
+      if (!window.appData.settings) window.appData.settings = {};
+      window.appData.settings.termEnds = { 1: v1.slice(5), 2: v2.slice(5) };
+      saveToStorage();
+      if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
+      window.appState.currentTrim = trimForDate(todayISO());
+      renderTermSettings();
+    };
+    window.fixSessionTrims = function() {
+      const bad = mismatchedSessions();
+      if (!bad.length) return;
+      if (!confirm(`Es mouran ${bad.length} sessió(ns) al trimestre que els toca per data. L'assistència i l'actitud es recalcularan. Continuar?`)) return;
+      const touched = new Set();
+      bad.forEach(({ gId, iso }) => { window.appData.groups[gId].sessions[iso].trim = trimForDate(iso); touched.add(gId); });
+      saveToStorage();
+      touched.forEach(gId => { if (window.syncGroupEntityToCloud) window.syncGroupEntityToCloud(gId); });
+      renderTermSettings();
+    };
+
     function ensureSession(group, iso) {
       const sessions = getGroupSessions(group);
       if (!sessions[iso]) {
-        const trimSdas = (group.sdas || []).filter(s => s.trim === window.appState.currentTrim);
+        const trimSdas = (group.sdas || []).filter(s => s.trim === trimForDate(iso));
         const selVal = (document.getElementById('sdaSelect') || {}).value;
         const planSdaId = group.plans && group.plans[iso] && group.plans[iso].sdaId;
         const planSda = planSdaId ? (group.sdas || []).find(s => s.id === planSdaId) : null;
         const sda = planSda || trimSdas.find(s => s.id === selVal) || trimSdas[0];
-        sessions[iso] = { trim: planSda ? planSda.trim : window.appState.currentTrim, sdaId: sda ? sda.id : '', note: (group.plans && group.plans[iso] && group.plans[iso].title) || '', records: {} };
+        sessions[iso] = { trim: trimForDate(iso), sdaId: sda ? sda.id : '', note: (group.plans && group.plans[iso] && group.plans[iso].title) || '', records: {} };
       }
       if (!sessions[iso].records || typeof sessions[iso].records !== 'object') sessions[iso].records = {};
       return sessions[iso];
@@ -13567,6 +13644,7 @@
 
     window.renderSettingsScreen = function() {
       renderAttitudeSettings();
+      renderTermSettings();
       const rr = getRobaRule();
       const ceSel = document.getElementById('setRobaCe');
       ceSel.innerHTML = `<option value="off">No restar nota</option>` + CES().map(c => `<option value="${c.id}">${c.id} · ${c.short}</option>`).join('');
