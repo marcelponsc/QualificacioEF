@@ -788,6 +788,9 @@
             <button onclick="openSdaPoster()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2.5 py-1.5 rounded-xl transition" title="Veure i imprimir la fitxa de la SdA">
               <i class="fa-solid fa-print text-[10px]"></i> Fitxa SdA
             </button>
+            <button onclick="openSdaDocs()" id="btnSdaDocs" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2.5 py-1.5 rounded-xl transition" title="Documents de la SdA">
+              <i class="fa-solid fa-paperclip text-[10px]"></i> Documents <span id="btnSdaDocsN" class="font-mono text-[10px] bg-white/80 rounded px-1">0</span>
+            </button>
             <button onclick="deleteSdaFromToolbar()" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1.5 rounded-xl transition" title="Eliminar aquesta SdA">
               <i class="fa-regular fa-trash-can text-[10px]"></i> Eliminar
             </button>
@@ -1484,6 +1487,7 @@
         <button type="button" data-tab="activitats" onclick="switchSdaModalTab('activitats')" class="sda-tab-btn">5 · Seqüència d'activitats</button>
         <button type="button" data-tab="sessions" onclick="switchSdaModalTab('sessions'); refreshPlanSesActs();" class="sda-tab-btn">6 · Sessions</button>
         <button type="button" data-tab="avaluacio" onclick="switchSdaModalTab('avaluacio')" class="sda-tab-btn">7 · DUA, avaluació i producte</button>
+        <button type="button" data-tab="docs" onclick="switchSdaModalTab('docs')" class="sda-tab-btn"><i class="fa-solid fa-paperclip mr-1"></i>8 · Documents</button>
       </nav>
 
       <div class="p-5 sm:p-6 overflow-y-auto flex-1 text-xs">
@@ -1655,6 +1659,26 @@
           </div>
           <div id="plan_sesList" class="space-y-2"></div>
           <div id="plan_sesEmpty" class="text-center text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-6">Encara no hi ha sessions. Afegeix-ne una o crea-les a partir de la seqüència d'activitats.</div>
+        </div>
+
+        <div data-panel="docs" class="sda-tab-panel space-y-3 hidden">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex-1 min-w-[200px]">
+              <div class="font-semibold text-zinc-700">Documents de la SdA <span id="plan_docsCount" class="ml-1 text-[11px] font-mono font-bold text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-md">0</span></div>
+              <div class="text-[11px] text-zinc-500">Diari de l'alumne, fitxes, rúbriques, fotos… Queden guardats amb la SdA i els tindràs cada any que la facis servir. Màxim 10 MB per fitxer.</div>
+            </div>
+            <input type="file" id="plan_docsFile" multiple class="hidden" onchange="planDocFilesChosen(this)">
+            <button type="button" onclick="planDocPickFiles()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white"><i class="fa-solid fa-upload text-[10px] mr-1"></i>Pujar fitxers</button>
+          </div>
+          <div id="plan_docsList" class="space-y-2"></div>
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3 space-y-2">
+            <div class="font-semibold text-zinc-600"><i class="fa-solid fa-link mr-1 text-zinc-400"></i>O afegeix un enllaç (Google Drive, Docs, un vídeo…)</div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="plan_docLinkName" placeholder="Nom (ex.: Diari d'acrosport)" class="sm:w-1/3 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none">
+              <input id="plan_docLinkUrl" placeholder="https://drive.google.com/…" class="flex-1 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();planDocAddLink();}">
+              <button type="button" onclick="planDocAddLink()" class="px-3 py-2 rounded-lg bg-white border border-zinc-300 font-semibold text-zinc-700 hover:bg-zinc-100"><i class="fa-solid fa-plus text-[10px] mr-1"></i>Afegir</button>
+            </div>
+          </div>
         </div>
 
         <!-- PESTANYA 5: SEQÜÈNCIA D'ACTIVITATS -->
@@ -2505,10 +2529,27 @@
       return set(ref(fbDb, `shared/notices/${key}`), null);
     };
 
+    // Fitxers adjunts de les SdA: privats a users/{uid}/sdaFiles; quan la SdA es comparteix, còpia a shared/sdaFiles
+    window.cloudFilePut = function(key, obj, shared) {
+      if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
+      return set(ref(fbDb, shared ? `shared/sdaFiles/${key}` : `users/${currentAuthUser}/sdaFiles/${key}`), obj);
+    };
+    window.cloudFileGet = async function(key) {
+      if (!currentAuthUser || !fbDb) return null;
+      try { const a = await get(ref(fbDb, `users/${currentAuthUser}/sdaFiles/${key}`)); if (a.exists()) return a.val(); } catch (e) {}
+      try { const b = await get(ref(fbDb, `shared/sdaFiles/${key}`)); if (b.exists()) return b.val(); } catch (e) {}
+      return null;
+    };
+    window.cloudFileDel = function(key) {
+      if (!currentAuthUser || !fbDb) return Promise.resolve();
+      return set(ref(fbDb, `users/${currentAuthUser}/sdaFiles/${key}`), null);
+    };
+    window.cloudLoggedIn = () => !!(currentAuthUser && fbDb);
+
     window.publishSharedSda = function(key, payload) {
       if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
       const data = JSON.parse(JSON.stringify({ ...payload, author: window.currentUserInfo, updatedAt: Date.now() }));
-      return set(ref(fbDb, `shared/sdaLibrary/${key}`), data);
+      return set(ref(fbDb, `shared/sdaLibrary/${key}`), data).then(r => { if (window.shareSdaDocFiles) window.shareSdaDocFiles(data); return r; });
     };
 
     window.unpublishSharedSda = function(key) {
@@ -4165,6 +4206,7 @@
                 <option value="">— Cap —</option>
                 ${trimSdas.map(s => `<option value="${s.id}" ${s.id === session.sdaId ? 'selected' : ''}>${escapeHtml(s.title)}</option>`).join('')}
               </select>
+              ${sda && sdaDocsCount(sda) ? `<button onclick="openSdaDocs('${sda.id}')" title="Documents de la SdA" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 font-semibold"><i class="fa-solid fa-paperclip text-[10px] mr-1"></i>${sdaDocsCount(sda)}</button>` : ''}
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
@@ -7478,6 +7520,7 @@
         sel.value = sda.id;
         rememberLastVisit({ gId: window.appData.activeGroupId, sdaId: sda.id });
       }
+      { const bn = document.getElementById('btnSdaDocsN'); if (bn) { const n = sda ? sdaDocsCount(sda) : 0; bn.textContent = n; bn.classList.toggle('hidden', !n); } }
 
       const head = document.getElementById('sdaGridHead');
       const body = document.getElementById('sdaGridBody');
@@ -10091,6 +10134,8 @@
       document.getElementById('plan_sesList').innerHTML = '';
       (plan.sessionsDesades || []).forEach(ss => addPlanSesRow(ss));
       renumberPlanSes();
+      window.appState.sdaDocsDraft = JSON.parse(JSON.stringify(plan.docs || []));
+      renderPlanDocs();
     }
 
     function collectPlanFromEditor() {
@@ -10117,6 +10162,7 @@
         .filter(a => a.titol || a.descripcio);
       plan.sessionsDesades = Array.from(document.querySelectorAll('#plan_sesList .plan-ses-row')).map(readPlanSesRow)
         .filter(ss => ss.title || ss.objectiu || ss.material || SESSION_PARTS.some(pp => ss.parts[pp.id].text));
+      plan.docs = (window.appState.sdaDocsDraft || []).map(d => { const c = { ...d }; delete c.pending; return c; });
       return plan;
     }
 
@@ -10140,6 +10186,182 @@
       try { return { theme: 'dark', paper: 'A4', fit: 'width', orient: 'landscape', ...JSON.parse(localStorage.getItem('EF_POSTER_OPTIONS') || '{}') }; }
       catch (e) { return { theme: 'dark', paper: 'A4', fit: 'width', orient: 'landscape' }; }
     }
+
+    // ===== DOCUMENTS DE LES SdA =====
+    // sda.plan.docs = [{ id, kind: 'file' | 'link', name, mime, size, key, url, addedAt }]
+    const DOC_MAX_MB = 10;
+    let docsDbP = null;
+    function docsDb() {
+      if (docsDbP) return docsDbP;
+      docsDbP = new Promise((res, rej) => {
+        try {
+          const rq = indexedDB.open('EF_SDA_FILES', 1);
+          rq.onupgradeneeded = () => rq.result.createObjectStore('files');
+          rq.onsuccess = () => res(rq.result);
+          rq.onerror = () => rej(rq.error);
+        } catch (e) { rej(e); }
+      });
+      return docsDbP;
+    }
+    async function idbPut(key, val) { try { const db = await docsDb(); await new Promise((res, rej) => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put(val, key); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch (e) { console.warn('IDB', e); } }
+    async function idbGet(key) { try { const db = await docsDb(); return await new Promise((res, rej) => { const rq = db.transaction('files').objectStore('files').get(key); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => rej(rq.error); }); } catch (e) { return null; } }
+    async function getDocFile(key) {
+      let f = await idbGet(key);
+      if (f) return f;
+      if (window.cloudFileGet) { f = await window.cloudFileGet(key); if (f) await idbPut(key, f); }
+      return f;
+    }
+    function docIcon(d) {
+      if (d.kind === 'link') return /docs\.google|drive\.google/.test(d.url || '') ? ['fa-brands fa-google-drive', 'text-emerald-600'] : ['fa-solid fa-link', 'text-sky-600'];
+      const m = d.mime || '', n = (d.name || '').toLowerCase();
+      if (m.includes('pdf') || n.endsWith('.pdf')) return ['fa-regular fa-file-pdf', 'text-rose-600'];
+      if (m.startsWith('image/')) return ['fa-regular fa-file-image', 'text-violet-600'];
+      if (/word|document/.test(m) || /\.(docx?|odt|pages)$/.test(n)) return ['fa-regular fa-file-word', 'text-blue-600'];
+      if (/sheet|excel/.test(m) || /\.(xlsx?|ods|numbers|csv)$/.test(n)) return ['fa-regular fa-file-excel', 'text-emerald-600'];
+      if (/presentation|powerpoint/.test(m) || /\.(pptx?|odp|key)$/.test(n)) return ['fa-regular fa-file-powerpoint', 'text-orange-600'];
+      if (m.startsWith('video/')) return ['fa-regular fa-file-video', 'text-zinc-600'];
+      return ['fa-regular fa-file', 'text-zinc-500'];
+    }
+    const fmtSize = b => !b ? '' : b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} kB` : `${(b / 1048576).toFixed(1)} MB`;
+    function sdaDocs(sda) { return (sda && sda.plan && Array.isArray(sda.plan.docs)) ? sda.plan.docs : []; }
+    window.sdaDocsCount = sda => sdaDocs(sda).length;
+
+    // --- Pestanya de l'editor ---
+    function renderPlanDocs() {
+      const box = document.getElementById('plan_docsList'); if (!box) return;
+      const list = window.appState.sdaDocsDraft || [];
+      const cnt = document.getElementById('plan_docsCount'); if (cnt) cnt.textContent = list.length;
+      box.innerHTML = list.length ? list.map(d => { const [ic, col] = docIcon(d); return `
+        <div class="flex items-center gap-3 bg-white border border-zinc-200 rounded-xl px-3 py-2.5">
+          <i class="${ic} ${col} text-lg w-5 text-center"></i>
+          <div class="flex-1 min-w-0">
+            <input value="${escapeHtml(d.name || '')}" onchange="planDocRename('${d.id}', this.value)" class="w-full font-semibold text-zinc-800 bg-transparent outline-none focus:bg-zinc-50 rounded px-1 -mx-1 text-[13px]">
+            <div class="text-[10px] text-zinc-400 truncate">${d.kind === 'link' ? escapeHtml(d.url || '') : `${fmtSize(d.size)}${d.pending ? ' · <span class="text-amber-600 font-semibold">pujant…</span>' : ''}`}</div>
+          </div>
+          <button type="button" onclick="openSdaDocItem(null, '${d.id}')" class="w-8 h-8 rounded-lg text-zinc-500 hover:bg-zinc-100" title="Obrir"><i class="fa-solid fa-up-right-from-square text-xs"></i></button>
+          <button type="button" onclick="planDocRemove('${d.id}')" class="w-8 h-8 rounded-lg text-rose-400 hover:bg-rose-50 hover:text-rose-600" title="Treure de la SdA"><i class="fa-regular fa-trash-can text-xs"></i></button>
+        </div>`; }).join('')
+        : '<div class="text-center text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-6">Encara no hi ha documents. Puja el diari, fitxes, rúbriques, vídeos curts… o afegeix un enllaç de Drive.</div>';
+    }
+    window.renderPlanDocs = renderPlanDocs;
+    window.planDocRename = function(id, v) { const d = (window.appState.sdaDocsDraft || []).find(x => x.id === id); if (d && v.trim()) d.name = v.trim(); };
+    window.planDocRemove = function(id) {
+      const list = window.appState.sdaDocsDraft || [];
+      const d = list.find(x => x.id === id); if (!d) return;
+      if (!confirm(`Treure «${d.name}» d'aquesta SdA?`)) return;
+      window.appState.sdaDocsDraft = list.filter(x => x.id !== id);
+      renderPlanDocs();
+    };
+    window.planDocPickFiles = function() { document.getElementById('plan_docsFile').click(); };
+    window.planDocFilesChosen = async function(input) {
+      const files = Array.from(input.files || []); input.value = '';
+      if (!window.appState.sdaDocsDraft) window.appState.sdaDocsDraft = [];
+      for (const file of files) {
+        if (file.size > DOC_MAX_MB * 1048576) { alert(`«${file.name}» fa ${fmtSize(file.size)}. El màxim és ${DOC_MAX_MB} MB: per a fitxers grans (vídeos…) millor desa'l a Drive i afegeix-ne l'enllaç.`); continue; }
+        const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+        const key = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const rec = { name: file.name, mime: file.type || 'application/octet-stream', size: file.size, data: String(dataUrl).split(',')[1] || '' };
+        await idbPut(key, rec);
+        const doc = { id: 'd' + Math.random().toString(36).slice(2, 9), kind: 'file', name: file.name, mime: rec.mime, size: file.size, key, addedAt: Date.now() };
+        window.appState.sdaDocsDraft.push(doc);
+        if (window.cloudLoggedIn && window.cloudLoggedIn()) {
+          doc.pending = true; renderPlanDocs();
+          try { await window.cloudFilePut(key, rec, false); } catch (e) { console.warn(e); alert(`No s'ha pogut pujar «${file.name}» al núvol. De moment queda guardat en aquest dispositiu.`); }
+          delete doc.pending;
+        }
+        renderPlanDocs();
+      }
+    };
+    window.planDocAddLink = function() {
+      const nameEl = document.getElementById('plan_docLinkName'), urlEl = document.getElementById('plan_docLinkUrl');
+      let url = (urlEl.value || '').trim();
+      if (!url) { urlEl.focus(); return; }
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      const name = (nameEl.value || '').trim() || url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 50);
+      if (!window.appState.sdaDocsDraft) window.appState.sdaDocsDraft = [];
+      window.appState.sdaDocsDraft.push({ id: 'd' + Math.random().toString(36).slice(2, 9), kind: 'link', name, url, addedAt: Date.now() });
+      nameEl.value = ''; urlEl.value = '';
+      renderPlanDocs();
+    };
+
+    // --- Accés ràpid (Quadern i Diari) ---
+    function findSdaAny(sdaId) {
+      const g = getCurrentGroup();
+      return (g && (g.sdas || []).find(s => s.id === sdaId)) || null;
+    }
+    window.openSdaDocs = function(sdaId) {
+      const id = sdaId || (document.getElementById('sdaSelect') || {}).value;
+      const sda = findSdaAny(id);
+      if (!sda) return alert('No hi ha cap SdA seleccionada.');
+      const docs = sdaDocs(sda);
+      const old = document.getElementById('sdaDocsModal'); if (old) old.remove();
+      const d = document.createElement('div');
+      d.id = 'sdaDocsModal';
+      d.className = 'fixed inset-0 z-[200] bg-black/40 flex items-end sm:items-center justify-center p-3';
+      d.onclick = e => { if (e.target === d) d.remove(); };
+      d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-5">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="min-w-0"><div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Documents de la SdA</div><h3 class="font-black text-lg text-zinc-900 truncate">${escapeHtml(sda.title)}</h3></div>
+          <button onclick="document.getElementById('sdaDocsModal').remove()" class="w-9 h-9 shrink-0 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="space-y-2">${docs.length ? docs.map(x => { const [ic, col] = docIcon(x); return `
+          <button onclick="openSdaDocItem('${sda.id}', '${x.id}')" class="w-full flex items-center gap-3 text-left bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-2xl px-3.5 py-3 transition">
+            <i class="${ic} ${col} text-xl w-6 text-center"></i>
+            <div class="flex-1 min-w-0"><div class="font-semibold text-sm text-zinc-900 truncate">${escapeHtml(x.name)}</div><div class="text-[11px] text-zinc-400">${x.kind === 'link' ? 'Enllaç' : fmtSize(x.size)}</div></div>
+            <i class="fa-solid fa-chevron-right text-zinc-300 text-xs"></i>
+          </button>`; }).join('') : '<div class="text-center text-sm text-zinc-400 py-6">Aquesta SdA encara no té documents.</div>'}</div>
+        <button onclick="document.getElementById('sdaDocsModal').remove(); openSdaModal(false, '${sda.id}'); setTimeout(() => switchSdaModalTab('docs'), 60);" class="mt-4 w-full text-sm font-semibold text-zinc-700 bg-white border border-zinc-200 hover:bg-zinc-50 rounded-xl py-2.5"><i class="fa-solid fa-paperclip mr-1.5"></i>Afegir o treure documents</button>
+      </div>`;
+      document.body.appendChild(d);
+    };
+    // Obre un document: enllaç → pestanya nova; fitxer → visor amb Obrir / Descarregar
+    window.openSdaDocItem = async function(sdaId, docId) {
+      const list = sdaId ? sdaDocs(findSdaAny(sdaId)) : (window.appState.sdaDocsDraft || []);
+      const doc = list.find(x => x.id === docId); if (!doc) return;
+      if (doc.kind === 'link') { window.open(doc.url, '_blank', 'noopener'); return; }
+      const old = document.getElementById('sdaDocViewer'); if (old) old.remove();
+      const v = document.createElement('div');
+      v.id = 'sdaDocViewer';
+      v.className = 'fixed inset-0 z-[210] bg-black/60 flex items-center justify-center p-3';
+      v.onclick = e => { if (e.target === v) closeDocViewer(); };
+      v.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl h-[88vh] flex flex-col overflow-hidden">
+        <div class="flex items-center gap-2 px-4 py-3 border-b border-zinc-100">
+          <div class="flex-1 min-w-0 font-bold text-sm text-zinc-900 truncate">${escapeHtml(doc.name)}</div>
+          <span id="docViewerBtns" class="flex gap-1.5"></span>
+          <button onclick="closeDocViewer()" class="w-9 h-9 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="docViewerBody" class="flex-1 min-h-0 bg-zinc-100 flex items-center justify-center text-sm text-zinc-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregant…</div>
+      </div>`;
+      document.body.appendChild(v);
+      const f = await getDocFile(doc.key);
+      const body = document.getElementById('docViewerBody'); if (!body) return;
+      if (!f || !f.data) { body.innerHTML = `<div class="p-6 text-center">No s'ha trobat el fitxer.<br><span class="text-xs">Potser es va pujar des d'un altre dispositiu sense connexió, o la persona que va compartir la SdA no l'ha pogut compartir.</span></div>`; return; }
+      const bin = atob(f.data); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      const blob = new Blob([arr], { type: f.mime || doc.mime || 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      window._docViewerUrl = url;
+      document.getElementById('docViewerBtns').innerHTML = `
+        <a href="${url}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold"><i class="fa-solid fa-up-right-from-square mr-1"></i>Obrir</a>
+        <a href="${url}" download="${escapeHtml(doc.name)}" class="px-3 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Descarregar</a>`;
+      const mime = blob.type;
+      if (mime.startsWith('image/')) body.innerHTML = `<img src="${url}" class="max-w-full max-h-full object-contain">`;
+      else if (mime.includes('pdf')) body.innerHTML = `<iframe src="${url}" class="w-full h-full bg-white" title="${escapeHtml(doc.name)}"></iframe>`;
+      else if (mime.startsWith('video/')) body.innerHTML = `<video src="${url}" controls class="max-w-full max-h-full"></video>`;
+      else if (mime.startsWith('text/')) body.innerHTML = `<iframe src="${url}" class="w-full h-full bg-white"></iframe>`;
+      else { const [ic, col] = docIcon(doc); body.innerHTML = `<div class="text-center p-6"><i class="${ic} ${col} text-5xl mb-3"></i><div class="font-semibold text-zinc-700">${escapeHtml(doc.name)}</div><div class="text-xs text-zinc-400 mt-1">${fmtSize(doc.size)} · Toca <b>Obrir</b> o <b>Descarregar</b> per veure'l amb l'app que toqui (Word, Pages, Excel…).</div></div>`; }
+    };
+    window.closeDocViewer = function() {
+      const v = document.getElementById('sdaDocViewer'); if (v) v.remove();
+      if (window._docViewerUrl) { setTimeout(() => URL.revokeObjectURL(window._docViewerUrl), 60000); window._docViewerUrl = null; }
+    };
+    // En compartir una SdA, també se'n comparteixen els fitxers (perquè els companys els puguin obrir)
+    window.shareSdaDocFiles = async function(payload) {
+      const docs = (payload && payload.plan && payload.plan.docs) || [];
+      for (const d of docs) {
+        if (d.kind !== 'file' || !d.key) continue;
+        try { const f = await getDocFile(d.key); if (f) await window.cloudFilePut(d.key, f, true); } catch (e) { console.warn('No s\'ha pogut compartir el fitxer', d.name, e); }
+      }
+    };
 
     window.openSdaPoster = function(sdaId = null) {
       const curGroup = getCurrentGroup();
