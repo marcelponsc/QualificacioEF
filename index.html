@@ -499,6 +499,13 @@
         </div>
 
         <div class="set-card">
+          <h3 class="set-title"><i class="fa-solid fa-table-list"></i>Rúbriques dels objectius</h3>
+          <p class="text-xs text-zinc-500 mb-2">L'app pot escriure una proposta de rúbrica (NA, EPA, AS, AN, AE) per a cada objectiu a partir del seu text. Només omple el que està buit; després la pots retocar al Diari › Avaluar › Rúbrica.</p>
+          <p id="setRubricInfo" class="text-[11px] text-zinc-500 mb-3"></p>
+          <button onclick="fillEmptyRubricsUI(null)" class="px-3.5 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Omplir totes les rúbriques buides</button>
+        </div>
+
+        <div class="set-card">
           <h3 class="set-title"><i class="fa-solid fa-calendar-days"></i>Dates dels trimestres</h3>
           <p class="text-xs text-zinc-500 mb-3">L'app tria sola el trimestre segons la data: en obrir-la surt el trimestre d'avui, i cada sessió del Diari (assistència i actitud) va al trimestre del seu dia.</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -1611,6 +1618,7 @@
         <div data-panel="ces" class="sda-tab-panel space-y-3 hidden">
           <div class="flex items-center justify-between">
             <span class="font-bold text-zinc-800 text-[11px] uppercase tracking-wider">Competències Específiques, criteris i OAs</span>
+            <button type="button" onclick="fillDraftRubrics()" class="ml-auto mr-2 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-dashed border-violet-300 text-violet-700 hover:bg-violet-50"><i class="fa-solid fa-wand-magic-sparkles text-[10px] mr-1"></i>Omplir rúbriques buides</button>
             <span id="modalWeightSumBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded-md">Total: 0%</span>
           </div>
           <p class="text-[11px] text-zinc-400">Aquesta part defineix com es qualifica la SdA a la graella i també surt a la fitxa impresa.</p>
@@ -2253,6 +2261,7 @@
         <div id="rubricFields" class="grid grid-cols-1 md:grid-cols-5 gap-2"></div>
       </div>
       <div class="px-6 py-3.5 bg-zinc-50 border-t border-zinc-200 flex justify-end gap-2 text-xs">
+        <button onclick="rubricModalSuggest()" class="mr-auto px-3.5 py-1.5 border border-violet-200 bg-violet-50 text-violet-700 rounded-xl font-semibold"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Proposar text (omple els buits)</button>
         <button onclick="closeRubricModal()" class="px-3.5 py-1.5 border border-zinc-300 rounded-xl font-semibold text-zinc-600">Cancel·lar</button>
         <button onclick="saveRubricFromModal()" class="px-4 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-xl font-semibold">Desar</button>
       </div>
@@ -8306,6 +8315,9 @@
     };
     function renderModalCeCards(sda) {
       window.appState.lastCritCycle = curStage() === 'batx' ? null : curCycle();
+      // Esborrany de rúbriques dels OAs mentre s'edita la SdA: { 'CE1|oa1': { NA, EPA, AS, AN, AE } }
+      window.appState.rubricDraft = {};
+      Object.entries((sda && sda.competences) || {}).forEach(([ceId, conf]) => (conf.oas || []).forEach(oa => { if (oa.rubric) window.appState.rubricDraft[`${ceId}|${oa.id}`] = JSON.parse(JSON.stringify(oa.rubric)); }));
       const container = document.getElementById('modalCeCardsContainer');
       container.innerHTML = CES().map(ce => {
         const conf = (sda.competences && sda.competences[ce.id]) || { active: false, weight: 0, curricularCriteria: '', oas: [] };
@@ -8357,6 +8369,7 @@
                       <input type="text" value="${oa.label || ''}" placeholder="Descripció..." class="flex-1 p-1.5 border border-zinc-200 rounded-xl bg-white text-xs outline-none">
                       <input type="number" value="${oa.weight !== undefined ? oa.weight : 25}" min="0" max="100" class="w-14 p-1.5 border border-zinc-200 rounded-xl text-center text-xs font-mono font-semibold">
                       <span class="text-zinc-400 font-mono text-[11px]">%</span>
+                      <button type="button" onclick="editOaRubric('${ce.id}', this)" title="Rúbrica d'aquest objectiu" class="oa-rub-btn shrink-0 px-2 py-1 rounded-lg border text-[10px] font-bold ${oaRubClass(ce.id, oa.id || 'oa_' + idx)}"><i class="fa-solid fa-table-list mr-0.5"></i>Rúbrica</button>
                       <button type="button" onclick="this.parentElement.remove(); updateModalWeightSum();" class="text-zinc-400 hover:text-rose-500 p-1">
                         <i class="fa-regular fa-trash-can"></i>
                       </button>
@@ -8392,6 +8405,7 @@
         <input type="text" placeholder="Descripció..." class="flex-1 p-1.5 border border-zinc-200 rounded-xl bg-white text-xs outline-none">
         <input type="number" value="25" min="0" max="100" class="w-14 p-1.5 border border-zinc-200 rounded-xl text-center text-xs font-mono font-semibold">
         <span class="text-zinc-400 font-mono text-[11px]">%</span>
+        <button type="button" onclick="editOaRubric('${ceId}', this)" title="Rúbrica d'aquest objectiu" class="oa-rub-btn shrink-0 px-2 py-1 rounded-lg border text-[10px] font-bold ${oaRubClass(ceId, null)}"><i class="fa-solid fa-table-list mr-0.5"></i>Rúbrica</button>
         <button type="button" onclick="this.parentElement.remove(); updateModalWeightSum();" class="text-zinc-400 hover:text-rose-500 p-1">
           <i class="fa-regular fa-trash-can"></i>
         </button>
@@ -8484,6 +8498,13 @@
           });
         });
       }
+      // Rúbriques escrites a l'editor (tenen prioritat)
+      const rd = window.appState.rubricDraft || {};
+      Object.keys(competences).forEach(ceId => (competences[ceId].oas || []).forEach(oa => {
+        const k = `${ceId}|${oa.id}`;
+        if (!(k in rd)) return;
+        if (rd[k] && Object.keys(rd[k]).length) oa.rubric = JSON.parse(JSON.stringify(rd[k])); else delete oa.rubric;
+      }));
       const shareBox = document.getElementById('modalSdaShare');
       const shareWanted = !!(shareBox && shareBox.checked && !shareBox.disabled);
       const savedCopies = [];
@@ -10754,7 +10775,7 @@
         const code = v === undefined ? null : getLevel(v, g).code;
         return `<div class="inline-flex gap-0.5">${LEVEL_CODES.map(c => `<button onclick="actSetLevel('${st.id}', '${col.key}', '${c}')" class="h-9 min-w-[36px] px-1 rounded-lg border text-[10px] font-black transition ${code === c ? LEVEL_ON[c] : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">${c}</button>`).join('')}</div>`;
       };
-      const rubricHtml = showRub ? `<div class="px-5 pb-3 space-y-2 max-h-[30vh] overflow-y-auto">${opts.map(o => { const r = getRubric(sda, o.key); return `<div class="border border-zinc-200 rounded-xl p-2.5 bg-zinc-50"><div class="text-[11px] font-bold text-zinc-800 mb-1">${o.short} · ${escapeHtml(o.label)}</div>${r ? `<div class="grid grid-cols-1 md:grid-cols-5 gap-1">${LEVEL_CODES.filter(c => r[c]).map(c => `<div class="text-[10.5px] leading-snug bg-white border border-zinc-200 rounded-lg p-1.5"><b>${c}</b> ${escapeHtml(r[c])}</div>`).join('')}</div>` : '<div class="text-[10.5px] text-zinc-400 italic">Sense rúbrica (la pots escriure al Diari, a Avaluar › Rúbrica).</div>'}</div>`; }).join('')}</div>` : '';
+      const rubricHtml = showRub ? `<div class="px-5 pb-3 space-y-2 max-h-[30vh] overflow-y-auto">${opts.map(o => { const r = getRubric(sda, o.key); return `<div class="border border-zinc-200 rounded-xl p-2.5 bg-zinc-50"><div class="text-[11px] font-bold text-zinc-800 mb-1">${o.short} · ${escapeHtml(o.label)}</div>${r ? `<div class="grid grid-cols-1 md:grid-cols-5 gap-1">${LEVEL_CODES.filter(c => r[c]).map(c => `<div class="text-[10.5px] leading-snug bg-white border border-zinc-200 rounded-lg p-1.5"><b>${c}</b> ${escapeHtml(r[c])}</div>`).join('')}</div>` : '<div class="text-[10.5px] text-zinc-400 italic">Sense rúbrica.</div>'}</div>`; }).join('')}${opts.some(o => { const r = getRubric(sda, o.key) || {}; return LEVEL_CODES.some(c => !r[c]); }) ? `<button onclick="fillEmptyRubricsUI('${sda.id}')" class="text-[11px] font-semibold text-violet-700 px-2.5 py-1.5 rounded-lg border border-dashed border-violet-300 hover:bg-violet-50"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Omplir rúbriques buides</button>` : ''}</div>` : '';
       const students = (g.students || []);
       const rows = students.map((st, i) => {
         const ex = isStudentExempt(g, sda.id, st.id);
@@ -12441,6 +12462,15 @@
 
     window.saveRubricFromModal = function() {
       if (!rubricEditing) return;
+      if (rubricEditing.draft) {
+        const r = {};
+        LEVEL_CODES.forEach(c => { const v = document.getElementById(`rubric_${c}`).value.trim(); if (v) r[c] = v; });
+        if (!window.appState.rubricDraft) window.appState.rubricDraft = {};
+        window.appState.rubricDraft[`${rubricEditing.ceId}|${rubricEditing.oaId}`] = r;
+        paintOaRubBtn(rubricEditing.btn, rubricEditing.ceId, rubricEditing.oaId);
+        closeRubricModal();
+        return;
+      }
       const group = getCurrentGroup();
       const src = (group.sdas || []).find(s => s.id === rubricEditing.sdaId);
       const rubric = {};
@@ -12460,6 +12490,141 @@
       renderDiariView();
     };
 
+    // ===== Proposta automàtica de rúbrica (nivells NA–AE) a partir del text de l'objectiu =====
+    function rubricSubject(sda, key) {
+      const opt = getSdaEvalOptions(sda).find(o => o.key === key);
+      let t = opt ? opt.label : '';
+      if (key.endsWith('_direct')) {
+        const ceId = key.split('_')[0];
+        const conf = sda.competences && sda.competences[ceId];
+        const codes = String((conf && conf.curricularCriteria) || '').split(/[-,\s]+/).filter(Boolean);
+        const cat = getCriteriaForCe(ceId, sda.etapa === 'batx' ? 'batx' : 'eso' + sdaCycle(sda, getCurrentGroup()));
+        const lab = codes.map(c => (cat.find(x => x.code === c) || {}).label).filter(Boolean)[0];
+        if (lab) t = lab.replace(/^\d+\.\d+\.\s*/, '');
+      }
+      return t.replace(/^\s*O[AG]\d+\s*[:.\-–]\s*/i, '').replace(/[.\s]+$/, '').trim();
+    }
+    function generateRubric(subject) {
+      const s = subject || 'l\'objectiu';
+      const first = s.split(/\s+/)[0] || '';
+      const isInf = /(ar|er|ir|re|ure)$/i.test(first) && !/^(per|sobre|entre|cap)$/i.test(first);
+      if (isInf) {
+        const t = s.charAt(0).toLowerCase() + s.slice(1);
+        const de = /^[aeiouàèéíòóúh]/i.test(t) ? 'd\'' : 'de ';
+        return {
+          NA: `No és capaç ${de}${t}, ni tan sols amb ajuda, o no hi participa.`,
+          EPA: `Comença a ${t}, però amb moltes dificultats i errors freqüents. Necessita ajuda i indicacions constants.`,
+          AS: `És capaç ${de}${t} de manera bàsica: ho aconsegueix en situacions senzilles, amb alguns errors o amb ajuda puntual.`,
+          AN: `És capaç ${de}${t} amb seguretat i pocs errors, sense necessitat d'ajuda.`,
+          AE: `És capaç ${de}${t} de manera autònoma, precisa i constant, també en situacions noves. Ho sap explicar i ajuda els companys a millorar.`
+        };
+      }
+      return {
+        NA: `No assoleix «${s}»: no hi participa o mostra dificultats greus fins i tot amb ajuda.`,
+        EPA: `Està en procés d'assolir «${s}»: mostra moltes dificultats i necessita ajuda freqüent.`,
+        AS: `Assoleix «${s}» de manera bàsica, en situacions senzilles i amb alguns errors o ajuda puntual.`,
+        AN: `Assoleix «${s}» amb seguretat i pocs errors, sense necessitat d'ajuda.`,
+        AE: `Domina «${s}» de manera autònoma i excel·lent; ho aplica en situacions noves i ajuda els companys.`
+      };
+    }
+    window.generateRubric = generateRubric;
+    // Omple només els nivells buits d'una rúbrica
+    function fillRubricTarget(t, sda, key) {
+      const gen = generateRubric(rubricSubject(sda, key));
+      const r = { ...(t.rubric || {}) };
+      let changed = false;
+      LEVEL_CODES.forEach(c => { if (!r[c] || !String(r[c]).trim()) { r[c] = gen[c]; changed = true; } });
+      if (changed) t.rubric = r;
+      return changed;
+    }
+    // Omple les rúbriques buides d'una SdA (i de les seves còpies a altres grups) o de totes les SdA
+    window.fillEmptyRubrics = function(sdaId) {
+      const g0 = getCurrentGroup();
+      const src = sdaId ? (g0.sdas || []).find(s => s.id === sdaId) : null;
+      let n = 0; const touched = new Set();
+      Object.entries(window.appData.groups || {}).forEach(([gId, g]) => (g.sdas || []).forEach(s => {
+        if (src && !(s === src || (src.linkId && s.linkId === src.linkId) || (s.title === src.title && s.trim === src.trim))) return;
+        getSdaEvalOptions(s).forEach(o => {
+          const t = getRubricTarget(s, o.key);
+          if (t && fillRubricTarget(t, s, o.key)) { n++; touched.add(gId); }
+        });
+      }));
+      saveToStorage();
+      touched.forEach(gId => { if (window.syncGroupEntityToCloud) window.syncGroupEntityToCloud(gId); });
+      return n;
+    };
+    window.fillEmptyRubricsUI = function(sdaId) {
+      const msg = sdaId ? 'Vols omplir les rúbriques buides dels objectius d\'aquesta SdA amb una proposta?' : 'Vols omplir totes les rúbriques buides de totes les teves SdA amb una proposta?';
+      if (!confirm(msg + '\n\nNomés s\'omplen els nivells que estan buits: el que ja havies escrit no es toca. Després les pots retocar.')) return;
+      const n = fillEmptyRubrics(sdaId);
+      alert(n ? `Fet! S'han omplert ${n} rúbriques.` : 'No hi havia cap rúbrica buida.');
+      try { if (window.appState.currentView === 'diari') renderDiariView(); } catch (e) {}
+      if (window.appState.actGrading) renderActGrade();
+      if (typeof renderRubricSettings === 'function') renderRubricSettings();
+    };
+    // --- Rúbriques des de l'editor de la SdA ---
+    function oaRubFilled(r) { return r && LEVEL_CODES.every(c => r[c] && String(r[c]).trim()); }
+    window.oaRubClass = function(ceId, oaId) {
+      const r = oaId ? (window.appState.rubricDraft || {})[`${ceId}|${oaId}`] : null;
+      return oaRubFilled(r) ? 'bg-violet-600 text-white border-violet-600' : (r && Object.keys(r).length) ? 'bg-violet-50 text-violet-700 border-violet-300' : 'bg-white text-zinc-400 border-zinc-200 hover:border-violet-300';
+    };
+    function oaRowInfo(btn) {
+      const row = btn.closest('.modal-oa-item');
+      const ceId = row.parentElement.id.replace('oas_box_', '');
+      return { row, ceId, oaId: row.getAttribute('data-id'), label: (row.querySelector('input') || {}).value || '' };
+    }
+    function paintOaRubBtn(btn, ceId, oaId) { btn.className = 'oa-rub-btn shrink-0 px-2 py-1 rounded-lg border text-[10px] font-bold ' + oaRubClass(ceId, oaId); }
+    window.editOaRubric = function(ceId, btn) {
+      const { oaId, label } = oaRowInfo(btn);
+      rubricEditing = { draft: true, ceId, oaId, label, btn };
+      const r = (window.appState.rubricDraft || {})[`${ceId}|${oaId}`] || {};
+      document.getElementById('rubricInfo').textContent = `${(document.getElementById('modalSdaTitle') || {}).value || 'SdA'} · ${ceId} · ${label || 'Objectiu sense nom'}`;
+      document.getElementById('rubricFields').innerHTML = LEVEL_CODES.map(c => `
+        <div class="rounded-2xl border ${LEVEL_SOFT[c]} p-2.5 space-y-1.5">
+          <div class="font-black text-sm">${c} <span class="font-semibold text-[10px] opacity-70">${LEVEL_NAMES[c]}</span></div>
+          <textarea id="rubric_${c}" rows="5" placeholder="Què fa l'alumne/a en aquest nivell?" class="plan-textarea !bg-white/80"></textarea>
+        </div>`).join('');
+      LEVEL_CODES.forEach(c => { document.getElementById(`rubric_${c}`).value = r[c] || ''; });
+      document.getElementById('rubricModal').classList.remove('hidden');
+    };
+    window.fillDraftRubrics = function() {
+      let n = 0;
+      if (!window.appState.rubricDraft) window.appState.rubricDraft = {};
+      document.querySelectorAll('#modalCeCardsContainer .modal-oa-item').forEach(row => {
+        const btn = row.querySelector('.oa-rub-btn'); if (!btn) return;
+        const { ceId, oaId, label } = oaRowInfo(btn);
+        if (!label.trim()) return;
+        const k = `${ceId}|${oaId}`;
+        const r = { ...(window.appState.rubricDraft[k] || {}) };
+        const gen = generateRubric(label.replace(/^\s*O[AG]\d+\s*[:.\-–]\s*/i, '').replace(/[.\s]+$/, '').trim());
+        let ch = false;
+        LEVEL_CODES.forEach(c => { if (!r[c] || !String(r[c]).trim()) { r[c] = gen[c]; ch = true; } });
+        if (ch) { window.appState.rubricDraft[k] = r; n++; }
+        paintOaRubBtn(btn, ceId, oaId);
+      });
+      alert(n ? `S'han omplert ${n} rúbriques. Toca «Rúbrica» a cada objectiu per revisar-les, i recorda desar la SdA.` : 'No hi havia cap rúbrica buida (o els objectius no tenen nom).');
+    };
+    window.rubricModalSuggest = function() {
+      if (!rubricEditing) return;
+      if (rubricEditing.draft) {
+        const gen = generateRubric(rubricEditing.label.replace(/^\s*O[AG]\d+\s*[:.\-–]\s*/i, '').replace(/[.\s]+$/, '').trim());
+        LEVEL_CODES.forEach(c => { const el = document.getElementById(`rubric_${c}`); if (el && !el.value.trim()) el.value = gen[c]; });
+        return;
+      }
+      const sda = (getCurrentGroup().sdas || []).find(s => s.id === rubricEditing.sdaId); if (!sda) return;
+      const gen = generateRubric(rubricSubject(sda, rubricEditing.key));
+      LEVEL_CODES.forEach(c => { const el = document.getElementById(`rubric_${c}`); if (el && !el.value.trim()) el.value = gen[c]; });
+    };
+    function renderRubricSettings() {
+      const el = document.getElementById('setRubricInfo'); if (!el) return;
+      let tot = 0, empty = 0;
+      Object.values(window.appData.groups || {}).forEach(g => (g.sdas || []).forEach(s => getSdaEvalOptions(s).forEach(o => {
+        const t = getRubricTarget(s, o.key); if (!t) return; tot++;
+        const r = t.rubric || {}; if (LEVEL_CODES.some(c => !r[c] || !String(r[c]).trim())) empty++;
+      })));
+      el.innerHTML = tot ? `Tens <b>${tot}</b> objectius a les teves SdA; <b class="${empty ? 'text-amber-600' : 'text-emerald-600'}">${empty}</b> tenen la rúbrica buida o a mitges.` : 'Encara no tens objectius a les SdA.';
+    }
+    window.renderRubricSettings = renderRubricSettings;
     window.toggleDiariRubric = function(key) {
       window.appState.diariRubricOpen = window.appState.diariRubricOpen === key ? null : key;
       renderDiariView();
@@ -12479,6 +12644,7 @@
                 return `<button onclick="toggleDiariRubric('${o.key}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${open === o.key ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'}">
                   <i class="fa-solid fa-table-list text-[10px]"></i><b>${o.short}</b> ${has ? 'Rúbrica' : '<span class="opacity-70">Sense rúbrica</span>'}</button>`;
               }).join('')}
+              ${evalCols.some(o => { const r = getRubric(sda, o.key) || {}; return LEVEL_CODES.some(c => !r[c]); }) ? `<button onclick="fillEmptyRubricsUI('${sda.id}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-dashed border-violet-300 text-[11px] font-semibold text-violet-700 hover:bg-violet-50"><i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>Omplir rúbriques buides</button>` : ''}
               ${attOn ? `<button onclick="toggleDiariRubric('__act')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${open === '__act' ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-violet-600 border-violet-200 hover:border-violet-400'}">
                   <i class="fa-solid fa-hand-holding-heart text-[10px]"></i><b>Actitud</b> Rúbrica</button>` : ''}
             </div>
@@ -14770,6 +14936,7 @@
     window.renderSettingsScreen = function() {
       renderAttitudeSettings();
       renderTermSettings();
+      renderRubricSettings();
       renderThemeSettings();
       const rr = getRobaRule();
       const ceSel = document.getElementById('setRobaCe');
