@@ -788,6 +788,9 @@
             <button onclick="openSdaPoster()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2.5 py-1.5 rounded-xl transition" title="Veure i imprimir la fitxa de la SdA">
               <i class="fa-solid fa-print text-[10px]"></i> Fitxa SdA
             </button>
+            <button onclick="openSdaActs()" id="btnSdaActs" class="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-800 bg-violet-50 hover:bg-violet-100 border border-violet-200 px-2.5 py-1.5 rounded-xl transition" title="Activitats avaluables de la SdA">
+              <i class="fa-solid fa-clipboard-check text-[10px]"></i> Activitats <span id="btnSdaActsN" class="font-mono text-[10px] bg-white/80 rounded px-1">0</span>
+            </button>
             <button onclick="openSdaDocs()" id="btnSdaDocs" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2.5 py-1.5 rounded-xl transition" title="Documents de la SdA">
               <i class="fa-solid fa-paperclip text-[10px]"></i> Documents <span id="btnSdaDocsN" class="font-mono text-[10px] bg-white/80 rounded px-1">0</span>
             </button>
@@ -4057,7 +4060,7 @@
     function histTitle(group, sdaId, stId, key) {
       const h = getGradeHist(group, sdaId, stId, key);
       if (!h || Object.keys(h).length < 2) return '';
-      return 'Mitjana de ' + Object.keys(h).length + ' avaluacions: ' + Object.entries(h).sort((x, y) => x[0] === '_prev' ? -1 : y[0] === '_prev' ? 1 : x[0].localeCompare(y[0])).map(([d, v]) => (d === '_prev' ? 'anterior' : isoToDate(d).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })) + ' ' + fs(v, group)).join(' · ');
+      return 'Mitjana de ' + Object.keys(h).length + ' avaluacions: ' + Object.entries(h).sort((x, y) => x[0] === '_prev' ? -1 : y[0] === '_prev' ? 1 : x[0].localeCompare(y[0])).map(([d, v]) => (d === '_prev' ? 'anterior' : d.startsWith('act:') ? actTitleOf(group, sdaId, d) : isoToDate(d).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })) + ' ' + fs(v, group)).join(' · ');
     }
 
     window.diariSetGrade = function(sdaId, stId, key, inputEl) {
@@ -4320,6 +4323,11 @@
               <button onclick="diariToggleEvalKey('${o.key}')" title="${escapeHtml(o.label)}" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${evalKeys.includes(o.key) ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-500 border-zinc-200 hover:border-zinc-400'}"><b>${o.short}</b> <span class="font-normal opacity-80">${escapeHtml(o.label.length > 28 ? o.label.slice(0, 28) + '…' : o.label)}</span></button>`).join('')
               : '<span class="text-[11px] text-zinc-400 italic">Tria la SdA de la sessió per poder posar notes.</span>'}
           </div>
+          ${sda ? `<div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-semibold text-zinc-400 shrink-0 mr-1"><i class="fa-solid fa-clipboard-check mr-1"></i>Activitats:</span>
+            ${sdaActsCount(sda) ? sdaActs(sda).slice().sort((x, y) => (y.date === iso) - (x.date === iso)).map(a => `<button onclick="openActGrade('${sda.id}', '${a.id}')" title="Avaluar «${escapeHtml(a.title)}»" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${a.date === iso ? 'bg-violet-600 text-white border-violet-600' : 'bg-violet-50 text-violet-800 border-violet-200 hover:border-violet-400'}">${escapeHtml(a.title)}</button>`).join('') : ''}
+            <button onclick="openSdaActs('${sda.id}')" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold text-violet-600 hover:bg-violet-50"><i class="fa-solid fa-plus text-[9px] mr-0.5"></i>${sdaActsCount(sda) ? 'Gestionar' : 'Crear una activitat avaluable'}</button>
+          </div>` : ''}
           <input type="text" value="${escapeHtml(session.note || '')}" oninput="diariSetSessionField('note', this.value)" placeholder="Què s'ha treballat avui? (opcional)" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-zinc-900 focus:bg-white">
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <span class="text-zinc-400"><i class="fa-regular fa-lightbulb mr-1"></i>Tothom és present per defecte: marca només les excepcions. ${evalCols.length ? 'Per posar notes, passa a <b>Avaluar</b>.' : ''}</span>
@@ -7637,6 +7645,7 @@
         rememberLastVisit({ gId: window.appData.activeGroupId, sdaId: sda.id });
       }
       { const bn = document.getElementById('btnSdaDocsN'); if (bn) { const n = sda ? sdaDocsCount(sda) : 0; bn.textContent = n; bn.classList.toggle('hidden', !n); } }
+      { const bn = document.getElementById('btnSdaActsN'); if (bn) { const n = sda ? sdaActsCount(sda) : 0; bn.textContent = n; bn.classList.toggle('hidden', !n); } }
 
       const head = document.getElementById('sdaGridHead');
       const body = document.getElementById('sdaGridBody');
@@ -10519,6 +10528,295 @@
         try { const f = await getDocFile(d.key); if (f) await window.cloudFilePut(d.key, f, true); } catch (e) { console.warn('No s\'ha pogut compartir el fitxer', d.name, e); }
       }
     };
+
+    // ===== ACTIVITATS AVALUABLES =====
+    // sda.plan.avaluables = [{ id, title, date, mode: 'global' | 'perOa', keys: [clau OA], desc }]
+    // La nota d'una activitat entra a l'historial de cada objectiu vinculat amb la clau 'act:<id>' (fa mitjana amb les sessions)
+    // group.actStatus[sdaId][actId][stId] = 'NL' (no lliurat)
+    const ACTK = id => 'act:' + id;
+    function sdaActs(sda) { return (sda && sda.plan && Array.isArray(sda.plan.avaluables)) ? sda.plan.avaluables : []; }
+    window.sdaActsCount = sda => sdaActs(sda).length;
+    function actSdaCopies(sda) {
+      const out = [];
+      Object.entries(window.appData.groups || {}).forEach(([gId, g]) => (g.sdas || []).forEach(s => {
+        if (s === sda || s.id === sda.id && gId === window.appData.activeGroupId || (sda.linkId && s.linkId === sda.linkId)) out.push({ gId, g, sda: s });
+      }));
+      if (!out.some(c => c.sda === sda)) out.push({ gId: window.appData.activeGroupId, g: getCurrentGroup(), sda });
+      return out;
+    }
+    // Esborra (o recalcula) les notes d'una activitat d'un grup sense passar per la sincronització nota a nota
+    function clearActGrades(group, sdaId, actId, keys) {
+      const H = group.gradeHist && group.gradeHist[sdaId]; if (!H) return;
+      Object.keys(H).forEach(stId => {
+        (keys || Object.keys(H[stId] || {})).forEach(key => {
+          const h = H[stId] && H[stId][key]; if (!h || h[ACTK(actId)] === undefined) return;
+          delete h[ACTK(actId)];
+          const vals = Object.values(h).filter(v => typeof v === 'number' && !isNaN(v));
+          if (!group.grades) group.grades = {};
+          if (!group.grades[sdaId]) group.grades[sdaId] = {};
+          if (!group.grades[sdaId][stId]) group.grades[sdaId][stId] = {};
+          if (!vals.length) { delete H[stId][key]; delete group.grades[sdaId][stId][key]; }
+          else group.grades[sdaId][stId][key] = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10000) / 10000;
+        });
+      });
+    }
+    function saveActs(sda, acts, removed) {
+      actSdaCopies(sda).forEach(c => {
+        if (!c.sda.plan) c.sda.plan = {};
+        c.sda.plan.avaluables = JSON.parse(JSON.stringify(acts));
+        (removed || []).forEach(r => clearActGrades(c.g, c.sda.id, r.id, r.keys));
+        if (window.syncGroupEntityToCloud) window.syncGroupEntityToCloud(c.gId);
+      });
+      saveToStorage();
+    }
+    function actFind(sdaId, actId) {
+      const g = getCurrentGroup(); const sda = (g.sdas || []).find(s => s.id === sdaId);
+      return { g, sda, act: sdaActs(sda).find(a => a.id === actId) };
+    }
+    function actDoneCount(g, sda, act) {
+      const sts = (g.students || []).filter(st => !isStudentExempt(g, sda.id, st.id));
+      const st = (g.actStatus && g.actStatus[sda.id] && g.actStatus[sda.id][act.id]) || {};
+      const n = sts.filter(s => st[s.id] || act.keys.some(k => sessionGradeOf(g, sda.id, s.id, k, ACTK(act.id)) !== undefined)).length;
+      return [n, sts.length];
+    }
+    function actModal(id, inner, wide) {
+      const old = document.getElementById(id); if (old) old.remove();
+      const d = document.createElement('div');
+      d.id = id;
+      d.className = 'fixed inset-0 z-[200] bg-black/40 flex items-end sm:items-center justify-center p-2 sm:p-4';
+      d.onclick = e => { if (e.target === d) closeActModal(id); };
+      d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full ${wide ? 'max-w-5xl h-[92vh]' : 'max-w-xl max-h-[90vh]'} flex flex-col overflow-hidden">${inner}</div>`;
+      document.body.appendChild(d);
+      return d;
+    }
+    window.closeActModal = function(id) {
+      const d = document.getElementById(id); if (d) d.remove();
+      if (id === 'actGradeModal') {
+        if (window.appState.actReturnTo) { const r = window.appState.actReturnTo; window.appState.actReturnTo = null; openSdaActs(r); }
+        try {
+          if (window.appState.currentView === 'diari') renderDiariView();
+          else if (window.appState.currentView === 'sda') renderSdaGrid();
+        } catch (e) { console.warn(e); }
+      }
+    };
+
+    // --- Llista d'activitats d'una SdA ---
+    window.openSdaActs = function(sdaId) {
+      const id = sdaId || (document.getElementById('sdaSelect') || {}).value;
+      const g = getCurrentGroup(); const sda = (g.sdas || []).find(s => s.id === id);
+      if (!sda) return alert('No hi ha cap SdA seleccionada.');
+      const acts = sdaActs(sda);
+      const opts = getSdaEvalOptions(sda);
+      const edit = window.appState.actEdit && window.appState.actEdit.sdaId === sda.id ? window.appState.actEdit : null;
+      const card = a => {
+        const [n, tot] = actDoneCount(g, sda, a);
+        const chips = opts.filter(o => a.keys.includes(o.key)).map(o => `<span title="${escapeHtml(o.label)}" class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${CE_COLOR_THEMES[o.ce] ? CE_COLOR_THEMES[o.ce].header : 'bg-zinc-50 border-zinc-200'}">${o.short}</span>`).join('');
+        return `<div class="border border-zinc-200 rounded-2xl p-3.5 bg-white">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center"><i class="fa-solid ${a.mode === 'perOa' ? 'fa-table-cells' : 'fa-clipboard-check'}"></i></div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-zinc-900">${escapeHtml(a.title)}</div>
+              <div class="text-[11px] text-zinc-500">${a.date ? isoToDate(a.date).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }) + ' · ' : ''}${a.mode === 'perOa' ? 'Una nota per objectiu' : 'Una nota per a tota l\'activitat'} · <b class="${n === tot && tot ? 'text-emerald-600' : ''}">${n}/${tot} avaluats</b></div>
+              <div class="flex flex-wrap gap-1 mt-1.5">${chips || '<span class="text-[10px] text-rose-500">Sense objectius</span>'}</div>
+            </div>
+          </div>
+          <div class="flex gap-1.5 mt-3">
+            <button onclick="openActGrade('${sda.id}', '${a.id}', true)" class="flex-1 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold"><i class="fa-solid fa-pen-to-square mr-1"></i>Avaluar</button>
+            <button onclick="actStartEdit('${sda.id}', '${a.id}')" class="px-3 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-semibold"><i class="fa-solid fa-pen text-[10px]"></i></button>
+            <button onclick="actDelete('${sda.id}', '${a.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold"><i class="fa-regular fa-trash-can"></i></button>
+          </div>
+        </div>`;
+      };
+      const form = () => {
+        const a = edit.actId ? acts.find(x => x.id === edit.actId) || {} : {};
+        const keys = new Set(a.keys || []);
+        return `<div class="border-2 border-violet-200 bg-violet-50/40 rounded-2xl p-4 space-y-3 text-xs">
+          <div class="font-bold text-violet-900 text-sm">${edit.actId ? 'Editar activitat' : 'Nova activitat avaluable'}</div>
+          <label class="block font-semibold text-zinc-600">Nom
+            <input id="actTitle" value="${escapeHtml(a.title || '')}" placeholder="Ex.: Coreografia final, Diari d'acrosport…" class="mt-1 w-full border border-zinc-200 rounded-xl p-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-violet-400">
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="block font-semibold text-zinc-600">Data (opcional)
+              <input id="actDate" type="date" value="${a.date || ''}" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 bg-white outline-none">
+            </label>
+            <label class="block font-semibold text-zinc-600">Com es puntua
+              <select id="actMode" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 bg-white outline-none font-semibold">
+                <option value="global" ${a.mode !== 'perOa' ? 'selected' : ''}>Una nota per a tota l'activitat</option>
+                <option value="perOa" ${a.mode === 'perOa' ? 'selected' : ''}>Una nota per a cada objectiu</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <div class="font-semibold text-zinc-600 mb-1">Quins objectius avalua?</div>
+            <div class="bg-white border border-zinc-200 rounded-xl p-2 space-y-1 max-h-52 overflow-y-auto">
+              ${opts.length ? opts.map(o => `<label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-zinc-50 cursor-pointer">
+                <input type="checkbox" class="act-key mt-0.5 w-4 h-4 accent-violet-600" value="${o.key}" ${keys.has(o.key) ? 'checked' : ''}>
+                <span><b class="font-mono">${o.short}</b> · ${escapeHtml(o.label)}</span></label>`).join('') : '<div class="p-2 text-zinc-400 italic">Aquesta SdA encara no té objectius. Afegeix-los a l\'editor de la SdA.</div>'}
+            </div>
+          </div>
+          <label class="block font-semibold text-zinc-600">Descripció (opcional)
+            <textarea id="actDesc" rows="2" class="mt-1 w-full border border-zinc-200 rounded-xl p-2 bg-white outline-none">${escapeHtml(a.desc || '')}</textarea>
+          </label>
+          <div class="flex justify-end gap-2">
+            <button onclick="window.appState.actEdit = null; openSdaActs('${sda.id}')" class="px-3 py-2 rounded-xl bg-white border border-zinc-200 font-semibold">Cancel·lar</button>
+            <button onclick="actSaveForm('${sda.id}')" class="px-4 py-2 rounded-xl bg-violet-600 text-white font-bold">Desar</button>
+          </div>
+        </div>`;
+      };
+      actModal('sdaActsModal', `
+        <div class="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
+          <div class="min-w-0"><div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Activitats avaluables</div><h3 class="font-black text-lg text-zinc-900 truncate">${escapeHtml(sda.title)}</h3></div>
+          <button onclick="window.appState.actEdit = null; closeActModal('sdaActsModal')" class="w-9 h-9 shrink-0 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-5 pb-5 space-y-2.5">
+          <p class="text-[11px] text-zinc-500">Puntua una tasca (coreografia, prova, diari…) i la nota passa sola als objectius que avalua. Si un objectiu també l'avalues en sessions, es fa la mitjana.</p>
+          ${edit ? form() : ''}
+          ${acts.map(card).join('')}
+          ${!acts.length && !edit ? '<div class="text-center text-sm text-zinc-400 py-6 bg-zinc-50 border border-dashed border-zinc-200 rounded-2xl">Encara no hi ha activitats avaluables.</div>' : ''}
+          ${edit ? '' : `<button onclick="actStartEdit('${sda.id}', null)" class="w-full py-2.5 rounded-xl border-2 border-dashed border-violet-300 text-violet-700 font-bold text-sm hover:bg-violet-50"><i class="fa-solid fa-plus mr-1"></i>Nova activitat</button>`}
+        </div>`);
+      if (edit) setTimeout(() => { const t = document.getElementById('actTitle'); if (t && !t.value) t.focus(); }, 50);
+    };
+    window.actStartEdit = function(sdaId, actId) { window.appState.actEdit = { sdaId, actId }; openSdaActs(sdaId); };
+    window.actSaveForm = function(sdaId) {
+      const g = getCurrentGroup(); const sda = (g.sdas || []).find(s => s.id === sdaId); if (!sda) return;
+      const title = document.getElementById('actTitle').value.trim();
+      const keys = Array.from(document.querySelectorAll('#sdaActsModal .act-key:checked')).map(i => i.value);
+      if (!title) { alert('Posa un nom a l\'activitat.'); return; }
+      if (!keys.length) { alert('Marca almenys un objectiu.'); return; }
+      const acts = JSON.parse(JSON.stringify(sdaActs(sda)));
+      const edit = window.appState.actEdit;
+      const data = { title, date: document.getElementById('actDate').value || '', mode: document.getElementById('actMode').value, keys, desc: document.getElementById('actDesc').value.trim() };
+      let removed = [];
+      if (edit && edit.actId) {
+        const a = acts.find(x => x.id === edit.actId);
+        const gone = (a.keys || []).filter(k => !keys.includes(k));
+        if (gone.length) removed = [{ id: a.id, keys: gone }];
+        Object.assign(a, data);
+      } else acts.push({ id: 'av' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...data });
+      saveActs(sda, acts, removed);
+      window.appState.actEdit = null;
+      openSdaActs(sdaId);
+      refreshActButtons();
+    };
+    window.actDelete = function(sdaId, actId) {
+      const { g, sda, act } = actFind(sdaId, actId); if (!act) return;
+      if (!confirm(`Eliminar l'activitat «${act.title}»?\n\nLes notes que hi has posat es treuen de la mitjana dels objectius. Les altres notes no es toquen.`)) return;
+      saveActs(sda, sdaActs(sda).filter(a => a.id !== actId), [{ id: actId, keys: null }]);
+      actSdaCopies(sda).forEach(c => { if (c.g.actStatus && c.g.actStatus[c.sda.id]) delete c.g.actStatus[c.sda.id][actId]; });
+      saveToStorage();
+      openSdaActs(sdaId);
+      refreshActButtons();
+    };
+
+    // --- Avaluar una activitat ---
+    window.openActGrade = function(sdaId, actId, fromList) {
+      if (fromList) { window.appState.actReturnTo = sdaId; const l = document.getElementById('sdaActsModal'); if (l) l.remove(); }
+      window.appState.actGrading = { sdaId, actId };
+      renderActGrade();
+    };
+    function renderActGrade() {
+      const ref = window.appState.actGrading; if (!ref) return;
+      const { g, sda, act } = actFind(ref.sdaId, ref.actId);
+      if (!act) { closeActModal('actGradeModal'); return; }
+      const n10 = isN10(g);
+      const opts = getSdaEvalOptions(sda).filter(o => act.keys.includes(o.key));
+      const cols = act.mode === 'perOa' ? opts : [{ key: '__all', short: 'Nota', label: act.title }];
+      const status = (g.actStatus && g.actStatus[sda.id] && g.actStatus[sda.id][act.id]) || {};
+      const showRub = !!window.appState.actShowRubric;
+      const valOf = (stId, key) => key === '__all' ? sessionGradeOf(g, sda.id, stId, act.keys[0], ACTK(act.id)) : sessionGradeOf(g, sda.id, stId, key, ACTK(act.id));
+      const cell = (st, col) => {
+        const v = valOf(st.id, col.key);
+        if (n10) return `<input type="text" inputmode="decimal" value="${v === undefined ? '' : toDisp(v, g)}" onchange="actSetNum('${st.id}', '${col.key}', this)" placeholder="—" class="w-16 text-center font-mono font-bold border border-zinc-200 rounded-lg py-1.5 outline-none focus:ring-2 focus:ring-violet-400">`;
+        const code = v === undefined ? null : getLevel(v, g).code;
+        return `<div class="inline-flex gap-0.5">${LEVEL_CODES.map(c => `<button onclick="actSetLevel('${st.id}', '${col.key}', '${c}')" class="h-9 min-w-[36px] px-1 rounded-lg border text-[10px] font-black transition ${code === c ? LEVEL_ON[c] : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">${c}</button>`).join('')}</div>`;
+      };
+      const rubricHtml = showRub ? `<div class="px-5 pb-3 space-y-2 max-h-[30vh] overflow-y-auto">${opts.map(o => { const r = getRubric(sda, o.key); return `<div class="border border-zinc-200 rounded-xl p-2.5 bg-zinc-50"><div class="text-[11px] font-bold text-zinc-800 mb-1">${o.short} · ${escapeHtml(o.label)}</div>${r ? `<div class="grid grid-cols-1 md:grid-cols-5 gap-1">${LEVEL_CODES.filter(c => r[c]).map(c => `<div class="text-[10.5px] leading-snug bg-white border border-zinc-200 rounded-lg p-1.5"><b>${c}</b> ${escapeHtml(r[c])}</div>`).join('')}</div>` : '<div class="text-[10.5px] text-zinc-400 italic">Sense rúbrica (la pots escriure al Diari, a Avaluar › Rúbrica).</div>'}</div>`; }).join('')}</div>` : '';
+      const students = (g.students || []);
+      const rows = students.map((st, i) => {
+        const ex = isStudentExempt(g, sda.id, st.id);
+        const nl = status[st.id] === 'NL';
+        return `<tr class="border-t border-zinc-100 ${nl ? 'bg-rose-50/50' : ''}">
+          <td class="py-2 pl-4 pr-2 text-[11px] text-zinc-400 font-mono w-8">${i + 1}</td>
+          <td class="py-2 pr-3 text-sm font-semibold text-zinc-800 whitespace-nowrap max-w-[200px] truncate">${escapeHtml(st.name)}</td>
+          ${ex ? `<td colspan="${cols.length + 1}" class="py-2 text-[11px] text-zinc-400 italic">Exempt d'aquesta SdA</td>` : `
+          ${cols.map(c => `<td class="py-2 px-2 ${nl ? 'opacity-30 pointer-events-none' : ''}">${cell(st, c)}</td>`).join('')}
+          <td class="py-2 px-2 pr-4 text-right"><button onclick="actToggleNL('${st.id}')" class="h-9 px-2 rounded-lg border text-[10px] font-bold ${nl ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-zinc-400 border-zinc-200 hover:border-rose-300'}" title="No l'ha lliurat / no l'ha fet">No lliurat</button></td>`}
+        </tr>`;
+      }).join('');
+      const [n, tot] = actDoneCount(g, sda, act);
+      const prev = document.getElementById('actGradeModal');
+      const scroll = prev ? (prev.querySelector('.act-scroll') || {}).scrollTop : 0;
+      actModal('actGradeModal', `
+        <div class="flex items-start gap-3 px-5 pt-4 pb-3 border-b border-zinc-100">
+          <div class="flex-1 min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-violet-500">Avaluar activitat · ${n}/${tot}</div>
+            <h3 class="font-black text-lg text-zinc-900 truncate">${escapeHtml(act.title)}</h3>
+            <div class="flex flex-wrap gap-1 mt-1">${opts.map(o => `<span title="${escapeHtml(o.label)}" class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${CE_COLOR_THEMES[o.ce] ? CE_COLOR_THEMES[o.ce].header : 'bg-zinc-50 border-zinc-200'}">${o.short}</span>`).join('')}
+              <span class="text-[10px] text-zinc-400 ml-1 self-center">${act.mode === 'perOa' ? 'Una nota per objectiu' : 'La nota va a tots aquests objectius'}</span></div>
+          </div>
+          <button onclick="window.appState.actShowRubric = !window.appState.actShowRubric; renderActGrade()" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold border ${showRub ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-violet-700 border-violet-200'}"><i class="fa-solid fa-table-list mr-1"></i>Rúbrica</button>
+          <button onclick="window.appState.actGrading = null; closeActModal('actGradeModal')" class="w-9 h-9 shrink-0 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        ${rubricHtml}
+        <div class="act-scroll flex-1 overflow-auto">
+          <table class="w-full">
+            <thead class="sticky top-0 bg-white z-10"><tr class="text-[10px] uppercase tracking-wider text-zinc-400">
+              <th class="py-2 pl-4"></th><th class="py-2 text-left">Alumne/a</th>
+              ${cols.map(c => `<th class="py-2 px-2 text-left" title="${escapeHtml(c.label)}">${c.short}</th>`).join('')}<th></th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="px-5 py-3 border-t border-zinc-100 text-[11px] text-zinc-500"><i class="fa-regular fa-lightbulb mr-1"></i>Toca la mateixa nota per esborrar-la. La nota es guarda a l'instant i fa mitjana amb les altres notes de cada objectiu.</div>`, true);
+      const sc = document.querySelector('#actGradeModal .act-scroll'); if (sc && scroll) sc.scrollTop = scroll;
+    }
+    window.renderActGrade = renderActGrade;
+    function actApply(stId, colKey, val) {
+      const ref = window.appState.actGrading; const { g, sda, act } = actFind(ref.sdaId, ref.actId);
+      const keys = colKey === '__all' ? act.keys : [colKey];
+      keys.forEach(k => setSessionGrade(g, sda.id, stId, k, ACTK(act.id), val));
+      renderActGrade();
+    }
+    window.actSetLevel = function(stId, colKey, code) {
+      const ref = window.appState.actGrading; const { g, sda, act } = actFind(ref.sdaId, ref.actId);
+      const cur = sessionGradeOf(g, sda.id, stId, colKey === '__all' ? act.keys[0] : colKey, ACTK(act.id));
+      const v = levelValue(code);
+      actApply(stId, colKey, cur !== undefined && getLevel(cur, g).code === code ? null : v);
+    };
+    window.actSetNum = function(stId, colKey, el) {
+      const g = getCurrentGroup();
+      const raw = el.value.trim().replace(',', '.');
+      if (raw === '') { actApply(stId, colKey, null); return; }
+      const n = parseFloat(raw);
+      if (isNaN(n) || n < 0 || n > 10) { alert('Posa una nota de 0 a 10.'); el.value = ''; return; }
+      actApply(stId, colKey, Math.round(fromDisp(n, g) * 10000) / 10000);
+    };
+    window.actToggleNL = function(stId) {
+      const ref = window.appState.actGrading; const { g, sda, act } = actFind(ref.sdaId, ref.actId);
+      if (!g.actStatus) g.actStatus = {};
+      if (!g.actStatus[sda.id]) g.actStatus[sda.id] = {};
+      if (!g.actStatus[sda.id][act.id]) g.actStatus[sda.id][act.id] = {};
+      const m = g.actStatus[sda.id][act.id];
+      if (m[stId] === 'NL') delete m[stId]; else m[stId] = 'NL';
+      saveToStorage();
+      if (window.syncGroupEntityToCloud) window.syncGroupEntityToCloud(window.appData.activeGroupId);
+      renderActGrade();
+    };
+    function actTitleOf(group, sdaId, histKey) {
+      const sda = (group.sdas || []).find(s => s.id === sdaId);
+      const a = sdaActs(sda).find(x => ACTK(x.id) === histKey);
+      return a ? a.title : 'Activitat';
+    }
+    window.actTitleOf = actTitleOf;
+    function refreshActButtons() {
+      const bn = document.getElementById('btnSdaActsN'); if (!bn) return;
+      const g = getCurrentGroup(); const sel = (document.getElementById('sdaSelect') || {}).value;
+      const sda = (g.sdas || []).find(s => s.id === sel);
+      const n = sda ? sdaActs(sda).length : 0;
+      bn.textContent = n; bn.classList.toggle('hidden', !n);
+    }
+    window.refreshActButtons = refreshActButtons;
 
     window.openSdaPoster = function(sdaId = null) {
       const curGroup = getCurrentGroup();
