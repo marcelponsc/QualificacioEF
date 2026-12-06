@@ -1521,7 +1521,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
               <label class="block font-semibold text-zinc-700 mb-1">Nivell / curs</label>
-              <input type="text" id="plan_nivell" placeholder="Ex: 1r ESO" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-medium focus:ring-2 focus:ring-zinc-900">
+              <input type="text" id="plan_nivell" oninput="refreshSdaCritBoxes()" onchange="refreshSdaCritBoxes()" placeholder="Ex: 1r ESO" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-medium focus:ring-2 focus:ring-zinc-900">
             </div>
             <div>
               <label class="block font-semibold text-zinc-700 mb-1">Nº de sessions</label>
@@ -2720,42 +2720,95 @@
       return tints[oaIndex % tints.length];
     }
 
+    // ===== Currículum d'ESO (Decret 175/2022) · Educació Física =====
+    // Criteris d'avaluació oficials de 1r i 2n (catàleg base, editable a Configuració)
     const DEFAULT_CURRICULAR_CRITERIA_CATALOG = {
       CE1: [
         { code: "1.1", label: "1.1. Executar activitats i exercicis orientats a l'adquisició d'un estil de vida actiu i saludable." },
         { code: "1.2", label: "1.2. Identificar els elements d'un pla de treball de la condició física a través de la pràctica motriu." },
-        { code: "1.3", label: "1.3. Incorporar hàbits saludables (alimentació, descans, higiene) valorant la millora del benestar integral." },
-        { code: "1.4", label: "1.4. Aplicar protocols d'actuació per a la prevenció de lesions i actuacions bàsiques de primers auxilis." }
+        { code: "1.3", label: "1.3. Incorporar hàbits saludables (alimentació i hidratació, descans, educació postural, relaxació i higiene) valorant la millora integral." },
+        { code: "1.4", label: "1.4. Aplicar els protocols d'actuació de prevenció i intervenció en accidents i mesures bàsiques de primers auxilis." },
+        { code: "1.5", label: "1.5. Utilitzar recursos i aplicacions digitals per a la pràctica d'activitat física i l'adquisició d'hàbits saludables." }
       ],
       CE2: [
-        { code: "2.1", label: "2.1. Executar habilitats motrius específiques en reptes i situacions motrius jugades individuals i col·lectives." },
-        { code: "2.2", label: "2.2. Resoldre situacions motrius aplicant habilitats tècniques i principis tàctics bàsics." },
-        { code: "2.3", label: "2.3. Prendre decisions motrius encertades en situacions de cooperació, oposició i cooperació-oposició." }
+        { code: "2.1", label: "2.1. Executar habilitats motrius específiques i tècniques en reptes, formes jugades i joc reduït." },
+        { code: "2.2", label: "2.2. Resoldre situacions motrius variades en activitats lúdiques, jocs modificats i esports aplicant habilitats tècniques, tàctiques i estratègiques." }
       ],
       CE3: [
-        { code: "3.1", label: "3.1. Expressar emocions, idees i missatges mitjançant els recursos expressius del cos i el moviment." },
-        { code: "3.2", label: "3.2. Representar i crear composicions col·lectives coordinades amb base rítmica o musical." },
-        { code: "3.3", label: "3.3. Mostrar desinhibició i respecte envers les manifestacions expressives i corporals pròpies i alienes." }
+        { code: "3.1", label: "3.1. Expressar emocions, sentiments i missatges mitjançant diferents tècniques d'expressió corporal." },
+        { code: "3.2", label: "3.2. Representar composicions individuals o col·lectives amb i sense base musical utilitzant el cos com a eina d'expressió i comunicació." },
+        { code: "3.3", label: "3.3. Prendre part en danses i jocs populars i tradicionals de diferents territoris valorant la seva influència cultural i social." }
       ],
       CE4: [
-        { code: "4.1", label: "4.1. Realitzar activitats físiques en el medi natural i urbà minimitzant l'impacte i l'empremta ecològica." },
-        { code: "4.2", label: "4.2. Aplicar normes i mesures bàsiques de seguretat en la pràctica motriu en entorns naturals o desconeguts." },
-        { code: "4.3", label: "4.3. Valorar i tenir cura dels espais públics i naturals com a béns d'ús comú per a l'activitat física." }
+        { code: "4.1", label: "4.1. Realitzar activitat física en el medi natural i urbà minimitzant l'empremta ecològica." },
+        { code: "4.2", label: "4.2. Aplicar les normes de seguretat, l'equipament, eines i tècniques adequades de les activitats físiques en el medi natural i urbà." },
+        { code: "4.3", label: "4.3. Utilitzar les possibilitats que ofereix l'entorn per a la pràctica d'activitat física i l'ocupació del temps de lleure de forma activa." }
       ],
       CE5: [
-        { code: "5.1", label: "5.1. Aplicar els valors positius de l'esport en les activitats físiques i esportives valorant el joc net per davant del resultat." },
-        { code: "5.2", label: "5.2. Identificar i gestionar les pròpies emocions en la pràctica d'activitat física i esportiva." },
-        { code: "5.3", label: "5.3. Mostrar actituds de respecte, empatia i escolta envers els altres independentment del seu nivell d'habilitat." },
-        { code: "5.4", label: "5.4. Identificar i rebutjar estereotips i actuacions discriminatòries (per raó de gènere, capacitat o procedència) en situacions de pràctica esportiva." }
+        { code: "5.1", label: "5.1. Aplicar els valors positius de l'esport en les activitats físiques i esportives valorant el joc per davant del resultat." },
+        { code: "5.2", label: "5.2. Identificar emocions en la pràctica d'activitat física i esportiva." },
+        { code: "5.3", label: "5.3. Mostrar actituds de respecte i escolta envers els altres independentment del seu nivell d'habilitat." },
+        { code: "5.4", label: "5.4. Identificar estereotips i actuacions discriminatòries en situacions de pràctica esportiva." }
       ]
     };
+    // Criteris d'avaluació oficials de 3r i 4t
+    const DEFAULT_CRITERIA_ESO34 = {
+      CE1: [
+        { code: "1.1", label: "1.1. Planificar la pràctica d'activitat física orientada a un estil de vida actiu i saludable." },
+        { code: "1.2", label: "1.2. Dissenyar un pla de treball de la condició física en relació amb la salut d'acord a les necessitats individuals." },
+        { code: "1.3", label: "1.3. Aplicar hàbits saludables (alimentació i hidratació, descans, educació postural, relaxació i higiene) valorant la millora integral de la salut." },
+        { code: "1.4", label: "1.4. Aplicar els protocols d'actuació de prevenció i intervenció en accidents i tècniques de primers auxilis." },
+        { code: "1.5", label: "1.5. Aplicar els recursos digitals en la planificació de l'activitat física i l'adquisició d'hàbits saludables." }
+      ],
+      CE2: [
+        { code: "2.1", label: "2.1. Executar habilitats motrius específiques i tècniques en reptes, formes jugades i joc real." },
+        { code: "2.2", label: "2.2. Resoldre situacions motrius variades de jocs o esports aplicant habilitats tècniques, tàctiques i estratègiques." },
+        { code: "2.3", label: "2.3. Organitzar esdeveniments o competicions esportives gestionant tots els aspectes essencials per a un funcionament adequat." }
+      ],
+      CE3: [
+        { code: "3.1", label: "3.1. Escenificar produccions artisticoexpressives utilitzant diferents tècniques d'expressió corporal." },
+        { code: "3.2", label: "3.2. Crear composicions individuals o col·lectives amb i sense base musical." },
+        { code: "3.3", label: "3.3. Elaborar composicions artístiques integrant tècniques de circ." }
+      ],
+      CE4: [
+        { code: "4.1", label: "4.1. Realitzar activitat física en el medi natural i urbà desenvolupant actuacions per a la seva conservació." },
+        { code: "4.2", label: "4.2. Organitzar activitats fisicoesportives en el medi natural i urbà aplicant normes de seguretat i utilitzant l'equipament, eines i tècniques adequades." },
+        { code: "4.3", label: "4.3. Gestionar la pròpia activitat física aprofitant les possibilitats del medi natural i urbà." }
+      ],
+      CE5: [
+        { code: "5.1", label: "5.1. Aplicar els valors positius de l'esport en les activitats físiques i esportives valorant el joc per davant del resultat." },
+        { code: "5.2", label: "5.2. Aplicar estratègies per a l'autoregulació emocional durant la pràctica d'activitat física i esportiva." },
+        { code: "5.3", label: "5.3. Utilitzar habilitats socials en la resolució de conflictes fomentant la convivència i la cohesió social." },
+        { code: "5.4", label: "5.4. Mostrar una actitud crítica davant dels estereotips i les actuacions discriminatòries de la societat en l'àmbit de l'activitat física i l'esport." }
+      ]
+    };
+    // Textos antics del catàleg (versió resumida que portava l'app): si el catàleg desat els conserva, s'actualitzen als oficials
+    const OLD_ESO_CRITERIA_LABELS = [
+      "1.1. Executar activitats i exercicis orientats a l'adquisició d'un estil de vida actiu i saludable.",
+      "1.2. Identificar els elements d'un pla de treball de la condició física a través de la pràctica motriu.",
+      "1.3. Incorporar hàbits saludables (alimentació, descans, higiene) valorant la millora del benestar integral.",
+      "1.4. Aplicar protocols d'actuació per a la prevenció de lesions i actuacions bàsiques de primers auxilis.",
+      "2.1. Executar habilitats motrius específiques en reptes i situacions motrius jugades individuals i col·lectives.",
+      "2.2. Resoldre situacions motrius aplicant habilitats tècniques i principis tàctics bàsics.",
+      "2.3. Prendre decisions motrius encertades en situacions de cooperació, oposició i cooperació-oposició.",
+      "3.1. Expressar emocions, idees i missatges mitjançant els recursos expressius del cos i el moviment.",
+      "3.2. Representar i crear composicions col·lectives coordinades amb base rítmica o musical.",
+      "3.3. Mostrar desinhibició i respecte envers les manifestacions expressives i corporals pròpies i alienes.",
+      "4.1. Realitzar activitats físiques en el medi natural i urbà minimitzant l'impacte i l'empremta ecològica.",
+      "4.2. Aplicar normes i mesures bàsiques de seguretat en la pràctica motriu en entorns naturals o desconeguts.",
+      "4.3. Valorar i tenir cura dels espais públics i naturals com a béns d'ús comú per a l'activitat física.",
+      "5.1. Aplicar els valors positius de l'esport en les activitats físiques i esportives valorant el joc net per davant del resultat.",
+      "5.2. Identificar i gestionar les pròpies emocions en la pràctica d'activitat física i esportiva.",
+      "5.3. Mostrar actituds de respecte, empatia i escolta envers els altres independentment del seu nivell d'habilitat.",
+      "5.4. Identificar i rebutjar estereotips i actuacions discriminatòries (per raó de gènere, capacitat o procedència) en situacions de pràctica esportiva."
+    ];
 
     const OFFICIAL_CES = [
-      { id: 'CE1', name: 'CE1. Estil de vida actiu i saludable', short: 'Estil de vida' },
-      { id: 'CE2', name: 'CE2. Situacions motrius i joc', short: 'Motricitat' },
-      { id: 'CE3', name: 'CE3. Expressió corporal i dansa', short: 'Expressió' },
-      { id: 'CE4', name: 'CE4. Medi natural i entorn', short: 'Entorn' },
-      { id: 'CE5', name: 'CE5. Valors, inclusió i convivència', short: 'Valors' }
+      { id: 'CE1', name: 'CE1. Estil de vida actiu i saludable', short: 'Estil de vida', full: "Adquirir un estil de vida actiu i saludable incorporant la pràctica d'activitats físiques i d'hàbits beneficiosos per a la contribució del benestar físic, mental i social." },
+      { id: 'CE2', name: 'CE2. Tècnica, tàctica i estratègia en situacions motrius', short: 'Motricitat', full: "Aplicar la tècnica, la tàctica i l'estratègia vinculades amb els jocs i els esports per a la resolució de situacions motrius." },
+      { id: 'CE3', name: 'CE3. Recursos expressius i comunicació', short: 'Expressió', full: "Utilitzar els recursos expressius com a mitjà de relació, comunicació i integració social per a l'autoconeixement." },
+      { id: 'CE4', name: 'CE4. Activitat física a l\'entorn, sostenible i segura', short: 'Entorn', full: "Planificar activitats físiques a l'entorn de manera sostenible i segura per a l'ocupació i gaudi del temps de lleure." },
+      { id: 'CE5', name: 'CE5. Actituds, valors i habilitats socials', short: 'Valors', full: "Adquirir actituds, valors i habilitats socials en la pràctica d'activitat física i esportiva per a la millora de la convivència i la cohesió social." }
     ];
 
     // ===== Currículum de BATXILLERAT (Decret 171/2022) · Educació Física 1r Batx =====
@@ -2791,6 +2844,26 @@
     function stageOf(g) { return isN10(g) ? 'batx' : 'eso'; }
     function curStage() { return (window.appState && window.appState.sdaEditorEtapa) || stageOf(); }
     function cesFor(etapa) { return etapa === 'batx' ? OFFICIAL_CES_BATX : OFFICIAL_CES; }
+    // Cicle d'ESO: '12' (1r-2n) o '34' (3r-4t). Els criteris i els sabers oficials són diferents a cada cicle.
+    function cycleFromText(t) {
+      t = String(t || '');
+      if (/(^|[^0-9])[34]\s*(r|t|º|o|er|rt)?\s*(d'|de\s+)?ESO|\b(3r|4t|tercer|quart)\b/i.test(t)) return '34';
+      if (/(^|[^0-9])[12]\s*(r|n|º|o)?\s*(d'|de\s+)?ESO|\b(1r|2n|primer|segon)\b/i.test(t)) return '12';
+      if (/^\s*[34]/.test(t)) return '34';
+      if (/^\s*[12]/.test(t)) return '12';
+      return null;
+    }
+    function groupCycle(g) { return g ? cycleFromText(g.name) : null; }
+    function sdaCycle(sda, g) { return cycleFromText(sda && sda.plan && sda.plan.nivell) || groupCycle(g) || '12'; }
+    function curCycle() {
+      if (window.appState && window.appState.critCycleOverride) return window.appState.critCycleOverride;
+      if (window.appState && window.appState.sdaEditorEtapa) {
+        const n = (document.getElementById('plan_nivell') || {}).value;
+        const c = cycleFromText(n); if (c) return c;
+      }
+      return groupCycle(typeof getCurrentGroup === 'function' ? (() => { try { return getCurrentGroup(); } catch (e) { return null; } })() : null) || '12';
+    }
+    window.curCycle = curCycle;
     function CES(g) { return cesFor(g ? stageOf(g) : curStage()); }
     window.CES = CES;
 
@@ -3013,13 +3086,45 @@
       return grp;
     }
 
+    // etapa: 'batx' | 'eso12' | 'eso34' | 'eso' (el cicle es dedueix del context) | null
     function getCriteriaForCe(ceId, etapa = null) {
-      if ((etapa || curStage()) === 'batx') return (window.appData.criteriaCatalogBatx && window.appData.criteriaCatalogBatx[ceId]) || DEFAULT_CRITERIA_BATX[ceId] || [];
+      if (window.appData && window.appData.criteriaCatalog && !window.appData.criteriaOfficial2026) migrateEsoCriteria();
+      const et = etapa || curStage();
+      if (et === 'batx') return (window.appData.criteriaCatalogBatx && window.appData.criteriaCatalogBatx[ceId]) || DEFAULT_CRITERIA_BATX[ceId] || [];
+      const cyc = et === 'eso34' ? '34' : et === 'eso12' ? '12' : curCycle();
+      if (cyc === '34') return (window.appData.criteriaCatalog34 && window.appData.criteriaCatalog34[ceId]) || DEFAULT_CRITERIA_ESO34[ceId] || [];
       if (!window.appData.criteriaCatalog || !window.appData.criteriaCatalog[ceId]) {
         return DEFAULT_CURRICULAR_CRITERIA_CATALOG[ceId] || [];
       }
       return window.appData.criteriaCatalog[ceId];
     }
+    // Actualitza el catàleg desat d'ESO: els textos antics resumits passen als oficials (els criteris propis es conserven)
+    function migrateEsoCriteria() {
+      const cat = window.appData && window.appData.criteriaCatalog;
+      if (!cat || window.appData.criteriaOfficial2026) return;
+      const old = new Set(OLD_ESO_CRITERIA_LABELS);
+      Object.keys(cat).forEach(ce => {
+        const list = Array.isArray(cat[ce]) ? cat[ce] : Object.values(cat[ce] || {});
+        const allOld = list.length && list.every(c => old.has(c.label));
+        if (allOld) { cat[ce] = JSON.parse(JSON.stringify(DEFAULT_CURRICULAR_CRITERIA_CATALOG[ce] || [])); return; }
+        const hadOld = list.some(c => old.has(c.label));
+        let nl = list.map(c => {
+          if (!old.has(c.label)) return c;
+          const nw = (DEFAULT_CURRICULAR_CRITERIA_CATALOG[ce] || []).find(x => x.code === c.code);
+          return nw ? { ...c, label: nw.label } : c;
+        });
+        // Hi afegeix els criteris oficials que hi faltin (p. ex. l'1.5) i ordena per codi
+        if (hadOld) {
+          (DEFAULT_CURRICULAR_CRITERIA_CATALOG[ce] || []).forEach(o => { if (!nl.some(c => c.code === o.code)) nl.push({ ...o }); });
+          nl = nl.filter(c => !(old.has(c.label) && !(DEFAULT_CURRICULAR_CRITERIA_CATALOG[ce] || []).some(o => o.code === c.code)));
+          nl.sort((x, y) => String(x.code).localeCompare(String(y.code), undefined, { numeric: true }));
+        }
+        cat[ce] = nl;
+      });
+      window.appData.criteriaOfficial2026 = true;
+      try { saveToStorage(); } catch (e) {}
+    }
+    window.migrateEsoCriteria = migrateEsoCriteria;
 
     window.goToHome = function() {
       window.appState.currentScreen = 'home';
@@ -5732,7 +5837,7 @@
       levels.forEach((levelName, li) => {
         const groups = lv[levelName] || [];
         const gL = groups[0] && groups[0].g;
-        window.__paStage = stageOf(gL);
+        window.__paStage = stageOf(gL) === 'batx' ? 'batx' : 'eso' + (groupCycle(gL) || '12');
         // Agrupar SdA iguals (enllaçades o mateix títol) entre grups
         const sdaMap = new Map();
         groups.forEach(({ g }) => (g.sdas || []).forEach(s => {
@@ -6939,9 +7044,15 @@
 
     // ================== GESTIÓ DE CRITERIS ==================
 
-    function critKey() { return curStage() === 'batx' ? 'criteriaCatalogBatx' : 'criteriaCatalog'; }
-    function critDefaults() { return curStage() === 'batx' ? DEFAULT_CRITERIA_BATX : DEFAULT_CURRICULAR_CRITERIA_CATALOG; }
+    function critKey() { return curStage() === 'batx' ? 'criteriaCatalogBatx' : curCycle() === '34' ? 'criteriaCatalog34' : 'criteriaCatalog'; }
+    function critDefaults() { return curStage() === 'batx' ? DEFAULT_CRITERIA_BATX : curCycle() === '34' ? DEFAULT_CRITERIA_ESO34 : DEFAULT_CURRICULAR_CRITERIA_CATALOG; }
+    window.setCritCycle = function(c) {
+      window.appState.critCycleOverride = c;
+      renderCriteriaModalTabs();
+      renderCriteriaItemsList();
+    };
     window.openCriteriaModal = function(defaultCe = 'CE1') {
+      window.appState.critCycleOverride = curStage() === 'batx' ? null : curCycle();
       window.appState.activeCriteriaModalCe = defaultCe;
       renderCriteriaModalTabs();
       renderCriteriaItemsList();
@@ -6950,6 +7061,7 @@
 
     window.closeCriteriaModal = function() {
       document.getElementById('criteriaModal').classList.add('hidden');
+      window.appState.critCycleOverride = null;
       if (!document.getElementById('sdaModal').classList.contains('hidden')) {
         const curGroup = getCurrentGroup();
         const sdaId = window.appState.editingSdaId;
@@ -6968,7 +7080,11 @@
           </button>
         `;
       }).join('');
-      document.getElementById('critFormCeName').textContent = window.appState.activeCriteriaModalCe + (curStage() === 'batx' ? ' · Batxillerat' : ' · ESO');
+      document.getElementById('critFormCeName').textContent = window.appState.activeCriteriaModalCe + (curStage() === 'batx' ? ' · Batxillerat' : curCycle() === '34' ? ' · ESO 3r i 4t' : ' · ESO 1r i 2n');
+      if (curStage() !== 'batx') {
+        const c = curCycle();
+        container.innerHTML += `<span class="ml-auto inline-flex rounded-xl bg-zinc-100 p-0.5 border border-zinc-200 text-[11px] font-bold shrink-0">${[['12', '1r i 2n'], ['34', '3r i 4t']].map(([k, l]) => `<button type="button" onclick="setCritCycle('${k}')" class="px-2.5 py-1 rounded-lg ${c === k ? 'bg-zinc-900 text-white' : 'text-zinc-500'}">${l}</button>`).join('')}</span>`;
+      }
     }
 
     window.selectCriteriaCeTab = function(ceId) {
@@ -8160,7 +8276,26 @@
       document.querySelectorAll('#plan_sabersList .plan-saber-bloc').forEach(sel => { const v = sel.value; sel.innerHTML = sabersBlocs().map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join(''); sel.value = sabersBlocs().includes(v) ? v : sabersBlocs()[0]; });
     };
 
+    // Quan canvia el nivell de la SdA (1r-2n ↔ 3r-4t), es refà la llista de criteris de cada CE mantenint els marcats
+    window.refreshSdaCritBoxes = function() {
+      if (curStage() === 'batx') return;
+      const cyc = curCycle();
+      if (window.appState.lastCritCycle === cyc) return;
+      window.appState.lastCritCycle = cyc;
+      CES().forEach(ce => {
+        const box = document.getElementById(`crit_box_${ce.id}`); if (!box) return;
+        const sel = new Set(Array.from(box.querySelectorAll('input[type=checkbox]:checked')).map(i => i.value));
+        const list = getCriteriaForCe(ce.id);
+        box.innerHTML = list.length ? list.map(crit => `
+          <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-zinc-50 cursor-pointer text-zinc-700">
+            <input type="checkbox" name="crit_checkbox_${ce.id}" value="${crit.code}" ${sel.has(crit.code) ? 'checked' : ''} class="rounded text-zinc-900 focus:ring-zinc-900 mt-0.5">
+            <span class="text-[11px] leading-snug"><b class="font-mono text-zinc-900">${crit.code}:</b> ${crit.label.replace(crit.code + '. ', '')}</span>
+          </label>`).join('') : '<span class="text-[11px] text-zinc-400 italic p-1 block">Sense criteris creats per aquesta competència.</span>';
+      });
+      if (typeof renderSaberPicker === 'function') { window.appState.saberLevel = null; renderSaberPicker(); }
+    };
     function renderModalCeCards(sda) {
+      window.appState.lastCritCycle = curStage() === 'batx' ? null : curCycle();
       const container = document.getElementById('modalCeCardsContainer');
       container.innerHTML = CES().map(ce => {
         const conf = (sda.competences && sda.competences[ce.id]) || { active: false, weight: 0, curricularCriteria: '', oas: [] };
@@ -8189,7 +8324,7 @@
                     <i class="fa-solid fa-pen-to-square text-[10px]"></i> Modificar catàleg
                   </button>
                 </div>
-                <div class="bg-white border border-zinc-200 rounded-xl p-2 space-y-1 max-h-36 overflow-y-auto">
+                <div id="crit_box_${ce.id}" class="bg-white border border-zinc-200 rounded-xl p-2 space-y-1 max-h-36 overflow-y-auto">
                   ${availableCriteria.length > 0 ? availableCriteria.map(crit => `
                     <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-zinc-50 cursor-pointer text-zinc-700">
                       <input type="checkbox" name="crit_checkbox_${ce.id}" value="${crit.code}" ${currentCriteriaCodes.includes(crit.code) ? 'checked' : ''} class="rounded text-zinc-900 focus:ring-zinc-900 mt-0.5">
@@ -9618,132 +9753,153 @@
     const SABERS_CATALOG = [
       { bloc: 'Vida activa i saludable', groups: [
         { name: 'Activitat física saludable', c12: [
-          'Parts d\'una sessió d\'activitat física: activació, part principal i tornada a la calma',
-          'Escalfament general: finalitat i autonomia progressiva en la seva execució',
-          'Capacitats físiques bàsiques i la seva relació amb la salut',
-          'Freqüència cardíaca com a indicador de la intensitat de l\'esforç',
-          'Principis bàsics de l\'entrenament: adaptació, continuïtat i progressió',
-          'Mètodes senzills de millora de la condició física (continu, fraccionat, circuits)'
+          'Identificació dels aspectes importants per a la planificació de l\'activitat física: parts d\'una sessió d\'activitat física (fase d\'activació, fase d\'assoliment d\'objectius o part principal, i tornada a la calma), els principis bàsics de l\'entrenament (adaptació, continuïtat i progressió), valoració del nivell individual, la freqüència cardíaca com a indicador d\'intensitat i recuperació, càrrega d\'entrenament (volum i intensitat)...',
+          'Planificació de seqüències senzilles d\'activitat física adaptades a la pròpia realitat i objectius personals.',
+          'Desenvolupament i manteniment de la condició física i de la pràctica habitual d\'activitat física com una font de salut.'
         ], c34: [
-          'Planificació de seqüències d\'activitat física adaptades a la pròpia realitat i objectius',
-          'Escalfament específic: disseny i aplicació autònoma',
-          'Càrrega d\'entrenament: volum, intensitat i recuperació',
-          'Mètodes d\'entrenament de les capacitats físiques i autoavaluació de la condició física',
-          'Elaboració d\'un programa personal d\'activitat física saludable'
+          'Disseny i planificació de l\'entrenament: fase d\'activació, pla de treball, proves de valoració de la condició física, control de la intensitat, de les càrregues de treball i dosificació de l\'esforç, temporització i continuïtat, progressió, fases de treball i recuperació.',
+          'Autoregulació i millora en el desenvolupament de la condició física: qualitats físiques, característiques, efectes i mètodes d\'entrenament.'
         ] },
         { name: 'Hàbits saludables', c12: [
-          'Alimentació equilibrada i hidratació relacionades amb l\'activitat física',
-          'Higiene corporal i educació postural en l\'activitat física i la vida quotidiana',
-          'Tècniques bàsiques de respiració i relaxació',
-          'Descans i son com a hàbits de vida saludable',
-          'Indumentària, calçat i material adequats per a la pràctica'
+          'Importància del valor nutricional dels aliments per mantenir una alimentació i una hidratació saludables.',
+          'Reconeixement de les malalties associades als trastorns alimentaris.',
+          'Pràctica de tècniques de millora de la postura corporal, respiració i relaxació aconseguint el benestar físic i mental.',
+          'Adopció progressiva d\'hàbits higiènics i saludables (hores de son, pràctica regular d\'activitat física...) que assegurin la qualitat de vida.',
+          'Anàlisi dels efectes que poden suposar els comportaments i hàbits saludables i no saludables en la salut.',
+          'Valoració de l\'activitat física com a font de gaudi, d\'alliberació de tensions i benestar.',
+          'Identificació de les característiques que ha de tenir la roba, el calçat i el material esportiu per a la bona pràctica d\'activitat física.'
         ], c34: [
-          'Valor nutricional dels aliments i anàlisi crítica de la publicitat alimentària',
-          'Trastorns de la conducta alimentària: conductes de risc i prevenció',
-          'Tècniques de respiració, relaxació i gestió de l\'estrès',
-          'Riscos del consum de drogues, alcohol, suplements i dopatge',
-          'L\'activitat física com a font de gaudi, benestar i alliberament de tensions'
+          'Anàlisi crítica del valor nutricional dels aliments i de la publicitat d\'aquests, essent conscient dels aliments saludables i dels que no ho són, adaptant-hi els hàbits alimentaris.',
+          'Reconeixement de les actituds i comportaments que les malalties associades a trastorns alimentaris —complex d\'Adonis (vigorexia), anorèxia, bulímia— poden comportar i conscienciació del risc que poden suposar per a la salut.',
+          'Utilització autònoma de tècniques de millora de la postura corporal, la respiració i la relaxació aconseguint el benestar físic i mental.',
+          'Valoració i ús d\'hàbits higiènics i conductes saludables (hores de son, pràctica regular d\'activitat física) que assegurin la qualitat de vida.',
+          'Conscienciació del risc i de les conseqüències que poden suposar algunes pràctiques, comportaments i hàbits poc saludables (drogues, alcohol, suplements, dopatge).',
+          'Valoració i integració de l\'activitat física com a font de gaudi, d\'alliberació de tensions i benestar.'
         ] },
         { name: 'Primers auxilis i prevenció de lesions', c12: [
-          'Normes de seguretat i prevenció de lesions en la pràctica',
-          'Protocol PAS (protegir, avisar, socórrer) i trucada al 112',
-          'Actuació bàsica davant lesions habituals (contusions, esquinços, ferides)'
+          'Apreciació de situacions que poden comportar risc en la pràctica d\'activitat física: mesures de seguretat i possibles lesions.',
+          'Actuacions bàsiques dels primers auxilis, tècnica PAS (protegir, ajudar, socórrer), protocol 112 i suport vital bàsic (SVB) en accidents durant la pràctica d\'activitats físiques.'
         ], c34: [
-          'Suport vital bàsic: reanimació cardiopulmonar (RCP) i ús del desfibril·lador',
-          'Maniobra de Heimlich i reconeixement dels signes d\'un ictus',
-          'Ergonomia i prevenció de lesions en la pràctica i en la vida diària'
+          'Aplicació de protocols, mesures de seguretat i prevenció de lesions en la pràctica d\'activitat física.',
+          'Identificació de l\'ergonomia corporal com a mesura de la prevenció de lesions i optimització del moviment.',
+          'Actuacions i tècniques davant d\'accidents, reanimació mitjançant desfibril·lador, protocol de reanimació cardiopulmonar, maniobra de Heimlich, senyals d\'ictus...'
         ] },
-        { name: 'Recursos digitals', c12: [
-          'Aplicacions i recursos digitals per registrar i gestionar l\'activitat física'
+        { name: 'Recursos digitals al servei de la pràctica esportiva', c12: [
+          'Reconeixement dels recursos i aplicacions digitals com una eina útil per a la pràctica d\'activitat física.'
         ], c34: [
-          'Ús crític de dispositius i aplicacions per planificar i avaluar l\'activitat física'
+          'Utilització d\'eines, recursos i aplicacions digitals per a la gestió de la pràctica d\'activitat física.'
         ] }
       ] },
       { bloc: 'Resolució de problemes en situacions motrius', groups: [
         { name: 'Esquema corporal', c12: [
-          'Capacitats perceptivomotrius (coordinació, equilibri, percepció espaciotemporal) per millorar la resposta motriu',
-          'Control corporal en tasques motrius individuals'
+          'Desenvolupament de les capacitats perceptivomotrius per a la millora de la resposta motriu en diferents situacions motrius i esportives.',
+          'Utilització conscient del cos mostrant control i domini corporal en les manifestacions fisicoesportives que es realitzen.'
         ], c34: [
-          'Integració de les capacitats perceptivomotrius en situacions motrius de complexitat creixent'
+          'Ús de les capacitats perceptivomotrius en la resolució eficient de tasques individuals de certa complexitat.',
+          'Utilització conscient del cos mostrant control i domini corporal en les manifestacions fisicoesportives que es realitzen.'
         ] },
-        { name: 'Habilitats motrius (tècnica, tàctica i estratègia)', c12: [
-          'Habilitats motrius bàsiques i la seva aplicació en jocs i esports',
-          'Fonaments tècnics d\'esports individuals, d\'adversari i col·lectius',
-          'Principis tàctics bàsics d\'atac i defensa en esports col·lectius',
-          'Detecció i correcció d\'errors tècnics habituals',
-          'Esports adaptats i paralímpics',
-          'Esports alternatius (ultimate, fistball, kin-ball, datchball...)',
-          'Respecte a les normes, als companys i als adversaris'
+        { name: 'Habilitats motrius bàsiques i específiques (tècnica, tàctica i estratègia) per a la resolució de situacions motrius', c12: [
+          'Consolidació de les diferents habilitats motrius bàsiques associades a l\'activitat motriu.',
+          'Execució d\'habilitats tècniques associades a diferents esports individuals, d\'adversari i col·lectius en joc reduït.',
+          'Posada en pràctica de les habilitats tàctiques comunes dels esports individuals, d\'adversari i col·lectius en situacions de joc reduït.',
+          'Assimilació dels principis bàsics de la fase ofensiva i defensiva dels esports d\'equip en situacions de joc reduït.',
+          'Planificació d\'estratègies prèvies d\'atac i defensa en funció de les característiques dels integrants de l\'equip en jocs o esports d\'equip.',
+          'Pràctica de diferents jocs i esports individuals, d\'adversari amb contacte i sense contacte i col·lectius respectant el reglament bàsic, les normes i les persones implicades en el joc.'
         ], c34: [
-          'Execució eficaç d\'habilitats específiques en situacions reals de joc',
-          'Estratègies d\'atac i defensa planificades segons les característiques de l\'equip',
-          'Anàlisi del joc i presa de decisions',
-          'Organització i gestió de competicions i tornejos'
+          'Identificació i correcció d\'errors freqüents en l\'execució de diferents habilitats tècniques d\'esports individuals, d\'adversari i col·lectius en situacions de joc reduït o joc real.',
+          'Aprofundiment en l\'execució de diferents habilitats tècniques d\'esports individuals, d\'adversari i col·lectius en situacions de joc reduït i joc real.',
+          'Resolució eficaç de situacions d\'atac i/o defensa en situacions de joc reduït o joc real en els esports d\'equip.',
+          'Posada en pràctica de les habilitats tècniques, tàctiques, estratègiques dels esports individuals, d\'adversari i col·lectius en situacions de joc reduït i real.',
+          'Planificació d\'estratègies prèvies d\'atac i defensa en funció de les característiques dels integrants de l\'equip en jocs o esports d\'equip.',
+          'Pràctica de diferents jocs i esports individuals, d\'adversari, col·lectius i adaptats respectant el reglament bàsic, les normes i les persones implicades en el joc.',
+          'Pràctica d\'esports inclosos en el programa dels Jocs Paralímpics i altres modalitats d\'esport adaptat emfatitzant-ne els valors.',
+          'Introducció a diferents esports alternatius com una manera d\'entendre la pràctica esportiva més enllà dels esports mediàtics.'
         ] },
-        { name: 'Reptes i projectes motors', c12: [
-          'Reptes motrius individuals i cooperatius',
-          'Participació equilibrada i aportació individual a l\'equip'
+        { name: 'Resolució de reptes i projectes motors', c12: [
+          'Esforç per completar reptes individuals i en grup adaptant la pròpia condició física als requeriments de les diferents propostes plantejades.',
+          'Realització de l\'acció o de la tasca en situacions cooperatives mitjançant pautes grupals per optimitzar els recursos motrius del grup.',
+          'Resolució de reptes i projectes motors amb originalitat i riquesa creativa de manera individual i en grup.',
+          'Valoració del treball personal durant el procés i del resultat final en la consecució del repte.',
+          'Utilització de materials alternatius en jocs i esports valorant la riquesa motriu de la pràctica fisicoesportiva.'
         ], c34: [
-          'Disseny de reptes i projectes motors propis amb solucions creatives',
-          'Autoavaluació del procés i del resultat',
-          'Valoració de l\'esforç personal en l\'assoliment del repte'
+          'Esforç per completar reptes individuals i en grup adaptant la pròpia condició física als requeriments de les diferents propostes plantejades.',
+          'Participació equilibrada en el grup de treball durant el procés de resolució de reptes i/o projectes motors.',
+          'Creació de reptes i projectes motors amb possibles solucions d\'acord a les capacitats, les habilitats i els recursos individuals i/o del grup.',
+          'Resolució eficient de tasques de certa complexitat en situacions motrius individuals i/o en grup.',
+          'Valoració del treball personal durant el procés i del resultat final en la consecució del repte.',
+          'Organització de competicions esportives utilitzant diferents tipologies i modalitats de competicions.'
         ] }
       ] },
       { bloc: 'Activitats motrius lúdiques, culturals i expressives', groups: [
         { name: 'Jocs i danses populars', c12: [
-          'Jocs tradicionals i populars de Catalunya',
-          'Jocs i danses d\'altres cultures',
-          'Danses populars i col·lectives'
-        ], c34: [
-          'Patrimoni cultural dels jocs i les danses: recerca i transmissió',
-          'Esports tradicionals i el seu context cultural'
-        ] },
+          'Aportacions dels jocs i danses populars a l\'herència cultural pròpia i d\'altres cultures.',
+          'Pràctica de jocs i danses tradicionals d\'arreu del món valorant l\'herència cultural pròpia i d\'altres cultures.'
+        ], c34: [] },
         { name: 'Expressió i comunicació corporal', c12: [
-          'Tècniques d\'expressió i comunicació corporal (gest, mímica, imitació)',
-          'Activitats ritmicomusicals',
-          'Dramatització i improvisació',
-          'Tècniques de circ (malabars, equilibris, acrobàcies)'
+          'Ús de tècniques d\'expressió i comunicació en diferents contextos.',
+          'Ús de tècniques d\'imitació i gestualització per expressar emocions, missatges i situacions quotidianes.',
+          'Valoració i pràctica de les activitats ritmicomusicals com a eina expressiva i comunicativa.',
+          'Creació i representació de composicions individuals i col·lectives amb i sense base musical.',
+          'Influència social de les activitats motrius culturals i artístiques en la societat actual: aspectes positius i negatius.'
         ], c34: [
-          'Creació i representació de coreografies i muntatges escènics',
-          'Influència social de les manifestacions culturals motrius'
+          'Ús i adaptació personal de tècniques d\'expressió i comunicació en diferents contextos.',
+          'Pràctica i creació d\'activitats ritmicomusicals com a eina expressiva i comunicativa.',
+          'Representació i creació d\'espectacles i esdeveniments de caràcter artisticoexpressiu.',
+          'Dramatització de situacions diverses utilitzant tècniques d\'expressió i comunicació corporal.',
+          'Aplicació de les tècniques de circ amb i sense material (acrobàcies, equilibris, malabars, clown...) en espectacles i representacions.'
         ] }
       ] },
       { bloc: 'Interacció amb l\'entorn en el temps de lleure', groups: [
-        { name: 'Activitats en el medi natural i urbà', c12: [
-          'Activitats en el medi natural: orientació, senderisme, activitats aquàtiques',
-          'Espais urbans per a la pràctica (parcs, rutes saludables, cal·listènia)',
-          'Normes de seguretat i educació viària en els desplaçaments actius',
-          'Ús sostenible i respectuós dels espais naturals i urbans',
-          'Construcció i reparació de material'
+        { name: 'Consum i conservació responsable dels recursos materials i d\'espai', c12: [
+          'Autoconstrucció de materials alternatius i complementaris per a la pràctica d\'activitat física i esports.',
+          'Pràctica d\'activitat física en el medi natural tenint cura i conservant l\'espai de pràctica.'
         ], c34: [
-          'Disseny i organització d\'activitats en el medi natural i urbà',
-          'Gestió del risc i mesures de seguretat en el medi natural',
-          'Activitats urbanes emergents (parkour, skate, cal·listènia, plogging)',
-          'Consum responsable de recursos i de material esportiu'
+          'Ús sostenible i manteniment dels recursos naturals i urbans per a la pràctica d\'activitat física.',
+          'Cura i conservació del medi natural i urbà durant la pràctica d\'activitat física.',
+          'Manteniment i reparació de material esportiu per a la pràctica fisicoesportiva.'
+        ] },
+        { name: 'Normes i mesures de seguretat', c12: [
+          'Realització de desplaçaments i activitats respectant les normes vials.',
+          'Realització d\'activitats en el medi natural respectant les normes de seguretat i les mesures de prevenció d\'accidents.',
+          'Ús d\'eines, equipament i tècniques adequades durant la pràctica d\'activitat física al medi natural.'
+        ], c34: [
+          'Aplicació de normes i mesures col·lectives de prevenció i seguretat per a la realització d\'activitats en el medi natural i urbà.',
+          'Gestió del risc propi i del de les altres persones en la realització d\'activitats en el medi natural.',
+          'Ús d\'eines, equipament i tècniques adequades durant la pràctica d\'activitat física al medi natural.'
+        ] },
+        { name: 'Espais per a la pràctica esportiva en l\'entorn proper', c12: [
+          'Aprofitament d\'espais i recursos urbans (parkour, skate...) i naturals (orientació, plogging, activitats aquàtiques...) per realitzar activitats físiques.',
+          'Valoració de les possibilitats que ofereixen les activitats en el medi natural i l\'entorn per practicar activitat física en el temps de lleure.'
+        ], c34: [
+          'Ús d\'espais urbans per realitzar activitat física per millorar la condició física (crossfit, gimnasos urbans, circuits de calistènia, entre altres).',
+          'Disseny i organització d\'activitats físiques en el medi natural i urbà.',
+          'Utilització de les possibilitats que ens ofereix l\'entorn per practicar activitat física en el temps de lleure.'
         ] }
       ] },
       { bloc: 'Valors, autoregulació emocional i interacció social', groups: [
         { name: 'Gestió personal i emocional', c12: [
-          'Assumpció de diferents rols en les situacions motrius',
-          'Reconeixement de les pròpies emocions en la pràctica',
-          'Perseverança, autocontrol i tolerància a la frustració'
+          'Participació activa en tot tipus de situacions motrius essent capaç d\'assumir diferents rols.',
+          'Desenvolupament de la consciència, la regulació i l\'autonomia emocionals com a capacitat de reconèixer, gestionar i autoregular les emocions (superació, perseverança, estrès, autocontrol en les situacions de contacte...) en contextos fisicoesportius.'
         ], c34: [
-          'Autoregulació emocional en situacions d\'estrès i de competició'
+          'Organització i participació activa de gran varietat de situacions motrius essent capaç d\'assumir diferents rols.',
+          'Desenvolupament de la consciència, la regulació i l\'autonomia emocionals com a capacitat de reconèixer, gestionar i autoregular les emocions (superació, perseverança, estrès, autocontrol en les situacions de contacte...) en contextos fisicoesportius.'
         ] },
         { name: 'Habilitats socials i valors', c12: [
-          'Escolta activa, diàleg i resolució de conflictes',
-          'Cooperació i treball en equip',
-          'Joc net i esportivitat per sobre del resultat'
+          'Desenvolupament progressiu d\'habilitats socials (escolta activa, diàleg, resolució de conflictes, entesa, compromís social) en situacions motrius col·lectives.',
+          'Adopció d\'habilitats personals i socials que permetin col·laborar i cooperar en contextos motrius diversos.',
+          'Interiorització de l\'esportivitat com a valor per sobre de la consecució de resultats.'
         ], c34: [
-          'Comunicació assertiva i lideratge positiu',
-          'Valors educatius de l\'esport i de l\'activitat física'
+          'Aplicació d\'habilitats socials que fomentin la convivència i la cohesió social en tot tipus de situacions.',
+          'Comunicació assertiva, respecte als altres i col·laboració i cooperació responsable i activa en contextos motrius diversos.',
+          'Interiorització dels valors educatius de l\'esport en el creixement personal.'
         ] },
         { name: 'Activitat física, gènere i discriminació', c12: [
-          'Igualtat i coeducació en la pràctica física',
-          'Rebuig de conductes discriminatòries (gènere, origen, diversitat motriu)'
+          'Valoració d\'aspectes positius i negatius de l\'esport i l\'activitat física en l\'actualitat: competició vers cooperació, principis d\'igualtat i solidaritat, aportació individual envers l\'equip.',
+          'Reconeixement de les discriminacions de gènere, ètniques i de la diversitat motriu en la pràctica de l\'activitat física i esportiva.'
         ], c34: [
-          'Anàlisi crítica dels estereotips de gènere i del tractament de l\'esport als mitjans',
-          'Influència social, cultural i econòmica de l\'esport'
+          'Responsabilitat i compromís actiu davant d\'estereotips, actuacions discriminatòries de gènere, ètniques, socioeconòmiques, de competència motriu i qualsevol tipus de violència que es pugui donar.',
+          'Promoció de la igualtat de gènere en la pràctica de qualsevol esport, en la difusió en mitjans de comunicació i en el reconeixement de referents esportius.',
+          'Influència social, cultural i econòmica de l\'esport en la societat actual: aspectes positius i negatius.'
         ] }
       ] }
     ];
@@ -9917,7 +10073,8 @@
               </button>
               ${isOpen ? `<div class="px-3 pb-3 space-y-2.5">
                 ${B.groups.map(G => {
-                  const items = level === '12' ? G.c12 : level === '34' ? G.c34 : [...G.c12, ...G.c34];
+                  const items = level === '12' ? G.c12 : level === '34' ? G.c34 : [...new Set([...G.c12, ...G.c34])];
+                  if (!items.length) return '';
                   return `<div><div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">${escapeHtml(G.name)}</div>
                     <div class="flex flex-wrap gap-1.5">${items.map(t => chip(B.bloc, t)).join('')}</div></div>`;
                 }).join('')}
@@ -10734,7 +10891,7 @@
       const cesHtml = activeCes.map(ce => {
         const conf = comps[ce.id];
         const codes = (conf.curricularCriteria || '').split(/[-,\s]+/).filter(Boolean);
-        const catalog = getCriteriaForCe(ce.id);
+        const catalog = getCriteriaForCe(ce.id, (sda.etapa === 'batx' || (group && isN10(group))) ? 'batx' : 'eso' + sdaCycle(sda, group));
         const crits = codes.map(code => {
           const c = catalog.find(x => x.code === code);
           const label = c ? c.label.replace(new RegExp('^' + code.replace('.', '\\.') + '\\.?\\s*'), '') : '';
