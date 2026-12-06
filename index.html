@@ -1733,6 +1733,7 @@
             <label class="block font-semibold text-zinc-700 mb-1">Mesures i suports addicionals / intensius</label>
             <textarea id="plan_mesures" rows="2" placeholder="Adaptacions per a alumnat amb NESE, exempcions parcials, rols alternatius..." class="plan-textarea"></textarea>
           </div>
+          <div id="plan_actsBox" class="pt-2 border-t border-zinc-100"></div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-zinc-100">
             <div class="space-y-3">
               <div>
@@ -10302,6 +10303,7 @@
       renumberPlanSes();
       window.appState.sdaDocsDraft = JSON.parse(JSON.stringify(plan.docs || []));
       renderPlanDocs();
+      setTimeout(renderPlanActs, 0);
     }
 
     function collectPlanFromEditor() {
@@ -10329,6 +10331,7 @@
       plan.sessionsDesades = Array.from(document.querySelectorAll('#plan_sesList .plan-ses-row')).map(readPlanSesRow)
         .filter(ss => ss.title || ss.objectiu || ss.material || SESSION_PARTS.some(pp => ss.parts[pp.id].text));
       plan.docs = (window.appState.sdaDocsDraft || []).map(d => { const c = { ...d }; delete c.pending; return c; });
+      plan.avaluables = JSON.parse(JSON.stringify(sdaActs(window.appState.modalSourceSda)));
       return plan;
     }
 
@@ -10591,6 +10594,7 @@
     }
     window.closeActModal = function(id) {
       const d = document.getElementById(id); if (d) d.remove();
+      if (id === 'sdaActsModal') renderPlanActs();
       if (id === 'actGradeModal') {
         if (window.appState.actReturnTo) { const r = window.appState.actReturnTo; window.appState.actReturnTo = null; openSdaActs(r); }
         try {
@@ -10677,6 +10681,25 @@
         </div>`);
       if (edit) setTimeout(() => { const t = document.getElementById('actTitle'); if (t && !t.value) t.focus(); }, 50);
     };
+    // Bloc de l'editor de la SdA (pestanya 7)
+    function renderPlanActs() {
+      const box = document.getElementById('plan_actsBox'); if (!box) return;
+      const sda = window.appState.editingSdaId ? window.appState.modalSourceSda : null;
+      const acts = sdaActs(sda);
+      const opts = sda ? getSdaEvalOptions(sda) : [];
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="font-bold text-zinc-800 text-[11px] uppercase tracking-wider"><i class="fa-solid fa-clipboard-check text-violet-500 mr-1"></i>Activitats avaluables <span class="ml-1 font-mono text-zinc-500 bg-zinc-100 px-1.5 py-0.5 rounded-md">${acts.length}</span></span>
+          ${sda ? `<button type="button" onclick="openSdaActs('${sda.id}')" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-violet-600 text-white"><i class="fa-solid fa-plus text-[10px] mr-1"></i>${acts.length ? 'Afegir o editar' : 'Crear activitat'}</button>` : ''}
+        </div>
+        ${!sda ? '<div class="text-[11px] text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-3">Desa la SdA primer i després hi podràs afegir les activitats avaluables (coreografia, prova, diari…).</div>'
+          : acts.length ? `<div class="space-y-1.5">${acts.map(a => `<div class="flex items-center gap-2 bg-white border border-zinc-200 rounded-xl px-3 py-2">
+              <div class="flex-1 min-w-0"><div class="font-semibold text-zinc-800 text-[13px] truncate">${escapeHtml(a.title)}</div>
+              <div class="text-[10px] text-zinc-400">${a.date ? isoToDate(a.date).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }) + ' · ' : ''}${a.mode === 'perOa' ? 'Una nota per objectiu' : 'Una nota per a tota l\'activitat'} · ${opts.filter(o => a.keys.includes(o.key)).map(o => o.short).join(', ')}</div></div>
+            </div>`).join('')}</div>`
+          : '<div class="text-[11px] text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-3">Encara no n\'hi ha. Crea\'n una per puntuar una tasca que avalua diversos objectius alhora.</div>'}`;
+    }
+    window.renderPlanActs = renderPlanActs;
     window.actStartEdit = function(sdaId, actId) { window.appState.actEdit = { sdaId, actId }; openSdaActs(sdaId); };
     window.actSaveForm = function(sdaId) {
       const g = getCurrentGroup(); const sda = (g.sdas || []).find(s => s.id === sdaId); if (!sda) return;
@@ -11259,6 +11282,7 @@
       ].join('');
       const th = gradeThresholds;
       const avaluacioHtml = `
+        ${sdaActs(sda).length ? section('Activitats avaluables', `<ul class="sp-list">${sdaActs(sda).map(a => { const ks = getSdaEvalOptions(sda).filter(o => a.keys.includes(o.key)).map(o => o.short).join(', '); return `<li><span class="sp-act-title">${escapeHtml(a.title)}</span>${ks ? ` <span style="opacity:.6">(${escapeHtml(ks)})</span>` : ''}${a.desc ? `<br>${escapeHtml(a.desc)}` : ''}</li>`; }).join('')}</ul>`) : ''}
         ${section('Instruments', pills(plan.instruments, true))}
         ${section('Moments i agents', pills(plan.moments))}
         ${textToBullets(plan.avaluacioText) ? `<div style="margin-top:8px">${textToBullets(plan.avaluacioText)}</div>` : ''}
