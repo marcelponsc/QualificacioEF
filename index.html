@@ -14,6 +14,12 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <script>
+    // Edició de l'app: 'centre' (departament d'EF de l'institut) o 'individual' (versió pública per a qualsevol docent d'EF)
+    window.EDITION = 'centre';
+    // Només per a l'edició individual (els omple make_individual.py)
+    window.APP_OWNER = { name: '', email: '' };
+    window.ADMIN_EMAILS = [];
+    if (window.EDITION === 'individual') document.documentElement.classList.add('ed-individual');
     tailwind.config = {
       theme: {
         extend: {
@@ -252,30 +258,103 @@
     body.xmas-fons #appBottomNav { border-top: 0; box-shadow: none; }
     #xmasNavSnow { position: absolute; left: 0; right: 0; top: -9px; height: 10px; pointer-events: none; }
     @media print { #xmasGarland, #xmasHat, #xmasSideScene, #xmasNavSnow { display: none !important; } }
+    .fb-type.fb-on { background: #18181b; color: #fff; border-color: #18181b; }
+    .help-text h2 { font-size: 20px; font-weight: 900; color: #18181b; margin-bottom: 10px; }
+    .help-text p { margin: 8px 0; }
+    .help-text ul { list-style: disc; padding-left: 20px; margin: 8px 0; }
+    .help-text ol { list-style: decimal; padding-left: 20px; margin: 8px 0; }
+    .help-text li { margin: 5px 0; }
+    .help-text .tip { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 8px 12px; font-size: 13px; color: #4c1d95; }
+    .help-text mark { background: #fde68a; border-radius: 3px; padding: 0 2px; }
+    .tour-dim { position: fixed; inset: 0; background: rgba(9, 9, 11, .45); }
+    .tour-hl { position: relative; z-index: 241 !important; box-shadow: 0 0 0 4px #8b5cf6, 0 0 0 9999px rgba(9, 9, 11, 0) !important; border-radius: 12px; background: #fff !important; }
+    .tour-card { position: fixed; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25); z-index: 242; }
+    .login-feat { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 12px 14px; }
+    .login-feat b { display: block; font-size: 14px; color: #fff; }
+    .login-feat span:not(.lf-ic) { display: block; font-size: 12px; color: rgba(255,255,255,.62); line-height: 1.35; margin-top: 2px; }
+    .login-feat .lf-ic { width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+    html.ed-individual .login-centre-only { display: none !important; }
+    html:not(.is-admin) .admin-only { display: none !important; }
+    .legal-text h4 { font-weight: 800; color: #18181b; margin-top: 12px; }
+    .legal-text ul { list-style: disc; padding-left: 18px; }
+    .legal-text li { margin: 3px 0; }
+    html.ed-individual:not(.has-centre) .dept-only { display: none !important; }
+    html:not(.ed-individual) .ind-only { display: none !important; }
   </style>
 </head>
 <body class="min-h-full flex flex-col text-zinc-900 bg-[#fafafa] md:pl-20 lg:pl-64 pb-20 md:pb-0">
 
   <!-- ================= PANTALLA D'ACCÉS PRIVADA ================= -->
-  <div id="loginOverlay" class="fixed inset-0 bg-zinc-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-zinc-200 p-8 space-y-6">
-      <div class="text-center space-y-2">
-        <img id="loginLogo" alt="" class="hidden max-h-20 max-w-[200px] mx-auto object-contain">
-        <div id="loginLockIcon" class="w-12 h-12 rounded-2xl bg-zinc-900 text-white flex items-center justify-center mx-auto text-lg shadow-subtle">
-          <i class="fa-solid fa-lock"></i>
+  <div id="loginOverlay" class="fixed inset-0 z-50 overflow-y-auto bg-[#0e1a2b]">
+    <div class="min-h-full flex flex-col lg:flex-row">
+      <!-- Part visual -->
+      <div class="login-hero relative overflow-hidden flex-1 lg:min-h-screen px-7 pt-8 pb-24 sm:pt-10 lg:p-14 flex flex-col justify-center text-white">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3">
+            <rect x="40" y="40" width="720" height="520" rx="6"/>
+            <line x1="400" y1="40" x2="400" y2="560"/>
+            <circle cx="400" cy="300" r="70"/>
+            <path d="M40 190 H150 V410 H40"/><path d="M760 190 H650 V410 H760"/>
+            <path d="M150 230 A70 70 0 0 1 150 370"/><path d="M650 230 A70 70 0 0 0 650 370"/>
+          </g>
+          <circle cx="690" cy="110" r="120" fill="#22c55e" fill-opacity=".10"/>
+          <circle cx="120" cy="520" r="160" fill="#3b82f6" fill-opacity=".10"/>
+          <circle cx="560" cy="500" r="70" fill="#f59e0b" fill-opacity=".10"/>
+        </svg>
+        <div class="relative max-w-xl">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-12 h-12 rounded-2xl bg-white text-[#0e1a2b] flex items-center justify-center p-2.5 shadow-lg">
+              <svg viewBox="0 0 24 24" fill="none" class="w-full h-full" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="5" r="2.2" fill="currentColor" stroke="none"/><path d="M5 19l4-3 3 2 4-5-2-4-4 1-2 4"/><path d="M12 11l2-3 4 1"/></svg>
+            </div>
+            <div class="text-[11px] font-bold uppercase tracking-[.2em] text-white/60">EF Competencial · LOMLOE</div>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.02]">Dossier<br><span class="text-[#4ade80]">d'Educació</span> Física</h1>
+          <p class="login-centre-only mt-4 text-base sm:text-lg text-white/75 font-medium">Departament d'Educació Física · Institut Ciutat de Balaguer</p>
+          <p class="ind-only mt-4 text-base sm:text-lg text-white/75 font-medium">El quadern competencial pensat per a docents d'EF: programa, passa llista, avalua i treu les notes en un sol lloc.</p>
+          <div class="mt-8 hidden sm:grid grid-cols-2 gap-3 max-w-lg">
+            <div class="login-feat"><span class="lf-ic bg-[#22c55e]/20 text-[#4ade80]"><i class="fa-solid fa-layer-group"></i></span><div><b>SdA LOMLOE</b><span>Criteris i sabers oficials, rúbriques i sessions</span></div></div>
+            <div class="login-feat"><span class="lf-ic bg-[#3b82f6]/20 text-[#93c5fd]"><i class="fa-solid fa-clipboard-check"></i></span><div><b>Diari de classe</b><span>Assistència, actitud i avaluació en segons</span></div></div>
+            <div class="login-feat"><span class="lf-ic bg-[#f59e0b]/20 text-[#fcd34d]"><i class="fa-solid fa-chart-simple"></i></span><div><b>Notes automàtiques</b><span>De l'objectiu al trimestre, sense fulls de càlcul</span></div></div>
+            <div class="login-feat"><span class="lf-ic bg-[#a855f7]/20 text-[#d8b4fe]"><i class="fa-solid fa-people-group"></i></span><div><b>Treball en equip</b><span>Biblioteca de SdA i horari del departament</span></div></div>
+          </div>
+          <!-- Pictogrames esportius -->
+          <div class="hidden sm:flex items-end gap-5 mt-10 opacity-90" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="2" fill="#4ade80" stroke="none"/><path d="M5 20l4-3 3 2 4-5-2-4-4 1-2 4"/><path d="M12 11l2-3 4 1"/></svg>
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3.5" r="2" fill="#93c5fd" stroke="none"/><path d="M12 7v7M7 9l5 2 5-2M9 22l3-8 3 8"/></svg>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg>
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="4" r="2" fill="#d8b4fe" stroke="none"/><path d="M7 7l2 6-3 8M9 13l5 2 3 6M8 9l6-3 4 2"/></svg>
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-3M10 2h4M12 2v4"/></svg>
+          </div>
         </div>
-        <h3 class="text-xl font-black tracking-tight text-zinc-900">Quadern d'Educació Física</h3>
-        <p id="loginCentre" class="text-xs font-semibold text-zinc-600 hidden"></p>
-        <p class="text-xs text-zinc-500">Inicia sessió per sincronitzar les teves classes i notes al núvol.</p>
       </div>
-
-      <div class="space-y-3 text-xs">
-        <button id="googleSignInBtn" onclick="signInWithGoogle()" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-zinc-50 border border-zinc-300 text-zinc-800 font-bold py-3 rounded-xl transition shadow-subtle text-sm disabled:opacity-50">
-          <svg viewBox="0 0 48 48" class="w-5 h-5"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-          Entrar amb Google
-        </button>
-        <p class="text-center text-[11px] text-zinc-400">Fes servir el teu compte de l'XTEC. Les dades només les podràs veure tu.</p>
-        <div id="authErrorMsg" class="hidden text-[11px] text-rose-600 font-semibold bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-center"></div>
+      <!-- Accés -->
+      <div class="relative lg:w-[460px] shrink-0 flex items-center justify-center px-4 pb-10 lg:p-10 -mt-16 lg:mt-0 lg:bg-[#f6f5f1]">
+        <div class="bg-white rounded-[28px] shadow-2xl w-full max-w-md p-7 sm:p-8 space-y-6 border border-zinc-100">
+          <div class="text-center space-y-2">
+            <img id="loginLogo" alt="" class="hidden max-h-20 max-w-[200px] mx-auto object-contain">
+            <div id="loginLockIcon" class="w-14 h-14 rounded-2xl bg-[#0e1a2b] text-white flex items-center justify-center mx-auto shadow-lg p-3">
+              <svg viewBox="0 0 24 24" fill="none" class="w-full h-full" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="5" r="2.2" fill="currentColor" stroke="none"/><path d="M5 19l4-3 3 2 4-5-2-4-4 1-2 4"/><path d="M12 11l2-3 4 1"/></svg>
+            </div>
+            <h3 class="text-2xl font-black tracking-tight text-zinc-900">Benvingut/da!</h3>
+            <p id="loginCentre" class="text-xs font-semibold text-zinc-600 hidden"></p>
+            <p class="text-sm text-zinc-500">Entra per tenir les teves classes, SdA i notes sincronitzades a l'iPad, a l'ordinador i al mòbil.</p>
+          </div>
+          <div class="space-y-3 text-xs">
+            <button id="googleSignInBtn" onclick="signInWithGoogle()" class="w-full flex items-center justify-center gap-3 bg-[#0e1a2b] hover:bg-[#1b2c45] text-white font-bold py-3.5 rounded-2xl transition shadow-lg text-[15px] disabled:opacity-50">
+              <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center"><svg viewBox="0 0 48 48" class="w-4 h-4"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+              Entrar amb Google
+            </button>
+            <p class="login-centre-only text-center text-[11px] text-zinc-400">Fes servir el teu compte de l'XTEC. Les dades només les podràs veure tu.</p>
+            <p class="ind-only text-center text-[11px] text-zinc-400">Amb el teu compte de Google, personal o de la feina. Les teves classes i notes només les podràs veure tu.</p>
+            <div class="flex items-center justify-center gap-4 pt-1 text-[11px] text-zinc-400">
+              <span><i class="fa-solid fa-lock mr-1"></i>Dades privades</span>
+              <span><i class="fa-solid fa-rotate mr-1"></i>Sincronització</span>
+              <span><i class="fa-solid fa-tablet-screen-button mr-1"></i>iPad i mòbil</span>
+            </div>
+            <p class="ind-only text-center"><button type="button" onclick="showPrivacyPolicy()" class="text-[11px] font-semibold text-zinc-500 underline">Privacitat i condicions d'ús</button></p>
+            <div id="authErrorMsg" class="hidden text-[11px] text-rose-600 font-semibold bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-center"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -302,7 +381,7 @@
       <button data-nav="timetable" onclick="goToTimetable()" class="nav-item"><i class="fa-regular fa-clock"></i><span>Horari</span></button>
       <button data-nav="planner" onclick="goToPlanner()" class="nav-item"><i class="fa-regular fa-calendar-check"></i><span>Planner</span></button>
       <button data-nav="library" onclick="goToSdaLibrary()" class="nav-item"><i class="fa-regular fa-folder-open"></i><span>SdAs</span></button>
-      <button data-nav="dept" onclick="goToDept()" class="nav-item"><i class="fa-solid fa-people-group"></i><span>Departament</span></button>
+      <button data-nav="dept" onclick="goToDept()" class="nav-item dept-only"><i class="fa-solid fa-people-group"></i><span>Departament</span></button>
 
       <div class="hidden lg:block pt-5 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Les meves classes</div>
       <div id="sidebarClassList" class="hidden lg:block space-y-0.5"></div>
@@ -310,6 +389,9 @@
 
     <div class="px-2 lg:px-3 py-3 border-t border-zinc-100 space-y-1">
       <button data-nav="settings" onclick="goToSettings()" class="nav-item"><i class="fa-solid fa-gear"></i><span>Configuració</span></button>
+      <button onclick="openHelp()" class="nav-item ind-only"><i class="fa-regular fa-life-ring"></i><span>Ajuda</span></button>
+      <button onclick="openFeedback()" class="nav-item ind-only"><i class="fa-regular fa-comment-dots"></i><span>Suggeriments</span></button>
+      <button onclick="openAdminPanel()" class="nav-item ind-only admin-only"><i class="fa-solid fa-user-shield"></i><span>Administració</span><span class="fb-new-badge hidden ml-auto text-[10px] font-bold bg-violet-600 text-white rounded-full px-1.5">0</span></button>
       <div class="flex flex-col lg:flex-row items-center gap-2 px-2 lg:px-3 py-2">
         <div id="cloudStatusBadge" class="flex items-center gap-1.5 text-[11px] font-medium" title="Estat de la sincronització">
           <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -328,7 +410,7 @@
     <button data-nav="timetable" onclick="goToTimetable()" class="bnav-item"><i class="fa-regular fa-clock"></i><span>Horari</span></button>
     <button data-nav="planner" onclick="goToPlanner()" class="bnav-item"><i class="fa-regular fa-calendar-check"></i><span>Planner</span></button>
     <button data-nav="library" onclick="goToSdaLibrary()" class="bnav-item"><i class="fa-regular fa-folder-open"></i><span>SdAs</span></button>
-    <button data-nav="dept" onclick="goToDept()" class="bnav-item"><i class="fa-solid fa-people-group"></i><span>Dept.</span></button>
+    <button data-nav="dept" onclick="goToDept()" class="bnav-item dept-only"><i class="fa-solid fa-people-group"></i><span>Dept.</span></button>
     <button data-nav="settings" onclick="goToSettings()" class="bnav-item"><i class="fa-solid fa-gear"></i><span>Ajustos</span></button>
   </nav>
 
@@ -609,6 +691,16 @@
           <button onclick="openIdoceoModal()" class="btn-sec"><i class="fa-solid fa-file-excel"></i>Importar fitxer</button>
         </div>
 
+        <div class="set-card ind-only">
+          <h3 class="set-title"><i class="fa-solid fa-school"></i>Espai de centre</h3>
+          <div id="setCentreBox" class="text-xs text-zinc-400">Inicia sessió per poder crear o unir-te a un espai de centre.</div>
+        </div>
+
+        <div class="set-card ind-only">
+          <h3 class="set-title"><i class="fa-solid fa-user"></i>El meu compte</h3>
+          <div id="setAccountBox" class="text-xs text-zinc-400">Inicia sessió per veure el teu compte.</div>
+        </div>
+
         <div class="set-card">
           <h3 class="set-title"><i class="fa-solid fa-database"></i>Dades</h3>
           <p class="text-xs text-zinc-500 mb-3">Fes una còpia de seguretat de tant en tant. Es desa un fitxer que pots restaurar en qualsevol moment.</p>
@@ -684,7 +776,7 @@
         </div>
       </div>
 
-      <div id="libScopeTabs" class="inline-flex rounded-2xl bg-zinc-100 p-1 text-sm font-semibold border border-zinc-200">
+      <div id="libScopeTabs" class="dept-only inline-flex rounded-2xl bg-zinc-100 p-1 text-sm font-semibold border border-zinc-200">
         <button data-scope="mine" onclick="setLibFilter('scope','mine')" class="px-4 py-2 rounded-xl transition"><i class="fa-regular fa-folder mr-1.5"></i>Les meves</button>
         <button data-scope="dept" onclick="setLibFilter('scope','dept')" class="px-4 py-2 rounded-xl transition"><i class="fa-solid fa-people-group mr-1.5"></i>Departament <span id="libDeptCount" class="font-mono text-xs opacity-60"></span></button>
       </div>
@@ -1467,7 +1559,7 @@
             <option value="important">Important (destacat en vermell)</option>
           </select>
         </label>
-        <label class="flex items-start gap-3 bg-indigo-50/60 border border-indigo-200 rounded-2xl p-3 cursor-pointer">
+        <label class="dept-only flex items-start gap-3 bg-indigo-50/60 border border-indigo-200 rounded-2xl p-3 cursor-pointer">
           <input type="checkbox" id="noticeShare" class="mt-0.5 w-4 h-4 accent-indigo-600 shrink-0">
           <span><span class="font-bold text-indigo-900"><i class="fa-solid fa-people-group mr-1"></i>Compartir amb el departament</span>
           <span id="noticeShareHint" class="block text-[11px] text-indigo-700/80 mt-0.5"></span></span>
@@ -1570,7 +1662,7 @@
             <div id="modalTargetGroupsContainer" class="flex flex-wrap gap-2 pt-1"></div>
             <p class="text-[11px] text-zinc-400 mt-2">Al costat de cada grup pots triar un <b>trimestre diferent</b> (p. ex. natació: un grup al T1 i un altre al T2). És la mateixa SdA: si l'edites, canvia a tots els grups.</p>
           </div>
-          <label id="modalShareWrap" class="flex items-start gap-3 bg-indigo-50/60 border border-indigo-200 rounded-2xl p-3 cursor-pointer">
+          <label id="modalShareWrap" class="dept-only flex items-start gap-3 bg-indigo-50/60 border border-indigo-200 rounded-2xl p-3 cursor-pointer">
             <input type="checkbox" id="modalSdaShare" class="mt-0.5 w-4 h-4 accent-indigo-600 shrink-0">
             <span class="text-xs">
               <span class="font-bold text-indigo-900"><i class="fa-solid fa-people-group mr-1"></i>Compartir a la biblioteca del departament</span>
@@ -2026,7 +2118,7 @@
         <label id="distUseSavedWrap" class="hidden flex items-center gap-2 font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
           <input type="checkbox" id="distUseSaved" checked onchange="renderDistributePreview()" class="w-4 h-4 accent-emerald-600"> <span id="distUseSavedTxt">Fer servir les sessions desades a la SdA</span>
         </label>
-        <label class="flex items-center gap-2 font-semibold text-zinc-700">
+        <label class="dept-only flex items-center gap-2 font-semibold text-zinc-700">
           <input type="checkbox" id="distShare" onchange="if (this.checked) { document.getElementById('distOverwrite').checked = false; const st = document.getElementById('distStart'); if (st.options.length) st.selectedIndex = 0; } renderDistributePreview()" class="w-4 h-4 accent-indigo-600"> Compartir els dies ocupats (dues SdA la mateixa sessió)
         </label>
         <label class="flex items-center gap-2 font-semibold text-zinc-700">
@@ -2314,8 +2406,8 @@
   <!-- ================= LÒGICA FIREBASE DIRECTA ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getDatabase, ref, set, get, onValue, update, push } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyB9no7A0vKk9HQH1CS58mFmyLQSsj4rD1U",
@@ -2454,6 +2546,98 @@
       }
     }
 
+    // ===== EDICIÓ PÚBLICA: registre d'usuaris, condicions, bloqueig i esborrat de compte =====
+    // usersMeta/{uid} = { name, email, centre, subject, news, termsVersion, termsAcceptedAt, firstSeen, lastSeen, version, nGroups, nStudents, blocked }
+    const APP_VERSION = '2026.12';
+    const TERMS_VERSION = 1;
+    window.APP_VERSION = APP_VERSION;
+    function isAdminUser() {
+      const e = ((window.currentUserInfo && window.currentUserInfo.email) || '').toLowerCase();
+      return !!e && (window.ADMIN_EMAILS || []).map(x => String(x).toLowerCase()).includes(e);
+    }
+    window.isAdminUser = isAdminUser;
+    async function accountGate(user) {
+      let meta = null;
+      try { const sn = await get(ref(fbDb, `usersMeta/${user.uid}`)); meta = sn.val(); } catch (e) { console.warn('usersMeta', e); }
+      window.__myMeta = meta;
+      if (meta && meta.blocked) {
+        await signOut(fbAuth);
+        currentAuthUser = null;
+        if (window.showBlockedScreen) window.showBlockedScreen();
+        return false;
+      }
+      const base = { name: user.displayName || '', email: user.email || '', lastSeen: Date.now(), version: APP_VERSION };
+      if (!meta || (meta.termsVersion || 0) < TERMS_VERSION) {
+        document.getElementById('loginOverlay').classList.add('hidden');
+        const res = await window.showTermsGate(meta);
+        if (!res) {
+          await signOut(fbAuth);
+          currentAuthUser = null;
+          document.getElementById('loginOverlay').classList.remove('hidden');
+          return false;
+        }
+        const now = Date.now();
+        window.__justAccepted = !meta;
+        try {
+          await update(ref(fbDb, `usersMeta/${user.uid}`), { ...base, centre: res.centre || '', subject: 'Educació Física', news: !!res.news,
+            termsVersion: TERMS_VERSION, termsAcceptedAt: now, firstSeen: (meta && meta.firstSeen) || now });
+        } catch (e) { console.warn(e); }
+      } else {
+        try { await update(ref(fbDb, `usersMeta/${user.uid}`), base); } catch (e) { console.warn(e); }
+      }
+      document.documentElement.classList.toggle('is-admin', isAdminUser());
+      if (isAdminUser()) setTimeout(() => window.adminLoadFbInto && window.adminLoadFbInto(), 3000);
+      setTimeout(() => window.reportUsageStats && window.reportUsageStats(), 8000);
+      return true;
+    }
+    // Només recomptes (mai dades d'alumnes)
+    window.reportUsageStats = function(extra) {
+      if (window.EDITION !== 'individual' || !currentAuthUser || !fbDb) return;
+      const groups = Object.values((window.appData && window.appData.groups) || {});
+      const s = (window.appData && window.appData.settings) || {};
+      const data = { nGroups: groups.length, nStudents: groups.reduce((a, g) => a + (g.students || []).length, 0), lastSeen: Date.now(), ...(extra || {}) };
+      if (s.centre !== undefined) data.centre = s.centre || '';
+      update(ref(fbDb, `usersMeta/${currentAuthUser}`), data).catch(e => console.warn(e));
+    };
+    window.updateMyMeta = function(data) {
+      if (!currentAuthUser || !fbDb) return Promise.resolve();
+      return update(ref(fbDb, `usersMeta/${currentAuthUser}`), data);
+    };
+    window.getMyMeta = async function() {
+      if (!currentAuthUser || !fbDb) return null;
+      try { return (await get(ref(fbDb, `usersMeta/${currentAuthUser}`))).val(); } catch (e) { return null; }
+    };
+    // Administració (les regles de Firebase només ho permeten als correus d'administrador)
+    window.adminLoadUsers = async function() { return (await get(ref(fbDb, 'usersMeta'))).val() || {}; };
+    window.adminSetBlocked = function(uid, v) { return update(ref(fbDb, `usersMeta/${uid}`), { blocked: v ? true : null }); };
+    // Suggeriments dels usuaris: feedback/{id} = { uid, name, email, type, text, createdAt, version, where, status: 'nou'|'llegit'|'fet' }
+    window.sendFeedback = function(data) {
+      if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
+      const u = window.currentUserInfo || {};
+      return push(ref(fbDb, 'feedback'), { uid: currentAuthUser, name: u.name || '', email: u.email || '', createdAt: Date.now(), version: APP_VERSION, status: 'nou', ...data });
+    };
+    window.adminLoadFeedback = async function() { return (await get(ref(fbDb, 'feedback'))).val() || {}; };
+    window.adminSetFeedback = function(id, patch) { return update(ref(fbDb, `feedback/${id}`), patch); };
+    window.adminDeleteFeedback = function(id) { return set(ref(fbDb, `feedback/${id}`), null); };
+    // Esborrar el compte i totes les dades
+    window.deleteMyAccount = async function() {
+      const u = fbAuth.currentUser; if (!u) return;
+      await centreCleanupOnDelete();
+      window.__accountDeleting = true;
+      try { await set(ref(fbDb, `users/${u.uid}`), null); } catch (e) { console.warn(e); }
+      try { await set(ref(fbDb, `usersMeta/${u.uid}`), null); } catch (e) { console.warn(e); }
+      try { Object.keys(localStorage).filter(k => k.startsWith('EF_')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+      try { indexedDB.deleteDatabase('EF_SDA_FILES'); } catch (e) {}
+      try { await deleteUser(u); }
+      catch (e) {
+        if (e && e.code === 'auth/requires-recent-login') {
+          try { await reauthenticateWithPopup(u, new GoogleAuthProvider()); await deleteUser(u); } catch (e2) { console.warn(e2); }
+        } else console.warn(e);
+      }
+      try { await signOut(fbAuth); } catch (e) {}
+      location.reload();
+    };
+
     async function loginUserSession(user) {
       currentAuthUser = user.uid;
       document.getElementById('loginOverlay').classList.add('hidden');
@@ -2464,22 +2648,36 @@
       window.currentUserInfo = { uid: user.uid, name: user.displayName || (user.email || '').split('@')[0] || 'Docent', email: user.email || '' };
       await migrateLegacyDataIfNeeded(user.uid);
       try { localStorage.removeItem('EF_AUTH_USER'); } catch (e) {}
+      if (window.EDITION === 'individual') {
+        const ok = await accountGate(user);
+        if (!ok) return;
+      }
       connectToUserCloud(currentAuthUser);
-      subscribeSharedLibrary();
-      subscribeSharedNotices();
-      subscribeDept();
+      if (window.EDITION !== 'individual') {
+        subscribeSharedLibrary();
+        subscribeSharedNotices();
+        subscribeDept();
+      } else if (window.__myMeta && window.__myMeta.centreId) {
+        enterCentre(window.__myMeta.centreId);
+      }
+      if (window.EDITION === 'individual' && window.checkPendingJoin) setTimeout(() => window.checkPendingJoin(), 2500);
+      if (window.EDITION === 'individual' && window.__justAccepted && window.maybeStartTour) { window.__justAccepted = false; window.maybeStartTour(); }
     }
 
+    // On es guarda el que es comparteix: 'shared' a la versió del departament; 'centres/{codi}/data' a la pública (si el docent és d'un centre)
+    let SHARED_BASE = window.EDITION === 'individual' ? null : 'shared';
+    const sb = path => `${SHARED_BASE}/${path}`;
+    const sharedUnsubs = [];
     // ===== BIBLIOTECA COMUNA DEL DEPARTAMENT =====
     // shared/sdaLibrary/{clau} = { title, trim, trimWeight, competences, plan, author: {uid, name, email}, updatedAt }
     window.sharedSdaLibrary = {};
     window.sharedLibStatus = 'off'; // off | loading | ok | denied
     let sharedLibSubscribed = false;
     function subscribeSharedLibrary() {
-      if (sharedLibSubscribed || !fbDb) return;
+      if (sharedLibSubscribed || !fbDb || !SHARED_BASE) return;
       sharedLibSubscribed = true;
       window.sharedLibStatus = 'loading';
-      onValue(ref(fbDb, 'shared/sdaLibrary'), snap => {
+      sharedUnsubs.push(onValue(ref(fbDb, sb('sdaLibrary')), snap => {
         window.sharedSdaLibrary = snap.val() || {};
         window.sharedLibStatus = 'ok';
         if (window.onSharedLibraryChange) window.onSharedLibraryChange();
@@ -2488,7 +2686,7 @@
         window.sharedLibStatus = 'denied';
         sharedLibSubscribed = false;
         if (window.onSharedLibraryChange) window.onSharedLibraryChange();
-      });
+      }));
     }
     window.subscribeSharedLibrary = subscribeSharedLibrary;
 
@@ -2496,61 +2694,168 @@
     window.sharedDept = null; window.deptDocs = {};
     let deptSubscribed = false;
     function subscribeDept() {
-      if (deptSubscribed || !fbDb) return;
+      if (deptSubscribed || !fbDb || !SHARED_BASE) return;
       deptSubscribed = true;
-      onValue(ref(fbDb, 'shared/deptSchedule/main'), snap => {
+      sharedUnsubs.push(onValue(ref(fbDb, sb('deptSchedule/main')), snap => {
         window.sharedDept = snap.val();
         if (window.onSharedDeptChange) window.onSharedDeptChange();
-      }, err => { console.warn('Horari departament:', err); deptSubscribed = false; });
-      onValue(ref(fbDb, 'shared/deptDocs'), snap => {
+      }, err => { console.warn('Horari departament:', err); deptSubscribed = false; }));
+      sharedUnsubs.push(onValue(ref(fbDb, sb('deptDocs')), snap => {
         window.deptDocs = snap.val() || {};
         if (window.onDeptDocsChange) window.onDeptDocsChange();
-      }, err => console.warn('Horaris originals:', err));
+      }, err => console.warn('Horaris originals:', err)));
     }
     window.publishDeptSchedule = function(data) {
-      if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
+      if (!currentAuthUser || !fbDb || !SHARED_BASE) return Promise.reject(new Error('no-auth'));
       const prev = window.sharedDept && window.sharedDept.author;
       const clean = JSON.parse(JSON.stringify({ ...data, author: prev || window.currentUserInfo, updatedAt: Date.now() }));
       window.sharedDept = clean;
-      return set(ref(fbDb, 'shared/deptSchedule/main'), clean);
+      return set(ref(fbDb, sb('deptSchedule/main')), clean);
     };
     window.publishDeptDoc = function(key, doc) {
-      if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
-      return set(ref(fbDb, `shared/deptDocs/${key}`), { ...doc, author: window.currentUserInfo });
+      if (!currentAuthUser || !fbDb || !SHARED_BASE) return Promise.reject(new Error('no-auth'));
+      return set(ref(fbDb, sb(`deptDocs/${key}`)), { ...doc, author: window.currentUserInfo });
     };
 
     // Avisos del departament
     window.sharedNotices = {};
     let sharedNoticesSubscribed = false;
     function subscribeSharedNotices() {
-      if (sharedNoticesSubscribed || !fbDb) return;
+      if (sharedNoticesSubscribed || !fbDb || !SHARED_BASE) return;
       sharedNoticesSubscribed = true;
-      onValue(ref(fbDb, 'shared/notices'), snap => {
+      sharedUnsubs.push(onValue(ref(fbDb, sb('notices')), snap => {
         window.sharedNotices = snap.val() || {};
         if (window.onSharedNoticesChange) window.onSharedNoticesChange();
       }, err => {
         console.warn('Avisos del departament:', err);
         sharedNoticesSubscribed = false;
-      });
+      }));
     }
     window.publishSharedNotice = function(key, payload) {
-      if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
-      return set(ref(fbDb, `shared/notices/${key}`), JSON.parse(JSON.stringify({ ...payload, author: window.currentUserInfo })));
+      if (!currentAuthUser || !fbDb || !SHARED_BASE) return Promise.reject(new Error('no-auth'));
+      return set(ref(fbDb, sb(`notices/${key}`)), JSON.parse(JSON.stringify({ ...payload, author: window.currentUserInfo })));
     };
     window.removeSharedNotice = function(key) {
-      if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
-      return set(ref(fbDb, `shared/notices/${key}`), null);
+      if (!currentAuthUser || !fbDb || !SHARED_BASE) return Promise.reject(new Error('no-auth'));
+      return set(ref(fbDb, sb(`notices/${key}`)), null);
     };
 
+    // ===== ESPAIS DE CENTRE (edició pública) =====
+    // centres/{codi} = { info: { name, coordinator, open, createdAt }, members: { uid: { name, email, joinedAt } },
+    //                    data: { sdaLibrary, deptSchedule, deptDocs, notices, sdaFiles } }
+    // El codi d'invitació és la mateixa clau del centre: qui no el sap no hi pot entrar.
+    const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    function genCentreCode() { let c = ''; const a = new Uint32Array(8); crypto.getRandomValues(a); a.forEach(n => c += CODE_CHARS[n % CODE_CHARS.length]); return c; }
+    function normCode(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+    window.fmtCentreCode = c => c ? `${c.slice(0, 4)}-${c.slice(4)}` : '';
+    window.centreId = null; window.centreInfo = null; window.centreMembers = {};
+    const centreUnsubs = [];
+    function resetSharedState() {
+      sharedUnsubs.splice(0).forEach(u => { try { u(); } catch (e) {} });
+      centreUnsubs.splice(0).forEach(u => { try { u(); } catch (e) {} });
+      sharedLibSubscribed = false; deptSubscribed = false; sharedNoticesSubscribed = false;
+      window.sharedSdaLibrary = {}; window.sharedDept = null; window.deptDocs = {}; window.sharedNotices = {};
+      window.deptStore = null;
+      try { localStorage.removeItem('EF_DEPT'); } catch (e) {}
+      ['onSharedLibraryChange', 'onSharedDeptChange', 'onDeptDocsChange', 'onSharedNoticesChange'].forEach(h => { try { window[h] && window[h](); } catch (e) {} });
+    }
+    function enterCentre(cid) {
+      resetSharedState();
+      window.centreId = cid;
+      SHARED_BASE = `centres/${cid}/data`;
+      document.documentElement.classList.add('has-centre');
+      centreUnsubs.push(onValue(ref(fbDb, `centres/${cid}/info`), snap => {
+        window.centreInfo = snap.val();
+        if (!window.centreInfo) { leaveCentreLocal(true); return; }
+        if (window.onCentreChange) window.onCentreChange();
+      }, err => { console.warn('Centre:', err); leaveCentreLocal(true); }));
+      centreUnsubs.push(onValue(ref(fbDb, `centres/${cid}/members`), snap => {
+        window.centreMembers = snap.val() || {};
+        if (currentAuthUser && !window.centreMembers[currentAuthUser]) { leaveCentreLocal(true); return; }
+        if (window.onCentreChange) window.onCentreChange();
+      }, err => console.warn('Membres:', err)));
+      subscribeSharedLibrary(); subscribeSharedNotices(); subscribeDept();
+    }
+    function leaveCentreLocal(notify) {
+      const was = window.centreId;
+      resetSharedState();
+      window.centreId = null; window.centreInfo = null; window.centreMembers = {};
+      SHARED_BASE = null;
+      document.documentElement.classList.remove('has-centre');
+      if (currentAuthUser && fbDb) update(ref(fbDb, `usersMeta/${currentAuthUser}`), { centreId: null, centreName: null }).catch(() => {});
+      if (window.onCentreChange) window.onCentreChange();
+      if (notify && was && !window.__leavingCentre) alert('Ja no formes part de l\'espai de centre (t\'han tret o s\'ha esborrat). Les teves classes i notes no s\'han tocat.');
+    }
+    window.isCentreCoordinator = () => !!(window.centreInfo && currentAuthUser && window.centreInfo.coordinator === currentAuthUser);
+    function myMember() { const u = window.currentUserInfo || {}; return { name: u.name || '', email: u.email || '', joinedAt: Date.now() }; }
+    window.createCentre = async function(name) {
+      if (!currentAuthUser || !fbDb) throw new Error('no-auth');
+      for (let i = 0; i < 4; i++) {
+        const cid = genCentreCode();
+        try {
+          await set(ref(fbDb, `centres/${cid}/info`), { name, coordinator: currentAuthUser, open: true, createdAt: Date.now() });
+        } catch (e) { continue; }
+        await set(ref(fbDb, `centres/${cid}/members/${currentAuthUser}`), myMember());
+        await update(ref(fbDb, `usersMeta/${currentAuthUser}`), { centreId: cid, centreName: name });
+        enterCentre(cid);
+        return cid;
+      }
+      throw new Error('create-failed');
+    };
+    window.joinCentre = async function(code) {
+      if (!currentAuthUser || !fbDb) throw new Error('no-auth');
+      const cid = normCode(code);
+      if (cid.length !== 8) throw new Error('bad-code');
+      try { await set(ref(fbDb, `centres/${cid}/members/${currentAuthUser}`), myMember()); }
+      catch (e) { throw new Error('denied'); }
+      let info = null;
+      try { info = (await get(ref(fbDb, `centres/${cid}/info`))).val(); } catch (e) {}
+      await update(ref(fbDb, `usersMeta/${currentAuthUser}`), { centreId: cid, centreName: (info && info.name) || '' });
+      enterCentre(cid);
+      return info;
+    };
+    window.leaveCentre = async function() {
+      const cid = window.centreId; if (!cid) return;
+      window.__leavingCentre = true;
+      setTimeout(() => { window.__leavingCentre = false; }, 5000);
+      const others = Object.keys(window.centreMembers || {}).filter(u => u !== currentAuthUser);
+      if (window.isCentreCoordinator()) {
+        if (others.length) { window.__leavingCentre = false; throw new Error('transfer'); }
+        await set(ref(fbDb, `centres/${cid}`), null);
+      } else {
+        await set(ref(fbDb, `centres/${cid}/members/${currentAuthUser}`), null);
+      }
+      leaveCentreLocal(false);
+    };
+    window.centreRemoveMember = function(uid) { return set(ref(fbDb, `centres/${window.centreId}/members/${uid}`), null); };
+    window.centreTransfer = function(uid) { return update(ref(fbDb, `centres/${window.centreId}/info`), { coordinator: uid }); };
+    window.centreSetOpen = function(v) { return update(ref(fbDb, `centres/${window.centreId}/info`), { open: !!v }); };
+    window.centreRename = function(name) {
+      return update(ref(fbDb, `centres/${window.centreId}/info`), { name }).then(() => update(ref(fbDb, `usersMeta/${currentAuthUser}`), { centreName: name }));
+    };
+    // En esborrar el compte: deixar el centre en ordre
+    async function centreCleanupOnDelete() {
+      const cid = window.centreId; if (!cid) return;
+      window.__leavingCentre = true;
+      const others = Object.keys(window.centreMembers || {}).filter(u => u !== currentAuthUser);
+      try {
+        if (window.isCentreCoordinator()) {
+          if (others.length) await update(ref(fbDb, `centres/${cid}/info`), { coordinator: others[0] });
+          else { await set(ref(fbDb, `centres/${cid}`), null); return; }
+        }
+        await set(ref(fbDb, `centres/${cid}/members/${currentAuthUser}`), null);
+      } catch (e) { console.warn(e); }
+    }
     // Fitxers adjunts de les SdA: privats a users/{uid}/sdaFiles; quan la SdA es comparteix, còpia a shared/sdaFiles
     window.cloudFilePut = function(key, obj, shared) {
       if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
-      return set(ref(fbDb, shared ? `shared/sdaFiles/${key}` : `users/${currentAuthUser}/sdaFiles/${key}`), obj);
+      if (shared && !SHARED_BASE) return Promise.resolve();
+      return set(ref(fbDb, shared ? sb(`sdaFiles/${key}`) : `users/${currentAuthUser}/sdaFiles/${key}`), obj);
     };
     window.cloudFileGet = async function(key) {
       if (!currentAuthUser || !fbDb) return null;
       try { const a = await get(ref(fbDb, `users/${currentAuthUser}/sdaFiles/${key}`)); if (a.exists()) return a.val(); } catch (e) {}
-      try { const b = await get(ref(fbDb, `shared/sdaFiles/${key}`)); if (b.exists()) return b.val(); } catch (e) {}
+      if (SHARED_BASE) { try { const b = await get(ref(fbDb, sb(`sdaFiles/${key}`))); if (b.exists()) return b.val(); } catch (e) {} }
       return null;
     };
     window.cloudFileDel = function(key) {
@@ -2560,14 +2865,14 @@
     window.cloudLoggedIn = () => !!(currentAuthUser && fbDb);
 
     window.publishSharedSda = function(key, payload) {
-      if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
+      if (!currentAuthUser || !fbDb || !SHARED_BASE) return Promise.reject(new Error('no-auth'));
       const data = JSON.parse(JSON.stringify({ ...payload, author: window.currentUserInfo, updatedAt: Date.now() }));
-      return set(ref(fbDb, `shared/sdaLibrary/${key}`), data).then(r => { if (window.shareSdaDocFiles) window.shareSdaDocFiles(data); return r; });
+      return set(ref(fbDb, sb(`sdaLibrary/${key}`)), data).then(r => { if (window.shareSdaDocFiles) window.shareSdaDocFiles(data); return r; });
     };
 
     window.unpublishSharedSda = function(key) {
-      if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
-      return set(ref(fbDb, `shared/sdaLibrary/${key}`), null);
+      if (!currentAuthUser || !fbDb || !SHARED_BASE) return Promise.reject(new Error('no-auth'));
+      return set(ref(fbDb, sb(`sdaLibrary/${key}`)), null);
     };
 
     // Escriptures pròpies en curs. Firebase avisa de cada canvi local a l'instant (abans d'acabar de desar);
@@ -2575,6 +2880,7 @@
     // (això feia que, en desar una SdA a diversos grups, només se'n desés un).
     let pendingCloudWrites = 0;
     function cloudSet(r, v) {
+      if (window.__accountDeleting) return Promise.resolve();
       pendingCloudWrites++;
       let clean;
       try { clean = v === undefined ? null : JSON.parse(JSON.stringify(v)); } catch (e) { clean = v; }
@@ -3825,7 +4131,7 @@
     function getTermEnds() {
       const s = (window.appData && window.appData.settings) || {};
       if (s.termEnds && s.termEnds[1] && s.termEnds[2]) return { 3: '06-22', ...s.termEnds };
-      try { const d = deptData(); if (d && d.termEnds && d.termEnds[1] && d.termEnds[2]) return { 3: '06-22', ...d.termEnds }; } catch (e) {}
+      if (window.EDITION !== 'individual' || window.centreId) { try { const d = deptData(); if (d && d.termEnds && d.termEnds[1] && d.termEnds[2]) return { 3: '06-22', ...d.termEnds }; } catch (e) {} }
       return { 1: '12-22', 2: '03-27', 3: '06-22' };
     }
     function trimForDate(iso) {
@@ -6336,7 +6642,7 @@
     // ================== BIBLIOTECA DE SdAs ==================
 
     const libFilters = (() => {
-      try { return { trim: 'all', group: 'all', ce: 'all', view: 'cards', scope: 'mine', ...JSON.parse(localStorage.getItem('EF_LIB_FILTERS') || '{}') }; }
+      try { const f = { trim: 'all', group: 'all', ce: 'all', view: 'cards', scope: 'mine', ...JSON.parse(localStorage.getItem('EF_LIB_FILTERS') || '{}') }; if (window.EDITION === 'individual' && !window.centreId) f.scope = 'mine'; return f; }
       catch (e) { return { trim: 'all', group: 'all', ce: 'all', view: 'cards', scope: 'mine' }; }
     })();
 
@@ -9732,7 +10038,7 @@
       instruments: PLAN_INSTRUMENTS, moments: PLAN_MOMENTS
     };
     const CE_POSTER_COLORS = { CE1: '#7cc4ec', CE2: '#6fd0a8', CE3: '#c4a3f0', CE4: '#f2c46b', CE5: '#f4a0b4' };
-    const DEFAULT_CENTRE = 'Institut Ciutat de Balaguer';
+    const DEFAULT_CENTRE = window.EDITION === 'individual' ? '' : 'Institut Ciutat de Balaguer';
 
     function getSettings() {
       if (!window.appData.settings) window.appData.settings = {};
@@ -10861,6 +11167,616 @@
       bn.textContent = n; bn.classList.toggle('hidden', !n);
     }
     window.refreshActButtons = refreshActButtons;
+
+    // ===== EDICIÓ PÚBLICA: pantalles de condicions, privacitat, compte i administració =====
+    function ownerTxt() { const o = window.APP_OWNER || {}; return { name: o.name || '[nom del responsable]', email: o.email || '[correu de contacte]' }; }
+    function privacyHtml() {
+      const o = ownerTxt();
+      return `
+        <p class="text-[11px] text-zinc-400">Darrera actualització: desembre de 2026</p>
+        <h4>1. Qui és el responsable</h4>
+        <p>Aquesta aplicació («EF Competencial · Quadern LOMLOE») la manté <b>${escapeHtml(o.name)}</b>. Per a qualsevol qüestió sobre les teves dades pots escriure a <b>${escapeHtml(o.email)}</b>.</p>
+        <h4>2. Quines dades es guarden</h4>
+        <ul>
+          <li><b>Del teu compte:</b> nom, correu electrònic (els dona Google en iniciar sessió), el centre si l'indiques, la data d'alta, la data de l'última connexió i la versió de l'app.</li>
+          <li><b>Del teu ús:</b> només recomptes (nombre de grups i d'alumnes) per saber si l'app es fa servir. No es registra què fas dins l'app.</li>
+          <li><b>El teu quadern:</b> les classes, l'alumnat, les SdA, les notes, l'assistència, els comentaris i els documents que hi pugis.</li>
+        </ul>
+        <h4>3. Les dades de l'alumnat</h4>
+        <p>Les dades dels teus alumnes les introdueixes tu i en ets responsable, d'acord amb les normes del teu centre i de l'Administració educativa. L'app actua només com a eina per guardar-les per encàrrec teu. Et recomanem introduir el <b>mínim de dades personals</b> (per exemple, només nom i cognoms) i <b>no introduir dades de salut ni altres dades sensibles</b>.</p>
+        <h4>4. Espais de centre</h4>
+        <p>Si crees o t'uneixes a un espai de centre, els altres membres veuran el teu nom i correu i el que decideixis compartir (SdA de la biblioteca, horari del departament, avisos). Les teves classes, alumnes i notes continuen sent privats. Pots sortir de l'espai quan vulguis.</p>
+        <h4>5. On es guarden i qui hi té accés</h4>
+        <p>Les dades es guarden a Google Firebase (Realtime Database), en servidors de la Unió Europea (Bèlgica). Les regles de seguretat fan que <b>cada docent només pugui veure les seves dades</b>. L'administrador del servei té accés tècnic a la base de dades per mantenir-la i resoldre incidències, però no consulta el contingut dels quaderns llevat que tu ho demanis o ho exigeixi la llei.</p>
+        <h4>6. Per a què es fan servir</h4>
+        <p>Només per fer funcionar l'app i sincronitzar-la entre els teus dispositius. No es venen ni es cedeixen a tercers, no hi ha publicitat ni eines de seguiment. Si ho acceptes expressament, es pot fer servir el teu correu per avisar-te de novetats de l'app.</p>
+        <h4>7. Quant temps es guarden</h4>
+        <p>Mentre tinguis el compte actiu. Pots esborrar el compte i <b>totes</b> les dades en qualsevol moment des de Configuració › El meu compte. Els comptes sense activitat durant més de 2 anys es podran esborrar amb avís previ.</p>
+        <h4>8. Els teus drets</h4>
+        <p>Pots accedir a les teves dades, rectificar-les, exportar-les (còpia de seguretat des de Configuració) i esborrar-les. També pots presentar una reclamació a l'Autoritat Catalana de Protecció de Dades (apdcat.gencat.cat).</p>
+        <h4>9. Condicions d'ús</h4>
+        <ul>
+          <li>L'app s'ofereix tal com és, sense garanties. Fes còpies de seguretat periòdiques de les teves dades.</li>
+          <li>Ets responsable de fer-ne un ús adequat i d'acord amb la normativa del teu centre.</li>
+          <li>El servei pot canviar o interrompre's; si passa, s'avisarà amb temps per poder exportar les dades.</li>
+          <li>Es poden bloquejar els comptes que en facin un ús abusiu.</li>
+        </ul>`;
+    }
+    window.showPrivacyPolicy = function() {
+      const old = document.getElementById('privacyModal'); if (old) old.remove();
+      const d = document.createElement('div');
+      d.id = 'privacyModal';
+      d.className = 'fixed inset-0 z-[260] bg-black/50 flex items-end sm:items-center justify-center p-3';
+      d.onclick = e => { if (e.target === d) d.remove(); };
+      d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-100"><h3 class="font-black text-lg">Privacitat i condicions d'ús</h3>
+        <button onclick="document.getElementById('privacyModal').remove()" class="w-9 h-9 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="legal-text flex-1 overflow-y-auto px-5 py-4 text-[13px] leading-relaxed text-zinc-700 space-y-2">${privacyHtml()}</div></div>`;
+      document.body.appendChild(d);
+    };
+    // Primer accés: acceptar condicions (retorna { centre, news } o null si no accepta)
+    window.showTermsGate = function(meta) {
+      return new Promise(resolve => {
+        const old = document.getElementById('termsGate'); if (old) old.remove();
+        const d = document.createElement('div');
+        d.id = 'termsGate';
+        d.className = 'fixed inset-0 z-[250] bg-zinc-950/70 flex items-center justify-center p-3';
+        d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4">
+          <div><div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Benvingut/da</div>
+          <h3 class="font-black text-xl text-zinc-900">Abans de començar</h3></div>
+          <div class="text-[13px] text-zinc-600 space-y-2 leading-relaxed">
+            <p>Les teves classes, alumnes i notes es guarden al teu compte i <b>només les pots veure tu</b>.</p>
+            <p>Les dades de l'alumnat les introdueixes tu: posa'n el mínim (nom i cognoms) i <b>cap dada de salut</b> ni sensible.</p>
+            <p>Pots esborrar el compte i totes les dades quan vulguis des de Configuració.</p>
+          </div>
+          <label class="block text-xs font-semibold text-zinc-600">Centre educatiu <span class="font-normal text-zinc-400">(opcional)</span>
+            <input id="tgCentre" value="${escapeHtml((meta && meta.centre) || '')}" placeholder="Ex.: Institut ..." class="mt-1 w-full border border-zinc-200 rounded-xl p-2.5 text-sm outline-none focus:ring-2 focus:ring-zinc-900">
+          </label>
+          <label class="flex items-start gap-2.5 text-[13px] text-zinc-700 cursor-pointer">
+            <input id="tgAccept" type="checkbox" class="mt-0.5 w-5 h-5 accent-zinc-900">
+            <span>He llegit i accepto la <button type="button" onclick="showPrivacyPolicy()" class="underline font-semibold text-zinc-900">política de privacitat i les condicions d'ús</button>.</span>
+          </label>
+          <label class="flex items-start gap-2.5 text-[13px] text-zinc-500 cursor-pointer">
+            <input id="tgNews" type="checkbox" class="mt-0.5 w-5 h-5 accent-zinc-900" ${meta && meta.news ? 'checked' : ''}>
+            <span>Vull rebre per correu les novetats de l'app (opcional).</span>
+          </label>
+          <p id="tgErr" class="hidden text-xs font-semibold text-rose-600">Has d'acceptar la política de privacitat per fer servir l'app.</p>
+          <div class="flex gap-2 pt-1">
+            <button id="tgNo" class="px-4 py-2.5 rounded-xl border border-zinc-200 text-sm font-semibold text-zinc-600">Sortir</button>
+            <button id="tgYes" class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-bold">Començar</button>
+          </div>
+        </div>`;
+        document.body.appendChild(d);
+        d.querySelector('#tgAccept').onchange = () => d.querySelector('#tgErr').classList.add('hidden');
+        d.querySelector('#tgNo').onclick = () => { d.remove(); resolve(null); };
+        d.querySelector('#tgYes').onclick = () => {
+          if (!d.querySelector('#tgAccept').checked) { d.querySelector('#tgErr').classList.remove('hidden'); return; }
+          const centre = d.querySelector('#tgCentre').value.trim();
+          if (centre) { try { window.appData.settings = window.appData.settings || {}; window.appData.settings.centre = centre; saveToStorage(); } catch (e) {} }
+          d.remove();
+          resolve({ centre, news: d.querySelector('#tgNews').checked });
+        };
+      });
+    };
+    window.showBlockedScreen = function() {
+      document.getElementById('loginOverlay').classList.remove('hidden');
+      const o = ownerTxt();
+      alert(`Aquest compte està bloquejat.\n\nSi creus que és un error, escriu a ${o.email}.`);
+    };
+    // Configuració › El meu compte
+    async function renderAccountCard() {
+      const box = document.getElementById('setAccountBox'); if (!box || window.EDITION !== 'individual') return;
+      const meta = window.getMyMeta ? await window.getMyMeta() : null;
+      const u = window.currentUserInfo || {};
+      box.innerHTML = `
+        <div class="text-xs text-zinc-600 space-y-1 mb-3">
+          <div><b>${escapeHtml(u.name || '')}</b> · ${escapeHtml(u.email || '')}</div>
+          ${meta ? `<div class="text-zinc-400">Alta: ${meta.firstSeen ? new Date(meta.firstSeen).toLocaleDateString('ca-ES') : '—'} · Condicions acceptades el ${meta.termsAcceptedAt ? new Date(meta.termsAcceptedAt).toLocaleDateString('ca-ES') : '—'}</div>` : ''}
+        </div>
+        <label class="flex items-center gap-2 text-xs text-zinc-600 mb-3 cursor-pointer"><input type="checkbox" ${meta && meta.news ? 'checked' : ''} onchange="updateMyMeta({ news: this.checked })" class="w-4 h-4 accent-zinc-900"> Vull rebre per correu les novetats de l'app</label>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openHelp()" class="px-3 py-2 rounded-xl bg-violet-600 text-white text-xs font-semibold"><i class="fa-regular fa-life-ring mr-1"></i>Ajuda i guia</button>
+          <button onclick="openFeedback()" class="px-3 py-2 rounded-xl bg-zinc-900 text-white text-xs font-semibold"><i class="fa-regular fa-comment-dots mr-1"></i>Enviar un suggeriment</button>
+          <button onclick="showPrivacyPolicy()" class="px-3 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-semibold"><i class="fa-solid fa-shield-halved mr-1"></i>Privacitat i condicions</button>
+          <button onclick="askDeleteAccount()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold"><i class="fa-regular fa-trash-can mr-1"></i>Esborrar el compte i totes les dades</button>
+        </div>`;
+    }
+    window.renderAccountCard = renderAccountCard;
+    window.askDeleteAccount = function() {
+      const t = prompt('Això esborrarà el teu compte i TOTES les teves dades (classes, alumnes, notes, SdA i documents). No es pot desfer.\n\nTe\'n recomanem fer una còpia de seguretat abans.\n\nPer confirmar-ho, escriu ESBORRAR:');
+      if (t === null) return;
+      if (t.trim().toUpperCase() !== 'ESBORRAR') { alert('No s\'ha esborrat res.'); return; }
+      if (window.deleteMyAccount) window.deleteMyAccount();
+    };
+    // Panell d'administració (només per als correus d'administrador)
+    window.openAdminPanel = async function() {
+      const old = document.getElementById('adminModal'); if (old) old.remove();
+      const d = document.createElement('div');
+      d.id = 'adminModal';
+      d.className = 'fixed inset-0 z-[220] bg-black/40 flex items-center justify-center p-2 sm:p-4';
+      d.onclick = e => { if (e.target === d) d.remove(); };
+      d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden"><div class="p-6 text-sm text-zinc-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregant usuaris…</div></div>`;
+      document.body.appendChild(d);
+      let users;
+      await adminLoadFbInto();
+      try { users = await window.adminLoadUsers(); }
+      catch (e) { d.firstElementChild.innerHTML = `<div class="p-6 text-sm text-rose-600">No tens permís per veure els usuaris (revisa les regles de Firebase i el correu d'administrador).</div>`; return; }
+      window.__adminUsers = users;
+      renderAdminPanel();
+    };
+    function renderAdminPanel() {
+      const d = document.getElementById('adminModal'); if (!d) return;
+      const users = Object.entries(window.__adminUsers || {}).map(([uid, u]) => ({ uid, ...u }));
+      const q = (window.appState.adminQ || '').toLowerCase();
+      const now = Date.now(), DAY = 86400000;
+      const list = users.filter(u => !q || [u.name, u.email, u.centre].join(' ').toLowerCase().includes(q)).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+      const act30 = users.filter(u => now - (u.lastSeen || 0) < 30 * DAY).length;
+      const act7 = users.filter(u => now - (u.lastSeen || 0) < 7 * DAY).length;
+      const news = users.filter(u => u.news).length;
+      const centres = new Set(users.map(u => (u.centreName || u.centre || '').trim().toLowerCase()).filter(Boolean)).size;
+      const espais = new Set(users.map(u => u.centreId).filter(Boolean)).size;
+      const fmt = t => t ? new Date(t).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short', year: '2-digit' }) : '—';
+      const stat = (n, l) => `<div class="bg-zinc-50 rounded-2xl p-3"><div class="text-2xl font-black text-zinc-900">${n}</div><div class="text-[11px] text-zinc-500">${l}</div></div>`;
+      d.firstElementChild.innerHTML = `
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-zinc-100">
+          <h3 class="font-black text-lg"><i class="fa-solid fa-user-shield text-zinc-400 mr-1.5"></i>Administració</h3>
+          <div class="flex-1 flex gap-1 text-xs ml-2">${[['users', 'Usuaris'], ['fb', 'Suggeriments']].map(([k, l]) => `<button onclick="window.appState.adminTab='${k}'; renderAdminPanel()" class="px-3 py-1.5 rounded-lg font-semibold ${(window.appState.adminTab || 'users') === k ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600'}">${l}${k === 'fb' ? ` <span class="fb-new-badge ${Object.values(window.__adminFb || {}).some(f => f.status === 'nou') ? '' : 'hidden'} ml-1 bg-violet-600 text-white rounded-full px-1.5">${Object.values(window.__adminFb || {}).filter(f => f.status === 'nou').length}</span>` : ''}</button>`).join('')}</div>
+          <button onclick="adminExportCsv()" class="px-3 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-semibold"><i class="fa-solid fa-download mr-1"></i>CSV</button>
+          <button onclick="document.getElementById('adminModal').remove()" class="w-9 h-9 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        ${(window.appState.adminTab || 'users') === 'fb' ? '<div id="adminFbBox" class="flex-1 overflow-y-auto px-5 py-4"></div>' : `<div class="contents">
+        <div class="px-5 pt-4 grid grid-cols-2 md:grid-cols-6 gap-2">
+          ${stat(users.length, 'usuaris registrats')}${stat(act30, 'actius últims 30 dies')}${stat(act7, 'actius últims 7 dies')}${stat(centres, 'centres diferents')}${stat(espais, 'espais de centre')}${stat(news, 'volen novetats')}
+        </div>
+        <div class="px-5 py-3"><input value="${escapeHtml(window.appState.adminQ || '')}" oninput="window.appState.adminQ = this.value; renderAdminPanel(); setTimeout(() => { const i = document.querySelector('#adminModal input'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 0)" placeholder="Cerca per nom, correu o centre…" class="w-full border border-zinc-200 rounded-xl p-2.5 text-sm outline-none"></div>
+        <div class="flex-1 overflow-auto px-5 pb-5">
+          <table class="w-full text-xs">
+            <thead class="sticky top-0 bg-white"><tr class="text-[10px] uppercase tracking-wider text-zinc-400 text-left">
+              <th class="py-2">Docent</th><th>Centre</th><th>Alta</th><th>Última connexió</th><th class="text-right">Grups</th><th class="text-right">Alumnes</th><th class="text-center">Novetats</th><th></th></tr></thead>
+            <tbody>${list.map(u => `<tr class="border-t border-zinc-100 ${u.blocked ? 'bg-rose-50/60' : ''}">
+              <td class="py-2 pr-2"><div class="font-semibold text-zinc-800">${escapeHtml(u.name || '—')}</div><div class="text-zinc-400">${escapeHtml(u.email || '')}</div></td>
+              <td class="pr-2">${escapeHtml(u.centreName || u.centre || '')}${u.centreId ? ' <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-700">espai</span>' : ''}</td>
+              <td class="pr-2 whitespace-nowrap">${fmt(u.firstSeen)}</td>
+              <td class="pr-2 whitespace-nowrap">${fmt(u.lastSeen)}</td>
+              <td class="text-right font-mono">${u.nGroups ?? '—'}</td>
+              <td class="text-right font-mono">${u.nStudents ?? '—'}</td>
+              <td class="text-center">${u.news ? '<i class="fa-solid fa-check text-emerald-600"></i>' : ''}</td>
+              <td class="text-right pl-2"><button onclick="adminToggleBlock('${u.uid}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${u.blocked ? 'bg-rose-600 text-white' : 'bg-zinc-100 text-zinc-600'}">${u.blocked ? 'Bloquejat' : 'Bloquejar'}</button></td>
+            </tr>`).join('') || '<tr><td colspan="8" class="py-6 text-center text-zinc-400">Cap usuari.</td></tr>'}</tbody>
+          </table>
+        </div></div>`}`;
+      const fbBox = document.getElementById('adminFbBox'); if (fbBox) renderAdminFeedback(fbBox);
+    }
+    window.renderAdminPanel = renderAdminPanel;
+    window.adminToggleBlock = async function(uid) {
+      const u = (window.__adminUsers || {})[uid]; if (!u) return;
+      const v = !u.blocked;
+      if (v && !confirm(`Bloquejar ${u.name || u.email}? No podrà entrar a l'app fins que el desbloquegis. Les seves dades no s'esborren.`)) return;
+      try { await window.adminSetBlocked(uid, v); u.blocked = v || undefined; renderAdminPanel(); } catch (e) { alert('No s\'ha pogut canviar.'); }
+    };
+    window.adminExportCsv = function() {
+      const rows = [['nom', 'correu', 'centre', 'alta', 'ultima_connexio', 'grups', 'alumnes', 'novetats', 'bloquejat']];
+      Object.values(window.__adminUsers || {}).forEach(u => rows.push([u.name || '', u.email || '', u.centre || '', u.firstSeen ? new Date(u.firstSeen).toISOString().slice(0, 10) : '', u.lastSeen ? new Date(u.lastSeen).toISOString().slice(0, 10) : '', u.nGroups ?? '', u.nStudents ?? '', u.news ? 'si' : '', u.blocked ? 'si' : '']));
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(';')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'usuaris-quadern-ef.csv'; a.click();
+    };
+
+    // ===== SUGGERIMENTS (edició pública) =====
+    const FB_TYPES = { idea: ['Suggeriment', 'fa-lightbulb', 'text-amber-600 bg-amber-50 border-amber-200'], error: ['Error', 'fa-bug', 'text-rose-600 bg-rose-50 border-rose-200'], dubte: ['Dubte', 'fa-circle-question', 'text-sky-600 bg-sky-50 border-sky-200'], altre: ['Altres', 'fa-comment', 'text-zinc-600 bg-zinc-50 border-zinc-200'] };
+    window.openFeedback = function() {
+      const old = document.getElementById('feedbackModal'); if (old) old.remove();
+      const d = document.createElement('div');
+      d.id = 'feedbackModal';
+      d.className = 'fixed inset-0 z-[230] bg-black/40 flex items-end sm:items-center justify-center p-3';
+      d.onclick = e => { if (e.target === d) d.remove(); };
+      window.appState.fbType = window.appState.fbType || 'idea';
+      d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div><div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Ajuda'ns a millorar</div><h3 class="font-black text-lg text-zinc-900">Envia un suggeriment</h3></div>
+          <button onclick="document.getElementById('feedbackModal').remove()" class="w-9 h-9 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="fbTypes" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${Object.entries(FB_TYPES).map(([k, [l, ic]]) => `<button type="button" data-t="${k}" onclick="window.appState.fbType='${k}'; document.querySelectorAll('#fbTypes button').forEach(b => b.classList.toggle('fb-on', b.dataset.t === '${k}'))" class="fb-type ${window.appState.fbType === k ? 'fb-on' : ''} px-2 py-2.5 rounded-xl border border-zinc-200 text-xs font-semibold text-zinc-600"><i class="fa-solid ${ic} mr-1"></i>${l}</button>`).join('')}</div>
+        <textarea id="fbText" rows="6" maxlength="4000" placeholder="Explica'ns què milloraries, què trobes a faltar o quin error has trobat (on era i què feies)…" class="w-full border border-zinc-200 rounded-2xl p-3 text-sm outline-none focus:ring-2 focus:ring-zinc-900"></textarea>
+        <label class="flex items-start gap-2 text-xs text-zinc-600 cursor-pointer"><input id="fbContact" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-zinc-900"> Em podeu escriure al meu correu si necessiteu més informació.</label>
+        <p class="text-[11px] text-zinc-400">No hi posis dades dels alumnes. S'envia el teu nom i correu perquè et puguem respondre.</p>
+        <p id="fbErr" class="hidden text-xs font-semibold text-rose-600"></p>
+        <div class="flex justify-end gap-2">
+          <button onclick="document.getElementById('feedbackModal').remove()" class="px-4 py-2.5 rounded-xl border border-zinc-200 text-sm font-semibold text-zinc-600">Cancel·lar</button>
+          <button id="fbSend" onclick="submitFeedback()" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Enviar</button>
+        </div>
+      </div>`;
+      document.body.appendChild(d);
+      setTimeout(() => document.getElementById('fbText').focus(), 50);
+    };
+    window.submitFeedback = async function() {
+      const t = document.getElementById('fbText').value.trim();
+      const err = document.getElementById('fbErr');
+      if (t.length < 5) { err.textContent = 'Escriu una mica més, si us plau.'; err.classList.remove('hidden'); return; }
+      const btn = document.getElementById('fbSend'); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Enviant…';
+      try {
+        await window.sendFeedback({ type: window.appState.fbType || 'idea', text: t, contact: document.getElementById('fbContact').checked, where: window.appState.currentView || '' });
+        document.getElementById('feedbackModal').firstElementChild.innerHTML = `<div class="text-center py-6 space-y-3"><div class="w-14 h-14 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-check"></i></div><h3 class="font-black text-lg">Moltes gràcies!</h3><p class="text-sm text-zinc-500">Hem rebut el teu missatge. Ens ajuda molt a millorar l'app.</p><button onclick="document.getElementById('feedbackModal').remove()" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-bold">Tancar</button></div>`;
+      } catch (e) {
+        console.warn(e);
+        btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i>Enviar';
+        err.textContent = 'No s\'ha pogut enviar. Comprova la connexió i torna-ho a provar.'; err.classList.remove('hidden');
+      }
+    };
+    // Admin: pestanya de suggeriments
+    async function adminLoadFbInto() {
+      try { window.__adminFb = await window.adminLoadFeedback(); } catch (e) { window.__adminFb = null; }
+      const n = Object.values(window.__adminFb || {}).filter(f => f.status === 'nou').length;
+      document.querySelectorAll('.fb-new-badge').forEach(b => { b.textContent = n; b.classList.toggle('hidden', !n); });
+    }
+    window.adminLoadFbInto = adminLoadFbInto;
+    function renderAdminFeedback(box) {
+      const all = Object.entries(window.__adminFb || {}).map(([id, f]) => ({ id, ...f })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const filt = window.appState.adminFbFilter || 'oberts';
+      const list = all.filter(f => filt === 'tots' ? true : filt === 'fets' ? f.status === 'fet' : f.status !== 'fet');
+      const st = { nou: 'bg-violet-600 text-white', llegit: 'bg-zinc-200 text-zinc-700', fet: 'bg-emerald-600 text-white' };
+      box.innerHTML = window.__adminFb === null ? '<div class="p-6 text-sm text-rose-600">No s\'han pogut carregar els suggeriments (revisa les regles de Firebase).</div>' : `
+        <div class="flex gap-1.5 mb-3 text-xs">${[['oberts', 'Pendents'], ['fets', 'Fets'], ['tots', 'Tots']].map(([k, l]) => `<button onclick="window.appState.adminFbFilter='${k}'; renderAdminPanel()" class="px-3 py-1.5 rounded-lg font-semibold ${filt === k ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600'}">${l}</button>`).join('')}</div>
+        <div class="space-y-2">${list.map(f => { const [l, ic, cl] = FB_TYPES[f.type] || FB_TYPES.altre; return `
+          <div class="border border-zinc-200 rounded-2xl p-3.5 ${f.status === 'nou' ? 'bg-violet-50/40' : 'bg-white'}">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${cl}"><i class="fa-solid ${ic} mr-1"></i>${l}</span>
+              <span class="text-xs font-semibold text-zinc-800">${escapeHtml(f.name || '')}</span>
+              <span class="text-[11px] text-zinc-400">${escapeHtml(f.email || '')} · ${f.createdAt ? new Date(f.createdAt).toLocaleString('ca-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}${f.where ? ' · ' + escapeHtml(f.where) : ''}</span>
+              <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-md ${st[f.status] || st.nou}">${f.status || 'nou'}</span>
+            </div>
+            <div class="text-sm text-zinc-700 whitespace-pre-line">${escapeHtml(f.text || '')}</div>
+            <div class="flex flex-wrap gap-1.5 mt-2.5">
+              ${f.status !== 'llegit' && f.status !== 'fet' ? `<button onclick="adminFbStatus('${f.id}', 'llegit')" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-semibold">Marcar llegit</button>` : ''}
+              ${f.status !== 'fet' ? `<button onclick="adminFbStatus('${f.id}', 'fet')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-semibold"><i class="fa-solid fa-check mr-1"></i>Fet</button>` : `<button onclick="adminFbStatus('${f.id}', 'llegit')" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-semibold">Reobrir</button>`}
+              ${f.contact !== false && f.email ? `<a href="mailto:${encodeURIComponent(f.email)}?subject=${encodeURIComponent('Re: el teu suggeriment sobre EF Competencial')}" class="px-2.5 py-1.5 rounded-lg bg-sky-50 text-sky-700 text-[11px] font-semibold"><i class="fa-regular fa-envelope mr-1"></i>Respondre</a>` : '<span class="text-[11px] text-zinc-400 self-center">No vol que l\'escriguem</span>'}
+              <button onclick="adminFbDelete('${f.id}')" class="ml-auto px-2.5 py-1.5 rounded-lg text-rose-500 hover:bg-rose-50 text-[11px] font-semibold"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>`; }).join('') || '<div class="text-center text-sm text-zinc-400 py-8">No hi ha suggeriments aquí.</div>'}</div>`;
+    }
+    window.adminFbStatus = async function(id, s) { try { await window.adminSetFeedback(id, { status: s }); window.__adminFb[id].status = s; await adminLoadFbInto(); renderAdminPanel(); } catch (e) { alert('No s\'ha pogut canviar.'); } };
+    window.adminFbDelete = async function(id) { if (!confirm('Esborrar aquest suggeriment?')) return; try { await window.adminDeleteFeedback(id); delete window.__adminFb[id]; await adminLoadFbInto(); renderAdminPanel(); } catch (e) { alert('No s\'ha pogut esborrar.'); } };
+
+    // ===== Configuració › Espai de centre (edició pública) =====
+    const fmtCentreCode = c => c ? `${c.slice(0, 4)}-${c.slice(4)}` : '';
+    function renderCentreCard() {
+      const box = document.getElementById('setCentreBox'); if (!box || window.EDITION !== 'individual') return;
+      if (!window.cloudLoggedIn || !window.cloudLoggedIn()) { box.innerHTML = '<div class="text-xs text-zinc-400">Inicia sessió per poder crear o unir-te a un espai de centre.</div>'; return; }
+      const cid = window.centreId, info = window.centreInfo;
+      if (!cid) {
+        box.innerHTML = `
+          <p class="text-xs text-zinc-500 mb-3">Si sou dos o més docents d'EF del mateix institut, podeu crear un <b>espai de centre</b> per compartir la biblioteca de SdA, l'horari del departament amb el repartiment d'espais, els avisos i les dates de trimestre. Les classes, els alumnes i les notes continuen sent privats de cadascú.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="border border-zinc-200 rounded-2xl p-3 space-y-2">
+              <div class="text-xs font-bold text-zinc-800"><i class="fa-solid fa-plus mr-1"></i>Crear un espai nou</div>
+              <input id="centreNewName" placeholder="Nom de l'institut" value="${escapeHtml((window.appData.settings || {}).centre || '')}" class="w-full border border-zinc-200 rounded-xl p-2 text-sm outline-none">
+              <button onclick="uiCreateCentre()" class="w-full py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold">Crear i obtenir el codi</button>
+            </div>
+            <div class="border border-zinc-200 rounded-2xl p-3 space-y-2">
+              <div class="text-xs font-bold text-zinc-800"><i class="fa-solid fa-right-to-bracket mr-1"></i>Unir-me amb un codi</div>
+              <input id="centreJoinCode" placeholder="XXXX-XXXX" maxlength="9" class="w-full border border-zinc-200 rounded-xl p-2 text-sm font-mono uppercase tracking-widest outline-none">
+              <button onclick="uiJoinCentre()" class="w-full py-2 rounded-xl bg-white border border-zinc-300 text-zinc-800 text-xs font-bold">Unir-me</button>
+            </div>
+          </div>`;
+        return;
+      }
+      if (!info) { box.innerHTML = '<div class="text-xs text-zinc-400"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Carregant el centre…</div>'; return; }
+      const coord = window.isCentreCoordinator();
+      const members = Object.entries(window.centreMembers || {}).map(([uid, m]) => ({ uid, ...m })).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+      const me = (window.currentUserInfo || {}).uid;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <div class="flex-1 min-w-0"><div class="text-[11px] text-zinc-400">Formes part de</div><div class="font-black text-zinc-900 truncate">${escapeHtml(info.name || 'Centre')}</div></div>
+          ${coord ? `<button onclick="uiRenameCentre()" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-600 text-[11px] font-semibold"><i class="fa-solid fa-pen text-[9px] mr-1"></i>Canviar nom</button>` : ''}
+        </div>
+        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-3 mb-3 flex flex-wrap items-center gap-3">
+          <div><div class="text-[10px] uppercase tracking-wider font-bold text-zinc-400">Codi d'invitació</div><div class="font-mono font-black text-xl tracking-widest text-zinc-900">${fmtCentreCode(cid)}</div></div>
+          <button onclick="uiCopyCentreCode()" class="px-3 py-2 rounded-xl bg-white border border-zinc-300 text-zinc-800 text-xs font-bold"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+          <span class="text-[11px] ${info.open ? 'text-emerald-600' : 'text-rose-600'} font-semibold">${info.open ? 'Inscripcions obertes' : 'Inscripcions tancades'}</span>
+          ${coord ? `<button onclick="centreSetOpen(${!info.open})" class="ml-auto px-2.5 py-1.5 rounded-lg bg-white border border-zinc-200 text-[11px] font-semibold">${info.open ? 'Tancar inscripcions' : 'Obrir inscripcions'}</button>` : ''}
+        </div>
+        <div class="border border-violet-200 bg-violet-50/50 rounded-2xl p-3 mb-3 space-y-2">
+          <div class="text-xs font-bold text-violet-900"><i class="fa-regular fa-envelope mr-1"></i>Convidar companys per correu</div>
+          <textarea id="centreInviteEmails" rows="2" placeholder="correu1@escola.cat, correu2@escola.cat…" class="w-full border border-zinc-200 rounded-xl p-2 text-xs bg-white outline-none"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="uiInviteByEmail()" class="px-3 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Preparar el correu</button>
+            ${navigator.share ? `<button onclick="uiShareInvite()" class="px-3 py-2 rounded-xl bg-white border border-violet-200 text-violet-700 text-xs font-bold"><i class="fa-solid fa-share-nodes mr-1"></i>Compartir (WhatsApp, Missatges…)</button>` : ''}
+          </div>
+          <p class="text-[10.5px] text-zinc-500">S'obre la teva app de correu amb el missatge preparat, i l'envies tu. L'enllaç de la invitació ja porta el codi: en obrir-lo i entrar amb Google, s'uneixen amb un sol toc.</p>
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Membres (${members.length})</div>
+        <div class="space-y-1.5 mb-3">${members.map(m => `
+          <div class="flex items-center gap-2 bg-white border border-zinc-200 rounded-xl px-3 py-2">
+            <div class="flex-1 min-w-0"><div class="text-xs font-semibold text-zinc-800 truncate">${escapeHtml(m.name || m.email || '')}${m.uid === me ? ' <span class="text-zinc-400 font-normal">(tu)</span>' : ''}</div><div class="text-[10px] text-zinc-400 truncate">${escapeHtml(m.email || '')}</div></div>
+            ${m.uid === info.coordinator ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-violet-100 text-violet-700">Coordinador/a</span>' : ''}
+            ${coord && m.uid !== me ? `<button onclick="uiTransferCentre('${m.uid}')" class="px-2 py-1 rounded-lg bg-zinc-100 text-zinc-600 text-[10px] font-semibold" title="Passar-li la coordinació">Fer coordinador/a</button>
+              <button onclick="uiRemoveMember('${m.uid}')" class="px-2 py-1 rounded-lg text-rose-500 hover:bg-rose-50 text-[10px] font-semibold" title="Treure del centre"><i class="fa-solid fa-user-minus"></i></button>` : ''}
+          </div>`).join('')}</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] text-zinc-500 flex-1">Ara tens el menú <b>Departament</b>, la biblioteca compartida i els avisos del centre.</span>
+          <button onclick="uiLeaveCentre()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold"><i class="fa-solid fa-right-from-bracket mr-1"></i>${coord && members.length === 1 ? 'Esborrar l\'espai' : 'Sortir del centre'}</button>
+        </div>`;
+    }
+    window.renderCentreCard = renderCentreCard;
+    window.onCentreChange = function() {
+      renderCentreCard();
+      try {
+        const scr = window.appState.currentScreen;
+        if (scr === 'home' && window.renderHomeScreen) renderHomeScreen();
+        if (scr === 'dept' && !window.centreId && window.goToHome) goToHome();
+        if (window.onSharedLibraryChange) window.onSharedLibraryChange();
+      } catch (e) {}
+    };
+    window.uiCreateCentre = async function() {
+      const name = (document.getElementById('centreNewName').value || '').trim();
+      if (!name) { alert('Posa el nom de l\'institut.'); return; }
+      try {
+        const cid = await window.createCentre(name);
+        if (!(window.appData.settings || {}).centre) { window.appData.settings = window.appData.settings || {}; window.appData.settings.centre = name; saveToStorage(); }
+        alert(`Espai creat! El codi d'invitació és ${fmtCentreCode(cid)}.\n\nPassa'l als teus companys d'EF perquè s'hi uneixin des de Configuració › Espai de centre.`);
+      } catch (e) { console.warn(e); alert('No s\'ha pogut crear l\'espai. Comprova la connexió.'); }
+    };
+    window.uiJoinCentre = async function() {
+      const code = document.getElementById('centreJoinCode').value;
+      try {
+        const info = await window.joinCentre(code);
+        alert(`T'has unit a ${(info && info.name) || 'l\'espai de centre'}. Ara tens el menú Departament i la biblioteca compartida.`);
+      } catch (e) {
+        alert(e.message === 'bad-code' ? 'El codi ha de tenir 8 caràcters (ex.: K7QX-2MPA).' : 'No t\'hi has pogut unir: el codi no és correcte o el centre té les inscripcions tancades.');
+      }
+    };
+    function centreInviteLink() { return `${location.origin}${location.pathname}?unir=${window.centreId}`; }
+    function centreInviteText() {
+      const n = (window.centreInfo || {}).name || '';
+      const me = (window.currentUserInfo || {}).name || '';
+      return `Hola!\n\nT'he convidat a l'espai de centre «${n}» a EF Competencial, el quadern d'Educació Física que fem servir. Així podrem compartir les SdA, l'horari del departament i els avisos (les classes i les notes de cadascú continuen sent privades).\n\nPer unir-t'hi:\n1. Obre aquest enllaç: ${centreInviteLink()}\n2. Entra amb el teu compte de Google.\n3. Confirma que vols unir-te al centre.\n\nSi l'enllaç no funciona, entra a ${location.origin}${location.pathname} i ves a Configuració › Espai de centre › Unir-me amb un codi: ${fmtCentreCode(window.centreId)}\n\n${me}`;
+    }
+    window.uiInviteByEmail = function() {
+      const raw = (document.getElementById('centreInviteEmails').value || '');
+      const emails = raw.split(/[\s,;]+/).map(e => e.trim()).filter(e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e));
+      if (!emails.length) { alert('Escriu almenys un correu (separa\'ls amb comes).'); return; }
+      const subject = `Invitació a l'espai d'EF de ${(window.centreInfo || {}).name || 'centre'} a EF Competencial`;
+      location.href = `mailto:${emails.join(',')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(centreInviteText())}`;
+    };
+    window.uiShareInvite = function() {
+      navigator.share({ title: 'Invitació a EF Competencial', text: centreInviteText() }).catch(() => {});
+    };
+    // Enllaç d'invitació (?unir=CODI): es recorda fins que el docent entra i ho confirma
+    try {
+      const qp = new URLSearchParams(location.search).get('unir');
+      if (qp) {
+        localStorage.setItem('EF_PENDING_JOIN', qp.toUpperCase().replace(/[^A-Z0-9]/g, ''));
+        history.replaceState(null, '', location.pathname);
+      }
+    } catch (e) {}
+    window.checkPendingJoin = async function() {
+      let code = null; try { code = localStorage.getItem('EF_PENDING_JOIN'); } catch (e) {}
+      if (!code || window.EDITION !== 'individual') return;
+      try { localStorage.removeItem('EF_PENDING_JOIN'); } catch (e) {}
+      if (window.centreId === code) return;
+      if (window.centreId) { alert(`Has obert una invitació a un altre espai de centre (${fmtCentreCode(code)}), però ja formes part de «${(window.centreInfo || {}).name || 'un centre'}». Si vols canviar-hi, primer surt del centre actual des de Configuració.`); return; }
+      if (!confirm(`Tens una invitació per unir-te a un espai de centre (codi ${fmtCentreCode(code)}).\n\nHi compartireu la biblioteca de SdA, l'horari del departament i els avisos. Les teves classes i notes continuaran sent privades.\n\nVols unir-t'hi ara?`)) return;
+      try { const info = await window.joinCentre(code); alert(`Fet! Ja formes part de «${(info && info.name) || 'l\'espai de centre'}».`); }
+      catch (e) { alert('No t\'hi has pogut unir: la invitació no és vàlida o el centre té les inscripcions tancades.'); }
+    };
+    window.uiCopyCentreCode = function() {
+      const txt0 = `T'convido a l'espai de centre «${(window.centreInfo || {}).name || ''}» a EF Competencial.\n1. Entra a ${location.origin} amb el teu compte de Google.\n2. Ves a Configuració › Espai de centre › Unir-me amb un codi.\n3. Codi: ${fmtCentreCode(window.centreId)}`.replace("T'convido", 'Et convido');
+      const txt = centreInviteText();
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => alert('Invitació copiada. Enganxa-la en un correu o missatge.'), () => prompt('Copia aquesta invitació:', txt));
+    };
+    window.uiRenameCentre = function() {
+      const n = prompt('Nou nom del centre:', (window.centreInfo || {}).name || ''); if (!n || !n.trim()) return;
+      window.centreRename(n.trim()).catch(() => alert('No s\'ha pogut canviar.'));
+    };
+    window.uiTransferCentre = function(uid) {
+      const m = (window.centreMembers || {})[uid] || {};
+      if (!confirm(`Passar la coordinació a ${m.name || m.email}? Tu continuaràs sent membre.`)) return;
+      window.centreTransfer(uid).catch(() => alert('No s\'ha pogut canviar.'));
+    };
+    window.uiRemoveMember = function(uid) {
+      const m = (window.centreMembers || {})[uid] || {};
+      if (!confirm(`Treure ${m.name || m.email} del centre? Deixarà de veure la biblioteca i l'horari compartits. Les seves classes i notes no es toquen.`)) return;
+      window.centreRemoveMember(uid).catch(() => alert('No s\'ha pogut treure.'));
+    };
+    window.uiLeaveCentre = async function() {
+      const coord = window.isCentreCoordinator();
+      const alone = Object.keys(window.centreMembers || {}).length <= 1;
+      const msg = coord && alone ? 'Ets l\'únic membre: s\'esborrarà l\'espai de centre amb la biblioteca, l\'horari i els avisos compartits. Les teves classes i notes no es toquen. Continuar?'
+        : 'Sortir del centre? Deixaràs de veure la biblioteca, l\'horari i els avisos compartits. Les teves classes i notes no es toquen.';
+      if (!confirm(msg)) return;
+      try { await window.leaveCentre(); }
+      catch (e) { alert(e.message === 'transfer' ? 'Ets el coordinador/a: abans de sortir, passa la coordinació a un altre membre (botó «Fer coordinador/a»).' : 'No s\'ha pogut sortir. Comprova la connexió.'); }
+    };
+
+    // ===== AJUDA I VISITA GUIADA (edició pública) =====
+    const HELP_TOPICS = [
+      { id: 'inici', icon: 'fa-flag-checkered', title: 'Primeres passes', html: `
+        <p>L'app és un quadern d'Educació Física competencial (LOMLOE): hi programes les SdA, passes llista, avalues cada sessió i l'app calcula les notes de cada trimestre.</p>
+        <ol>
+          <li><b>Configuració</b>: posa el nom del centre, les <b>dates dels trimestres</b> i com vols valorar l'actitud.</li>
+          <li><b>Crea les classes</b> amb el botó <b>+</b> (o «Nova classe» al menú) i afegeix-hi els alumnes.</li>
+          <li><b>Posa l'horari</b> de cada classe (dies i hores): així el Diari i el Planner saben quan tens classe.</li>
+          <li><b>Crea una SdA</b> dins la classe (Quadern › Nova SdA): competències, criteris, objectius i rúbriques.</li>
+          <li>Cada dia, al <b>Diari</b>: passa llista i avalua.</li>
+          <li>Al final del trimestre, mira el <b>Resum trimestral</b> i la <b>Sessió d'avaluació</b>.</li>
+        </ol>
+        <p>Tot es desa sol i es sincronitza entre els teus dispositius quan has iniciat sessió.</p>` },
+      { id: 'classes', icon: 'fa-users', title: 'Classes i alumnes', html: `
+        <p><b>Crear una classe</b>: botó <b>+</b> o «Nova classe» al menú lateral. El nom ha de dir el curs (ex. «2n ESO B») perquè l'app triï els criteris i sabers del cicle que toca (1r-2n o 3r-4t). Si el nom conté «Batx», la classe es qualifica de 0 a 10.</p>
+        <p><b>Alumnes</b>: dins la classe, pestanya <b>Alumnes</b>. Pots escriure'ls o enganxar una llista sencera. El botó <b>Ordenar A-Z</b> els posa per cognom.</p>
+        <p><b>Importar d'iDoceo</b>: a Configuració › Importar d'iDoceo pots portar l'assistència i els alumnes des de l'exportació XLS.</p>
+        <p class="tip">Posa només el mínim de dades dels alumnes (nom i cognoms) i cap dada de salut.</p>` },
+      { id: 'sda', icon: 'fa-layer-group', title: 'SdA (situacions d\'aprenentatge)', html: `
+        <p>Les crees des del <b>Quadern › Nova SdA</b> o des de <b>SdAs</b> al menú. L'editor té diverses pestanyes:</p>
+        <ul>
+          <li><b>1 · Dades bàsiques</b>: títol, nivell («2n ESO»…), trimestre i pes dins el trimestre.</li>
+          <li><b>3 · Competències i qualificació</b>: tria les competències específiques, els criteris oficials i crea els <b>objectius (OA)</b> amb el seu pes. Cada OA té el botó <b>Rúbrica</b> per escriure què vol dir NA, EPA, AS, AN i AE (o «Omplir rúbriques buides» perquè l'app en proposi una).</li>
+          <li><b>4 · Sabers</b>: els sabers oficials del cicle, per triar-los amb un toc.</li>
+          <li><b>5 · Seqüència d'activitats</b> i <b>6 · Sessions</b>: el pla de cada sessió, que després pots portar al Planner.</li>
+          <li><b>7 · DUA, avaluació i producte</b>: instruments i <b>activitats avaluables</b>.</li>
+          <li><b>8 · Documents</b>: puja fitxes, diaris d'aprenentatge, fotos… o enllaços de Drive.</li>
+        </ul>
+        <p>Quan una SdA la fas en diversos grups, l'app les manté enllaçades: si en canvies una, es canvien totes.</p>` },
+      { id: 'diari', icon: 'fa-clipboard-list', title: 'Diari: assistència i avaluació', html: `
+        <p>Dins la classe, pestanya <b>Diari</b>. Cada dia de classe tens:</p>
+        <ul>
+          <li><b>Passar llista</b>: present, falta, retard, falta justificada, lesió, expulsió, sense roba… Les lesions i faltes justificades amb dates es marquen soles.</li>
+          <li><b>Actitud</b>: NA, AS, AN o AE amb la seva rúbrica (botó ⓘ). L'actitud del trimestre és la mitjana de les sessions.</li>
+          <li><b>Avaluar</b>: tria la SdA de la sessió, marca els objectius que avalues avui i posa la nota de cada alumne. Si un objectiu l'avalues en diverses sessions, la nota final és la mitjana.</li>
+          <li><b>Activitats</b>: si la SdA en té, les pots puntuar des d'aquí.</li>
+        </ul>
+        <p class="tip">El % mínim de pràctica (per defecte 80%) es configura a la vista d'assistència. Les faltes justificades i les lesions no hi compten.</p>` },
+      { id: 'activitats', icon: 'fa-clipboard-check', title: 'Activitats avaluables', html: `
+        <p>Serveixen per puntuar una tasca gran (una coreografia, una prova, un diari) que avalua diversos objectius alhora. Les crees des del Quadern (botó <b>Activitats</b>) o des de l'editor de la SdA.</p>
+        <ul>
+          <li><b>Una nota per a tota l'activitat</b>: la mateixa nota va a tots els objectius marcats.</li>
+          <li><b>Una nota per a cada objectiu</b>: com una rúbrica amb una fila per objectiu.</li>
+        </ul>
+        <p>La nota entra a la mitjana de cada objectiu, igual que una sessió més. Pots marcar «No lliurat». Avaluar per objectius al Diari continua funcionant igual: les activitats són opcionals.</p>` },
+      { id: 'planner', icon: 'fa-calendar-week', title: 'Planner i horari', html: `
+        <p><b>Horari</b>: la teva setmana amb totes les classes. <b>Planner</b>: les sessions planificades dia a dia.</p>
+        <ul>
+          <li>Des de l'editor de la SdA pots <b>repartir les sessions</b> al Planner triant els dies de la setmana.</li>
+          <li>Si un dia no hi ha classe (excursió, festiu…), marca'l com a <b>«No es fa»</b> o «Dia sense classe» i la planificació es mou sola.</li>
+          <li>També pots <b>avançar</b> o endarrerir sessions i fer dues SdA el mateix dia.</li>
+        </ul>` },
+      { id: 'notes', icon: 'fa-calculator', title: 'Com es calcula la nota', html: `
+        <ol>
+          <li>Cada <b>objectiu</b> té la mitjana de totes les notes que li has posat (sessions i activitats).</li>
+          <li>Cada <b>competència</b> de la SdA surt dels seus objectius segons el pes de cadascun.</li>
+          <li>La <b>SdA</b> surt de les seves competències, i el <b>trimestre</b> de les SdA segons el pes de cada SdA.</li>
+          <li>L'<b>actitud</b> compta el % que hagis posat a Configuració (per defecte el 10%).</li>
+          <li>Si un alumne no arriba al <b>% mínim de pràctica</b>, el trimestre queda suspès (ho pots aprovar a mà si ho consideres).</li>
+          <li><b>Pujar nota</b>: a la Sessió d'avaluació pots sumar un extra (treball voluntari…) amb el motiu.</li>
+        </ol>
+        <p>A l'ESO la nota es mostra com NA, EPA, AS, AN o AE; al Batxillerat, de 0 a 10. Els llindars es canvien a Configuració › Avaluació.</p>` },
+      { id: 'avaluacio', icon: 'fa-user-check', title: 'Sessió d\'avaluació i comentaris', html: `
+        <p>Al Quadern tens <b>Resum trimestral</b> (totes les notes en una taula), <b>Sessió d'avaluació</b> (vista per a la reunió, alumne a alumne) i <b>Final de curs</b>.</p>
+        <ul>
+          <li>Pots <b>generar el comentari</b> de cada alumne i afegir-hi frases predeterminades o pròpies.</li>
+          <li>Pots fer un alumne <b>exempt</b> d'una SdA: no cal posar-li notes i aquella SdA no li compta.</li>
+        </ul>` },
+      { id: 'centre', icon: 'fa-school', title: 'Espai de centre (treballar amb companys)', html: `
+        <p>Si sou dos o més docents d'EF del mateix institut, podeu compartir la biblioteca de SdA, l'horari del departament (amb repartiment d'espais), els avisos i les dates de trimestre. <b>Les classes i les notes de cadascú continuen sent privades.</b></p>
+        <ol>
+          <li>Un de vosaltres va a <b>Configuració › Espai de centre › Crear un espai nou</b>.</li>
+          <li>Convida els companys per correu (o comparteix el codi d'invitació).</li>
+          <li>Ells obren l'enllaç, entren amb Google i confirmen.</li>
+        </ol>
+        <p>Al menú apareix <b>Departament</b>: primer configureu els espais del vostre centre (<b>Espais i normes</b>), importeu els horaris i toqueu <b>Generar horari</b>.</p>
+        <p>Qui crea l'espai n'és el coordinador: pot tancar inscripcions, treure membres o passar la coordinació. Qualsevol pot sortir-ne quan vulgui.</p>` },
+      { id: 'dades', icon: 'fa-shield-halved', title: 'Còpies, privacitat i compte', html: `
+        <ul>
+          <li><b>Còpia de seguretat</b>: Configuració › Dades › Descarregar còpia. Fes-ne de tant en tant (per exemple, al final de cada trimestre).</li>
+          <li><b>Privacitat</b>: només tu veus les teves dades. Consulta la política a Configuració › El meu compte.</li>
+          <li><b>Esborrar el compte</b>: Configuració › El meu compte. S'esborren el compte i totes les dades.</li>
+        </ul>` },
+      { id: 'faq', icon: 'fa-circle-question', title: 'Preguntes freqüents', html: `
+        <p><b>Un alumne té bones notes però surt suspès.</b><br>Segurament no arriba al % mínim de pràctica. Ho veuràs al Resum trimestral; si ho consideres, el pots aprovar a mà.</p>
+        <p><b>No em surten els criteris de 3r o 4t.</b><br>Comprova que el nivell de la SdA (pestanya 1) o el nom de la classe diguin «3r ESO» o «4t ESO».</p>
+        <p><b>He canviat una nota a la graella del Quadern i ha desaparegut la mitjana.</b><br>Una nota escrita directament a la graella substitueix la mitjana de les sessions d'aquell objectiu.</p>
+        <p><b>Faig servir l'app a l'iPad i a l'ordinador.</b><br>Entra amb el mateix compte de Google als dos i les dades se sincronitzen soles.</p>
+        <p><b>Vull que la decoració de Nadal (o de qualsevol època) no surti.</b><br>Configuració › Decoració per temes › Desactivat.</p>` }
+    ];
+    window.openHelp = function(topic) {
+      const old = document.getElementById('helpModal'); if (old) old.remove();
+      window.appState.helpTopic = topic || window.appState.helpTopic || 'inici';
+      window.appState.helpQ = '';
+      const d = document.createElement('div');
+      d.id = 'helpModal';
+      d.className = 'fixed inset-0 z-[215] bg-black/40 flex items-center justify-center p-2 sm:p-4';
+      d.onclick = e => { if (e.target === d) d.remove(); };
+      d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-zinc-100">
+          <h3 class="font-black text-lg shrink-0"><i class="fa-regular fa-life-ring text-zinc-400 mr-1.5"></i>Ajuda</h3>
+          <input id="helpSearch" oninput="window.appState.helpQ = this.value; renderHelp()" placeholder="Cerca (ex.: rúbrica, assistència, centre…)" class="flex-1 min-w-0 w-0 border border-zinc-200 rounded-xl px-3 py-2 text-sm outline-none">
+          <button onclick="document.getElementById('helpModal').remove(); startTour()" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-semibold"><i class="fa-solid fa-route mr-1"></i>Visita guiada</button>
+          <button onclick="document.getElementById('helpModal').remove()" class="w-9 h-9 shrink-0 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex-1 min-h-0 flex flex-col sm:flex-row">
+          <div id="helpNav" class="sm:w-60 shrink-0 border-b sm:border-b-0 sm:border-r border-zinc-100 p-2 flex sm:flex-col gap-1 overflow-x-auto sm:overflow-y-auto"></div>
+          <div id="helpBody" class="help-text flex-1 overflow-y-auto px-5 py-4 text-[14px] leading-relaxed text-zinc-700"></div>
+        </div>
+      </div>`;
+      document.body.appendChild(d);
+      renderHelp();
+    };
+    function renderHelp() {
+      const q = (window.appState.helpQ || '').trim().toLowerCase();
+      const strip = h => h.replace(/<[^>]+>/g, ' ').toLowerCase();
+      const hits = q ? HELP_TOPICS.filter(t => (t.title + ' ' + strip(t.html)).includes(q)) : HELP_TOPICS;
+      if (!hits.some(t => t.id === window.appState.helpTopic) && hits.length) window.appState.helpTopic = hits[0].id;
+      const cur = HELP_TOPICS.find(t => t.id === window.appState.helpTopic) || HELP_TOPICS[0];
+      document.getElementById('helpNav').innerHTML = hits.map(t => `<button onclick="window.appState.helpTopic='${t.id}'; renderHelp()" class="shrink-0 text-left px-3 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap sm:whitespace-normal ${t.id === cur.id ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:bg-zinc-100'}"><i class="fa-solid ${t.icon} w-4 mr-1.5 opacity-70"></i>${t.title}</button>`).join('') || '<div class="p-3 text-xs text-zinc-400">Cap resultat.</div>';
+      let html = hits.length ? cur.html : '<p>No hem trobat res amb aquesta paraula.</p>';
+      if (q && hits.length) html = html.replace(new RegExp(`(>[^<]*?)(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '$1<mark>$2</mark>');
+      document.getElementById('helpBody').innerHTML = `<h2>${hits.length ? cur.title : ''}</h2>${html}
+        <div class="mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-500 flex flex-wrap items-center gap-2">No trobes el que busques?
+          <button onclick="document.getElementById('helpModal').remove(); openFeedback()" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-white font-semibold"><i class="fa-regular fa-comment-dots mr-1"></i>Envia'ns un dubte</button>
+          <button onclick="document.getElementById('helpModal').remove(); startTour()" class="sm:hidden px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 font-semibold">Visita guiada</button></div>`;
+    }
+    window.renderHelp = renderHelp;
+
+    // Visita guiada: passos que assenyalen el menú
+    const TOUR_STEPS = [
+      { sel: null, title: 'Benvingut/da a EF Competencial!', text: 'Et fem una volta ràpida (1 minut) perquè vegis on és cada cosa. La pots saltar i tornar-la a veure des d\'Ajuda.' },
+      { sel: '[data-nav="settings"]', title: '1. Configuració', text: 'Comença aquí: el nom del centre, les dates dels trimestres, com valores l\'actitud i el % que compta.' },
+      { sel: '#sidebarClassList, [data-nav="classes"]', title: '2. Les teves classes', text: 'Crea cada grup amb el botó «Nova classe» (o el +) i afegeix-hi els alumnes. Posa-li el curs al nom, ex. «2n ESO B».' },
+      { sel: '[data-nav="library"]', title: '3. SdAs', text: 'Programa les situacions d\'aprenentatge amb els criteris i sabers oficials, objectius, rúbriques, sessions, activitats avaluables i documents.' },
+      { sel: '[data-nav="planner"]', title: '4. Planner i horari', text: 'Reparteix les sessions de cada SdA pels dies de classe. Si un dia no fas classe, la planificació es mou sola.' },
+      { sel: '[data-nav="home"]', title: '5. Avui i el Diari', text: 'Cada dia, des d\'Avui entres a la classe que toca: passes llista, valores l\'actitud i avalues els objectius. L\'app calcula les notes del trimestre.' },
+      { sel: '[onclick="openHelp()"]', title: '6. Ajuda i suggeriments', text: 'Aquí tens la guia completa i pots enviar-nos suggeriments. Si treballeu diversos companys d\'EF, a Configuració podeu crear un espai de centre. Som-hi!' }
+    ];
+    let tourIdx = 0;
+    window.startTour = function() { tourIdx = 0; renderTour(); };
+    function endTour() {
+      document.querySelectorAll('.tour-hl').forEach(e => e.classList.remove('tour-hl'));
+      const t = document.getElementById('tourBox'); if (t) t.remove();
+      try { localStorage.setItem('EF_TOUR_DONE', '1'); } catch (e) {}
+    }
+    window.endTour = endTour;
+    window.tourGo = function(dir) { tourIdx += dir; if (tourIdx >= TOUR_STEPS.length) { endTour(); return; } if (tourIdx < 0) tourIdx = 0; renderTour(); };
+    function renderTour() {
+      document.querySelectorAll('.tour-hl').forEach(e => e.classList.remove('tour-hl'));
+      const st = TOUR_STEPS[tourIdx];
+      let target = null;
+      if (st.sel) target = Array.from(document.querySelectorAll(st.sel)).find(el => el.offsetParent !== null) || null;
+      if (target) { target.classList.add('tour-hl'); target.scrollIntoView({ block: 'nearest' }); }
+      let box = document.getElementById('tourBox');
+      if (!box) { box = document.createElement('div'); box.id = 'tourBox'; document.body.appendChild(box); }
+      const last = tourIdx === TOUR_STEPS.length - 1;
+      box.className = 'fixed inset-0 z-[240] pointer-events-none';
+      box.innerHTML = `<div class="tour-dim"></div>
+        <div class="tour-card pointer-events-auto">
+          <div class="flex items-center justify-between mb-1"><span class="text-[10px] font-bold uppercase tracking-wider text-violet-500">Visita guiada · ${tourIdx + 1}/${TOUR_STEPS.length}</span>
+            <button onclick="endTour()" class="text-[11px] font-semibold text-zinc-400 hover:text-zinc-700">Saltar</button></div>
+          <div class="font-black text-zinc-900 text-base mb-1">${st.title}</div>
+          <div class="text-[13px] text-zinc-600 leading-snug">${st.text}</div>
+          <div class="flex justify-between items-center mt-3">
+            <div class="flex gap-1">${TOUR_STEPS.map((_, i) => `<span class="w-1.5 h-1.5 rounded-full ${i === tourIdx ? 'bg-violet-600' : 'bg-zinc-200'}"></span>`).join('')}</div>
+            <div class="flex gap-1.5">${tourIdx ? '<button onclick="tourGo(-1)" class="px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-semibold">Enrere</button>' : ''}
+              <button onclick="tourGo(1)" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 text-white text-xs font-bold">${last ? 'Començar' : 'Següent'}</button></div>
+          </div>
+        </div>`;
+      const card = box.querySelector('.tour-card');
+      if (target) {
+        const r = target.getBoundingClientRect();
+        const W = Math.min(340, window.innerWidth - 24);
+        card.style.width = W + 'px';
+        let left = r.right + 14, top = r.top + r.height / 2 - 70;
+        if (left + W > window.innerWidth - 12) { left = Math.max(12, Math.min(window.innerWidth - W - 12, r.left)); top = r.top - 190; if (top < 12) top = r.bottom + 12; }
+        card.style.left = left + 'px'; card.style.top = Math.max(12, Math.min(window.innerHeight - 200, top)) + 'px';
+      } else {
+        card.style.width = Math.min(380, window.innerWidth - 24) + 'px';
+        card.style.left = '50%'; card.style.top = '50%'; card.style.transform = 'translate(-50%, -50%)';
+      }
+    }
+    window.addEventListener('resize', () => { if (document.getElementById('tourBox')) renderTour(); });
+    // Primer cop: s'obre sola (la crida l'accés quan el docent és nou)
+    window.maybeStartTour = function() {
+      if (window.EDITION !== 'individual') return;
+      let done = false; try { done = localStorage.getItem('EF_TOUR_DONE') === '1'; } catch (e) {}
+      if (!done) setTimeout(() => { if (!document.getElementById('termsGate')) startTour(); }, 1200);
+    };
 
     window.openSdaPoster = function(sdaId = null) {
       const curGroup = getCurrentGroup();
@@ -13665,6 +14581,17 @@
 
     function deptDefault() {
       const term = () => ({ sessions: [] });
+      // Versió pública: punt de partida genèric (cada centre el configura a «Espais i normes»)
+      if (window.EDITION === 'individual') return {
+        spaces: [
+          { id: 'pav', name: 'Pavelló / gimnàs', cap: 1, mode: 'auto', prio: 2, color: '#4f46e5' },
+          { id: 'pista', name: 'Pista exterior', cap: 0, mode: 'auto', prio: 1, fallback: true, color: '#059669' },
+          { id: 'aula', name: 'Aula', cap: 0, mode: 'manual', prio: 0, color: '#d97706' }
+        ],
+        closures: [],
+        rules: { atLeastOnceTop: true, natacioPriority: false, preferTop: true },
+        terms: { 1: term(), 2: term(), 3: term() }
+      };
       return {
         spaces: [
           { id: 'poli', name: 'Poliesportiu', cap: 1, mode: 'auto', prio: 3, color: '#4f46e5' },
@@ -13673,7 +14600,7 @@
           { id: 'polivalent', name: 'Polivalent', cap: 1, mode: 'manual', prio: 0, color: '#d97706' },
           { id: 'piscina', name: 'Piscina', cap: 0, mode: 'manual', prio: 0, color: '#0284c7' }
         ],
-        closures: [
+        closures: window.EDITION === 'individual' ? [] : [
           { id: 'c1', space: 'poli', days: [2, 5], from: '10:20', to: '11:20' },
           { id: 'c2', space: 'futbol', days: [1, 2, 3, 4, 5], from: '10:20', to: '11:20' },
           { id: 'c3', space: 'futbol', days: [1, 2, 3, 4, 5], from: '11:20', to: '11:50' }
@@ -13762,7 +14689,14 @@
       document.querySelectorAll('#screenDept [data-dterm]').forEach(b => b.classList.toggle('active', Number(b.dataset.dterm) === T));
       document.querySelectorAll('#screenDept .dept-edit').forEach(el => el.classList.toggle('hidden', !can));
       const sh = window.sharedDept;
-      document.getElementById('deptBanner').innerHTML = !can
+      const needSetup = window.EDITION === 'individual' && can && !d.spacesConfigured;
+      document.getElementById('deptBanner').innerHTML = needSetup
+        ? `<div class="bg-violet-50 border border-violet-200 rounded-2xl px-4 py-3.5 flex flex-wrap items-center gap-3">
+            <div class="flex-1 min-w-[220px]"><div class="text-sm font-bold text-violet-900"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Primer, configura els espais del vostre centre</div>
+            <div class="text-xs text-violet-800/80 mt-0.5">Ara hi ha uns espais d'exemple (pavelló, pista exterior i aula). Posa-hi els vostres, quants grups hi caben alhora, les hores en què estan tancats i les normes del repartiment.</div></div>
+            <button onclick="openDeptRules()" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold"><i class="fa-solid fa-sliders mr-1"></i>Espais i normes</button>
+          </div>`
+        : !can
         ? `<div class="text-xs bg-zinc-100 border border-zinc-200 rounded-2xl px-4 py-3 text-zinc-600"><i class="fa-solid fa-eye mr-1.5"></i>Només lectura: l'horari del departament el gestiona <b>${escapeHtml((sh.author && sh.author.name) || '')}</b>.</div>`
         : !window.currentUserInfo ? `<div class="text-xs bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-amber-800"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Sense sessió iniciada: l'horari només es desa en aquest dispositiu.</div>` : '';
 
@@ -14021,7 +14955,7 @@
             <option value="manual" ${sp.mode === 'manual' ? 'selected' : ''}>Només manual</option>
           </select>
           <label class="text-[11px] text-zinc-500 inline-flex items-center gap-1"><input type="radio" name="drFallback" ${sp.fallback ? 'checked' : ''} ${dis} onchange="deptRulesDraft.spaces.forEach((x,j)=>x.fallback=j===${i})"> Si no hi ha lloc</label>
-          ${can ? `<button onclick="deptRulesDraft.spaces.splice(${i},1); renderDeptRules()" class="text-zinc-300 hover:text-rose-600 px-1"><i class="fa-regular fa-trash-can text-xs"></i></button>` : ''}
+          ${can ? `<button onclick="deptDelSpace(${i})" title="Eliminar l'espai" class="text-zinc-300 hover:text-rose-600 px-1"><i class="fa-regular fa-trash-can text-xs"></i></button>` : ''}
         </div>`).join('') + `<p class="text-[11px] text-zinc-400 mt-2">0 = sense límit. "Si no hi ha lloc": on van els grups quan els altres espais estan plens o tancats.</p>`;
       document.getElementById('drPrio').innerHTML = autosSorted.map((sp, i) => `
         <div class="flex items-center gap-2 py-1">
@@ -14044,7 +14978,7 @@
       const top = autosSorted[0];
       document.getElementById('drRules').innerHTML = [
         ['atLeastOnceTop', `Intentar que tots els grups vagin almenys un cop a la setmana al ${top ? top.name : 'primer espai'}`],
-        ['natacioPriority', `Els grups que fan natació (tenen una sessió a la Piscina) tenen prioritat per anar al ${top ? top.name : 'primer espai'} l'altra sessió`],
+        ['natacioPriority', `Els grups que fan natació (tenen una sessió en un espai anomenat «Piscina» o «Natació») tenen prioritat per anar al ${top ? top.name : 'primer espai'} l'altra sessió`],
         ['preferTop', 'Sempre que es pugui, donar prioritat als espais segons l\'ordre de dalt']
       ].map(([k, t]) => `<label class="flex items-start gap-2 py-1.5 text-xs"><input type="checkbox" ${R.rules[k] ? 'checked' : ''} ${dis} onchange="deptRulesDraft.rules.${k}=this.checked" class="mt-0.5 w-4 h-4"> <span>${escapeHtml(t)}</span></label>`).join('');
       const sy = (() => { const t = new Date(); return t.getMonth() >= 7 ? t.getFullYear() : t.getFullYear() - 1; })();
@@ -14071,6 +15005,20 @@
       c.days = c.days.includes(dd) ? c.days.filter(x => x !== dd) : [...c.days, dd].sort();
       renderDeptRules();
     };
+    // Eliminar un espai: les classes que hi anaven queden sense espai (es tornen a repartir en generar l'horari)
+    window.deptDelSpace = function(i) {
+      const sp = deptRulesDraft.spaces[i]; if (!sp) return;
+      const d = deptData();
+      const n = [1, 2, 3].reduce((a, t) => a + ((d.terms[t] || {}).sessions || []).filter(x => x.space === sp.id).length, 0);
+      const autos = deptRulesDraft.spaces.filter(x => x.mode !== 'manual');
+      if (sp.mode !== 'manual' && autos.length <= 1) { alert('Ha de quedar almenys un espai automàtic perquè l\'app pugui fer el repartiment.'); return; }
+      if (!confirm(`Eliminar l'espai «${sp.name}»?${n ? `\n\nHi ha ${n} ${n === 1 ? 'classe assignada' : 'classes assignades'}: quedaran sense espai i es tornaran a repartir quan toquis «Generar horari».` : ''}`)) return;
+      deptRulesDraft.spaces.splice(i, 1);
+      deptRulesDraft.closures = (deptRulesDraft.closures || []).filter(c => c.space !== sp.id);
+      if (sp.fallback) { const last = deptRulesDraft.spaces.filter(x => x.mode !== 'manual').slice(-1)[0]; if (last) last.fallback = true; }
+      (deptRulesDraft.removedSpaces = deptRulesDraft.removedSpaces || []).push(sp.id);
+      renderDeptRules();
+    };
     window.deptAddSpace = function() {
       deptRulesDraft.spaces.push({ id: 'sp' + Math.random().toString(36).slice(2, 7), name: 'Nou espai', cap: 1, mode: 'manual', prio: 0, color: '#71717a' });
       renderDeptRules();
@@ -14083,6 +15031,10 @@
       if (!deptCanEdit()) return;
       const d = deptData();
       d.spaces = deptRulesDraft.spaces; d.closures = deptRulesDraft.closures; d.rules = deptRulesDraft.rules; d.termEnds = deptRulesDraft.termEnds;
+      d.spacesConfigured = true;
+      const gone = new Set(deptRulesDraft.removedSpaces || []);
+      if (gone.size) [1, 2, 3].forEach(t => ((d.terms[t] || {}).sessions || []).forEach(x => { if (gone.has(x.space)) { x.space = null; x.lock = false; } }));
+      delete deptRulesDraft.removedSpaces;
       deptSave(); closeDeptRules(); renderDept();
     };
 
@@ -14307,6 +15259,7 @@
     }
     window.deptTermForDate = deptTermForDate;
     function deptSpaceForSlot(slot, iso) {
+      if (window.EDITION === 'individual' && !window.centreId) return null;
       let d;
       try { d = deptData(); } catch (e) { return null; }
       const term = d.terms[deptTermForDate(iso || todayISO())];
@@ -14936,6 +15889,7 @@
     window.renderSettingsScreen = function() {
       renderAttitudeSettings();
       renderTermSettings();
+      if (window.EDITION === 'individual') { renderAccountCard(); renderCentreCard(); }
       renderRubricSettings();
       renderThemeSettings();
       const rr = getRobaRule();
