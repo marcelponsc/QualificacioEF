@@ -2723,7 +2723,7 @@
       sharedUnsubs.push(onValue(ref(fbDb, sb('deptProg')), snap => {
         window.deptProgs = snap.val() || {};
         if (window.onDeptProgChange) window.onDeptProgChange();
-      }, err => console.warn('Programació del departament:', err)));
+      }, err => { console.warn('Programació del departament:', err); window.deptProgErr = 'read'; if (window.onDeptProgChange) window.onDeptProgChange(); }));
       sharedUnsubs.push(onValue(ref(fbDb, sb('deptDocs')), snap => {
         window.deptDocs = snap.val() || {};
         if (window.onDeptDocsChange) window.onDeptDocsChange();
@@ -12040,7 +12040,7 @@
         const payload = s.shareProg === false ? null : { author: { name: u.name || '', email: u.email || '' }, levels: buildMyProgSummary() };
         const sig = JSON.stringify(payload);
         if (sig === deptProgLast) return;
-        window.publishDeptProg(payload ? { ...JSON.parse(sig), updatedAt: Date.now() } : null).then(() => { deptProgLast = sig; }).catch(e => console.warn('Programació del departament:', e));
+        window.publishDeptProg(payload ? { ...JSON.parse(sig), updatedAt: Date.now() } : null).then(() => { deptProgLast = sig; if (window.deptProgErr === 'write') { window.deptProgErr = null; window.onDeptProgChange && window.onDeptProgChange(); } }).catch(e => { console.warn('Programació del departament:', e); window.deptProgErr = 'write'; window.onDeptProgChange && window.onDeptProgChange(); });
       }, now ? 500 : 15000);
     }
     window.scheduleDeptProgPublish = scheduleDeptProgPublish;
@@ -12117,12 +12117,23 @@
           }).join('')}</div>
         </div>`).join('');
       const optOut = getSettings().shareProg === false;
+      const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      const published = Object.values(window.deptProgs || {}).filter(p => p && p.author).map(p => p.author.name || p.author.email);
+      const schedTeachers = new Set();
+      (function walk(o) { if (!o || typeof o !== 'object') return; if (typeof o.teacher === 'string' && o.teacher.trim()) schedTeachers.add(o.teacher.trim()); Object.values(o).forEach(walk); })(window.sharedDept);
+      const pubNorm = published.map(norm);
+      const pending = [...schedTeachers].filter(t => { const f = norm(t).split(/\s+/)[0]; return f && !pubNorm.some(n => n.split(/\s+/).includes(f) || n.startsWith(f)); });
+      const err = window.deptProgErr;
+      const statusBox = err
+        ? `<div class="mx-5 mt-3 text-xs bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3 text-rose-800"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i><b>Firebase no deixa ${err === 'read' ? 'llegir' : 'desar'} la programació compartida.</b> Cal afegir la secció <code>deptProg</code> a les regles de la base de dades.</div>`
+        : `<div class="mx-5 mt-3 text-xs bg-sky-50 border border-sky-200 rounded-2xl px-4 py-3 text-sky-900"><i class="fa-solid fa-circle-info mr-1.5"></i>Han compartit la programació: <b>${published.length ? published.map(escapeHtml).join(', ') : 'ningú encara'}</b>.${pending.length ? ` Pendents: ${pending.map(escapeHtml).join(', ')}.` : ''} Cada docent hi apareix automàticament quan obre la versió nova de l'app (cal que recarregui la pàgina).</div>`;
       box.innerHTML = `
         <div class="flex flex-wrap items-center gap-3 px-5 py-4 border-b border-zinc-100">
           <div class="flex-1 min-w-[200px]"><div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Visió global · ${escapeHtml(getSchoolYearLabel())}</div><h2 class="font-black text-lg text-zinc-900">Programació del departament</h2></div>
           <button onclick="printDeptProg()" class="px-3 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-semibold"><i class="fa-solid fa-print mr-1"></i>Imprimir / PDF</button>
           <button onclick="document.getElementById('deptProgModal').remove()" class="w-9 h-9 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
         </div>
+        ${statusBox}
         <div class="px-5 pt-3 flex flex-wrap gap-1.5">${['tots', ...levels].map(L => `<button onclick="window.appState.deptProgLevel='${escapeHtml(L)}'; renderDeptProg()" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${sel === L ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600'}">${L === 'tots' ? 'Tots els cursos' : escapeHtml(L)}</button>`).join('')}</div>
         <div class="flex-1 overflow-y-auto px-5 py-4">
           ${levels.length ? `
