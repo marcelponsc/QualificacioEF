@@ -274,6 +274,22 @@
     .login-feat span:not(.lf-ic) { display: block; font-size: 12px; color: rgba(255,255,255,.62); line-height: 1.35; margin-top: 2px; }
     .login-feat .lf-ic { width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
     html.ed-individual .login-centre-only { display: none !important; }
+    #demoBar { position: fixed; top: 0; left: 0; right: 0; z-index: 46; height: 40px; display: flex; align-items: center; justify-content: center; gap: 12px; background: #166534; color: #fff; font-size: 13px; padding: 0 12px; }
+    html.demo-mode body { padding-top: 40px; }
+    html.demo-mode #appSidebar { top: 40px; }
+    html.demo-mode #xmasGarland { top: 40px; }
+    .dp-ce { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; border: 1px solid; }
+    .dp-ce b { font-weight: 900; }
+    .dp-ce.CE1 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .dp-ce.CE2 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .dp-ce.CE3 { background: #fdf4ff; color: #a21caf; border-color: #f5d0fe; }
+    .dp-ce.CE4 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .dp-ce.CE5 { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .dp-cov-1 { background: #ecfdf5; color: #047857; } .dp-cov-2 { background: #a7f3d0; color: #065f46; } .dp-cov-3 { background: #10b981; color: #fff; }
+    .dp-card { background: #fff; border: 1px solid #e4e4e7; border-left: 4px solid var(--c); border-radius: 12px; padding: 8px 10px; }
+    .dp-card summary { list-style: none; cursor: pointer; }
+    .dp-card summary::-webkit-details-marker { display: none; }
+    .dp-card[open] { box-shadow: 0 6px 20px rgba(0,0,0,.06); }
     html:not(.is-admin) .admin-only { display: none !important; }
     .legal-text h4 { font-weight: 800; color: #18181b; margin-top: 12px; }
     .legal-text ul { list-style: disc; padding-left: 18px; }
@@ -345,6 +361,8 @@
               Entrar amb Google
             </button>
             <p class="login-centre-only text-center text-[11px] text-zinc-400">Fes servir el teu compte de l'XTEC. Les dades només les podràs veure tu.</p>
+            <button type="button" onclick="startDemo()" class="ind-only w-full flex items-center justify-center gap-2 bg-[#ecfdf3] hover:bg-[#dcfce7] border border-[#bbf7d0] text-[#166534] font-bold py-3 rounded-2xl transition text-sm"><i class="fa-solid fa-eye"></i>Veure una classe de demostració</button>
+            <p class="ind-only text-center text-[11px] text-zinc-400 -mt-1">Sense registrar-te: prova-la amb dades d'exemple.</p>
             <p class="ind-only text-center text-[11px] text-zinc-400">Amb el teu compte de Google, personal o de la feina. Les teves classes i notes només les podràs veure tu.</p>
             <div class="flex items-center justify-center gap-4 pt-1 text-[11px] text-zinc-400">
               <span><i class="fa-solid fa-lock mr-1"></i>Dades privades</span>
@@ -746,6 +764,7 @@
         <button onclick="openDeptImport()" class="dept-edit inline-flex items-center gap-1.5 bg-white border border-zinc-200 text-zinc-800 text-xs font-bold px-3.5 py-2.5 rounded-xl"><i class="fa-solid fa-file-import"></i>Importar horari</button>
         <button onclick="openDeptSession(null)" class="dept-edit inline-flex items-center gap-1.5 bg-white border border-zinc-200 text-zinc-800 text-xs font-bold px-3.5 py-2.5 rounded-xl"><i class="fa-solid fa-plus"></i>Afegir sessió</button>
         <button onclick="openDeptRules()" class="inline-flex items-center gap-1.5 bg-white border border-zinc-200 text-zinc-800 text-xs font-bold px-3.5 py-2.5 rounded-xl"><i class="fa-solid fa-sliders"></i>Espais i normes</button>
+        <button onclick="openDeptProg()" class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-3.5 py-2.5 rounded-xl"><i class="fa-solid fa-book-open"></i> Programació del departament</button>
         <button onclick="printDept()" class="inline-flex items-center gap-1.5 bg-white border border-zinc-200 text-zinc-800 text-xs font-bold px-3.5 py-2.5 rounded-xl"><i class="fa-solid fa-print"></i>Imprimir</button>
       </div>
       <div id="deptBanner"></div>
@@ -1777,7 +1796,7 @@
           <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3 space-y-2">
             <div class="font-semibold text-zinc-600"><i class="fa-solid fa-link mr-1 text-zinc-400"></i>O afegeix un enllaç (Google Drive, Docs, un vídeo…)</div>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="plan_docLinkName" placeholder="Nom (ex.: Diari d'acrosport)" class="sm:w-1/3 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none">
+              <input id="plan_docLinkName" placeholder="Nom (ex.: Diari d'aprenentatge)" class="sm:w-1/3 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none">
               <input id="plan_docLinkUrl" placeholder="https://drive.google.com/…" class="flex-1 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();planDocAddLink();}">
               <button type="button" onclick="planDocAddLink()" class="px-3 py-2 rounded-lg bg-white border border-zinc-300 font-semibold text-zinc-700 hover:bg-zinc-100"><i class="fa-solid fa-plus text-[10px] mr-1"></i>Afegir</button>
             </div>
@@ -2661,6 +2680,7 @@
         enterCentre(window.__myMeta.centreId);
       }
       if (window.EDITION === 'individual' && window.checkPendingJoin) setTimeout(() => window.checkPendingJoin(), 2500);
+      setTimeout(() => { if (window.scheduleDeptProgPublish) window.scheduleDeptProgPublish(true); }, 10000);
       if (window.EDITION === 'individual' && window.__justAccepted && window.maybeStartTour) { window.__justAccepted = false; window.maybeStartTour(); }
     }
 
@@ -2700,6 +2720,10 @@
         window.sharedDept = snap.val();
         if (window.onSharedDeptChange) window.onSharedDeptChange();
       }, err => { console.warn('Horari departament:', err); deptSubscribed = false; }));
+      sharedUnsubs.push(onValue(ref(fbDb, sb('deptProg')), snap => {
+        window.deptProgs = snap.val() || {};
+        if (window.onDeptProgChange) window.onDeptProgChange();
+      }, err => console.warn('Programació del departament:', err)));
       sharedUnsubs.push(onValue(ref(fbDb, sb('deptDocs')), snap => {
         window.deptDocs = snap.val() || {};
         if (window.onDeptDocsChange) window.onDeptDocsChange();
@@ -2847,6 +2871,10 @@
       } catch (e) { console.warn(e); }
     }
     // Fitxers adjunts de les SdA: privats a users/{uid}/sdaFiles; quan la SdA es comparteix, còpia a shared/sdaFiles
+    window.publishDeptProg = function(data) {
+      if (!currentAuthUser || !fbDb || !SHARED_BASE) return Promise.resolve();
+      return set(ref(fbDb, sb(`deptProg/${currentAuthUser}`)), data);
+    };
     window.cloudFilePut = function(key, obj, shared) {
       if (!currentAuthUser || !fbDb) return Promise.reject(new Error('no-auth'));
       if (shared && !SHARED_BASE) return Promise.resolve();
@@ -2880,7 +2908,7 @@
     // (això feia que, en desar una SdA a diversos grups, només se'n desés un).
     let pendingCloudWrites = 0;
     function cloudSet(r, v) {
-      if (window.__accountDeleting) return Promise.resolve();
+      if (window.__accountDeleting || window.__demoMode) return Promise.resolve();
       pendingCloudWrites++;
       let clean;
       try { clean = v === undefined ? null : JSON.parse(JSON.stringify(v)); } catch (e) { clean = v; }
@@ -3386,9 +3414,11 @@
     }
 
     function saveToStorage() {
+      if (window.__demoMode) return;
       try {
         localStorage.setItem('EF_COMPETENCIAL_DATA_V10', JSON.stringify(window.appData));
       } catch (e) {}
+      if (window.scheduleDeptProgPublish) window.scheduleDeptProgPublish();
     }
 
     function getCurrentGroup() {
@@ -10748,7 +10778,8 @@
       window.appState.sdaDocsDraft = list.filter(x => x.id !== id);
       renderPlanDocs();
     };
-    window.planDocPickFiles = function() { document.getElementById('plan_docsFile').click(); };
+    window.planDocPickFiles = function() {
+      if (window.demoBlock && demoBlock('Pujar fitxers')) return; document.getElementById('plan_docsFile').click(); };
     window.planDocFilesChosen = async function(input) {
       const files = Array.from(input.files || []); input.value = '';
       if (!window.appState.sdaDocsDraft) window.appState.sdaDocsDraft = [];
@@ -10964,7 +10995,7 @@
         return `<div class="border-2 border-violet-200 bg-violet-50/40 rounded-2xl p-4 space-y-3 text-xs">
           <div class="font-bold text-violet-900 text-sm">${edit.actId ? 'Editar activitat' : 'Nova activitat avaluable'}</div>
           <label class="block font-semibold text-zinc-600">Nom
-            <input id="actTitle" value="${escapeHtml(a.title || '')}" placeholder="Ex.: Coreografia final, Diari d'acrosport…" class="mt-1 w-full border border-zinc-200 rounded-xl p-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-violet-400">
+            <input id="actTitle" value="${escapeHtml(a.title || '')}" placeholder="Ex.: Prova pràctica, Diari d'aprenentatge…" class="mt-1 w-full border border-zinc-200 rounded-xl p-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-violet-400">
           </label>
           <div class="grid grid-cols-2 gap-2">
             <label class="block font-semibold text-zinc-600">Data (opcional)
@@ -11364,6 +11395,7 @@
     // ===== SUGGERIMENTS (edició pública) =====
     const FB_TYPES = { idea: ['Suggeriment', 'fa-lightbulb', 'text-amber-600 bg-amber-50 border-amber-200'], error: ['Error', 'fa-bug', 'text-rose-600 bg-rose-50 border-rose-200'], dubte: ['Dubte', 'fa-circle-question', 'text-sky-600 bg-sky-50 border-sky-200'], altre: ['Altres', 'fa-comment', 'text-zinc-600 bg-zinc-50 border-zinc-200'] };
     window.openFeedback = function() {
+      if (window.demoBlock && demoBlock('Enviar suggeriments')) return;
       const old = document.getElementById('feedbackModal'); if (old) old.remove();
       const d = document.createElement('div');
       d.id = 'feedbackModal';
@@ -11507,6 +11539,7 @@
       } catch (e) {}
     };
     window.uiCreateCentre = async function() {
+      if (window.demoBlock && demoBlock('Crear un espai de centre')) return;
       const name = (document.getElementById('centreNewName').value || '').trim();
       if (!name) { alert('Posa el nom de l\'institut.'); return; }
       try {
@@ -11516,6 +11549,7 @@
       } catch (e) { console.warn(e); alert('No s\'ha pogut crear l\'espai. Comprova la connexió.'); }
     };
     window.uiJoinCentre = async function() {
+      if (window.demoBlock && demoBlock('Unir-te a un centre')) return;
       const code = document.getElementById('centreJoinCode').value;
       try {
         const info = await window.joinCentre(code);
@@ -11776,6 +11810,344 @@
       if (window.EDITION !== 'individual') return;
       let done = false; try { done = localStorage.getItem('EF_TOUR_DONE') === '1'; } catch (e) {}
       if (!done) setTimeout(() => { if (!document.getElementById('termsGate')) startTour(); }, 1200);
+    };
+
+    // ===== MODE DEMOSTRACIÓ (edició pública): classe d'exemple que no es guarda enlloc =====
+    function demoRng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function demoIso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function demoEaster(y) {
+      const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+      return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+    }
+    function buildDemoData() {
+      const rnd = demoRng(20262027);
+      const today = todayISO();
+      const y = Number(today.slice(5, 7)) >= 8 ? Number(today.slice(0, 4)) : Number(today.slice(0, 4)) - 1;
+      const ea = demoEaster(y + 1);
+      const eaFrom = new Date(ea); eaFrom.setDate(eaFrom.getDate() - 7);
+      const eaTo = new Date(ea); eaTo.setDate(eaTo.getDate() + 1);
+      const holidays = [
+        { id: 'h1', from: `${y}-10-12`, to: `${y}-10-12`, label: 'Festa nacional' },
+        { id: 'h2', from: `${y}-11-01`, to: `${y}-11-01`, label: 'Tots Sants' },
+        { id: 'h3', from: `${y}-12-07`, to: `${y}-12-08`, label: 'Pont de la Puríssima' },
+        { id: 'h4', from: `${y}-12-23`, to: `${y + 1}-01-07`, label: 'Vacances de Nadal' },
+        { id: 'h5', from: demoIso(eaFrom), to: demoIso(eaTo), label: 'Setmana Santa' },
+        { id: 'h6', from: `${y + 1}-05-01`, to: `${y + 1}-05-01`, label: 'Festa del Treball' }
+      ];
+      const isHol = iso => holidays.some(h => iso >= h.from && iso <= h.to);
+      const classDays = (from, to) => { const out = []; const d = isoToDate(from), e = isoToDate(to); for (; d <= e; d.setDate(d.getDate() + 1)) { const wd = d.getDay(); const iso = demoIso(d); if ((wd === 2 || wd === 4) && !isHol(iso)) out.push(iso); } return out; };
+      const T1 = classDays(`${y}-09-15`, `${y}-12-22`), T2 = classDays(`${y + 1}-01-08`, `${y + 1}-03-26`), T3 = classDays(`${y + 1}-04-07`, `${y + 1}-06-19`);
+
+      const names = ['Abad Ferrer, Laia', 'Bosch Puig, Arnau', 'Camps Roca, Martina', 'Costa Vidal, Pol', 'Duran Soler, Aina', 'Espinosa Mas, Biel', 'Ferrer Coll, Ona', 'Garcia Pujol, Eric', 'Gil Sala, Nora', 'Llorens Font, Jan', 'López Riera, Carla', 'Martí Serra, Hugo', 'Mora Vila, Júlia', 'Navarro Prat, Àlex', 'Ortega Badia, Paula', 'Pérez Casals, Nil', 'Puig Rovira, Emma', 'Ribas Torres, Marc', 'Sánchez Ros, Lucía', 'Serra Bonet, Pau', 'Torres Gual, Abril', 'Vidal Casas, Oriol'];
+      const students = names.map((n, i) => ({ id: i + 1, name: n }));
+      const ability = {}; students.forEach(s => { ability[s.id] = 2.0 + rnd() * 2.1; });
+      ability[4] = 4.0; ability[9] = 1.6; ability[15] = 2.4;
+
+      const oa = (id, label, weight) => { const o = { id, label, weight }; const r = generateRubric(label.replace(/^\s*O[AG]\d+\s*[:.\-–]\s*/i, '')); o.rubric = r; return o; };
+      const sda = (id, trim, title, color, weight, plan, competences, extra) => ({ id, trim, title, color, trimWeight: weight, etapa: 'eso', plan: { nivell: '2n ESO', docents: 'Departament d\'Educació Física', ...plan }, competences, ...(extra || {}) });
+
+      const s1 = sda('demo_s1', 1, 'Ens posem en forma', '#16a34a', 50, {
+        sessions: 12, pregunta: 'Com puc cuidar el meu cos i estar en forma tota la vida?',
+        repte: 'L\'institut organitza una **setmana de la salut** i el nostre grup ha de dissenyar un pla d\'activitat física per als companys.',
+        sabers: [{ bloc: 'Vida activa i saludable', text: 'Desenvolupament i manteniment de la condició física i de la pràctica habitual d\'activitat física com una font de salut.' }, { bloc: 'Vida activa i saludable', text: 'Importància del valor nutricional dels aliments per mantenir una alimentació i una hidratació saludables.' }],
+        metodologies: ['Treball per estacions', 'Aprenentatge cooperatiu'], instruments: ['Rúbrica', 'Test de condició física', 'Llista de control'],
+        activitats: [{ fase: 'inici', titol: 'Què sé del meu cos?', sessions: 1, descripcio: 'Qüestionari inicial i pluja d\'idees.' }, { fase: 'desenvolupament', titol: 'Escalfem amb sentit', sessions: 3, descripcio: 'Fases de l\'escalfament i dirigir-lo en petit grup.' }, { fase: 'desenvolupament', titol: 'Circuit de capacitats', sessions: 4, descripcio: 'Estacions de força, resistència i flexibilitat amb control de pulsacions.' }, { fase: 'aplicacio', titol: 'Test de condició física', sessions: 2, descripcio: 'Valoració per parelles i registre.' }, { fase: 'tancament', titol: 'El meu pla saludable', sessions: 2, descripcio: 'Disseny i presentació del pla.' }],
+        producteTitol: 'El meu pla saludable', docs: [{ id: 'dd1', kind: 'link', name: 'Fitxa del circuit de capacitats (exemple)', url: 'https://ca.wikipedia.org/wiki/Condici%C3%B3_f%C3%ADsica' }]
+      }, {
+        CE1: { active: true, weight: 70, curricularCriteria: '1.1 - 1.3', oas: [oa('oa1', 'OA1: Dirigir un escalfament general amb les seves fases', 30), oa('oa2', 'OA2: Executar un circuit de capacitats controlant la intensitat', 40), oa('oa3', 'OA3: Dissenyar un pla d\'activitat física saludable', 30)] },
+        CE5: { active: true, weight: 30, curricularCriteria: '5.1 - 5.3', oas: [oa('og1', 'OG1: Respectar els companys i tenir cura del material', 100)] }
+      });
+      const s2 = sda('demo_s2', 1, 'Datchball: jugar en equip', '#2563eb', 50, {
+        sessions: 12, pregunta: 'Com ens organitzem per guanyar... i per jugar net?',
+        repte: 'Preparem un **torneig de datchball** entre els grups de 2n.',
+        sabers: [{ bloc: 'Resolució de problemes en situacions motrius', text: 'Execució d\'habilitats tècniques associades a diferents esports individuals, d\'adversari i col·lectius en joc reduït.' }, { bloc: 'Valors, autoregulació emocional i interacció social', text: 'Interiorització de l\'esportivitat com a valor per sobre de la consecució de resultats.' }],
+        metodologies: ['Ludificació', 'Educació esportiva'], instruments: ['Rúbrica', 'Llista de control', 'Coavaluació'],
+        activitats: [{ fase: 'inici', titol: 'Juguem!', sessions: 1, descripcio: 'Partit inicial i normes bàsiques.' }, { fase: 'desenvolupament', titol: 'Llançar i esquivar', sessions: 4, descripcio: 'Tècnica de llançament, recepció i esquiva.' }, { fase: 'desenvolupament', titol: 'Tàctica d\'equip', sessions: 4, descripcio: 'Rols, rescats i estratègies.' }, { fase: 'tancament', titol: 'Torneig final', sessions: 3, descripcio: 'Torneig amb àrbitres i anotadors de l\'alumnat.' }],
+        producteTitol: 'Torneig de datchball'
+      }, {
+        CE2: { active: true, weight: 70, curricularCriteria: '2.1 - 2.2', oas: [oa('oa1', 'OA1: Llançar i rebre la pilota amb precisió en situacions de joc', 50), oa('oa2', 'OA2: Aplicar estratègies d\'atac i defensa en equip', 50)] },
+        CE5: { active: true, weight: 30, curricularCriteria: '5.1 - 5.3', oas: [oa('og1', 'OG1: Jugar net i acceptar el resultat', 100)] }
+      });
+      const s4 = sda('demo_s4', 2, 'Bàdminton', '#ea580c', 100, {
+        sessions: 20, pregunta: 'Com puc guanyar el punt movent el rival?', sabers: [], instruments: ['Llista de control', 'Rúbrica'],
+        avaluables: [{ id: 'av_lliga', title: 'Lliga d\'aula', date: T2[T2.length - 2] || '', mode: 'perOa', keys: ['CE2_oa1', 'CE2_oa2'], desc: 'Observació dels partits de la lliga d\'aula.' }],
+        activitats: [{ fase: 'desenvolupament', titol: 'Cops bàsics', sessions: 5, descripcio: 'Clear, drop i servei.' }, { fase: 'aplicacio', titol: 'Lliga d\'aula', sessions: 5, descripcio: 'Partits individuals i de dobles.' }]
+      }, {
+        CE2: { active: true, weight: 80, curricularCriteria: '2.1 - 2.2', oas: [oa('oa1', 'OA1: Executar els cops bàsics del bàdminton', 50), oa('oa2', 'OA2: Moure el rival per guanyar el punt', 50)] },
+        CE5: { active: true, weight: 20, curricularCriteria: '5.1', oas: [oa('og1', 'OG1: Respectar les normes i el rival', 100)] }
+      });
+      const s5 = sda('demo_s5', 3, 'Orientació a l\'entorn', '#0d9488', 100, {
+        sessions: 12, pregunta: 'Sabries tornar a casa sense el mòbil?', sabers: [], instruments: ['Rúbrica', 'Llista de control'],
+        activitats: [{ fase: 'desenvolupament', titol: 'Llegim el mapa', sessions: 4, descripcio: 'Plànol de l\'institut i orientació del mapa.' }, { fase: 'aplicacio', titol: 'Curses d\'orientació', sessions: 6, descripcio: 'Al pati, al parc i a l\'entorn proper.' }, { fase: 'tancament', titol: 'Sortida', sessions: 2, descripcio: 'Cursa d\'orientació a l\'entorn natural.' }]
+      }, {
+        CE4: { active: true, weight: 80, curricularCriteria: '4.1 - 4.3', oas: [oa('oa1', 'OA1: Orientar el mapa i seguir un recorregut', 50), oa('oa2', 'OA2: Respectar l\'entorn i les normes de seguretat', 50)] },
+        CE5: { active: true, weight: 20, curricularCriteria: '5.3', oas: [oa('og1', 'OG1: Cooperar amb el grup', 100)] }
+      });
+      // Activitat avaluable del torneig (1r trimestre)
+      s2.plan.avaluables = [{ id: 'av_torneig', title: 'Torneig final de datchball', date: T1[T1.length - 2] || '', mode: 'global', keys: ['CE2_oa2', 'CE5_og1'], desc: 'Observació durant el torneig.' }];
+
+      const g = {
+        name: '2n ESO B (demo)', color: 'pastel-blue', finalMethod: 'trim', finalTrimWeights: { t1: 33.33, t2: 33.33, t3: 33.34 },
+        finalCeWeights: { CE1: 20, CE2: 20, CE3: 20, CE4: 20, CE5: 20 }, attendancePenalty: { 1: {}, 2: {}, 3: {} },
+        timetable: [{ id: 'tt1', day: 2, start: '09:20', end: '10:15', place: 'Pavelló' }, { id: 'tt2', day: 4, start: '11:50', end: '12:45', place: 'Pista exterior' }],
+        schedule: [2, 4], students, sdas: [s1, s2, s4, s5], sessions: {}, plans: {}, grades: {}, gradeHist: {}, injuries: {}, comments: {}, trimBonus: { 1: { 4: { v: 0.25, reason: 'Treball voluntari sobre la història dels Jocs Olímpics' } } }
+      };
+      g.injuries[9] = { inj1: { from: T1[8] || T1[0], to: T1[12] || T1[0], reason: 'Esquinç de turmell' } };
+      const lv = ['NA', 'EPA', 'AS', 'AN', 'AE'];
+      const levelFor = (ab, noise) => { const v = Math.max(0, Math.min(4, ab + noise)); return lv[Math.max(0, Math.min(4, Math.round(v)))]; };
+      // Reparteix les sessions entre les SdA i genera planificació, assistència, actitud i notes
+      const assign = (days, list) => { const out = []; let i = 0; list.forEach(([s, n]) => { for (let k = 0; k < n && i < days.length; k++, i++) out.push([days[i], s, k, n]); }); return out; };
+      const plan = [...assign(T1, [[s1, 13], [s2, 99]]), ...assign(T2, [[s4, 99]]), ...assign(T3, [[s5, 99]])];
+      plan.forEach(([iso, s, k, n]) => {
+        const acts = s.plan.activitats || [];
+        let acc = 0, actIdx = 0; for (let j = 0; j < acts.length; j++) { acc += acts[j].sessions || 1; if (k < acc) { actIdx = j; break; } actIdx = j; }
+        const act = acts[actIdx] || { titol: s.title };
+        const keys = []; Object.entries(s.competences).forEach(([ce, c]) => c.oas.forEach(o => keys.push(`${ce}_${o.id}`)));
+        const main = keys.filter(k2 => !k2.includes('_og'));
+        const evalKeys = k % 2 === 1 ? [main[(k >> 1) % main.length], keys.find(k2 => k2.includes('_og'))].filter(Boolean) : [];
+        g.plans[iso] = { title: `${act.titol} (${k + 1}/${n === 99 ? '…' : n})`.replace(' (…)', ''), objectiu: act.descripcio || '', sdaId: s.id, actIdx, evalKeys,
+          parts: { escalfament: { text: 'Mobilitat articular i joc d\'activació.', min: 10 }, principal: { text: act.descripcio || '', min: 35 }, tornada: { text: 'Estiraments i reflexió final.', min: 5 } }, material: '' };
+        if (iso > today) return;
+        const ses = { trim: trimForDate(iso), sdaId: s.id, note: g.plans[iso].title, records: {} };
+        if (evalKeys.length) ses.evalKeys = evalKeys;
+        students.forEach(st => {
+          const r = {};
+          const injured = g.injuries[st.id] && Object.values(g.injuries[st.id]).some(p => iso >= p.from && iso <= p.to);
+          const x = rnd();
+          if (!injured) {
+            if (x < (st.id === 15 ? 0.22 : 0.04)) r.a = 'F';
+            else if (x < 0.055) r.a = 'FJ';
+            else { r.a = 'P'; if (rnd() < 0.03) r.sr = true; }
+          }
+          if (r.a === 'P') {
+            const att = levelFor(ability[st.id], (rnd() - 0.4) * 1.6);
+            r.act = att === 'EPA' ? 'AS' : att;
+            evalKeys.forEach(key => {
+              const v = levelValue(levelFor(ability[st.id], (rnd() - 0.5) * 1.4));
+              const H = g.gradeHist; H[s.id] = H[s.id] || {}; H[s.id][st.id] = H[s.id][st.id] || {}; H[s.id][st.id][key] = H[s.id][st.id][key] || {};
+              H[s.id][st.id][key][iso] = v;
+            });
+          }
+          ses.records[st.id] = r;
+        });
+        g.sessions[iso] = ses;
+      });
+      // Activitats avaluables ja fetes
+      [s2, s4].forEach(s => (s.plan.avaluables || []).forEach(a => {
+        if (!a.date || a.date > today) return;
+        students.forEach(st => {
+          if (st.id === 15 && a.id === 'av_torneig') { g.actStatus = g.actStatus || {}; ((g.actStatus[s.id] = g.actStatus[s.id] || {})[a.id] = {})[st.id] = 'NL'; return; }
+          const H = g.gradeHist; H[s.id] = H[s.id] || {}; H[s.id][st.id] = H[s.id][st.id] || {};
+          const v0 = levelValue(levelFor(ability[st.id] + 0.2, (rnd() - 0.5) * 1.2));
+          a.keys.forEach(key => { const v = a.mode === 'perOa' ? levelValue(levelFor(ability[st.id] + 0.2, (rnd() - 0.5) * 1.2)) : v0; (H[s.id][st.id][key] = H[s.id][st.id][key] || {})['act:' + a.id] = v; });
+        });
+      }));
+      // Notes = mitjana de l'historial
+      Object.entries(g.gradeHist).forEach(([sid, bySt]) => Object.entries(bySt).forEach(([stId, byKey]) => Object.entries(byKey).forEach(([key, h]) => {
+        const vals = Object.values(h).filter(v => typeof v === 'number');
+        if (!vals.length) return;
+        ((g.grades[sid] = g.grades[sid] || {})[stId] = g.grades[sid][stId] || {})[key] = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10000) / 10000;
+      })));
+
+      // Segona classe, només amb la programació (per veure com queda una classe nova)
+      const g2 = {
+        name: '4t ESO A (demo)', color: 'pastel-green', finalMethod: 'trim', finalTrimWeights: { t1: 33.33, t2: 33.33, t3: 33.34 },
+        finalCeWeights: { CE1: 20, CE2: 20, CE3: 20, CE4: 20, CE5: 20 }, attendancePenalty: { 1: {}, 2: {}, 3: {} },
+        timetable: [{ id: 'tt3', day: 1, start: '10:50', end: '11:45', place: 'Pavelló' }, { id: 'tt4', day: 3, start: '08:00', end: '08:55', place: 'Pista exterior' }],
+        schedule: [1, 3], students: ['Albà Pons, Gerard', 'Blanch Mir, Clàudia', 'Cortés Ruiz, Adrià', 'Font Grau, Mariona', 'Jové Sanz, Bruna', 'Ros Calvet, Iker'].map((n, i) => ({ id: i + 1, name: n })),
+        sdas: [sda('demo_s6', 1, 'Organitzem un torneig', '#db2777', 100, { nivell: '4t ESO', sessions: 10, pregunta: 'Com organitzem una competició on tothom s\'ho passi bé?', sabers: [] }, {
+          CE2: { active: true, weight: 60, curricularCriteria: '2.3', oas: [oa('oa1', 'OA1: Organitzar un torneig gestionant equips, calendari i arbitratge', 100)] },
+          CE5: { active: true, weight: 40, curricularCriteria: '5.3', oas: [oa('og1', 'OG1: Resoldre els conflictes dialogant', 100)] }
+        })],
+        sessions: {}, plans: {}, grades: {}, gradeHist: {}, injuries: {}, comments: {}
+      };
+      g2.sdas[0].plan.nivell = '4t ESO';
+
+      return {
+        activeGroupId: 'demo2b', demo: true, cleanedActDesc: true, criteriaOfficial2026: true,
+        criteriaCatalog: JSON.parse(JSON.stringify(DEFAULT_CURRICULAR_CRITERIA_CATALOG)),
+        thresholds: { ...gradeThresholds },
+        settings: { centre: 'Institut de demostració', termEnds: { 1: '12-22', 2: '03-27', 3: '06-22' } },
+        holidays, groups: { demo2b: g, demo4a: g2 }
+      };
+    }
+    window.startDemo = function() {
+      window.__demoMode = true;
+      document.documentElement.classList.add('demo-mode');
+      window.appData = buildDemoData();
+      // Comentaris del 1r trimestre ja generats per a uns quants alumnes
+      try { const g = window.appData.groups.demo2b; g.comments[1] = {}; g.students.slice(0, 8).forEach(st => { const c = generateStudentComment(g, st, 1); if (c) g.comments[1][st.id] = c; }); } catch (e) { console.warn(e); }
+      document.getElementById('loginOverlay').classList.add('hidden');
+      if (!document.getElementById('demoBar')) {
+        const b = document.createElement('div');
+        b.id = 'demoBar';
+        b.className = 'no-print';
+        b.innerHTML = `<span><i class="fa-solid fa-flask mr-1.5"></i><b>Mode demostració</b><span class="hidden sm:inline"> · Prova-ho tot: res del que facis es guarda.</span></span>
+          <button onclick="exitDemo()" class="px-3 py-1.5 rounded-lg bg-white text-zinc-900 font-bold text-xs">Crear el meu compte</button>`;
+        document.body.appendChild(b);
+      }
+      window.appState.trimAutoDone = false;
+      try { window.renderSidebarClasses && renderSidebarClasses(); } catch (e) {}
+      goToHome();
+      try { applyXmasTheme(); } catch (e) {}
+      setTimeout(() => { try { startTour(); } catch (e) {} }, 900);
+    };
+    window.exitDemo = function() { location.reload(); };
+    window.demoBlock = function(what) {
+      if (!window.__demoMode) return false;
+      if (confirm(`${what || 'Això'} necessita un compte.\n\nEstàs en mode demostració: vols sortir-ne i entrar amb Google?`)) exitDemo();
+      return true;
+    };
+
+    // ===== PROGRAMACIÓ DEL DEPARTAMENT (visió global de tots els cursos) =====
+    // Cada docent publica automàticament un resum de les seves SdA a {shared}/deptProg/{uid} (sense alumnes ni notes)
+    function buildMyProgSummary() {
+      const lv = progAnualLevels();
+      const levels = [];
+      Object.keys(lv).sort().forEach(levelName => {
+        const groups = lv[levelName] || [];
+        const gL = groups[0] && groups[0].g;
+        const etapa = stageOf(gL) === 'batx' ? 'batx' : 'eso' + (groupCycle(gL) || '12');
+        const map = new Map();
+        groups.forEach(({ g }) => (g.sdas || []).forEach(s => {
+          const key = s.linkId || ('t:' + String(s.title || '').trim().toLowerCase());
+          if (!map.has(key)) map.set(key, { sda: s, trims: new Set(), groups: new Set() });
+          map.get(key).trims.add(s.trim); map.get(key).groups.add(g.name);
+        }));
+        const sdas = [...map.values()].map(({ sda, trims, groups: gs }) => {
+          const comps = sda.competences || {}, pl = sda.plan || {};
+          const ces = cesFor(etapa === 'batx' ? 'batx' : 'eso').filter(ce => comps[ce.id] && comps[ce.id].active).map(ce => {
+            const codes = String(comps[ce.id].curricularCriteria || '').split(/[-,\s]+/).filter(Boolean);
+            const cat = getCriteriaForCe(ce.id, etapa);
+            return { id: ce.id, name: ce.name.replace(/^CE\d\.\s*/, ''), crits: codes.map(c => ({ code: c, label: ((cat.find(x => x.code === c) || {}).label || '').replace(/^\d+\.\d+\.\s*/, '') })) };
+          });
+          return { title: sda.title || 'SdA', trims: [...trims].filter(Boolean).sort(), groups: [...gs], sessions: getSdaTotalSessions(pl) || 0, color: sdaColorHex(sda.color || sda.id) || '', ces,
+            sabers: (pl.sabers || []).map(sb => sb.text).filter(Boolean), pregunta: pl.pregunta || '', producte: pl.producteTitol || '' };
+        }).sort((a, b) => (a.trims[0] || 9) - (b.trims[0] || 9) || a.title.localeCompare(b.title));
+        if (sdas.length) levels.push({ level: levelName, etapa, groups: groups.map(x => x.g.name), sdas });
+      });
+      return levels;
+    }
+    let deptProgTimer = null, deptProgLast = '';
+    function scheduleDeptProgPublish(now) {
+      if (window.__demoMode || !window.publishDeptProg) return;
+      clearTimeout(deptProgTimer);
+      deptProgTimer = setTimeout(() => {
+        const s = getSettings();
+        const u = window.currentUserInfo || {};
+        if (!u.email) return;
+        const payload = s.shareProg === false ? null : { author: { name: u.name || '', email: u.email || '' }, levels: buildMyProgSummary() };
+        const sig = JSON.stringify(payload);
+        if (sig === deptProgLast) return;
+        window.publishDeptProg(payload ? { ...JSON.parse(sig), updatedAt: Date.now() } : null).then(() => { deptProgLast = sig; }).catch(e => console.warn('Programació del departament:', e));
+      }, now ? 500 : 15000);
+    }
+    window.scheduleDeptProgPublish = scheduleDeptProgPublish;
+    window.setShareProg = function(v) { getSettings().shareProg = !!v; saveToStorage(); if (window.syncWholeAppToCloud) window.syncWholeAppToCloud(); scheduleDeptProgPublish(true); };
+
+    window.openDeptProg = function() {
+      const old = document.getElementById('deptProgModal'); if (old) old.remove();
+      const d = document.createElement('div');
+      d.id = 'deptProgModal';
+      d.className = 'fixed inset-0 z-[210] bg-black/40 flex items-center justify-center p-2 sm:p-4';
+      d.onclick = e => { if (e.target === d) d.remove(); };
+      d.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden"><div id="deptProgInner" class="flex-1 min-h-0 flex flex-col"></div></div>`;
+      document.body.appendChild(d);
+      scheduleDeptProgPublish(true);
+      renderDeptProg();
+    };
+    window.onDeptProgChange = function() { if (document.getElementById('deptProgModal')) renderDeptProg(); };
+    function deptProgData() {
+      // { level: { etapa, items: [{ ...sda, teacher }] , teachers:Set } }
+      const out = {};
+      const me = (window.currentUserInfo || {}).email;
+      const all = { ...(window.deptProgs || {}) };
+      // la meva programació sempre hi surt (encara que no s'hagi publicat)
+      const mine = { author: { name: ((window.currentUserInfo || {}).name || 'Jo'), email: me }, levels: buildMyProgSummary() };
+      Object.keys(all).forEach(k => { if (all[k] && all[k].author && me && all[k].author.email === me) delete all[k]; });
+      all.__me = mine;
+      Object.values(all).forEach(p => (p && p.levels || []).forEach(L => {
+        const o = out[L.level] = out[L.level] || { etapa: L.etapa, items: [], teachers: new Set() };
+        o.teachers.add(p.author.name || p.author.email);
+        (L.sdas || []).forEach(s => o.items.push({ ...s, teacher: p.author.name || p.author.email, teacherGroups: L.groups || [] }));
+      }));
+      return out;
+    }
+    function levelSortKey(l) {
+      const m = String(l).match(/(\d)/); const n = m ? Number(m[1]) : 9;
+      return (/batx/i.test(l) ? 10 : 0) + n;
+    }
+    function renderDeptProg() {
+      const box = document.getElementById('deptProgInner'); if (!box) return;
+      const data = deptProgData();
+      const levels = Object.keys(data).sort((a, b) => levelSortKey(a) - levelSortKey(b) || a.localeCompare(b));
+      const sel = window.appState.deptProgLevel && levels.includes(window.appState.deptProgLevel) ? window.appState.deptProgLevel : 'tots';
+      const show = sel === 'tots' ? levels : [sel];
+      const ORD = t => ['', '1r', '2n', '3r'][t];
+      const ceList = id => (data[id] && data[id].etapa === 'batx') ? OFFICIAL_CES_BATX : OFFICIAL_CES;
+      const ceChip = (id, n) => `<span class="dp-ce ${id}" title="${id}">${id}${n !== undefined ? `<b>${n}</b>` : ''}</span>`;
+      // Cobertura de competències per curs (quantes SdA treballen cada CE)
+      const coverage = show.map(L => {
+        const its = data[L].items;
+        const cnt = {}; its.forEach(s => (s.ces || []).forEach(c => { cnt[c.id] = (cnt[c.id] || 0) + 1; }));
+        return `<tr><td class="font-bold text-zinc-800 pr-3 whitespace-nowrap">${escapeHtml(L)}</td>${ceList(L).map(ce => `<td class="text-center"><span class="inline-flex w-9 h-7 items-center justify-center rounded-lg text-xs font-black ${cnt[ce.id] ? 'dp-cov-' + Math.min(3, cnt[ce.id]) : 'bg-rose-50 text-rose-500 border border-rose-200'}" title="${escapeHtml(ce.name)}">${cnt[ce.id] || '0'}</span></td>`).join('')}</tr>`;
+      }).join('');
+      const card = (s, i, L) => `
+        <details class="dp-card" style="--c:${s.color || '#71717a'}">
+          <summary>
+            <div class="font-bold text-[13px] text-zinc-900 leading-snug">${escapeHtml(s.title)}</div>
+            <div class="flex flex-wrap items-center gap-1 mt-1">${(s.ces || []).map(c => ceChip(c.id)).join('')}${s.sessions ? `<span class="text-[10px] text-zinc-400 ml-1">${s.sessions} ses.</span>` : ''}</div>
+            <div class="text-[10px] text-zinc-400 mt-1 truncate"><i class="fa-regular fa-user mr-0.5"></i>${escapeHtml(s.teacher)} · ${escapeHtml((s.groups || []).join(', '))}</div>
+          </summary>
+          <div class="mt-2 pt-2 border-t border-zinc-100 text-[11px] text-zinc-600 space-y-1.5">
+            ${s.pregunta ? `<div><b>Pregunta:</b> ${escapeHtml(s.pregunta)}</div>` : ''}
+            ${s.producte ? `<div><b>Producte final:</b> ${escapeHtml(s.producte)}</div>` : ''}
+            ${(s.ces || []).map(c => `<div><span class="dp-ce ${c.id}">${c.id}</span> <b>${escapeHtml(c.name)}</b>${(c.crits || []).map(k => `<div class="pl-2 mt-0.5"><b>${escapeHtml(k.code)}</b> ${escapeHtml(k.label)}</div>`).join('')}</div>`).join('')}
+            ${(s.sabers || []).length ? `<div><b>Sabers:</b><ul class="list-disc pl-4">${s.sabers.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul></div>` : ''}
+          </div>
+        </details>`;
+      const grid = show.map(L => `
+        <div class="mb-6">
+          <div class="flex flex-wrap items-baseline gap-2 mb-2"><h3 class="text-lg font-black text-zinc-900">${escapeHtml(L)}</h3><span class="text-[11px] text-zinc-400">${[...data[L].teachers].map(escapeHtml).join(' · ')}</span></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2">${[1, 2, 3].map(t => {
+            const its = data[L].items.filter(s => (s.trims || []).includes(t));
+            return `<div class="bg-zinc-50 rounded-2xl p-2.5 border border-zinc-100"><div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5 px-1">${ORD(t)} trimestre <span class="font-mono">${its.length}</span></div>
+              <div class="space-y-1.5">${its.map((s, i) => card(s, i, L)).join('') || '<div class="text-[11px] text-zinc-300 italic px-1 py-2">Sense SdA</div>'}</div></div>`;
+          }).join('')}</div>
+        </div>`).join('');
+      const optOut = getSettings().shareProg === false;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-3 px-5 py-4 border-b border-zinc-100">
+          <div class="flex-1 min-w-[200px]"><div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Visió global · ${escapeHtml(getSchoolYearLabel())}</div><h2 class="font-black text-lg text-zinc-900">Programació del departament</h2></div>
+          <button onclick="printDeptProg()" class="px-3 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-semibold"><i class="fa-solid fa-print mr-1"></i>Imprimir / PDF</button>
+          <button onclick="document.getElementById('deptProgModal').remove()" class="w-9 h-9 rounded-full hover:bg-zinc-100 text-zinc-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="px-5 pt-3 flex flex-wrap gap-1.5">${['tots', ...levels].map(L => `<button onclick="window.appState.deptProgLevel='${escapeHtml(L)}'; renderDeptProg()" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${sel === L ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600'}">${L === 'tots' ? 'Tots els cursos' : escapeHtml(L)}</button>`).join('')}</div>
+        <div class="flex-1 overflow-y-auto px-5 py-4">
+          ${levels.length ? `
+          <div class="mb-5 bg-white border border-zinc-200 rounded-2xl p-3 overflow-x-auto">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Competències treballades al llarg del curs <span class="normal-case font-normal">(nombre de SdA)</span></div>
+            <table class="text-sm"><thead><tr><th></th>${ceList(show[0]).map(ce => `<th class="px-1 pb-1 text-[10px] text-zinc-500" title="${escapeHtml(ce.name)}">${ce.id}</th>`).join('')}</tr></thead><tbody>${coverage}</tbody></table>
+            <div class="text-[10px] text-zinc-400 mt-1.5">En vermell, competències que encara no es treballen en cap SdA d'aquell curs.</div>
+          </div>
+          ${grid}` : '<div class="text-center text-sm text-zinc-400 py-10">Encara no hi ha cap programació. Quan els membres del departament tinguin SdA a les seves classes, sortiran aquí.</div>'}
+          <label class="flex items-start gap-2 text-[11px] text-zinc-500 mt-2 cursor-pointer"><input type="checkbox" ${optOut ? '' : 'checked'} onchange="setShareProg(this.checked)" class="mt-0.5 w-4 h-4 accent-zinc-900"> Compartir la meva programació amb el departament (títols, trimestres, competències, criteris i sabers de les meves SdA; mai alumnes ni notes).</label>
+        </div>`;
+    }
+    window.renderDeptProg = renderDeptProg;
+    window.printDeptProg = function() {
+      const data = deptProgData();
+      const levels = Object.keys(data).sort((a, b) => levelSortKey(a) - levelSortKey(b) || a.localeCompare(b));
+      const E = escapeHtml, ORD = t => ['', '1r', '2n', '3r'][t];
+      const body = levels.map(L => `<h1>${E(L)}</h1><p class="sub">${[...data[L].teachers].map(E).join(' · ')}</p>
+        <table><thead><tr><th>Trimestre</th><th>SdA</th><th>Competències i criteris</th><th>Sabers</th></tr></thead><tbody>
+        ${[1, 2, 3].flatMap(t => data[L].items.filter(s => (s.trims || []).includes(t)).map(s => `<tr><td>${ORD(t)}</td><td><b>${E(s.title)}</b><div class="m">${E(s.teacher)} · ${E((s.groups || []).join(', '))}${s.sessions ? ` · ${s.sessions} sessions` : ''}</div></td>
+          <td>${(s.ces || []).map(c => `<div><b>${c.id}</b> ${E(c.name)}<div class="m">${(c.crits || []).map(k => `${E(k.code)} ${E(k.label)}`).join('<br>')}</div></div>`).join('')}</td>
+          <td class="m">${(s.sabers || []).map(E).join('<br>')}</td></tr>`)).join('')}</tbody></table>`).join('');
+      openPrintableDoc(`<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><title>Programació del departament · ${E(getSchoolYearLabel())}</title>
+        <style>body{font-family:system-ui,sans-serif;color:#18181b;margin:24px;font-size:12px}h0{display:block;font-size:24px;font-weight:900}h1{font-size:18px;margin:22px 0 2px;page-break-before:auto}.sub{color:#71717a;margin:0 0 8px}table{width:100%;border-collapse:collapse;margin-bottom:10px}th,td{border:1px solid #e4e4e7;padding:6px;vertical-align:top;text-align:left}th{background:#f4f4f5;font-size:11px}.m{color:#52525b;font-size:10.5px;margin-top:2px}@media print{body{margin:10mm}}</style></head>
+        <body><h0>Programació del departament d'Educació Física · ${E(getSchoolYearLabel())}</h0>${body}<script>setTimeout(()=>print(),400)<\/script></body></html>`);
     };
 
     window.openSdaPoster = function(sdaId = null) {
