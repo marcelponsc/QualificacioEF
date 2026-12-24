@@ -386,6 +386,16 @@
     .grid-levels .gc-code { display: flex; } .grid-levels .gc:focus-within .gc-code { display: none; } .grid-levels .gc .grade-cell-input:not(:focus) { color: transparent !important; }
     .g-lvl > span { font-size: 14px !important; font-weight: 800; min-width: 52px; justify-content: center; height: 33px; border-radius: 10px; } .g-sc { font-size: 12.5px; color: #52525b; font-weight: 600; }
     .grid-levels .g-sc { display: none; }
+    /* Equips */
+    .q-g { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } @media (min-width: 768px) { .q-g { grid-template-columns: repeat(var(--m), minmax(0, 1fr)); } } @media (min-width: 1024px) { .q-g { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
+    .q-t { background: #fff; border: 1px solid #e4e4e7; border-radius: 20px; overflow: hidden; } .q-h { width: 100%; display: flex; align-items: center; gap: 9px; padding: 10px 12px; min-height: 48px; font-size: 18px; text-align: left; } .q-h i { font-size: 22px; } .q-h b { font-weight: 800; min-width: 0; } .q-h span { margin-left: auto; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .q-p { width: 100%; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 5px 12px; border-top: 1px solid #ececef; font-size: 15px; font-weight: 700; text-align: left; } .q-p:hover { background: #fafafa; } .q-p.off { opacity: .5; } .q-p small { margin-left: auto; font-size: 13px; font-weight: 600; } .q-today { background: #fef3c7; color: #92400e; border-radius: 7px; padding: 1px 7px; }
+    @media (max-width: 640px) { .q-p .v-av { display: none; } .q-g { gap: 8px; } .q-h { font-size: 16px; padding: 8px 10px; } }
+    @media (min-width: 768px) and (max-width: 1023px) { .q-p .v-av { display: none; } }
+    .q-loose { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); } .q-lr { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-top: 1px solid #ececef; min-height: 50px; } .q-sh { width: 38px; height: 40px; border-radius: 11px; font-size: 17px; flex-shrink: 0; } @media (max-width: 640px) { .q-lr .v-av { display: none; } .q-sh { width: 32px; font-size: 15px; } .q-lr { gap: 4px; } }
+    .q-step { display: flex; align-items: center; background: #f1efe9; border-radius: 14px; } .q-step button { width: 50px; height: 46px; font-size: 24px; font-weight: 700; } .q-step b { min-width: 44px; text-align: center; font-size: 20px; }
+    .q-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; } .q-pick button { min-height: 50px; border-radius: 14px; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 8px; min-width: 0; } .q-pick .on { box-shadow: inset 0 0 0 2.5px #18181b; }
+    @media (min-width: 481px) { #diariTaskSeg > button { padding: 9px 14px; } } @media (max-width: 1023px) { #diariTaskSeg > button i { display: none; } } @media (max-width: 480px) { #diariTaskSeg > button { font-size: 15px; padding: 9px 6px; } }
     /* Horari i Planner */
     .v-week { display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid #e4e4e7; border-radius: 15px; padding: 3px; } .v-week button { min-width: 40px; height: 40px; border-radius: 12px; font-weight: 700; font-size: 15px; } .v-week button:hover { background: #f4f4f5; } .v-week .lab { padding: 0 8px; white-space: nowrap; }
     .tt-grid { grid-template-columns: 50px repeat(5, minmax(0, 1fr)); gap: 8px; }
@@ -4622,6 +4632,8 @@
           ${renderSessionHistory(group, getSessionSortedDates(group))}`;
         return;
       }
+
+      if (window.appState.diariTask === 'equips') { panel.innerHTML = diariTeamsPanel(group, iso); return; }
 
       if (!session) {
         const pastDates = getSessionSortedDates(group);
@@ -11267,6 +11279,7 @@
           <li><b>Passar llista</b>: present, falta, retard, falta justificada, lesió, expulsió, sense roba… Les lesions i faltes justificades amb dates es marquen soles.</li>
           <li><b>Actitud</b>: NA, AS, AN o AE amb la seva rúbrica. La poses a <b>Avaluar › Actitud</b> o al botó ··· de cada alumne, on també hi ha sense roba, lesió, expulsió i observacions. L'actitud del trimestre és la mitjana de les sessions.</li>
           <li><b>Avaluar</b>: tria l'objectiu a dalt, mira la rúbrica i posa la nota de cada alumne. La SdA de la sessió es canvia a «Veure el pla». Si un objectiu l'avalues en diverses sessions, la nota final és la mitjana.</li>
+          <li><b>Equips</b>: fes equips equilibrats, a l'atzar o a mà. Poden quedar fixos per a tota la SdA o servir només per a aquella sessió. Toca un alumne per canviar-lo d'equip.</li>
           <li><b>Activitats</b>: si la SdA en té, les pots puntuar des d'aquí.</li>
         </ul>
         <p class="tip">El % mínim de pràctica (per defecte 80%) es configura a la vista d'assistència. Les faltes justificades i les lesions no hi compten.</p>` },
@@ -11589,6 +11602,7 @@
       window.appData = buildDemoData();
       // Comentaris del 1r trimestre ja generats per a uns quants alumnes
       try { const g = window.appData.groups.demo2b; g.comments[1] = {}; g.students.slice(0, 8).forEach(st => { const c = generateStudentComment(g, st, 1); if (c) g.comments[1][st.id] = c; }); } catch (e) { console.warn(e); }
+      try { const g = window.appData.groups.demo2b; g.teams = { fixed: {} }; g.sdas.forEach(sd => { g.teams.fixed[sd.id] = [{ id: 'eq_' + sd.id, name: 'Equips de 6', teams: teamSplit(g, g.students, 4, true).map((ids, j) => ({ name: TEAM_COLORS[j][0], c: j, ids })) }]; }); } catch (e) { console.warn(e); }
       document.getElementById('loginOverlay').classList.add('hidden');
       if (!document.getElementById('demoBar')) {
         const b = document.createElement('div');
@@ -14375,8 +14389,8 @@
       const lt = formatLongDateCa(iso);
       lab.innerHTML = `<b>${lt.charAt(0).toUpperCase() + lt.slice(1)}</b><span>${escapeHtml(off || sub || 'Toca per canviar el dia')}</span>`;
       document.getElementById('diariTodayBtn').classList.toggle('hidden', iso === todayISO());
-      const task = window.appState.diariTask === 'avaluar' ? 'avaluar' : 'llista';
-      document.getElementById('diariTaskSeg').innerHTML = [['llista', 'fa-list-check', 'Passar llista'], ['avaluar', 'fa-star', 'Avaluar']].map(([t, i, l]) => `<button onclick="setDiariTask('${t}')" aria-pressed="${task === t}" class="${task === t ? 'active' : ''}"><i class="fa-solid ${i} mr-2"></i>${l}</button>`).join('');
+      const task = ['avaluar', 'equips'].includes(window.appState.diariTask) ? window.appState.diariTask : 'llista';
+      document.getElementById('diariTaskSeg').innerHTML = [['llista', 'fa-list-check', 'Passar llista'], ['avaluar', 'fa-star', 'Avaluar'], ['equips', 'fa-shirt', 'Equips']].map(([t, i, l]) => `<button onclick="setDiariTask('${t}')" aria-pressed="${task === t}" class="${task === t ? 'active' : ''}"><i class="fa-solid ${i} mr-2"></i>${l}</button>`).join('');
       document.querySelectorAll('#viewDiari .needs-session').forEach(e => e.classList.toggle('hidden', !session));
     }
 
@@ -14396,6 +14410,204 @@
       const rows = students.map((st, idx) => diariListRow(group, session, st, idx, minP));
       return `<div class="flex flex-wrap items-center gap-1.5">${cnt}<span class="hidden lg:inline ml-auto text-sm text-zinc-500">Tothom surt present: marca només les excepcions</span></div>
         ${rows.length ? twoCols(rows) : '<div class="v-empty">Cap alumne coincideix amb la cerca.</div>'}`;
+    }
+
+    // ================== EQUIPS (Diari › Equips) ==================
+    // group.teams = { fixed: { sdaId: [set] }, day: { iso: { sets: [set], moves: { setId: { s<stId>: nº d'equip } } } } }
+    // set = { id, name, teams: [{ name, c, ids: [stId] }] }. No es desa dins la sessió: fer equips no compta com a passar llista.
+    const TEAM_COLORS = [['Blau', '#1d4ed8', '#dbeafe', '#1e3a8a'], ['Taronja', '#ea580c', '#ffe4cf', '#7c2d12'], ['Verd', '#15803d', '#d5f2dd', '#14532d'], ['Groc', '#eab308', '#fdf0b8', '#713f12'],
+      ['Vermell', '#dc2626', '#fee2e2', '#7f1d1d'], ['Rosa', '#ec4899', '#fce7f3', '#831843'], ['Negre', '#27272a', '#dcdce1', '#18181b'], ['Gris', '#8a8a94', '#f0f0f2', '#3f3f46']];
+    const teamCol = t => TEAM_COLORS[t.c] || ['', '#52525b', '#f1efe9', '#27272a'];
+    const asList = x => Array.isArray(x) ? x.filter(Boolean) : x ? Object.values(x).filter(Boolean) : [];
+    const teamIds = t => asList(t.ids).map(String);
+    function teamDay(group, iso, create) {
+      if (create) { const T = group.teams = group.teams || {}; T.day = T.day || {}; return T.day[iso] = T.day[iso] || {}; }
+      return (((group.teams || {}).day) || {})[iso] || {};
+    }
+    function teamSdaOf(group, iso) {
+      const ses = (group.sessions || {})[iso]; const id = ses ? ses.sdaId : ((group.plans || {})[iso] || {}).sdaId;
+      return (group.sdas || []).find(s => s.id === id) || (ses ? null : (group.sdas || []).find(s => s.trim === trimForDate(iso))) || null;
+    }
+    function teamSets(group, iso) {
+      const sda = teamSdaOf(group, iso);
+      return [...asList(teamDay(group, iso).sets).map(set => ({ set, day: true })), ...(sda ? asList((((group.teams || {}).fixed) || {})[sda.id]).map(set => ({ set, day: false })) : [])];
+    }
+    // Composició d'un dia: equips de la SdA + canvis que només valen per avui
+    function teamCompose(group, iso, set) {
+      const mv = (teamDay(group, iso).moves || {})[set.id] || {}, teams = asList(set.teams), out = teams.map(() => []), loose = [];
+      (group.students || []).forEach((st, idx) => {
+        const base = teams.findIndex(t => teamIds(t).includes(String(st.id))), m = mv['s' + st.id];
+        const at = m !== undefined && m !== null && m < teams.length ? m : base, x = { st, idx, today: at !== base };
+        if (at >= 0) out[at].push(x); else loose.push(x);
+      });
+      return { teams, out, loose };
+    }
+    function teamSave() {
+      const gId = window.appData.activeGroupId;
+      saveToStorage();
+      if (window.syncGroupEntityToCloud) window.syncGroupEntityToCloud(gId);
+      renderDiariView();
+    }
+    function teamLevel(group, stId) {
+      let s = 0, n = 0;
+      Object.values(group.grades || {}).forEach(g => { const m = g && g[stId]; if (m) Object.values(m).forEach(v => { if (v !== '' && v !== null && !isNaN(v)) { s += Number(v); n++; } }); });
+      return n ? s / n : null;
+    }
+    function teamSplit(group, students, k, balanced) {
+      const known = students.map(st => teamLevel(group, st.id)).filter(v => v !== null), mean = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 0;
+      const lv = {}; students.forEach(st => { const v = teamLevel(group, st.id); lv[st.id] = v === null ? mean : v; });
+      const mix = students.slice(); for (let i = mix.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [mix[i], mix[j]] = [mix[j], mix[i]]; }
+      const t = Array.from({ length: k }, () => []); mix.forEach((st, i) => t[i % k].push(st));
+      if (balanced && known.length) {
+        const avg = a => a.reduce((s, x) => s + lv[x.id], 0) / (a.length || 1), cost = () => { const a = t.filter(x => x.length).map(avg); return a.reduce((s, x) => s + (x - mean) ** 2, 0); };
+        let c = cost();
+        for (let n = 0; n < 6000 && c > 0.002; n++) {
+          const a = Math.floor(Math.random() * k), b = Math.floor(Math.random() * k); if (a === b || !t[a].length || !t[b].length) continue;
+          const x = Math.floor(Math.random() * t[a].length), y = Math.floor(Math.random() * t[b].length);
+          [t[a][x], t[b][y]] = [t[b][y], t[a][x]]; const d = cost(); if (d <= c) c = d; else [t[a][x], t[b][y]] = [t[b][y], t[a][x]];
+        }
+      }
+      const ord = students.map(s => s.id); return t.map(x => x.map(s => s.id).sort((p, q) => ord.indexOf(p) - ord.indexOf(q)));
+    }
+
+    // ---------- Finestretes ----------
+    window.closeTeamSheet = function() { const m = document.getElementById('teamSheet'); if (m) m.remove(); };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTeamSheet(); });
+    function teamSheet(label, html) {
+      closeTeamSheet();
+      const d = document.createElement('div');
+      d.id = 'teamSheet'; d.className = 'fixed inset-0 z-[60] bg-black/40 flex items-end sm:items-center justify-center p-3 no-print';
+      d.onclick = e => { if (e.target === d) closeTeamSheet(); };
+      d.innerHTML = `<div role="dialog" aria-label="${escapeHtml(label)}" class="w-full max-w-md bg-white rounded-[24px] overflow-hidden shadow-2xl max-h-[92dvh] overflow-y-auto">${html}</div>`;
+      document.body.appendChild(d);
+    }
+    const teamCtx = () => { const group = getCurrentGroup(), iso = window.appState.diariDate; return { group, iso, sda: teamSdaOf(group, iso) }; };
+    function teamPresent(group, iso) { const ses = (group.sessions || {})[iso]; return (group.students || []).filter(st => !ses || !isAbsentCode(getRecord(ses, st.id).a)); }
+    function teamAutoName(n, k) { const s = Math.ceil(n / k); return n / k < 2.5 ? 'Parelles' : s === 3 ? 'Trios' : `Equips de ${s}`; }
+
+    window.openTeamCreate = function(editId) {
+      const { group, iso, sda } = teamCtx(); const cur = editId && teamSets(group, iso).find(x => x.set.id === editId);
+      const n = (group.students || []).length;
+      window.appState.teamDraft = { editId: cur ? editId : null, how: 'bal', scope: cur ? (cur.day ? 'day' : 'sda') : sda ? 'sda' : 'day', k: cur ? asList(cur.set.teams).length : Math.max(2, Math.min(4, Math.floor(n / 2))), name: cur ? cur.set.name : '' };
+      paintTeamCreate();
+    };
+    window.teamDraftSet = function(f, v) {
+      const d = window.appState.teamDraft, i = document.getElementById('teamName'); if (i) d.name = i.value;
+      const { group, iso } = teamCtx(), n = (d.scope === 'day' ? teamPresent(group, iso) : group.students).length;
+      if (f === 'k') d.k += v; else if (f === 'pairs') d.k = Math.floor(n / 2); else d[f] = v;
+      d.k = Math.max(2, Math.min(Math.max(2, Math.ceil(n / 2)), d.k));
+      paintTeamCreate();
+    };
+    function paintTeamCreate() {
+      const d = window.appState.teamDraft, { group, iso, sda } = teamCtx();
+      const n = (d.scope === 'day' ? teamPresent(group, iso) : group.students).length, lo = Math.floor(n / d.k), hi = n % d.k;
+      const size = !n ? '' : hi ? `${hi} de ${lo + 1} i ${d.k - hi} de ${lo} alumnes` : `${lo} alumnes a cada un`;
+      const seg = (f, opts) => `<div class="seg w-full">${opts.map(([v, l, off]) => `<button onclick="teamDraftSet('${f}', '${v}')" ${off ? 'disabled' : ''} aria-pressed="${d[f] === v}" class="flex-1 !py-2.5 ${d[f] === v ? 'active' : ''} ${off ? 'opacity-40' : ''}">${l}</button>`).join('')}</div>`;
+      teamSheet('Crear equips', `<div class="px-5 py-4 flex items-start gap-3" style="${groupStyle(group)}"><div class="flex-1 min-w-0"><b class="text-xl block">${d.editId ? 'Tornar a repartir' : 'Crear equips'}</b><div class="text-[15px] truncate">${escapeHtml(group.name)}${sda ? ' · ' + escapeHtml(sda.title) : ''}</div></div><button onclick="closeTeamSheet()" aria-label="Tancar" class="w-10 h-10 -mr-2 -mt-1"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+        <div class="p-5 space-y-5 text-[15px]">
+          ${d.editId ? '' : `<div class="space-y-2"><b class="text-lg block">Per a quant de temps?</b>${seg('scope', [['sda', 'Tota la SdA', !sda], ['day', 'Només avui']])}<div class="text-zinc-500">${d.scope === 'sda' ? 'Quedaran fixos cada dia que feu aquesta SdA.' : `Només per a aquesta sessió, amb els ${n} alumnes presents.`}</div></div>`}
+          <div class="space-y-2"><b class="text-lg block">Quants equips?</b><div class="flex items-center gap-3"><div class="q-step"><button onclick="teamDraftSet('k', -1)" aria-label="Menys equips">−</button><b>${d.k}</b><button onclick="teamDraftSet('k', 1)" aria-label="Més equips">+</button></div><button onclick="teamDraftSet('pairs')" class="v-btn">Parelles</button></div><div class="text-zinc-500">${size}</div></div>
+          <div class="space-y-2"><b class="text-lg block">Com els fem?</b>${seg('how', [['bal', 'Equilibrats'], ['rand', "A l'atzar"], ['hand', 'A mà']])}<div class="text-zinc-500">${{ bal: 'Es reparteixen segons la mitjana de les notes. La nota no surt en pantalla.', rand: 'Sorteig, sense mirar les notes.', hand: 'Comencen buits i hi vas posant els alumnes.' }[d.how]}</div></div>
+          <label class="block space-y-2"><b class="text-lg block">Nom <span class="text-[15px] font-medium text-zinc-500">(opcional)</span></b><input id="teamName" class="v-in w-full" maxlength="24" value="${escapeHtml(d.name)}" placeholder="${teamAutoName(n, d.k)}"></label>
+          ${d.editId ? '<div class="text-amber-800 bg-amber-50 rounded-xl px-3 py-2">Els equips actuals es desfaran i se\'n faran de nous.</div>' : ''}
+          <button onclick="teamCreate()" class="v-btn dark w-full justify-center !min-h-[50px] !text-base">${d.how === 'hand' ? 'Crear equips buits' : 'Fer els equips'}</button>
+        </div>`);
+    }
+    window.teamCreate = function() {
+      const d = window.appState.teamDraft, { group, iso, sda } = teamCtx(); const i = document.getElementById('teamName'); if (i) d.name = i.value;
+      const pool = d.scope === 'day' ? teamPresent(group, iso) : group.students, big = d.k > TEAM_COLORS.length;
+      const word = pool.length / d.k < 2.5 ? 'Parella' : 'Equip';
+      const parts = d.how === 'hand' ? Array.from({ length: d.k }, () => []) : teamSplit(group, pool, d.k, d.how === 'bal');
+      const teams = parts.map((ids, j) => ({ name: big ? `${word} ${j + 1}` : TEAM_COLORS[j][0], c: big ? 99 : j, ids }));
+      const name = d.name.trim() || teamAutoName(pool.length, d.k), old = d.editId && teamSets(group, iso).find(x => x.set.id === d.editId);
+      if (old) { old.set.teams = teams; old.set.name = name; const m = teamDay(group, iso).moves; if (m) delete m[d.editId]; }
+      else {
+        const set = { id: 'eq_' + Date.now().toString(36), name, teams };
+        if (d.scope === 'sda' && sda) { const T = group.teams = group.teams || {}; T.fixed = T.fixed || {}; T.fixed[sda.id] = [...asList(T.fixed[sda.id]), set]; }
+        else { const D = teamDay(group, iso, true); D.sets = [...asList(D.sets), set]; }
+        window.appState.teamSetId = set.id;
+      }
+      closeTeamSheet(); teamSave();
+    };
+    window.setTeamSet = function(id) { window.appState.teamSetId = id; renderDiariView(); };
+
+    window.openTeamMove = function(stId) {
+      const { group, iso } = teamCtx(), x = teamSets(group, iso).find(y => y.set.id === window.appState.teamSetId); if (!x) return;
+      const st = group.students.find(s => String(s.id) === String(stId)), { teams, out } = teamCompose(group, iso, x.set), at = out.findIndex(l => l.some(y => y.st.id === st.id));
+      const M = window.appState.teamMove = { stId: st.id, to: null, scope: 'sda' }, c = at >= 0 ? teamCol(teams[at]) : ['', '', '#f1efe9', '#27272a'];
+      const [a, b] = splitName(st.name);
+      teamSheet('Canviar d\'equip', `<div class="px-5 py-4" style="background:${c[2]};color:${c[3]}"><b class="text-xl block">${escapeHtml((a + ' ' + b).trim())}</b><div class="text-[15px]">${at >= 0 ? `Equip actual: ${escapeHtml(teams[at].name)}` : 'Encara no té equip'}</div></div>
+        <div class="p-5 space-y-5"><div><b class="text-lg">Passar a</b><div class="q-pick mt-2">${teams.map((t, j) => j === at ? '' : `<button data-to="${j}" onclick="teamMovePick('to', ${j})" style="background:${teamCol(t)[2]};color:${teamCol(t)[3]}"><i class="fa-solid fa-shirt" style="color:${teamCol(t)[1]}"></i><span class="truncate">${escapeHtml(t.name)}</span></button>`).join('')}${at >= 0 ? `<button data-to="-1" onclick="teamMovePick('to', -1)" class="bg-zinc-100">Sense equip</button>` : ''}</div></div>
+        ${x.day ? '' : `<div><b class="text-lg">Durant quant de temps?</b><div class="seg w-full mt-2" id="teamMoveScope"><button data-s="sda" onclick="teamMovePick('scope', 'sda')" class="flex-1 !py-2.5 active">Tota la SdA</button><button data-s="day" onclick="teamMovePick('scope', 'day')" class="flex-1 !py-2.5">Només avui</button></div></div>`}
+        <div class="flex gap-2"><button onclick="closeTeamSheet()" class="v-btn flex-1 justify-center !min-h-[48px]">Cancel·lar</button><button id="teamMoveOk" disabled onclick="teamMoveApply()" class="v-btn dark flex-1 justify-center !min-h-[48px] disabled:opacity-40">Canviar</button></div></div>`);
+      if (x.day) M.scope = 'sda';
+    };
+    window.teamMovePick = function(f, v) {
+      window.appState.teamMove[f] = v;
+      document.querySelectorAll('#teamSheet [data-to]').forEach(b => { const on = Number(b.dataset.to) === window.appState.teamMove.to; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      document.querySelectorAll('#teamMoveScope button').forEach(b => b.classList.toggle('active', b.dataset.s === window.appState.teamMove.scope));
+      document.getElementById('teamMoveOk').disabled = window.appState.teamMove.to === null;
+    };
+    function teamPlace(stId, to, onlyToday) {
+      const { group, iso } = teamCtx(), x = teamSets(group, iso).find(y => y.set.id === window.appState.teamSetId); if (!x) return;
+      const k = 's' + stId;
+      if (onlyToday) { const D = teamDay(group, iso, true); D.moves = D.moves || {}; (D.moves[x.set.id] = D.moves[x.set.id] || {})[k] = to; }
+      else {
+        const m = (teamDay(group, iso).moves || {})[x.set.id]; if (m) delete m[k];
+        x.set.teams = asList(x.set.teams).map((t, j) => { const ids = asList(t.ids).filter(i => String(i) !== String(stId)); if (j === to) ids.push(stId); return { ...t, ids }; });
+      }
+      teamSave();
+    }
+    window.teamQuick = (stId, to) => teamPlace(stId, to, false);
+    window.teamMoveApply = function() { const m = window.appState.teamMove; closeTeamSheet(); teamPlace(m.stId, m.to, m.scope === 'day'); };
+
+    window.openTeamRename = function(j) {
+      const { group, iso } = teamCtx(), x = teamSets(group, iso).find(y => y.set.id === window.appState.teamSetId); if (!x) return;
+      const t = asList(x.set.teams)[j], c = teamCol(t);
+      teamSheet('Nom i color de l\'equip', `<div class="px-5 py-4" style="background:${c[2]};color:${c[3]}"><b class="text-xl"><i class="fa-solid fa-shirt mr-2" style="color:${c[1]}"></i>${escapeHtml(t.name)}</b></div>
+        <div class="p-5 space-y-5"><label class="block"><b class="text-lg block mb-2">Nom</b><input id="teamNameOne" class="v-in w-full" maxlength="20" value="${escapeHtml(t.name)}"></label>
+        <div><b class="text-lg block mb-2">Color del peto</b><div class="lk-grid" id="teamColors">${TEAM_COLORS.map((k, q) => `<button data-c="${q}" onclick="document.querySelectorAll('#teamColors button').forEach(b => b.classList.toggle('on', b === this))" aria-label="${k[0]}" title="${k[0]}" class="${t.c === q ? 'on' : ''}" style="background:${k[2]}"><i class="fa-solid fa-shirt" style="color:${k[1]}"></i></button>`).join('')}</div></div>
+        <button onclick="teamRename(${j})" class="v-btn dark w-full justify-center !min-h-[48px]">Desar</button></div>`);
+    };
+    window.teamRename = function(j) {
+      const { group, iso } = teamCtx(), x = teamSets(group, iso).find(y => y.set.id === window.appState.teamSetId); if (!x) return;
+      const nm = document.getElementById('teamNameOne').value.trim(), on = document.querySelector('#teamColors .on');
+      x.set.teams = asList(x.set.teams).map((t, q) => { if (q !== j) return t; const c = on ? Number(on.dataset.c) : t.c, wasCol = TEAM_COLORS[t.c] && t.name === TEAM_COLORS[t.c][0]; return { ...t, ids: asList(t.ids), c, name: nm && !(wasCol && nm === t.name) ? nm : (TEAM_COLORS[c] || [t.name])[0] }; });
+      closeTeamSheet(); teamSave();
+    };
+    window.teamAction = function(act) {
+      const { group, iso, sda } = teamCtx(), id = window.appState.teamSetId, x = teamSets(group, iso).find(y => y.set.id === id); if (!x) return;
+      const D = teamDay(group, iso);
+      if (act === 'del') {
+        if (!confirm(`Vols eliminar «${x.set.name}»${x.day ? '' : ' de tota la SdA'}?`)) return;
+        if (x.day) D.sets = asList(D.sets).filter(s => s.id !== id); else { group.teams.fixed[sda.id] = asList(group.teams.fixed[sda.id]).filter(s => s.id !== id); if (D.moves) delete D.moves[id]; }
+      }
+      if (act === 'reset' && D.moves) delete D.moves[id];
+      if (act === 'fix' && x.day && sda) { D.sets = asList(D.sets).filter(s => s.id !== id); const T = group.teams; T.fixed = T.fixed || {}; T.fixed[sda.id] = [...asList(T.fixed[sda.id]), x.set]; }
+      if (act === 'keep' && !x.day) { const c = teamCompose(group, iso, x.set); x.set.teams = c.teams.map((t, j) => ({ ...t, ids: c.out[j].map(y => y.st.id) })); if (D.moves) delete D.moves[id]; }
+      teamSave();
+    };
+
+    // ---------- Pantalla ----------
+    function diariTeamsPanel(group, iso) {
+      const sda = teamSdaOf(group, iso), sets = teamSets(group, iso), ses = (group.sessions || {})[iso];
+      const bar = t => `<div class="v-plan" style="${groupStyle(group)}"><div class="v-planbar"><span class="text-2xl leading-none shrink-0">${sdaIconHtml(sda || {})}</span><span class="flex-1 min-w-0 truncate">${sda ? `<b>${escapeHtml(sda.title)}</b> · ` : ''}${t}</span></div></div>`;
+      if (!sets.length) return `${bar('Encara sense equips')}<div class="v-empty space-y-3"><i class="fa-solid fa-shirt text-4xl text-zinc-300"></i><div><b class="block text-lg text-zinc-900">Fem els equips</b>Els pots deixar fixos per a tota la SdA o fer-los només per avui.</div><button onclick="openTeamCreate()" class="v-btn dark"><i class="fa-solid fa-plus"></i>Crear equips</button></div>`;
+      const x = sets.find(y => y.set.id === window.appState.teamSetId) || sets[0]; window.appState.teamSetId = x.set.id;
+      const { teams, out, loose } = teamCompose(group, iso, x.set), k = teams.length, absent = st => ses && isAbsentCode(getRecord(ses, st.id).a);
+      const moved = out.concat([loose]).flat().some(y => y.today), short = st => { const [a, b] = splitName(st.name); return b ? `${a} ${b.charAt(0)}.` : a; };
+      const row = y => { const ab = absent(y.st); return `<button onclick="openTeamMove(${escapeHtml(JSON.stringify(y.st.id))})" title="${escapeHtml(y.st.name)}" class="q-p ${ab ? 'off' : ''}">${studentAvatar(y.st, y.idx)}<span class="truncate">${escapeHtml(short(y.st))}</span>${ab ? '<small>Absent</small>' : y.today ? '<small class="q-today">Avui</small>' : ''}</button>`; };
+      const looseHere = x.day ? loose.filter(y => !absent(y.st)) : loose;
+      return `${bar(x.day ? 'Equips només per a aquesta sessió' : 'Equips fixos de la SdA')}
+        <div class="flex flex-wrap items-center gap-2.5">${sets.length > 1 ? `<div class="seg max-w-full overflow-x-auto">${sets.map(y => `<button onclick="setTeamSet('${y.set.id}')" class="whitespace-nowrap ${y === x ? 'active' : ''}">${escapeHtml(y.set.name)}${y.day ? ' <small>avui</small>' : ''}</button>`).join('')}</div>` : `<b class="text-lg">${escapeHtml(x.set.name)}</b>`}
+          <span class="hidden lg:inline text-sm text-zinc-500">Toca un alumne per canviar-lo d'equip</span>
+          <div class="flex gap-2 ml-auto"><button onclick="openTeamCreate('${x.set.id}')" class="v-btn"><i class="fa-solid fa-shuffle"></i><span class="hidden sm:inline">Tornar a repartir</span><span class="sm:hidden">Repartir</span></button>
+          <details class="v-menu"><summary class="v-sq" aria-label="Més opcions dels equips"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop"><button onclick="openTeamCreate()"><i class="fa-solid fa-plus"></i>Crear uns altres equips</button>
+            ${x.day && sda ? `<button onclick="teamAction('fix')"><i class="fa-solid fa-thumbtack"></i>Deixar fixos per a tota la SdA</button>` : ''}
+            ${moved && !x.day ? `<button onclick="teamAction('keep')"><i class="fa-solid fa-thumbtack"></i>Deixar fixos els canvis d'avui</button><button onclick="teamAction('reset')"><i class="fa-solid fa-rotate-left"></i>Treure els canvis d'avui</button>` : ''}
+            <hr><button onclick="teamAction('del')" class="danger"><i class="fa-regular fa-trash-can"></i>Eliminar aquests equips</button></div></details></div></div>
+        ${looseHere.length ? `<div class="v-card"><div class="px-4 py-3"><b class="text-lg">Sense equip</b> <span class="text-zinc-500">${looseHere.length} · ${k <= 8 ? "toca el peto de l'equip on va" : 'toca un alumne per posar-lo a un equip'}</span></div><div class="q-loose">${looseHere.map(y => `<div class="q-lr"><button onclick="openTeamMove(${escapeHtml(JSON.stringify(y.st.id))})" class="flex items-center gap-2.5 flex-1 min-w-0 text-left">${studentAvatar(y.st, y.idx)}<b class="truncate">${escapeHtml(short(y.st))}</b></button>${k <= 8 ? teams.map((t, j) => `<button onclick="teamQuick(${escapeHtml(JSON.stringify(y.st.id))}, ${j})" aria-label="Posar a ${escapeHtml(t.name)}" title="${escapeHtml(t.name)}" class="q-sh" style="background:${teamCol(t)[2]};color:${teamCol(t)[1]}"><i class="fa-solid fa-shirt"></i></button>`).join('') : ''}</div>`).join('')}</div></div>` : ''}
+        <div class="q-g" style="--n:${k <= 5 ? k : k === 6 ? 3 : 4};--m:${k <= 4 ? k : 3}">${teams.map((t, j) => { const c = teamCol(t), l = out[j], here = l.filter(y => !absent(y.st)).length; return `<div class="q-t"><button onclick="openTeamRename(${j})" title="Canviar el nom o el color" class="q-h" style="background:${c[2]};color:${c[3]}"><i class="fa-solid fa-shirt" style="color:${c[1]}"></i><b class="truncate">${escapeHtml(t.name)}</b><span>${here < l.length ? `${here} de ${l.length}` : l.length}</span></button>${l.map(row).join('') || '<div class="px-3 py-3 text-zinc-500 text-sm">Buit</div>'}</div>`; }).join('')}</div>`;
     }
 
     // ---------- AVUI ----------
