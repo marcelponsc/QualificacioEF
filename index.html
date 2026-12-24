@@ -337,8 +337,8 @@
     #classTitleName { font-size: 27px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
     .ctab { padding: 9px 13px; border-radius: 12px; border: 0; font-size: 15px; color: #3f3f46; } .ctab.active { background: #18181b; color: #fff; } .ctab i { display: none; }
     .v-search { position: relative; } .v-search i { position: absolute; left: 14px; top: 14px; font-size: 14px; pointer-events: none; }
-    #studentSearchInput { width: 42px; height: 42px; padding: 0 0 0 38px; border-radius: 14px; border: 1px solid #d9d9de; background: #fff; font-size: 16px; outline: none; cursor: pointer; transition: width .15s; }
-    #studentSearchInput::placeholder { color: transparent; } #studentSearchInput:focus, #studentSearchInput:not(:placeholder-shown) { width: 190px; cursor: text; } #studentSearchInput:focus::placeholder { color: #71717a; }
+    :is(#studentSearchInput, #libSearch) { width: 42px; height: 42px; padding: 0 0 0 38px; border-radius: 14px; border: 1px solid #d9d9de; background: #fff; font-size: 16px; outline: none; cursor: pointer; transition: width .15s; }
+    :is(#studentSearchInput, #libSearch)::placeholder { color: transparent; } :is(#studentSearchInput, #libSearch):focus, :is(#studentSearchInput, #libSearch):not(:placeholder-shown) { width: 190px; cursor: text; } :is(#studentSearchInput, #libSearch):focus::placeholder { color: #71717a; }
     @media (max-width: 767px) { #classTitleName { font-size: 21px; } .v-chead { gap: 10px 8px; } .v-chead .seg > button { padding: 8px 9px; } .v-chead #classTitleDot { width: 10px !important; } #classTabs { order: 5; width: 100%; } .ctab { flex: 1; justify-content: center; padding: 10px 6px; } }
     @media (min-width: 768px) and (max-width: 1023px) { .ctab { padding: 9px 9px; } #classTitleName { font-size: 24px; } .v-chead { gap: 8px; } #classRow2 .seg > button { padding: 7px 10px; } #sdaSelect { max-width: 170px; } }
     /* Diari */
@@ -413,6 +413,15 @@
     @media (min-width: 768px) and (max-width: 1099px) { .tt-grid { gap: 6px; } .tt-c .tt-n { font-size: 14.5px; padding-right: 0; } .tt-main { padding: 7px 8px; } .tt-tools { top: auto; bottom: 1px; right: 1px; } .tt-st { right: 32px; } .tt-l { font-size: 12.5px; } .tt-day { font-size: 14px; }
       .pl-ic { display: none; } .pl-h { padding: 7px 1px 7px 9px; gap: 2px; font-size: 14px; } .pl-h .tt-dots { width: 27px; } .pl-body { padding: 9px; } .pl-add { font-size: 13px; gap: 5px; } .pl-o { padding: 0 8px; font-size: 13px; gap: 6px; } }
     .pl-day { font-size: 15px; } .pl-day [class*="text-["], #planifList [class*="text-["] { font-size: 14px; } .pl-day .sm\:w-36, #planifList .sm\:w-36 { width: 10.5rem; }
+    .v-bnav { display: flex; } @media (min-width: 768px) { .v-bnav { display: none !important; } } .v-bnav > button { flex: 1 1 0; min-width: 0; } .v-bnav .bnav-item span { max-width: 100%; overflow: hidden; }
+    /* SdAs */
+    .sd-c { display: flex; flex-direction: column; } .sd-top { border-radius: 23px 23px 0 0; padding: 16px 19px; min-height: 136px; position: relative; overflow: hidden; }
+    .sd-ic { position: absolute; right: -4px; bottom: -12px; font-size: 104px; line-height: 1; opacity: .16; } .sd-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; position: relative; font-size: 22px; font-weight: 800; letter-spacing: -.03em; line-height: 1.12; } .sd-q { position: relative; margin-top: 6px; max-width: 86%; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .sd-b { padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 11px; flex: 1; } .sd-b .dp-ce { font-size: 13px; padding: 3px 9px; border: 0; border-radius: 9px; }
+    .sd-bar { height: 9px; border-radius: 9px; background: #ececef; overflow: hidden; } .sd-bar div { height: 100%; border-radius: 9px; }
+    .sd-g { min-height: 34px; padding: 0 11px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; } .sd-g span { font-weight: 500; margin-left: 3px; } .sd-g:hover { filter: brightness(.96); }
+    .lk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 7px; } .lk-grid button { height: 50px; border-radius: 14px; background: #f4f4f5; font-size: 23px; display: flex; align-items: center; justify-content: center; } .lk-grid button:hover { filter: brightness(.96); } .lk-grid button.on { box-shadow: inset 0 0 0 2.5px #18181b; } .lk-grid button > span { width: 18px; height: 18px; border-radius: 6px; }
+    @media screen { #screenSdaLibrary .text-zinc-400 { color: #71717a; } #libContent table .text-\[9px\], #libContent table .text-\[10px\], #libContent table .text-\[11px\], #libContent table.text-xs { font-size: 13.5px; } }
     /* Decoració més discreta */
     body.th-gar main { padding-top: 40px !important; } #xmasGarland { height: 44px !important; }
     @media (max-width: 640px) { body.th-gar main { padding-top: 38px !important; } }
@@ -548,7 +557,7 @@
   </aside>
 
   <!-- ================= BARRA INFERIOR (mòbil) ================= -->
-  <nav id="appBottomNav" class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-zinc-200 grid grid-cols-6 pb-[env(safe-area-inset-bottom)]">
+  <nav id="appBottomNav" class="v-bnav no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-zinc-200   pb-[env(safe-area-inset-bottom)]">
     <button data-nav="home" onclick="goToHome()" class="bnav-item"><i class="fa-solid fa-house"></i><span>Avui</span></button>
     <button data-nav="classes" onclick="goToClasses()" class="bnav-item"><i class="fa-solid fa-users"></i><span>Classes</span></button>
     <button data-nav="timetable" onclick="goToTimetable()" class="bnav-item"><i class="fa-solid fa-clock"></i><span>Horari</span></button>
@@ -887,50 +896,39 @@
       <div id="deptDocs"></div>
     </section>
 
-    <section id="screenSdaLibrary" class="hidden space-y-5">
+    <section id="screenSdaLibrary" class="hidden space-y-4">
       <div class="page-head">
         <div>
-          <h1 class="page-title">Situacions d'aprenentatge</h1>
+          <h1 class="page-title">SdAs</h1>
           <p id="libSummary" class="page-sub"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openLevelColors()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-subtle transition">
-            <i class="fa-solid fa-palette text-indigo-500 text-[10px]"></i> Colors
-          </button>
-          <button onclick="openProgAnual()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-subtle transition">
-            <i class="fa-solid fa-book-open text-amber-500 text-[10px]"></i> Programació anual
-          </button>
-          <button onclick="openSdaFromLibraryNew()" class="inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-subtle transition">
-            <i class="fa-solid fa-plus text-[10px]"></i> Nova SdA
-          </button>
+          <div class="flex items-center gap-2">
+          <div class="seg">
+            <button data-view="cards" onclick="setLibFilter('view','cards')" title="Targetes" aria-label="Targetes"><i class="fa-solid fa-grip"></i></button>
+            <button data-view="table" onclick="setLibFilter('view','table')" title="Llista" aria-label="Llista"><i class="fa-solid fa-list"></i></button>
+          </div>
+          <div class="v-search"><input type="text" id="libSearch" oninput="renderSdaLibrary()" aria-label="Cercar SdA" placeholder="Cercar SdA"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+          <button onclick="openLevelColors()" title="Colors de cada nivell" aria-label="Colors de cada nivell" class="v-sq"><i class="fa-solid fa-palette"></i></button>
+          <button onclick="openProgAnual()" class="v-btn"><i class="fa-solid fa-book-open"></i>Programació anual</button>
+          <button onclick="openSdaFromLibraryNew()" class="v-btn dark"><i class="fa-solid fa-plus"></i>Nova SdA</button>
         </div>
       </div>
 
-      <div id="libScopeTabs" class="dept-only inline-flex rounded-2xl bg-zinc-100 p-1 text-sm font-semibold border border-zinc-200">
-        <button data-scope="mine" onclick="setLibFilter('scope','mine')" class="px-4 py-2 rounded-xl transition"><i class="fa-regular fa-folder mr-1.5"></i>Les meves</button>
-        <button data-scope="dept" onclick="setLibFilter('scope','dept')" class="px-4 py-2 rounded-xl transition"><i class="fa-solid fa-people-group mr-1.5"></i>Departament <span id="libDeptCount" class="font-mono text-xs opacity-60"></span></button>
-      </div>
-
-      <!-- Filtres -->
-      <div class="bg-white border border-zinc-200/90 rounded-2xl p-3 shadow-subtle flex flex-col md:flex-row md:items-center gap-2.5">
-        <div class="relative flex-1">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-zinc-400 text-[11px]"></i>
-          <input type="text" id="libSearch" oninput="renderSdaLibrary()" placeholder="Cerca per títol, pregunta, producte, sabers..." class="w-full pl-8 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-zinc-900 focus:bg-white font-medium">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div id="libScopeTabs" class="dept-only seg">
+          <button data-scope="mine" onclick="setLibFilter('scope','mine')">Les meves</button>
+          <button data-scope="dept" onclick="setLibFilter('scope','dept')">Departament <span id="libDeptCount" class="opacity-60"></span></button>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div id="libTrimFilter" class="inline-flex rounded-xl bg-zinc-100 p-0.5 text-xs font-semibold border border-zinc-200">
-            <button data-trim="all" onclick="setLibFilter('trim','all')" class="px-2.5 py-1.5 rounded-lg transition">Totes</button>
-            <button data-trim="1" onclick="setLibFilter('trim','1')" class="px-2.5 py-1.5 rounded-lg transition">T1</button>
-            <button data-trim="2" onclick="setLibFilter('trim','2')" class="px-2.5 py-1.5 rounded-lg transition">T2</button>
-            <button data-trim="3" onclick="setLibFilter('trim','3')" class="px-2.5 py-1.5 rounded-lg transition">T3</button>
-          </div>
-          <select id="libGroupFilter" onchange="setLibFilter('group', this.value)" class="bg-zinc-50 border border-zinc-200 text-xs font-semibold text-zinc-800 rounded-xl px-2.5 py-2 outline-none cursor-pointer"></select>
-          <select id="libCeFilter" onchange="setLibFilter('ce', this.value)" class="bg-zinc-50 border border-zinc-200 text-xs font-semibold text-zinc-800 rounded-xl px-2.5 py-2 outline-none cursor-pointer"></select>
-          <div class="inline-flex rounded-xl bg-zinc-100 p-0.5 text-xs border border-zinc-200">
-            <button data-view="cards" onclick="setLibFilter('view','cards')" title="Vista de targetes" class="px-2.5 py-1.5 rounded-lg transition"><i class="fa-solid fa-grip"></i></button>
-            <button data-view="table" onclick="setLibFilter('view','table')" title="Vista de taula" class="px-2.5 py-1.5 rounded-lg transition"><i class="fa-solid fa-list"></i></button>
-          </div>
+        <div id="libTrimFilter" class="seg">
+          <button data-trim="all" onclick="setLibFilter('trim','all')">Totes</button>
+          <button data-trim="1" onclick="setLibFilter('trim','1')" title="1r trimestre">1r</button>
+          <button data-trim="2" onclick="setLibFilter('trim','2')" title="2n trimestre">2n</button>
+          <button data-trim="3" onclick="setLibFilter('trim','3')" title="3r trimestre">3r</button>
         </div>
+        <select id="libGroupFilter" aria-label="Classe" onchange="setLibFilter('group', this.value)" class="v-in !text-[15px] font-semibold max-w-[170px] cursor-pointer"></select>
+        <select id="libCeFilter" aria-label="Competència" onchange="setLibFilter('ce', this.value)" class="v-in !text-[15px] font-semibold max-w-[150px] cursor-pointer"></select>
       </div>
 
       <div id="libContent"></div>
@@ -6595,7 +6593,7 @@
       const lc = window.appData.levelColors || {};
       const nivell = g ? groupLevelName(g) : '';
       const color = sda.color || (nivell && lc[nivell]) || null;
-      return { title: sda.title, trim: sda.trim, trimWeight: sda.trimWeight, competences: sda.competences, plan: sda.plan || {}, etapa: sda.etapa || 'eso', nivell, color };
+      return { title: sda.title, trim: sda.trim, trimWeight: sda.trimWeight, competences: sda.competences, plan: sda.plan || {}, etapa: sda.etapa || 'eso', nivell, color, icon: sda.icon || null };
     }
     window.sharedSdaPayload = sharedSdaPayload;
     // Color d'una SdA compartida: el que hi has posat tu > el de l'autor > el del nivell (segons els teus colors) > per defecte
@@ -6617,7 +6615,6 @@
       if (colorId) window.appData.sharedColors[key] = colorId; else delete window.appData.sharedColors[key];
       saveToStorage();
       if (window.syncWholeAppToCloud) window.syncWholeAppToCloud();
-      window.appState.libColorOpen = null;
       renderSdaLibrary();
     };
     // Les meves SdA compartides abans d'aquesta versió no tenen nivell: les torno a publicar una vegada
@@ -6652,7 +6649,7 @@
       const it = (window.sharedSdaLibrary || {})[key];
       if (!it) return;
       if (!Object.keys(window.appData.groups || {}).length) { alert('Primer crea alguna classe.'); return; }
-      openSdaModalWithData({ title: it.title, trim: it.trim, trimWeight: it.trimWeight, competences: it.competences || {}, plan: it.plan || {} },
+      openSdaModalWithData({ title: it.title, trim: it.trim, trimWeight: it.trimWeight, competences: it.competences || {}, plan: it.plan || {}, icon: it.icon || null },
         { key, author: (it.author && it.author.name) || '', at: Date.now() });
     };
 
@@ -6693,7 +6690,7 @@
         (libFilters.ce === 'all' || (i.competences[libFilters.ce] && i.competences[libFilters.ce].active)) &&
         (!term || term.split(/\s+/).every(t => [i.title, i.plan.pregunta, i.plan.repte, i.plan.producteTitol, i.author && i.author.name, ...(i.plan.sabers || []).map(x => x.text)].filter(Boolean).join(' ').toLowerCase().includes(t)))
       ).sort((a, b) => (a.trim - b.trim) || String(a.title).localeCompare(String(b.title)));
-      document.getElementById('libSummary').textContent = `${all.length} SdA compartides al departament · ${all.filter(i => me && i.author && i.author.uid === me.uid).length} són teves`;
+      document.getElementById('libSummary').textContent = `${all.length} SdA compartides al departament · ${(n => n === 1 ? '1 és teva' : n + ' són teves')(all.filter(i => me && i.author && i.author.uid === me.uid).length)}`;
 
       if (!all.length) {
         content.innerHTML = msgBox('fa-solid fa-people-group', 'Encara no hi ha cap SdA compartida',
@@ -6706,62 +6703,7 @@
       const mineKeys = new Set();
       Object.values(window.appData.groups || {}).forEach(g => (g.sdas || []).forEach(sd => { if (sd.shareKey) mineKeys.add(sd.shareKey); if (sd.sharedFrom && sd.sharedFrom.key) mineKeys.add(sd.sharedFrom.key); }));
 
-      const ceChips = i => cesFor(i.etapa || 'eso').filter(ce => i.competences[ce.id] && i.competences[ce.id].active).map(ce => {
-        const t = CE_COLOR_THEMES[ce.id];
-        return `<span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md font-bold border ${t.header}" title="${escapeHtml(ce.name)}">${ce.id}<span class="font-mono font-semibold opacity-70">${i.competences[ce.id].weight || 0}%</span></span>`;
-      }).join('');
-
-      content.innerHTML = [1, 2, 3].map(t => {
-        const list = items.filter(i => Number(i.trim) === t);
-        if (!list.length) return '';
-        return `
-          <div class="space-y-3 mb-6">
-            <h3 class="text-xs font-bold text-zinc-500 uppercase tracking-wider">${t}${['', 'r', 'n', 'r'][t]} trimestre <span class="font-mono font-normal text-zinc-400 ml-1">${list.length}</span></h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              ${list.map(i => {
-                const mine = me && i.author && i.author.uid === me.uid;
-                const have = mineKeys.has(i.key);
-                const ses = getSdaTotalSessions(i.plan);
-                const nActs = (i.plan.activitats || []).length;
-                const k = escapeHtml(JSON.stringify(i.key));
-                const date = i.updatedAt ? new Date(i.updatedAt).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }) : '';
-                return `
-                  <div class="bg-white border ${mine ? 'border-indigo-200' : 'border-zinc-200/90'} rounded-3xl shadow-card hover:shadow-float transition flex flex-col overflow-hidden">
-                    <div class="text-white px-4 py-3.5 relative" style="background:${sharedItemColor(i)}">
-                      <button onclick='libToggleColor(${k})' title="Canviar el color (només el veus tu)" class="no-print absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-white/15 hover:bg-white/30 text-white"><i class="fa-solid fa-palette text-[11px]"></i></button>
-
-                      <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">
-                        <span>SdA · T${i.trim}${i.nivell ? ' · ' + escapeHtml(i.nivell) : ''}</span>
-                        <span class="font-mono tracking-normal text-zinc-300 normal-case">${ses ? ses + ' sessions' : ''}</span>
-                      </div>
-                      <div class="text-[15px] font-extrabold leading-tight mt-1.5" style="font-family:'Roboto Slab',Georgia,serif">${escapeHtml(i.title)}</div>
-                      ${i.plan.pregunta ? `<div class="text-[11px] text-white/80 mt-1 italic pr-8">${escapeHtml(i.plan.pregunta)}</div>` : ''}
-                    </div>
-                    ${window.appState.libColorOpen === i.key ? `<div class="no-print px-4 py-3 border-b border-zinc-200 bg-zinc-50">
-                      ${colorPaletteHtml(`((c) => libSetSharedColor(${k}, c))`, (window.appData.sharedColors || {})[i.key])}
-                      <button onclick='libSetSharedColor(${k}, null)' class="mt-2 w-full text-[11px] font-semibold text-zinc-600 hover:text-zinc-900 py-1 rounded-lg hover:bg-zinc-100 border border-zinc-200 bg-white">Color automàtic</button>
-                    </div>` : ''}
-                    <div class="p-4 space-y-3 flex-1 flex flex-col">
-                      <div class="flex items-center gap-2 text-[11px] text-zinc-600">
-                        <span class="w-6 h-6 rounded-full ${mine ? 'bg-indigo-100 text-indigo-700' : 'bg-zinc-100 text-zinc-600'} flex items-center justify-center text-[10px] font-black">${escapeHtml(((i.author && i.author.name) || '?').split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</span>
-                        <span class="font-semibold">${mine ? 'Tu' : escapeHtml((i.author && i.author.name) || 'Desconegut')}</span>
-                        ${date ? `<span class="text-zinc-400">· ${date}</span>` : ''}
-                        ${have && !mine ? '<span class="ml-auto text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5"><i class="fa-solid fa-check mr-0.5"></i>La tens</span>' : ''}
-                      </div>
-                      <div class="flex flex-wrap gap-1">${ceChips(i) || '<span class="text-[11px] text-zinc-400 italic">Sense competències</span>'}</div>
-                      ${i.plan.producteTitol ? `<div class="text-[11px] text-zinc-600"><span class="font-bold text-zinc-400 uppercase tracking-wider text-[9px] mr-1">Producte</span>${escapeHtml(i.plan.producteTitol)}</div>` : ''}
-                      ${nActs ? `<div class="text-[11px] text-zinc-500">${nActs} activitats programades</div>` : ''}
-                      <div class="mt-auto pt-2 border-t border-zinc-100 flex flex-wrap gap-1">
-                        <button onclick='libSharedPoster(${k})' class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100"><i class="fa-solid fa-print text-[10px]"></i>Fitxa</button>
-                        ${mine ? '' : `<button onclick='libImportShared(${k})' class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-bold text-white bg-zinc-900 hover:bg-zinc-800"><i class="fa-solid fa-download text-[10px]"></i>Afegir a les meves classes</button>`}
-                        ${mine ? `<button onclick='libUnshare(${k})' class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-link-slash text-[10px]"></i>Deixar de compartir</button>` : ''}
-                      </div>
-                    </div>
-                  </div>`;
-              }).join('')}
-            </div>
-          </div>`;
-      }).join('');
+      content.innerHTML = [1, 2, 3].map(t => libTrimBlock(t, items.filter(i => Number(i.trim) === t), i => sharedCardHtml(i, me, mineKeys.has(i.key)))).join('');
     }
 
     function libMatchesSearch(item, term) {
@@ -6782,12 +6724,13 @@
       const all = collectLibrarySdas();
 
       document.querySelectorAll('#libScopeTabs [data-scope]').forEach(b => {
-        b.className = `px-4 py-2 rounded-xl transition ${b.dataset.scope === libFilters.scope ? 'bg-white text-zinc-900 shadow-subtle' : 'text-zinc-500 hover:text-zinc-900'}`;
+        b.classList.toggle('active', b.dataset.scope === libFilters.scope);
       });
       const nShared = Object.keys(window.sharedSdaLibrary || {}).length;
       document.getElementById('libDeptCount').textContent = window.sharedLibStatus === 'ok' ? nShared : '';
       document.getElementById('libGroupFilter').classList.toggle('hidden', libFilters.scope === 'dept');
       document.querySelectorAll('#screenSdaLibrary [data-view]').forEach(b => b.parentElement.classList.toggle('hidden', libFilters.scope === 'dept'));
+      document.querySelectorAll('#libTrimFilter [data-trim]').forEach(b => b.classList.toggle('active', b.dataset.trim === String(libFilters.trim)));
       if (libFilters.scope === 'dept') { renderDeptLibrary(content); return; }
 
       // Opcions dels selectors
@@ -6799,11 +6742,8 @@
       const ceSel = document.getElementById('libCeFilter');
       ceSel.innerHTML = `<option value="all">Totes les CE</option>` + CES().map(ce => `<option value="${ce.id}">${ce.id} · ${ce.short}</option>`).join('');
       ceSel.value = libFilters.ce;
-      document.querySelectorAll('#libTrimFilter [data-trim]').forEach(b => {
-        b.className = `px-2.5 py-1.5 rounded-lg transition ${b.dataset.trim === String(libFilters.trim) ? 'bg-white text-zinc-900 shadow-subtle font-bold' : 'text-zinc-500 hover:text-zinc-900'}`;
-      });
       document.querySelectorAll('#screenSdaLibrary [data-view]').forEach(b => {
-        b.className = `px-2.5 py-1.5 rounded-lg transition ${b.dataset.view === libFilters.view ? 'bg-white text-zinc-900 shadow-subtle' : 'text-zinc-500 hover:text-zinc-900'}`;
+        b.classList.toggle('active', b.dataset.view === libFilters.view);
       });
 
       const term = (document.getElementById('libSearch').value || '').toLowerCase().trim();
@@ -6816,7 +6756,7 @@
 
       const totalSessions = all.reduce((acc, i) => acc + (getSdaTotalSessions(i.plan) || 0), 0);
       document.getElementById('libSummary').textContent =
-        `${all.length} SdA${all.length === 1 ? '' : 's'} creades · ${[1, 2, 3].map(t => `T${t}: ${all.filter(i => i.trim === t).length}`).join(' · ')}${totalSessions ? ` · ${totalSessions} sessions programades` : ''}`;
+        `${all.length} ${all.length === 1 ? "situació d'aprenentatge" : "situacions d'aprenentatge"}${totalSessions ? ` · ${totalSessions} sessions` : ''}`;
 
       if (!all.length) {
         content.innerHTML = `
@@ -6831,11 +6771,6 @@
         content.innerHTML = `<div class="bg-white border border-zinc-200 rounded-2xl p-8 text-center text-xs text-zinc-400">Cap SdA coincideix amb els filtres.</div>`;
         return;
       }
-
-      const ceChips = (item, small = false) => cesFor(item.etapa || 'eso').filter(ce => item.competences[ce.id] && item.competences[ce.id].active).map(ce => {
-        const t = CE_COLOR_THEMES[ce.id];
-        return `<span class="inline-flex items-center gap-1 ${small ? 'text-[9px] px-1.5' : 'text-[10px] px-2'} py-0.5 rounded-md font-bold border ${t.header}" title="${escapeHtml(ce.name)}">${ce.id}<span class="font-mono font-semibold opacity-70">${item.competences[ce.id].weight || 0}%</span></span>`;
-      }).join('');
 
       const groupRows = item => item.copies.map(c => {
         const p = getSdaProgress(c.group, c.sda);
@@ -6853,6 +6788,7 @@
           `<button onclick='${fn}(${k})' title="${label}" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition ${cls}"><i class="${icon} text-[10px]"></i>${compact ? '' : `<span class="hidden sm:inline">${label}</span>`}</button>`;
         return btn('libOpenPoster', 'fa-solid fa-print', 'Fitxa', 'text-amber-800 bg-amber-50 hover:bg-amber-100') +
           btn('libEdit', 'fa-solid fa-pen', 'Editar') +
+          btn('openSdaLook', 'fa-solid fa-palette', 'Dibuix i color') +
           btn('libDuplicate', 'fa-regular fa-copy', 'Duplicar') +
           btn('libDelete', 'fa-regular fa-trash-can', 'Eliminar', 'text-zinc-400 hover:text-rose-600 hover:bg-rose-50');
       };
@@ -6862,31 +6798,31 @@
           <div class="bg-white border border-zinc-200 rounded-2xl shadow-card overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
-                <thead class="bg-zinc-900 text-white">
+                <thead class="border-b border-zinc-200 text-zinc-600">
                   <tr>
-                    <th class="py-2.5 px-3 w-12 text-center">Trim</th>
-                    <th class="py-2.5 px-3 min-w-[220px]">Situació d'aprenentatge</th>
-                    <th class="py-2.5 px-3 text-center">Ses.</th>
-                    <th class="py-2.5 px-3">Competències</th>
-                    <th class="py-2.5 px-3 min-w-[200px]">Classes · notes posades</th>
-                    <th class="py-2.5 px-3 text-center">Programació</th>
-                    <th class="py-2.5 px-3 text-right">Accions</th>
+                    <th class="py-2.5 px-2 w-12 text-center">Trim</th>
+                    <th class="py-2.5 px-2 min-w-[180px]">Situació d'aprenentatge</th>
+                    <th class="py-2.5 px-2 text-center">Ses.</th>
+                    <th class="py-2.5 px-2">Competències</th>
+                    <th class="py-2.5 px-2 min-w-[180px]">Classes · notes posades</th>
+                    <th class="py-2.5 px-2 text-center">Prog.</th>
+                    <th class="py-2.5 px-2 text-right"><span class="sr-only">Accions</span></th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-100">
                   ${items.map(item => {
                     const comp = getPlanCompleteness(item.plan);
                     return `<tr class="hover:bg-zinc-50/60 align-top">
-                      <td class="py-2.5 px-3 text-center font-mono font-bold text-zinc-500">T${(item.trims || [item.trim]).join('/')}</td>
-                      <td class="py-2.5 px-3">
-                        <div class="font-bold text-zinc-900">${escapeHtml(item.title)}</div>
+                      <td class="py-2.5 px-2 text-center font-mono font-bold text-zinc-500">T${(item.trims || [item.trim]).join('/')}</td>
+                      <td class="py-2.5 px-2">
+                        <div class="font-bold text-zinc-900 text-[15px] flex items-center gap-2.5"><span class="v-ic !w-9 !h-9 !text-lg !rounded-xl" style="background:${libItemPastel(item)[0]};color:${libItemPastel(item)[1]}">${sdaIconHtml({ title: item.title, icon: item.copies.map(c => c.sda.icon).find(Boolean) })}</span>${escapeHtml(item.title)}</div>
                         ${item.plan.pregunta ? `<div class="text-[11px] text-zinc-500 italic mt-0.5">${escapeHtml(item.plan.pregunta)}</div>` : ''}
                       </td>
-                      <td class="py-2.5 px-3 text-center font-mono">${getSdaTotalSessions(item.plan) || '—'}</td>
-                      <td class="py-2.5 px-3"><div class="flex flex-wrap gap-1">${ceChips(item, true)}</div></td>
+                      <td class="py-2.5 px-2 text-center font-mono">${getSdaTotalSessions(item.plan) || '—'}</td>
+                      <td class="py-2.5 px-2"><div class="flex flex-wrap gap-1">${ceChipsHtml(item.competences, item.ref.sda.etapa)}</div></td>
                       <td class="py-1.5 px-2">${groupRows(item)}</td>
-                      <td class="py-2.5 px-3 text-center"><span class="font-mono font-bold ${comp >= 75 ? 'text-emerald-600' : comp > 0 ? 'text-amber-600' : 'text-zinc-400'}">${comp}%</span></td>
-                      <td class="py-2 px-3"><div class="flex justify-end gap-0.5">${actions(item, true)}</div></td>
+                      <td class="py-2.5 px-2 text-center"><span class="font-mono font-bold ${comp >= 75 ? 'text-emerald-600' : comp > 0 ? 'text-amber-600' : 'text-zinc-400'}">${comp}%</span></td>
+                      <td class="py-2 px-2"><div class="flex justify-end gap-0.5">${actions(item, true)}</div></td>
                     </tr>`;
                   }).join('')}
                 </tbody>
@@ -6897,57 +6833,8 @@
       }
 
       // Vista de targetes, agrupades per trimestre
-      content.innerHTML = [1, 2, 3].map(t => {
-        const list = items.filter(i => i.trim === t);
-        if (!list.length) return '';
-        return `
-          <div class="space-y-3 mb-6">
-            <h3 class="text-xs font-bold text-zinc-500 uppercase tracking-wider">${t}${['', 'r', 'n', 'r'][t]} trimestre <span class="font-mono font-normal text-zinc-400 ml-1">${list.length}</span></h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              ${list.map(item => {
-                const plan = item.plan;
-                const ses = getSdaTotalSessions(plan);
-                const comp = getPlanCompleteness(plan);
-                const nActs = (plan.activitats || []).length;
-                return `
-                  <div class="bg-white border border-zinc-200/90 rounded-3xl shadow-card hover:shadow-float transition flex flex-col overflow-hidden">
-                    <div class="text-white px-4 py-3.5 relative" style="background:${libItemColor(item)}">
-                      <button onclick='libToggleColor(${libKeyAttr(item.key)})' title="Canviar el color d'aquesta SdA" class="no-print absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-white/15 hover:bg-white/30 text-white"><i class="fa-solid fa-palette text-[11px]"></i></button>
-
-                      <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">
-                        <span>SdA · T${(item.trims || [item.trim]).join(' / T')}${item.copies.some(c => c.sda.shared) ? ' <span class="ml-1 normal-case tracking-normal text-indigo-200" title="Compartida a la biblioteca del departament"><i class="fa-solid fa-people-group"></i> compartida</span>' : ''}</span>
-                        <span class="font-mono tracking-normal text-white/80 normal-case">${ses ? ses + ' sessions' : 'sessions per definir'}</span>
-                      </div>
-                      <div class="text-[15px] font-extrabold leading-tight mt-1.5" style="font-family:'Roboto Slab',Georgia,serif">${escapeHtml(item.title)}</div>
-                      ${plan.pregunta ? `<div class="text-[11px] text-white/80 mt-1 italic pr-8">${escapeHtml(plan.pregunta)}</div>` : ''}
-                    </div>
-                    ${window.appState.libColorOpen === item.key ? `<div class="no-print px-4 py-3 border-b border-zinc-200 bg-zinc-50">
-                      ${colorPaletteHtml(`((c) => libSetColor(${libKeyAttr(item.key)}, c))`, item.copies.map(c => c.sda.color).find(Boolean))}
-                      <button onclick='libSetColor(${libKeyAttr(item.key)}, null)' class="mt-2 w-full text-[11px] font-semibold text-zinc-600 hover:text-zinc-900 py-1 rounded-lg hover:bg-zinc-100 border border-zinc-200 bg-white">Color del nivell (automàtic)</button>
-                    </div>` : ''}
-                    <div class="p-4 space-y-3 flex-1 flex flex-col">
-                      <div class="flex flex-wrap gap-1">${ceChips(item) || '<span class="text-[11px] text-zinc-400 italic">Sense competències</span>'}</div>
-                      ${plan.producteTitol ? `<div class="text-[11px] text-zinc-600"><span class="font-bold text-zinc-400 uppercase tracking-wider text-[9px] mr-1">Producte</span>${escapeHtml(plan.producteTitol)}</div>` : ''}
-                      ${(plan.metodologies || []).length ? `<div class="flex flex-wrap gap-1">${plan.metodologies.slice(0, 3).map(m => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 font-medium">${escapeHtml(m)}</span>`).join('')}${plan.metodologies.length > 3 ? `<span class="text-[10px] text-zinc-400">+${plan.metodologies.length - 3}</span>` : ''}</div>` : ''}
-                      <div>
-                        <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">
-                          <span>Programació</span><span class="font-mono normal-case tracking-normal">${comp}%${nActs ? ` · ${nActs} activitats` : ''}</span>
-                        </div>
-                        ${progressBar(comp)}
-                      </div>
-                      <div>
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">Classes · notes posades</div>
-                        ${groupRows(item)}
-                      </div>
-                      <div class="mt-auto pt-2 border-t border-zinc-100 flex flex-wrap gap-1">${actions(item)}</div>
-                    </div>
-                  </div>`;
-              }).join('')}
-            </div>
-          </div>`;
-      }).join('');
+      content.innerHTML = [1, 2, 3].map(t => libTrimBlock(t, items.filter(i => i.trim === t), sdaCardHtml)).join('');
     };
-
 
     // ================== COLORS DE LES SdA ==================
     // Color manual a la SdA (sda.color) > color del nivell (appData.levelColors[nivell]) > blau marí per defecte
@@ -7003,22 +6890,6 @@
       const lvl = item.copies.map(c => groupLevelName(c.group || window.appData.groups[c.gId])).find(l => lc[l]);
       return (lvl && sdaColorHex(lc[lvl])) || '#0e1834';
     }
-    window.libSetColor = function(key, colorId) {
-      const item = findLibraryItem(key);
-      if (!item) return;
-      const gIds = new Set();
-      item.copies.forEach(c => { if (colorId) c.sda.color = colorId; else delete c.sda.color; gIds.add(c.gId); });
-      const sh = item.copies.find(c => c.sda.shared && c.sda.shareKey);
-      if (sh && window.publishSharedSda) window.publishSharedSda(sh.sda.shareKey, sharedSdaPayload(sh.sda, sh.gId)).catch(() => {});
-      saveToStorage();
-      if (window.syncGroupEntityToCloud) gIds.forEach(id => window.syncGroupEntityToCloud(id));
-      window.appState.libColorOpen = null;
-      renderSdaLibrary();
-    };
-    window.libToggleColor = function(key) {
-      window.appState.libColorOpen = window.appState.libColorOpen === key ? null : key;
-      renderSdaLibrary();
-    };
     window.openLevelColors = function() {
       const lv = Object.keys(progAnualLevels()).sort();
       const lc = window.appData.levelColors || {};
@@ -8622,6 +8493,7 @@
             plan: JSON.parse(JSON.stringify(plan)),
             etapa: etapaSda
           };
+          if (window.appState.modalSourceSda && window.appState.modalSourceSda.icon) targetSda.icon = window.appState.modalSourceSda.icon;
           grp.sdas.push(targetSda);
         } else {
           targetSda.trim = gTrim;
@@ -14763,6 +14635,103 @@
             ${cancel ? '' : `<div class="flex flex-wrap gap-2"><button onclick="openSessionPlanModal('${e.gId}','${iso}')" class="v-btn ${has ? '' : 'dark'}"><i class="fa-solid ${has ? 'fa-pen' : 'fa-plus'}"></i>${has ? 'Editar el pla' : 'Planificar'}</button><button onclick="openDiariFor('${e.gId}','${iso}')" class="v-btn"><i class="fa-solid fa-list-check"></i>Diari</button></div>`}</div></div>`;
       }).join('')}</div>`;
     }
+
+    // ---------- SdAs (aspecte nou) ----------
+    // Versió pastel de qualsevol color: [fons, text, mig]
+    function pastelOf(hex) {
+      const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return PASTEL_HEX['pastel-blue'];
+      const [r, g, b] = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255);
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+      const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+      const h = !d ? 0 : Math.round(60 * (mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4));
+      const gray = s < .12 || d < .06, S = gray ? 6 : Math.round(40 + 30 * s);
+      return [`hsl(${h} ${S}% ${Math.round(79 + l * 21)}%)`, `hsl(${h} ${gray ? 8 : 62}% 21%)`, `hsl(${h} ${gray ? 6 : 58}% 66%)`];
+    }
+    function libItemPastel(item) {
+      const c = item.copies.map(x => x.sda.color).find(Boolean), lc = window.appData.levelColors || {};
+      const lvl = item.copies.map(x => groupLevelName(x.group)).find(l => lc[l]);
+      const hex = (c && sdaColorHex(c)) || (lvl && sdaColorHex(lc[lvl]));
+      return hex ? pastelOf(hex) : groupHex(item.ref.group);
+    }
+    const SDA_ICONS = [
+      ['Pilotes i raquetes', [['bad', 'Bàdminton'], ['table-tennis-paddle-ball', 'Pales i raquetes'], ['basketball', 'Bàsquet'], ['futbol', 'Futbol'], ['volleyball', 'Voleibol i datchball'], ['football', 'Rugbi'], ['baseball-bat-ball', 'Beisbol'], ['hockey-puck', 'Hoquei'], ['golf-ball-tee', 'Golf'], ['bowling-ball', 'Bitlles'], ['bullseye', 'Punteria']]],
+      ['Moviment i salut', [['person-running', 'Córrer'], ['person-walking', 'Caminar'], ['heart-pulse', 'Salut'], ['dumbbell', 'Força'], ['stopwatch', 'Temps'], ['person-falling', 'Acrobàcies'], ['child-reaching', 'Expressió'], ['music', 'Dansa i ritme'], ['masks-theater', 'Teatre'], ['drum', 'Percussió'], ['spa', 'Relaxació'], ['brain', 'Benestar mental'], ['apple-whole', 'Alimentació'], ['hand-fist', 'Combat']]],
+      ['Aigua i natura', [['person-swimming', 'Natació'], ['water-ladder', 'Piscina'], ['sailboat', 'Vela'], ['compass', 'Orientació'], ['map-location-dot', 'Mapa'], ['person-hiking', 'Senderisme'], ['mountain', 'Muntanya'], ['tree', 'Natura'], ['campground', 'Acampada'], ['person-biking', 'Bicicleta'], ['person-skating', 'Patinatge'], ['person-skiing', 'Esquí'], ['person-snowboarding', 'Surf de neu']]],
+      ['Jocs i equip', [['dice', 'Jocs'], ['chess', 'Estratègia'], ['puzzle-piece', 'Reptes'], ['earth-europe', 'Jocs del món'], ['people-group', 'Equip'], ['people-arrows', 'Parelles'], ['handshake', 'Joc net'], ['handshake-angle', 'Cooperació'], ['trophy', 'Torneig'], ['medal', 'Olimpíada'], ['ranking-star', 'Lliga'], ['flag-checkered', 'Cursa'], ['camera', 'Vídeo'], ['lightbulb', 'Projecte'], ['star', 'Especial']]]
+    ];
+    function lookApply(item, field, v) {
+      const ids = new Set();
+      item.copies.forEach(c => { if (v) c.sda[field] = v; else delete c.sda[field]; ids.add(c.gId); });
+      const sh = item.copies.find(c => c.sda.shared && c.sda.shareKey);
+      if (sh && window.publishSharedSda) window.publishSharedSda(sh.sda.shareKey, sharedSdaPayload(sh.sda, sh.gId)).catch(() => {});
+      saveToStorage();
+      if (window.syncGroupEntityToCloud) ids.forEach(id => window.syncGroupEntityToCloud(id));
+      renderSdaLibrary();
+    }
+    window.libSetIcon = function(key, n) { const it = findLibraryItem(key); if (it) { lookApply(it, 'icon', n); openSdaLook(key); } };
+    window.libPickColor = function(key, c) { const it = findLibraryItem(key); if (it) { lookApply(it, 'color', c); openSdaLook(key); } };
+    window.closeSdaLook = function() { const m = document.getElementById('sdaLook'); if (m) m.remove(); };
+    // Triar el dibuix i el color d'una SdA (o només el color, si és d'un company)
+    window.openSdaLook = function(key, shared) {
+      const it = shared ? sharedItems().find(x => x.key === key) : findLibraryItem(key); if (!it) return;
+      const prev = document.getElementById('sdaLook'), top = prev ? prev.querySelector('.lk-body').scrollTop : 0; closeSdaLook();
+      const k = libKeyAttr(key), p = shared ? pastelOf(sharedItemColor(it)) : libItemPastel(it), sda = shared ? it : it.ref.sda;
+      const manualIc = !shared && it.copies.map(c => c.sda.icon).find(Boolean), cur = sdaIconName(manualIc ? { icon: manualIc } : sda);
+      const curCol = shared ? (window.appData.sharedColors || {})[key] : it.copies.map(c => c.sda.color).find(Boolean);
+      const pick = shared ? `((c) => { libSetSharedColor(${k}, c); openSdaLook(${k}, 1); })` : `((c) => libPickColor(${k}, c))`;
+      const d = document.createElement('div');
+      d.id = 'sdaLook'; d.className = 'fixed inset-0 z-[60] bg-black/40 flex items-end sm:items-center justify-center p-3 no-print';
+      d.onclick = e => { if (e.target === d) closeSdaLook(); };
+      d.innerHTML = `<div role="dialog" aria-label="Dibuix i color de la SdA" class="w-full max-w-lg bg-white rounded-[24px] overflow-hidden shadow-2xl flex flex-col max-h-[88dvh]">
+        <div class="flex items-center gap-4 px-5 py-4 shrink-0" style="background:${p[0]};color:${p[1]}"><span class="text-5xl leading-none w-14 text-center">${sdaIconHtml(manualIc ? { icon: manualIc } : sda)}</span><b class="text-xl leading-tight flex-1 min-w-0 line-clamp-2">${escapeHtml(it.title)}</b><button onclick="closeSdaLook()" class="v-btn dark">Fet</button></div>
+        <div class="lk-body overflow-y-auto p-5 space-y-5">
+          ${shared ? '<p class="text-zinc-600">El color que triïs només el veus tu.</p>' : `<div><div class="flex items-center justify-between mb-1"><h3 class="font-extrabold text-lg">Dibuix</h3><button onclick='libSetIcon(${k}, null)' aria-pressed="${!manualIc}" class="v-btn ${manualIc ? '' : 'dark'}">Automàtic</button></div>
+            ${SDA_ICONS.map(([t, l]) => `<div class="text-sm font-semibold text-zinc-500 mt-3 mb-1.5">${t}</div><div class="lk-grid">${l.map(([n, lab]) => `<button onclick='libSetIcon(${k}, "${n}")' title="${lab}" aria-label="${lab}" aria-pressed="${cur === n}" class="${cur === n ? 'on' : ''}" ${cur === n ? `style="background:${p[0]};color:${p[1]}"` : ''}>${sdaIconHtml({ icon: n })}</button>`).join('')}</div>`).join('')}</div>`}
+          <div><div class="flex items-center justify-between mb-2"><h3 class="font-extrabold text-lg">Color</h3><button onclick='${pick}(null)' aria-pressed="${!curCol}" class="v-btn ${curCol ? '' : 'dark'}">Automàtic</button></div>
+            <div class="lk-grid">${SDA_COLORS.map(c => { const q = pastelOf(c.hex); return `<button onclick='${pick}("${c.id}")' title="${c.name}" aria-label="${c.name}" aria-pressed="${curCol === c.id}" class="${curCol === c.id ? 'on' : ''}" style="background:${q[0]}"><span style="background:${c.hex}"></span></button>`; }).join('')}</div>
+            <p class="text-sm text-zinc-500 mt-2.5">A l'app es veu suau, com el fons. A la fitxa per imprimir es fa servir el color fort del mig.</p>
+            <label class="v-btn mt-3 cursor-pointer"><input type="color" value="${curCol && curCol.charAt(0) === '#' ? curCol : '#2563eb'}" onchange='${pick}(this.value)' class="w-7 h-7 border-0 p-0 bg-transparent">Un altre color</label></div>
+        </div></div>`;
+      document.body.appendChild(d); d.querySelector('.lk-body').scrollTop = top;
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSdaLook(); });
+    window.libDocs = function(key) { const it = findLibraryItem(key); if (it) { window.appData.activeGroupId = it.ref.gId; openSdaDocs(it.ref.sda.id); } };
+
+    function ceChipsHtml(comps, etapa) {
+      return cesFor(etapa || 'eso').filter(ce => comps[ce.id] && comps[ce.id].active).map(ce => `<span class="dp-ce ${ce.id}" title="${escapeHtml(ce.name)} · ${comps[ce.id].weight || 0}%">${ce.id}</span>`).join('') || '<span class="text-zinc-500">Sense competències</span>';
+    }
+    function sdaCardTop(title, plan, pal, icon, extra) {
+      return `<div class="sd-top" style="background:${pal[0]};color:${pal[1]}"><div class="sd-ic" aria-hidden="true">${icon}</div>${extra ? `<div class="text-sm font-bold relative">${extra}</div>` : ''}<b class="sd-t">${escapeHtml(title)}</b>${plan.pregunta ? `<div class="sd-q">${escapeHtml(plan.pregunta)}</div>` : ''}</div>`;
+    }
+    const sesTxt = n => n ? `${n} ${n === 1 ? 'sessió' : 'sessions'}` : '';
+    function sdaCardHtml(item) {
+      const k = libKeyAttr(item.key), p = item.plan, pal = libItemPastel(item), comp = getPlanCompleteness(p), manualIc = item.copies.map(c => c.sda.icon).find(Boolean);
+      let f = 0, tot = 0; const pr = item.copies.map(c => { const x = getSdaProgress(c.group, c.sda); f += x.filled; tot += x.total; return x; });
+      const pct = tot ? Math.round(f / tot * 100) : 0, nd = sdaDocsCount(item.ref.sda), shared = item.copies.some(c => c.sda.shared);
+      const extra = [(item.trims || []).length > 1 ? item.trims.map(t => t + ['', 'r', 'n', 'r'][t]).join(' i ') + ' trimestre' : '', shared ? '<i class="fa-solid fa-people-group"></i> Compartida' : ''].filter(Boolean).join(' · ');
+      const mi = (fn, ic, t, cls = '') => `<button onclick='${fn}(${k})' class="${cls}"><i class="fa-solid fa-${ic}"></i>${t}</button>`;
+      return `<div class="v-cls sd-c">${sdaCardTop(item.title, p, pal, sdaIconHtml(manualIc ? { icon: manualIc } : item.ref.sda), extra)}
+        <div class="sd-b"><div class="flex items-center gap-1.5 flex-wrap">${ceChipsHtml(item.competences, item.ref.sda.etapa)}<span class="ml-auto text-zinc-500">${sesTxt(getSdaTotalSessions(p)) || 'Sessions per definir'}</span></div>
+          ${p.producteTitol ? `<div class="line-clamp-2"><span class="text-zinc-500">Producte:</span> <b>${escapeHtml(p.producteTitol)}</b></div>` : ''}
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-zinc-500">Notes posades</span><b>${tot ? pct + '%' : '—'}</b></div><div class="sd-bar"><div style="width:${pct}%;background:${pal[2]}"></div></div></div>
+          <div class="flex flex-wrap gap-1.5">${item.copies.map((c, i) => `<button onclick="openSdaFromHome('${c.gId}','${c.sda.id}')" title="Obrir el Quadern de ${escapeHtml(c.group.name)}${(item.trims || []).length > 1 ? ` · ${c.sda.trim}${['', 'r', 'n', 'r'][c.sda.trim]} trimestre` : ''}" class="sd-g" style="${groupStyle(c.group)}">${escapeHtml(c.group.name)}${item.copies.length > 1 ? ` <span>${pr[i].total ? pr[i].pct + '%' : '—'}</span>` : ''}</button>`).join('')}</div>
+          ${comp < 100 ? `<div class="text-sm text-zinc-500">Programació completada al ${comp}%</div>` : ''}
+          <div class="flex gap-2 mt-auto pt-1"><button onclick='libEdit(${k})' class="v-btn flex-1 justify-center">Editar</button><button onclick='libOpenPoster(${k})' class="v-btn flex-1 justify-center">Fitxa</button>
+            <details class="v-menu up"><summary class="v-sq" aria-label="Més opcions de ${escapeHtml(item.title)}"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop">${mi('openSdaLook', 'palette', 'Canviar el dibuix i el color')}${mi('libDocs', 'paperclip', `Documents${nd ? ` (${nd})` : ''}`)}${mi('libDuplicate', 'copy', 'Duplicar')}<hr>${mi('libDelete', 'trash-can', 'Eliminar', 'danger')}</div></details></div>
+        </div></div>`;
+    }
+    function sharedCardHtml(i, me, have) {
+      const k = libKeyAttr(i.key), mine = me && i.author && i.author.uid === me.uid, pal = pastelOf(sharedItemColor(i));
+      const date = i.updatedAt ? new Date(i.updatedAt).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }) : '';
+      return `<div class="v-cls sd-c">${sdaCardTop(i.title, i.plan, pal, sdaIconHtml(i), i.nivell ? escapeHtml(i.nivell) : '')}
+        <div class="sd-b"><div class="flex items-center gap-1.5 flex-wrap">${ceChipsHtml(i.competences, i.etapa)}<span class="ml-auto text-zinc-500">${sesTxt(getSdaTotalSessions(i.plan))}</span></div>
+          ${i.plan.producteTitol ? `<div class="line-clamp-2"><span class="text-zinc-500">Producte:</span> <b>${escapeHtml(i.plan.producteTitol)}</b></div>` : ''}
+          <div class="flex items-center gap-2 flex-wrap"><i class="fa-solid fa-user text-zinc-400"></i><b>${mine ? 'Tu' : escapeHtml((i.author && i.author.name) || 'Desconegut')}</b>${date ? `<span class="text-zinc-500">${date}</span>` : ''}${have && !mine ? '<span class="v-count bg-emerald-100 text-emerald-800 ml-auto !py-1">Ja la tens</span>' : ''}</div>
+          <div class="flex gap-2 mt-auto pt-1">${mine ? '' : `<button onclick='libImportShared(${k})' class="v-btn dark flex-1 justify-center"><i class="fa-solid fa-download"></i>Afegir</button>`}<button onclick='libSharedPoster(${k})' class="v-btn flex-1 justify-center">Fitxa</button>
+            <details class="v-menu up"><summary class="v-sq" aria-label="Més opcions de ${escapeHtml(i.title)}"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop"><button onclick='openSdaLook(${k}, 1)'><i class="fa-solid fa-palette"></i>Canviar el color</button>${mine ? `<button onclick='libUnshare(${k})' class="danger"><i class="fa-solid fa-link-slash"></i>Deixar de compartir</button>` : ''}</div></details></div>
+        </div></div>`;
+    }
+    const libTrimBlock = (t, list, fn) => list.length ? `<div class="mb-6"><h3 class="text-lg font-extrabold mb-2.5">${t}${['', 'r', 'n', 'r'][t]} trimestre <span class="font-medium text-zinc-500">${list.length}</span></h3><div class="grid grid-cols-1 sm:grid-cols-2 min-[1100px]:grid-cols-3 gap-4">${list.map(fn).join('')}</div></div>` : '';
 
     // ---------- CLASSES ----------
     function progressRing(pct, color) {
