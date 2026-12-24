@@ -386,6 +386,33 @@
     .grid-levels .gc-code { display: flex; } .grid-levels .gc:focus-within .gc-code { display: none; } .grid-levels .gc .grade-cell-input:not(:focus) { color: transparent !important; }
     .g-lvl > span { font-size: 14px !important; font-weight: 800; min-width: 52px; justify-content: center; height: 33px; border-radius: 10px; } .g-sc { font-size: 12.5px; color: #52525b; font-weight: 600; }
     .grid-levels .g-sc { display: none; }
+    /* Horari i Planner */
+    .v-week { display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid #e4e4e7; border-radius: 15px; padding: 3px; } .v-week button { min-width: 40px; height: 40px; border-radius: 12px; font-weight: 700; font-size: 15px; } .v-week button:hover { background: #f4f4f5; } .v-week .lab { padding: 0 8px; white-space: nowrap; }
+    .tt-grid { grid-template-columns: 50px repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .tt-day { padding: 9px 4px; border-radius: 14px; text-align: center; font-size: 15px; } .tt-day b { font-weight: 800; } .tt-day:hover { background: rgba(0,0,0,.05); } .tt-day.today { background: #18181b; color: #fff; }
+    .tt-col { position: relative; background: rgba(255,255,255,.62); border-radius: 18px; } .tt-col.today { background: #fff; box-shadow: 0 0 0 1px #d9d9de; }
+    .tt-h { position: absolute; left: 0; font-weight: 800; font-size: 14px; line-height: 1; } .tt-h:last-child { transform: translateY(-100%); color: #71717a; font-weight: 600; }
+    .tt-line { position: absolute; left: 8px; right: 8px; border-top: 1px solid #ebe7de; }
+    .tt-now { position: absolute; left: 0; right: 0; border-top: 2px solid #dc2626; z-index: 6; pointer-events: none; } .tt-now::before { content: ''; position: absolute; left: -4px; top: -6px; width: 10px; height: 10px; border-radius: 9px; background: #dc2626; }
+    .tt-c, .tt-o { position: absolute; border-radius: 15px; overflow: hidden; line-height: 1.22; } .tt-c.off, .tt-o.off { opacity: .5; } .tt-c.off .tt-n, .tt-o.off .tt-n { text-decoration: line-through; } .clash { outline: 2.5px solid #e11d48; outline-offset: -2px; } .tt-c.now { box-shadow: 0 0 0 2.5px #18181b; }
+    .tt-main { position: absolute; inset: 0; width: 100%; padding: 8px 11px; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; } .tt-main:hover { background: rgba(255,255,255,.25); }
+    .tt-n { font-weight: 800; font-size: 16px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tt-c .tt-n { padding-right: 30px; } .tt-l { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tt-l i { font-size: 11px; }
+    .tt-ic { position: absolute; right: -4px; bottom: -8px; font-size: 54px; line-height: 1; opacity: .16; }
+    .tt-tools { position: absolute; right: 3px; top: 3px; display: flex; align-items: center; } .tt-dots { width: 32px; height: 32px; border-radius: 11px; flex-shrink: 0; } .tt-dots:hover { background: rgba(255,255,255,.55); }
+    .tt-st { position: absolute; right: 7px; bottom: 6px; pointer-events: none; font-size: 12px; font-weight: 800; border-radius: 7px; padding: 1px 6px; background: rgba(255,255,255,.8); } .tt-st.ok { color: #15803d; } .tt-st.late { color: #be123c; }
+    .tt-o { background: #f1efe9; border: 1.5px dashed #cfcabd; color: #52525b; padding: 7px 10px; text-align: left; display: flex; flex-direction: column; font-size: 13px; } .tt-o .tt-n { font-size: 14px; font-weight: 700; } .tt-o.slim { padding: 0 10px; justify-content: center; }
+    .tt-hol { position: absolute; inset: 0; z-index: 5; border-radius: 18px; background: rgba(240,237,229,.88); display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; } .tt-hol span, .pl-hol { font-weight: 700; color: #52525b; } .tt-hol i, .pl-hol i { display: block; width: auto; text-align: center; font-size: 26px; margin-bottom: 8px; color: #a8a190; }
+    .tt-mday { width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: 11px 16px; font-size: 16px; background: #f4f2ec; } .tt-mday.today { background: #18181b; color: #fff; } .tt-mday span { font-size: 14px; font-weight: 600; opacity: .8; }
+    .v-pop.v-sheet { position: static; width: auto; max-width: none; border: 0; box-shadow: none; padding: 8px; border-radius: 0; } .v-sheet > button { min-height: 48px; font-size: 16px; }
+    .pl-bar { height: 9px; border-radius: 9px; background: #e4e0d7; margin-bottom: 14px; overflow: hidden; } .pl-bar div { height: 100%; border-radius: 9px; background: #6cc98a; }
+    .pl-c { background: #fff; border: 1px solid #e4e4e7; border-radius: 17px; overflow: hidden; font-size: 14px; line-height: 1.32; } .pl-h { display: flex; align-items: center; gap: 8px; padding: 7px 5px 7px 11px; font-size: 15px; }
+    .pl-body { display: block; width: 100%; text-align: left; padding: 10px 12px; } .pl-body:hover { background: #fafafa; } .pl-body b { font-size: 15px; }
+    .pl-add { width: 100%; min-height: 42px; border-radius: 12px; border: 1.5px dashed #ecc15c; background: #fffbeb; color: #92400e; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .pl-o { width: 100%; display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 12px; border-radius: 14px; background: #f1efe9; border: 1.5px dashed #cfcabd; color: #52525b; font-size: 14px; font-weight: 600; }
+    .pl-hol { background: rgba(240,237,229,.9); border-radius: 17px; padding: 26px 10px; text-align: center; } .pl-none { text-align: center; color: #71717a; font-size: 14px; padding: 14px 0; } .pl-note { font-size: 13px; font-weight: 600; line-height: 1.3; padding: 7px 10px; border-radius: 12px; }
+    @media (min-width: 768px) and (max-width: 1099px) { .tt-grid { gap: 6px; } .tt-c .tt-n { font-size: 14.5px; padding-right: 0; } .tt-main { padding: 7px 8px; } .tt-tools { top: auto; bottom: 1px; right: 1px; } .tt-st { right: 32px; } .tt-l { font-size: 12.5px; } .tt-day { font-size: 14px; }
+      .pl-ic { display: none; } .pl-h { padding: 7px 1px 7px 9px; gap: 2px; font-size: 14px; } .pl-h .tt-dots { width: 27px; } .pl-body { padding: 9px; } .pl-add { font-size: 13px; gap: 5px; } .pl-o { padding: 0 8px; font-size: 13px; gap: 6px; } }
+    .pl-day { font-size: 15px; } .pl-day [class*="text-["], #planifList [class*="text-["] { font-size: 14px; } .pl-day .sm\:w-36, #planifList .sm\:w-36 { width: 10.5rem; }
     /* Decoració més discreta */
     body.th-gar main { padding-top: 40px !important; } #xmasGarland { height: 44px !important; }
     @media (max-width: 640px) { body.th-gar main { padding-top: 38px !important; } }
@@ -600,7 +627,7 @@
     </section>
 
     <!-- ===== PLANNER ===== -->
-    <section id="screenPlanner" class="hidden space-y-5">
+    <section id="screenPlanner" class="hidden space-y-4">
       <div class="page-head">
         <div>
           <h1 class="page-title">Planner</h1>
@@ -612,12 +639,8 @@
             <button data-m="week" onclick="setPlannerMode('week')">Setmana</button>
             <button data-m="class" onclick="setPlannerMode('class')">Per classe</button>
           </div>
-          <button onclick="openDayOffModal()" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-zinc-200 bg-white hover:bg-rose-50 hover:border-rose-200 text-xs font-semibold text-zinc-700"><i class="fa-solid fa-ban text-rose-500 text-[10px]"></i> Dia sense classe</button>
-          <div id="plannerNav" class="flex items-center gap-1">
-            <button onclick="movePlanner(-1)" class="icon-btn" title="Anterior"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-            <button onclick="movePlanner(0)" class="h-9 px-3 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-zinc-700">Avui</button>
-            <button onclick="movePlanner(1)" class="icon-btn" title="Següent"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-          </div>
+          <button onclick="openDayOffModal()" class="v-btn"><i class="fa-solid fa-ban text-rose-600"></i>Dia sense classe</button>
+          <div id="plannerNav" class="v-week"><button onclick="movePlanner(-1)" aria-label="Anterior" title="Anterior"><i class="fa-solid fa-chevron-left"></i></button><button onclick="movePlanner(0)" id="plannerLabel" title="Tornar a avui" class="lab"></button><button onclick="movePlanner(1)" aria-label="Següent" title="Següent"><i class="fa-solid fa-chevron-right"></i></button></div>
         </div>
       </div>
       <div id="plannerContent"></div>
@@ -625,25 +648,11 @@
         <div id="plannerClassChips" class="flex flex-wrap gap-2"></div>
       <!-- VISTA PLANIFICACIÓ DE SESSIONS -->
       <section id="viewPlanif" class="space-y-4 hidden">
-        <div class="bg-white border border-zinc-200/90 rounded-2xl p-3 shadow-subtle flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex rounded-xl bg-zinc-100 p-0.5 text-xs font-semibold border border-zinc-200">
-              <button id="planifRangeNext" onclick="setPlanifRange('next')" class="px-3 py-1.5 rounded-lg transition">Properes</button>
-              <button id="planifRangePast" onclick="setPlanifRange('past')" class="px-3 py-1.5 rounded-lg transition">Fetes</button>
-            </div>
-            <span id="planifSummary" class="text-[11px] text-zinc-500"></span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="openDistributeModal()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3 py-2 rounded-xl shadow-subtle transition">
-              <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-[10px]"></i> Repartir una SdA
-            </button>
-            <button onclick="openSdaSessionsModal()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3 py-2 rounded-xl shadow-subtle transition">
-              <i class="fa-solid fa-floppy-disk text-emerald-600 text-[10px]"></i> Desar sessions a la SdA
-            </button>
-            <button onclick="printPlanif()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3 py-2 rounded-xl shadow-subtle transition">
-              <i class="fa-solid fa-print text-zinc-400 text-[10px]"></i> Imprimir
-            </button>
-          </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="seg"><button id="planifRangeNext" onclick="setPlanifRange('next')">Properes</button><button id="planifRangePast" onclick="setPlanifRange('past')">Fetes</button></div>
+          <span id="planifSummary" class="text-[15px] text-zinc-500"></span>
+          <button onclick="openDistributeModal()" class="v-btn ml-auto"><i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>Repartir una SdA</button>
+          <details class="v-menu"><summary class="v-sq" aria-label="Més opcions de la planificació"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop"><button onclick="openSdaSessionsModal()"><i class="fa-solid fa-floppy-disk"></i>Desar les sessions a la SdA</button><button onclick="printPlanif()"><i class="fa-solid fa-print"></i>Imprimir</button></div></details>
         </div>
         <div class="hidden print:block">
           <h2 id="planifPrintTitle" class="text-lg font-extrabold text-zinc-900"></h2>
@@ -928,27 +937,17 @@
     </section>
 
     <!-- HORARI SETMANAL -->
-    <section id="screenTimetable" class="hidden space-y-5">
+    <section id="screenTimetable" class="hidden space-y-4">
       <div class="page-head tt-noprint">
         <div>
           <h1 class="page-title">Horari</h1>
           <p id="ttSummary" class="page-sub"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center gap-1">
-            <button onclick="moveTtWeek(-1)" class="w-9 h-9 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600" title="Setmana anterior"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-            <button onclick="moveTtWeek(0)" id="ttWeekLabel" class="h-9 px-3 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-zinc-700 min-w-[150px]">Aquesta setmana</button>
-            <button onclick="moveTtWeek(1)" class="w-9 h-9 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600" title="Setmana següent"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-          </div>
-          <button onclick="openHolidayModal()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200/90 text-zinc-700 text-xs font-semibold px-3 py-2 rounded-xl shadow-subtle transition">
-            <i class="fa-regular fa-calendar-xmark text-zinc-400 text-[10px]"></i> Festius
-          </button>
-          <button onclick="printTimetable()" class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-50 border border-zinc-200/90 text-zinc-700 text-xs font-semibold px-3 py-2 rounded-xl shadow-subtle transition">
-            <i class="fa-solid fa-print text-zinc-400 text-[10px]"></i> Imprimir
-          </button>
-          <button onclick="openSlotModal()" class="inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-subtle transition">
-            <i class="fa-solid fa-plus text-[10px]"></i> Afegir a l'horari
-          </button>
+          <button onclick="openHolidayModal()" class="v-btn"><i class="fa-solid fa-umbrella-beach"></i>Festius</button>
+          <button onclick="printTimetable()" title="Imprimir" aria-label="Imprimir l'horari" class="v-sq"><i class="fa-solid fa-print"></i></button>
+          <button onclick="openSlotModal()" class="v-btn dark"><i class="fa-solid fa-plus"></i>Afegir</button>
+          <div class="v-week"><button onclick="moveTtWeek(-1)" aria-label="Setmana anterior" title="Setmana anterior"><i class="fa-solid fa-chevron-left"></i></button><button onclick="moveTtWeek(0)" id="ttWeekLabel" title="Tornar a aquesta setmana" class="lab"></button><button onclick="moveTtWeek(1)" aria-label="Setmana següent" title="Setmana següent"><i class="fa-solid fa-chevron-right"></i></button></div>
         </div>
       </div>
 
@@ -5043,7 +5042,7 @@
       const rangeTxt = sameMonth
         ? `${monday.getDate()}–${friday.getDate()} ${friday.toLocaleDateString('ca-ES', { month: 'long' })}`
         : `${monday.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })} – ${friday.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })}`;
-      document.getElementById('ttWeekLabel').textContent = ttWeekOffset === 0 ? `Aquesta setmana · ${rangeTxt}` : rangeTxt;
+      document.getElementById('ttWeekLabel').textContent = rangeTxt.replace('–', ' – ');
 
       const slots = getAllEntries();
       const groups = window.appData.groups || {};
@@ -5052,12 +5051,8 @@
       const classSlots = slots.filter(s => s.kind === 'class');
       const nGroups = new Set(classSlots.map(s => s.gId)).size;
       const summaryParts = [];
-      if (classSlots.length) summaryParts.push(`${fmtH(minsOf(classSlots))} h de classe (${classSlots.length} sessions · ${nGroups} classe${nGroups === 1 ? '' : 's'})`);
-      Object.keys(OTHER_SLOT_TYPES).forEach(t => {
-        const l = slots.filter(s => s.kind === 'other' && s.type === t);
-        if (l.length) summaryParts.push(`${fmtH(minsOf(l))} h ${t === 'reunio' ? 'de reunions' : t === 'altre' ? 'd\'altres' : 'de ' + OTHER_SLOT_TYPES[t].label.toLowerCase()}`);
-      });
-      if (slots.length) summaryParts.push(`Total: ${fmtH(minsOf(slots))} h`);
+      if (classSlots.length) summaryParts.push(`${classSlots.length} ${classSlots.length === 1 ? 'sessió' : 'sessions'} · ${fmtH(minsOf(classSlots))} h de classe`);
+      if (slots.length > classSlots.length) summaryParts.push(`${fmtH(minsOf(slots))} h en total`);
       document.getElementById('ttSummary').textContent = slots.length ? summaryParts.join(' · ') : 'Encara no has afegit res a l\'horari.';
       document.getElementById('ttPrintSub').textContent = `${getSettings().centre || ''} · Curs ${getSchoolYearLabel()}`;
 
@@ -5091,15 +5086,6 @@
       const now = new Date();
       const todayIso = todayISO();
       const nowMin = now.getHours() * 60 + now.getMinutes();
-      let minStart = Math.min(...slots.map(s => timeToMin(s.start)));
-      let maxEnd = Math.max(...slots.map(s => timeToMin(s.end)));
-      minStart = Math.floor(minStart / 60) * 60;
-      maxEnd = Math.ceil(maxEnd / 60) * 60;
-      const PX = 1.15; // píxels per minut
-      const PAD = 10;  // marge superior/inferior perquè les hores no quedin tallades
-      const height = (maxEnd - minStart) * PX + PAD * 2;
-      const yOf = m => (m - minStart) * PX + PAD;
-
       // Carrils per a classes que se solapen el mateix dia
       const laneInfo = {};
       TT_DAYS.forEach(d => {
@@ -5129,138 +5115,13 @@
         const cancel = holiday ? null : getCancellation(s.id, iso, s.gId);
         return { session, isToday, isPast, isNow: isNow && !holiday && !cancel, f, holiday, cancel };
       };
-      const statusIcon = st => st.holiday ? '' : (st.cancel && !st.session) ? `<span title="${escapeHtml(cancelReasonLabel(st.cancel))}" class="text-[9px] font-bold text-zinc-600 bg-white/80 rounded px-1">no es fa</span>` : st.session
-        ? `<span title="Llista passada" class="inline-flex items-center gap-0.5 text-[9px] font-bold text-emerald-700 bg-white/80 rounded px-1"><i class="fa-solid fa-check"></i>${st.f ? ` ${st.f}F` : ''}</span>`
-        : (st.isPast ? `<span title="Llista pendent" class="text-[9px] font-bold text-rose-600 bg-white/80 rounded px-1">pendent</span>` : '');
-
-      // Graella (pantalles grans i impressió)
-      const hours = [];
-      for (let m = minStart; m <= maxEnd; m += 60) hours.push(m);
-      const desktop = `
-        <div class="hidden md:block print:block bg-white border border-zinc-200 rounded-3xl shadow-card overflow-hidden">
-          <div class="grid" style="grid-template-columns: 56px repeat(5, 1fr)">
-            <div class="bg-zinc-50 border-b border-zinc-200"></div>
-            ${days.map(d => `
-              <button onclick="onTimetableDayHeader('${d.iso}')" title="${d.hol ? 'Festiu: ' + escapeHtml(d.hol.label) : 'Marcar aquest dia com a festiu'}" class="group/dh py-2.5 text-center border-b border-l border-zinc-200 transition ${d.iso === todayIso ? 'bg-zinc-900 text-white' : d.hol ? 'bg-zinc-200 text-zinc-600' : 'bg-zinc-50 text-zinc-700 hover:bg-zinc-100'}">
-                <div class="text-xs font-bold">${d.l}</div>
-                <div class="text-[10px] ${d.iso === todayIso ? 'text-zinc-300' : 'text-zinc-400'} font-mono">${d.date.toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit' })}${d.hol ? '' : '<span class="print:hidden opacity-0 group-hover/dh:opacity-100 ml-1 font-sans font-semibold">· festiu?</span>'}</div>
-                ${d.hol ? `<div class="text-[10px] font-bold uppercase tracking-wider mt-0.5 truncate px-1"><i class="fa-regular fa-calendar-xmark mr-0.5"></i>${escapeHtml(d.hol.label)}</div>` : ''}
-              </button>`).join('')}
-            <div class="relative border-zinc-200" style="height:${height}px">
-              ${hours.map(m => `<div class="absolute right-2 text-[10px] font-mono text-zinc-400 -translate-y-1/2" style="top:${yOf(m)}px">${minToTime(m)}</div>`).join('')}
-            </div>
-            ${days.map(d => {
-              const daySlots = slots.filter(s => s.day === d.n);
-              const nowLine = d.iso === todayIso && nowMin > minStart && nowMin < maxEnd
-                ? `<div class="absolute left-0 right-0 border-t-2 border-rose-500 z-10 print:hidden" style="top:${yOf(nowMin)}px"><span class="absolute -left-1 -top-[5px] w-2 h-2 rounded-full bg-rose-500"></span></div>` : '';
-              return `
-                <div class="relative border-l border-zinc-200 ${d.iso === todayIso ? 'bg-zinc-50/60' : ''}" style="height:${height}px">
-                  ${hours.map(m => `<div class="absolute left-0 right-0 border-t border-zinc-100" style="top:${yOf(m)}px"></div>`).join('')}
-                  ${d.hol ? `<div class="absolute inset-0 z-20 flex items-center justify-center" style="background:repeating-linear-gradient(135deg, rgba(228,228,231,.85) 0 8px, rgba(244,244,245,.85) 8px 16px)">
-                    <span class="bg-white/90 border border-zinc-300 rounded-xl px-3 py-1.5 text-xs font-bold text-zinc-600 text-center shadow-subtle"><i class="fa-regular fa-calendar-xmark mr-1"></i>${escapeHtml(d.hol.label)}</span>
-                  </div>` : ''}
-                  ${nowLine}
-                  ${daySlots.map(s => {
-                    const top = yOf(timeToMin(s.start));
-                    const li = laneInfo[s.id] || { lane: 0, lanes: 1 };
-                    const leftPct = (li.lane / li.lanes) * 100, widthPct = 100 / li.lanes;
-                    const h = Math.max(22, (timeToMin(s.end) - timeToMin(s.start)) * PX - 3);
-                    if (s.kind === 'other') {
-                      const ty = OTHER_SLOT_TYPES[s.type] || OTHER_SLOT_TYPES.altre;
-                      const isNowO = d.iso === todayIso && timeToMin(s.start) <= nowMin && nowMin < timeToMin(s.end);
-                      const conflictO = getSlotConflicts(s, s.id).length > 0;
-                      const short = h < 40;
-                      const cO = d.hol ? null : getCancellation(s.id, d.iso);
-                      return `
-                        <div class="absolute rounded-xl border border-dashed ${ty.cls} ${conflictO ? 'ring-2 ring-rose-400' : ''} ${isNowO && !cO ? 'ring-2 ring-zinc-900' : ''} ${cO ? 'opacity-45' : ''} overflow-hidden group/slot" style="top:${top + 1}px;height:${h}px;left:calc(${leftPct}% + 4px);width:calc(${widthPct}% - 8px);${ty.stripe ? `background-image:repeating-linear-gradient(135deg, ${ty.stripe} 0 6px, transparent 6px 12px);` : ''}">
-                          <button onclick="openSlotModal('__other','${s.id}')" title="${escapeHtml(entryTitle(s))} · ${s.start}–${s.end}${cO ? ' · No es fa: ' + escapeHtml(cancelReasonLabel(cO)) : ''}" class="w-full h-full text-left px-2 ${short ? 'py-0.5 flex items-center gap-1.5' : 'py-1.5'} hover:brightness-95 transition">
-                            <div class="text-[11px] font-bold leading-tight truncate ${cO ? 'line-through' : ''}"><i class="fa-solid ${ty.icon} text-[9px] mr-1 opacity-70"></i>${escapeHtml(entryTitle(s))}</div>
-                            <div class="text-[10px] font-mono opacity-70 ${short ? 'shrink-0' : ''}">${cO ? 'no es fa' : `${s.start}–${s.end}`}</div>
-                            ${s.place && h > 50 && !cO ? `<div class="text-[10px] opacity-60 truncate">${escapeHtml(s.place)}</div>` : ''}
-                          </button>
-                          ${!d.hol ? `<button onclick="event.stopPropagation(); openCancelModal({ slotId: '${s.id}', iso: '${d.iso}' })" title="${cO ? 'Sí que es fa' : 'Aquest dia no es fa'}" class="print:hidden absolute ${short ? 'top-0.5' : 'bottom-1'} right-1 w-6 h-5 rounded-lg bg-white/90 hover:bg-white text-zinc-600 opacity-0 group-hover/slot:opacity-100 transition"><i class="fa-solid ${cO ? 'fa-rotate-left' : 'fa-ban'} text-[9px]"></i></button>` : ''}
-                        </div>`;
-                    }
-                    const theme = getGroupPastelTheme(s.group);
-                    const st = slotStatus(s, d.iso);
-                    const conflict = getSlotConflicts(s, s.id).length > 0;
-                    const off = !!(st.cancel || st.holiday);
-                    return `
-                      <div class="absolute rounded-xl border ${theme.badgeBg} ${conflict ? 'ring-2 ring-rose-400' : ''} ${st.isNow ? 'ring-2 ring-zinc-900 shadow-float' : 'shadow-subtle'} ${off ? 'opacity-45 !shadow-none' : ''} overflow-hidden group/slot" style="top:${top + 1}px;height:${h}px;left:calc(${leftPct}% + 4px);width:calc(${widthPct}% - 8px)">
-                        <button onclick="openDiariFor('${s.gId}','${d.iso}')" class="w-full h-full text-left px-2 py-1.5 hover:brightness-95 transition">
-                          <div class="flex items-start justify-between gap-1">
-                            <span class="text-xs font-extrabold leading-tight truncate ${off ? 'line-through' : ''}">${escapeHtml(s.group.name)}</span>
-                            <span class="print:hidden shrink-0">${statusIcon(st)}</span>
-                          </div>
-                          <div class="flex items-center gap-1 min-w-0"><span class="text-[10px] font-mono opacity-80 shrink-0">${s.start}–${s.end}</span>${s.deptSpace && !off ? `<span class="min-w-0 truncate text-[9px] font-bold text-white px-1.5 py-px rounded" style="background:${s.deptSpace.color}" title="${escapeHtml(s.place)}">${escapeHtml(s.place)}</span>` : ''}</div>
-                          ${st.cancel ? `<div class="text-[10px] font-semibold truncate"><i class="fa-solid fa-ban mr-0.5"></i>${escapeHtml(cancelReasonLabel(st.cancel))}</div>` : ''}
-                          ${!off && planHasContent(getSessionPlan(s.group, d.iso)) && h > 40 ? `<div class="text-[10px] font-semibold truncate" title="Pla de la sessió"><i class="fa-regular fa-calendar-check mr-0.5"></i>${escapeHtml(getSessionPlan(s.group, d.iso).title || 'Planificada')}</div>` : ''}
-                          ${s.place && !s.deptSpace && h > 50 && !off ? `<div class="text-[10px] opacity-70 truncate"><i class="fa-solid fa-location-dot mr-0.5"></i>${escapeHtml(s.place)}</div>` : ''}
-                          ${st.isNow ? '<div class="text-[9px] font-black uppercase tracking-wider mt-0.5">Ara</div>' : ''}
-                        </button>
-                        <div class="print:hidden absolute bottom-1 right-1 flex gap-1 opacity-0 group-hover/slot:opacity-100 transition">
-                          ${!st.holiday ? `<button onclick="event.stopPropagation(); openCancelModal({ slotId: '${s.id}', gId: '${s.gId}', iso: '${d.iso}' })" title="${st.cancel ? 'Sí que es fa' : 'Aquest dia no es fa'}" class="w-6 h-6 rounded-lg bg-white/90 hover:bg-white text-zinc-600"><i class="fa-solid ${st.cancel ? 'fa-rotate-left' : 'fa-ban'} text-[9px]"></i></button>` : ''}
-                          <button onclick="event.stopPropagation(); openSlotModal('${s.gId}','${s.id}')" title="Modificar l'horari" class="w-6 h-6 rounded-lg bg-white/90 hover:bg-white text-zinc-600"><i class="fa-solid fa-pen text-[9px]"></i></button>
-                        </div>
-                      </div>`;
-                  }).join('')}
-                </div>`;
-            }).join('')}
-          </div>
-        </div>`;
-
-      // Llista per dies (mòbil)
-      const mobile = `
-        <div class="md:hidden print:hidden space-y-3">
-          ${days.map(d => {
-            const daySlots = slots.filter(s => s.day === d.n);
-            return `
-              <div class="bg-white border ${d.iso === todayIso ? 'border-zinc-900' : 'border-zinc-200'} rounded-2xl overflow-hidden shadow-subtle">
-                <div class="px-3 py-2 flex items-center justify-between gap-2 ${d.iso === todayIso ? 'bg-zinc-900 text-white' : d.hol ? 'bg-zinc-200 text-zinc-600' : 'bg-zinc-50 text-zinc-700'}">
-                  <span class="text-xs font-bold">${d.l} <span class="font-mono font-normal opacity-60 ml-1">${d.date.toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit' })}</span>${d.iso === todayIso ? ' <span class="text-[10px] font-bold ml-1">AVUI</span>' : ''}</span>
-                  <button onclick="onTimetableDayHeader('${d.iso}')" class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${d.hol ? 'bg-white text-zinc-700' : 'opacity-60 hover:opacity-100 border border-current'}">${d.hol ? `<i class="fa-regular fa-calendar-xmark mr-0.5"></i>${escapeHtml(d.hol.label)}` : 'Festiu?'}</button>
-                </div>
-                ${daySlots.length ? daySlots.map(s => {
-                  if (s.kind === 'other') {
-                    const ty = OTHER_SLOT_TYPES[s.type] || OTHER_SLOT_TYPES.altre;
-                    const cO = d.hol ? null : getCancellation(s.id, d.iso);
-                    return `
-                      <div class="flex items-center gap-2 px-3 py-2 border-t border-zinc-100 ${cO || d.hol ? 'opacity-45' : ''}">
-                        <span class="font-mono text-[11px] font-bold text-zinc-500 w-[84px] shrink-0">${s.start}–${s.end}</span>
-                        <button onclick="openSlotModal('__other','${s.id}')" class="flex-1 min-w-0 text-left truncate">
-                          <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded border border-dashed ${ty.cls} ${cO || d.hol ? 'line-through' : ''}"><i class="fa-solid ${ty.icon} text-[9px] mr-1"></i>${escapeHtml(entryTitle(s))}</span>
-                          ${cO ? '<span class="text-[10px] text-zinc-500 ml-1">no es fa</span>' : s.place ? `<span class="text-[10px] text-zinc-400 ml-1">${escapeHtml(s.place)}</span>` : ''}
-                        </button>
-                        ${!d.hol ? `<button onclick="openCancelModal({ slotId: '${s.id}', iso: '${d.iso}' })" title="${cO ? 'Sí que es fa' : 'Aquest dia no es fa'}" class="p-1.5 text-zinc-300 hover:text-zinc-700"><i class="fa-solid ${cO ? 'fa-rotate-left' : 'fa-ban'} text-[10px]"></i></button>` : ''}
-                      </div>`;
-                  }
-                  const theme = getGroupPastelTheme(s.group);
-                  const st = slotStatus(s, d.iso);
-                  const offM = !!(st.cancel || st.holiday);
-                  return `
-                    <div class="flex items-center gap-2 px-3 py-2 border-t border-zinc-100 ${st.isNow ? 'bg-amber-50' : ''} ${offM ? 'opacity-50' : ''}">
-                      <span class="font-mono text-[11px] font-bold text-zinc-700 w-[84px] shrink-0">${s.start}–${s.end}</span>
-                      <button onclick="openDiariFor('${s.gId}','${d.iso}')" class="flex-1 min-w-0 text-left truncate">
-                        <span class="text-[11px] font-bold font-mono px-1.5 py-0.5 rounded border ${theme.badgeBg} ${offM ? 'line-through' : ''}">${escapeHtml(s.group.name)}</span>
-                        ${st.cancel ? `<span class="text-[10px] text-zinc-500 ml-1">${escapeHtml(cancelReasonLabel(st.cancel))}</span>` : planHasContent(getSessionPlan(s.group, d.iso)) ? `<span class="text-[10px] text-zinc-600 ml-1"><i class="fa-regular fa-calendar-check mr-0.5"></i>${escapeHtml(getSessionPlan(s.group, d.iso).title || 'Planificada')}</span>` : s.place ? `<span class="text-[10px] text-zinc-400 ml-1">${escapeHtml(s.place)}</span>` : ''}
-                        ${st.isNow ? '<span class="ml-1 text-[9px] font-black text-amber-700">ARA</span>' : ''}
-                      </button>
-                      ${statusIcon(st)}
-                      ${!st.holiday ? `<button onclick="openCancelModal({ slotId: '${s.id}', gId: '${s.gId}', iso: '${d.iso}' })" title="${st.cancel ? 'Sí que es fa' : 'Aquest dia no es fa'}" class="p-1.5 text-zinc-300 hover:text-zinc-700"><i class="fa-solid ${st.cancel ? 'fa-rotate-left' : 'fa-ban'} text-[10px]"></i></button>` : ''}
-                      <button onclick="openSlotModal('${s.gId}','${s.id}')" class="p-1.5 text-zinc-300 hover:text-zinc-700"><i class="fa-solid fa-pen text-[10px]"></i></button>
-                    </div>`;
-                }).join('') : '<div class="px-3 py-2 border-t border-zinc-100 text-[11px] text-zinc-300 italic">Res a l\'horari</div>'}
-              </div>`;
-          }).join('')}
-        </div>`;
-
-      grid.innerHTML = desktop + mobile;
+      window.appState.deptRefIso = null;
+      grid.innerHTML = ttGridHtml(days, slots, laneInfo, slotStatus) + `<div class="md:hidden print:hidden space-y-3">${days.map(d => dayRowsHtml(d, slots.filter(s => s.day === d.n), 'tt')).join('')}</div>`;
 
       // Llista per classes (per gestionar)
       document.getElementById('ttList').innerHTML = `
-        <div class="space-y-2">
-          <h3 class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Hores per classe i altres franges</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
+        <details class="v-hist"><summary class="v-btn cursor-pointer">Hores de cada classe i altres franges</summary>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
             ${Object.keys(groups).map(gId => {
               const g = groups[gId];
               const gs = getGroupTimetable(g).slice().sort((a, b) => a.day - b.day || timeToMin(a.start) - timeToMin(b.start));
@@ -5298,7 +5159,7 @@
                 </div>`;
             })()}
           </div>
-        </div>`;
+        </details>`;
     };
 
     // ================== FESTIUS I SESSIONS ANUL·LADES ==================
@@ -6467,7 +6328,7 @@
       const listEl = document.getElementById('planifList');
       ['Next', 'Past'].forEach(k => {
         const on = range === k.toLowerCase();
-        document.getElementById(`planifRange${k}`).className = `px-3 py-1.5 rounded-lg transition ${on ? 'bg-white text-zinc-900 shadow-subtle font-bold' : 'text-zinc-500 hover:text-zinc-900'}`;
+        document.getElementById(`planifRange${k}`).className = on ? 'active' : '';
       });
       document.getElementById('planifPrintTitle').textContent = `Planificació d'Educació Física · ${group.name}`;
 
@@ -6513,7 +6374,7 @@
         const thisWeek = today >= w.key && today <= dateToISO(fri);
         return `
           <div class="space-y-2">
-            <h4 class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">${thisWeek ? 'Aquesta setmana' : 'Setmana'} · <span class="font-mono normal-case tracking-normal">${w.mon.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })} – ${fri.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })}</span></h4>
+            <h4 class="!text-[16px] font-extrabold pt-1">${thisWeek ? 'Aquesta setmana' : 'Setmana'} <span class="font-medium text-zinc-500">${w.mon.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })} – ${fri.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })}</span></h4>
             <div class="space-y-2">
               ${w.items.map(d => {
                 const dt = isoToDate(d.iso);
@@ -6523,31 +6384,31 @@
                 const session = group.sessions && group.sessions[d.iso];
                 const isToday = d.iso === today;
                 const dateBlock = `
-                  <div class="w-16 shrink-0 self-start text-center rounded-xl py-2 ${isToday ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700'}">
-                    <div class="text-[10px] font-bold uppercase">${dt.toLocaleDateString('ca-ES', { weekday: 'short' })}</div>
-                    <div class="text-lg font-black leading-none">${dt.getDate()}</div>
-                    <div class="text-[10px] opacity-70">${dt.toLocaleDateString('ca-ES', { month: 'short' })}</div>
-                    ${d.slot ? `<div class="text-[10px] font-mono mt-1 opacity-80">${d.slot.start}</div>` : ''}
+                  <div class="w-[68px] shrink-0 self-stretch text-center py-3 leading-tight" style="${groupStyle(group)}${isToday ? ';box-shadow:inset 0 0 0 2.5px #18181b;border-radius:16px 0 0 16px' : ''}">
+                    <div class="text-sm font-bold">${capFirst(dt.toLocaleDateString('ca-ES', { weekday: 'short' }).replace('.', ''))}</div>
+                    <div class="text-2xl font-extrabold leading-none my-0.5">${dt.getDate()}</div>
+                    <div class="text-sm">${dt.toLocaleDateString('ca-ES', { month: 'short' })}</div>
+                    ${d.slot ? `<div class="text-sm font-bold mt-1">${d.slot.start}</div>` : ''}
                   </div>`;
                 if (d.status.off) {
                   return `
-                    <div class="flex gap-3 items-center bg-zinc-50 border ${planHasContent(getSessionPlan(group, d.iso)) ? 'border-amber-300' : 'border-zinc-200 opacity-60'} rounded-2xl p-2.5" style="background-image:repeating-linear-gradient(135deg, rgba(228,228,231,.5) 0 8px, transparent 8px 16px)">
+                    <div class="flex gap-3 items-center bg-[#f0ede5] rounded-2xl overflow-hidden pr-3 ${planHasContent(getSessionPlan(group, d.iso)) ? 'ring-1 ring-amber-300' : 'opacity-70'}">
                       ${dateBlock}
                       <div class="flex-1 text-xs font-semibold text-zinc-600"><i class="fa-solid ${d.status.holiday ? 'fa-calendar-xmark' : 'fa-ban'} mr-1"></i>${d.status.holiday ? escapeHtml(d.status.holiday.label) : 'No es fa · ' + escapeHtml(cancelReasonLabel(d.status.cancel))}${planHasContent(getSessionPlan(group, d.iso)) ? `<div class="mt-1 text-[11px] text-amber-800 font-semibold">Hi havia planificat: «${escapeHtml(getSessionPlan(group, d.iso).title || 'sessió')}»</div>` : ''}</div>
-                      ${planHasContent(getSessionPlan(group, d.iso)) ? `<button onclick="openPlanShift('${gId}','${d.iso}')" class="planif-noprint shrink-0 text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500 text-white"><i class="fa-solid fa-forward mr-1"></i>Endarrerir</button>` : ''}
+                      ${planHasContent(getSessionPlan(group, d.iso)) ? `<button onclick="openPlanShift('${gId}','${d.iso}')" class="v-btn planif-noprint shrink-0"><i class="fa-solid fa-forward"></i>Endarrerir</button>` : ''}
                     </div>`;
                 }
                 const totalMin = has && p.parts ? SESSION_PARTS.reduce((a, sp) => a + ((p.parts[sp.id] && p.parts[sp.id].min) || 0), 0) : 0;
                 return `
-                  <div class="flex gap-3 bg-white border ${isToday ? 'border-zinc-900' : 'border-zinc-200'} rounded-2xl p-2.5 shadow-subtle break-inside-avoid">
-                    ${dateBlock}
-                    <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex gap-3.5 bg-white border border-zinc-200 rounded-2xl break-inside-avoid">
+                    <div class="flex rounded-l-2xl overflow-hidden">${dateBlock}</div>
+                    <div class="flex-1 min-w-0 space-y-1.5 py-3">
                       ${has ? `
                         <div class="flex flex-wrap items-start justify-between gap-2">
                           <div class="min-w-0">
-                            <div class="text-sm font-bold text-zinc-900">${escapeHtml(p.title || 'Sessió sense títol')}</div>
+                            <div class="text-[16px] font-bold text-zinc-900">${escapeHtml(p.title || 'Sessió sense títol')}</div>
                             <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                              ${sda ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(sda.title)}</span>` : ''}
+                              ${sda ? `<span class="text-[14px] font-semibold text-zinc-600">${sdaIconHtml(sda)} ${escapeHtml(sda.title)}</span>` : ''}
                               ${totalMin ? `<span class="text-[10px] font-mono text-zinc-400">${totalMin} min</span>` : ''}
                               ${session ? '<span class="text-[10px] font-bold text-emerald-700"><i class="fa-solid fa-check mr-0.5"></i>llista passada</span>' : ''}
                             </div>
@@ -6559,15 +6420,16 @@
                         ${p.material ? `<div class="text-[11px] text-zinc-500"><i class="fa-solid fa-box-open text-zinc-400 mr-1"></i>${escapeHtml(p.material)}</div>` : ''}
                         ${p.reflexio ? `<div class="text-[11px] text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-lg px-2 py-1"><i class="fa-regular fa-comment text-zinc-400 mr-1"></i>${escapeHtml(p.reflexio)}</div>` : ''}
                       ` : `
-                        <div class="h-full flex items-center text-xs text-zinc-400 italic">Sense planificar${session ? ' · <span class="not-italic font-bold text-emerald-700 ml-1"><i class="fa-solid fa-check mr-0.5"></i>llista passada</span>' : ''}</div>
+                        <div class="h-full flex items-center text-[15px] text-amber-700 font-semibold">Sense planificar${session ? ' · <span class="not-italic font-bold text-emerald-700 ml-1"><i class="fa-solid fa-check mr-0.5"></i>llista passada</span>' : ''}</div>
                       `}
                     </div>
-                    <div class="flex flex-col gap-1 shrink-0 planif-noprint">
-                      <button onclick="openSessionPlanModal('${gId}','${d.iso}')" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg ${has ? 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700' : 'bg-zinc-900 hover:bg-zinc-800 text-white'}">${has ? '<i class="fa-solid fa-pen text-[9px] mr-1"></i>Editar' : '<i class="fa-solid fa-plus text-[9px] mr-1"></i>Planificar'}</button>
-                      <button onclick="openDiariFor('${gId}','${d.iso}')" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100"><i class="fa-solid fa-clipboard-check text-[9px] mr-1"></i>Diari</button>
-                      ${!session && range === 'next' ? `<button onclick="openCancelModal({ gId: '${gId}', iso: '${d.iso}', wholeDay: true })" title="Aquest dia no es fa classe" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg text-zinc-500 hover:text-rose-700 hover:bg-rose-50"><i class="fa-solid fa-ban text-[9px] mr-1"></i>No es fa</button>` : ''}
-                      ${has && !session && range === 'next' ? `<button onclick="openPlanShift('${gId}','${d.iso}')" title="Moure aquesta sessió i les següents al proper dia de classe" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg text-zinc-500 hover:text-amber-700 hover:bg-amber-50"><i class="fa-solid fa-forward text-[9px] mr-1"></i>Endarrerir</button>
-                      <button onclick="openPlanShift('${gId}','${d.iso}',false,null,true)" title="Moure aquesta sessió i les següents al dia lliure anterior" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg text-zinc-500 hover:text-sky-700 hover:bg-sky-50"><i class="fa-solid fa-backward text-[9px] mr-1"></i>Avançar</button>` : ''}
+                    <div class="flex flex-col sm:flex-row gap-1.5 shrink-0 planif-noprint p-2.5 pl-0 items-end sm:items-start">
+                      <button onclick="openSessionPlanModal('${gId}','${d.iso}')" title="${has ? 'Editar el pla' : 'Planificar'}" class="v-btn ${has ? '' : 'dark'}"><i class="fa-solid ${has ? 'fa-pen' : 'fa-plus'}"></i><span class="hidden sm:inline">${has ? 'Editar' : 'Planificar'}</span></button>
+                      <details class="v-menu"><summary class="v-sq" aria-label="Més opcions de la sessió"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop">
+                        <button onclick="openDiariFor('${gId}','${d.iso}')"><i class="fa-solid fa-list-check"></i>Obrir el Diari</button>
+                        ${has && !session && range === 'next' ? `<button onclick="openPlanShift('${gId}','${d.iso}')"><i class="fa-solid fa-forward"></i>Endarrerir aquesta i les següents</button><button onclick="openPlanShift('${gId}','${d.iso}',false,null,true)"><i class="fa-solid fa-backward"></i>Avançar aquesta i les següents</button>` : ''}
+                        ${!session && range === 'next' ? `<button onclick="openCancelModal({ gId: '${gId}', iso: '${d.iso}', wholeDay: true })" class="danger"><i class="fa-solid fa-ban"></i>Aquest dia no es fa</button>` : ''}
+                      </div></details>
                     </div>
                   </div>`;
               }).join('')}
@@ -6575,7 +6437,7 @@
           </div>`;
       }).join('') + `
         <div class="text-center planif-noprint">
-          <button onclick="planifShowMore()" class="text-xs font-semibold text-zinc-600 bg-white hover:bg-zinc-50 border border-zinc-200 px-4 py-2 rounded-xl">Mostrar més sessions</button>
+          <button onclick="planifShowMore()" class="v-btn">Mostrar més sessions</button>
         </div>`;
     };
 
@@ -14768,6 +14630,140 @@
     };
     setInterval(() => { try { if (window.appState.currentScreen === 'home' && !document.hidden) renderHomeAgenda(); } catch (e) {} }, 60000);
 
+    // ---------- HORARI I PLANNER (aspecte nou) ----------
+    const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+    function findEntry(gId, slotId) { return getAllEntries().find(e => e.id === slotId && (gId === '__other' ? e.kind === 'other' : e.gId === gId)); }
+    window.closeSlotSheet = function() { const m = document.getElementById('slotSheet'); if (m) m.remove(); };
+    // Tot el que es pot fer amb una classe d'un dia concret (a l'iPad no hi ha «passar per sobre»)
+    window.openSlotSheet = function(gId, slotId, iso) {
+      closeSlotSheet();
+      window.appState.deptRefIso = iso; const e = findEntry(gId, slotId); window.appState.deptRefIso = null;
+      if (!e) return;
+      const other = e.kind === 'other', hol = getHoliday(iso), cancel = hol ? null : getCancellation(e.id, iso, other ? undefined : gId);
+      const g = e.group, plan = other ? null : getSessionPlan(g, iso), has = planHasContent(plan), session = !other && g.sessions && g.sessions[iso];
+      const go = f => `closeSlotSheet(); ${f}`;
+      const row = (icon, txt, act, cls = '') => `<button onclick="${go(act)}" class="${cls}"><i class="fa-solid fa-${icon}"></i>${txt}</button>`;
+      const target = `{ slotId: '${e.id}'${other ? '' : `, gId: '${gId}'`}, iso: '${iso}' }`;
+      const day = capFirst(isoToDate(iso).toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
+      const d = document.createElement('div');
+      d.id = 'slotSheet'; d.className = 'fixed inset-0 z-[60] bg-black/40 flex items-end sm:items-center justify-center p-3 no-print';
+      d.onclick = ev => { if (ev.target === d) closeSlotSheet(); };
+      d.innerHTML = `<div role="dialog" aria-label="Opcions de ${escapeHtml(entryTitle(e))}" class="w-full max-w-sm bg-white rounded-[24px] overflow-hidden shadow-2xl">
+        <div class="px-5 py-4 flex items-start gap-3" style="${other ? 'background:#f4f4f5' : groupStyle(g)}"><div class="flex-1 min-w-0"><b class="text-xl leading-tight block truncate">${escapeHtml(entryTitle(e))}</b><div class="text-[15px]">${day} · ${e.start} a ${e.end}</div>
+          ${hol ? `<div class="font-bold">${escapeHtml(hol.label)}</div>` : cancel ? `<div class="font-bold">No es fa · ${escapeHtml(cancelReasonLabel(cancel))}</div>` : has ? `<div class="font-semibold truncate">${escapeHtml(plan.title || 'Sessió planificada')}</div>` : ''}</div>
+          <button onclick="closeSlotSheet()" aria-label="Tancar" class="w-10 h-10 -mr-2 -mt-1 rounded-full"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+        <div class="v-pop v-sheet">
+          ${other ? '' : `${hol || cancel || iso > todayISO() ? '' : row('list-check', session ? 'Obrir la llista' : 'Passar llista', `setHomeTask('llista'); openDiariFor('${gId}', '${iso}')`)}
+            ${row('calendar-check', has ? 'Veure i editar el pla' : 'Planificar la sessió', `openSessionPlanModal('${gId}', '${iso}')`)}
+            ${has && !session ? row('forward', 'Endarrerir aquesta sessió i les següents', `openPlanShift('${gId}', '${iso}')`) + row('backward', 'Avançar aquesta sessió i les següents', `openPlanShift('${gId}', '${iso}', false, null, true)`) : ''}
+            ${row('users', 'Obrir la classe', `enterClass('${gId}')`)}<hr>`}
+          ${hol ? '' : row(cancel ? 'rotate-left' : 'ban', cancel ? 'Sí que es fa' : 'Aquest dia no es fa', `openCancelModal(${target})`, cancel ? '' : 'danger')}
+          ${row('pen', "Canviar l'hora o l'espai", `openSlotModal('${other ? '__other' : gId}', '${e.id}')`)}
+        </div></div>`;
+      document.body.appendChild(d);
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSlotSheet(); });
+    const otherIc = e => (OTHER_SLOT_TYPES[e.type] || OTHER_SLOT_TYPES.altre);
+
+    // Horari: graella proporcional a les hores, ajustada a l'alçada de la pantalla
+    function ttGridHtml(days, slots, laneInfo, slotStatus) {
+      const todayIso = todayISO(), now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+      const t0 = Math.min(...slots.map(s => timeToMin(s.start))), t1 = Math.max(...slots.map(s => timeToMin(s.end)));
+      const PX = Math.max(1.12, Math.min(1.9, (window.innerHeight - 268) / Math.max(60, t1 - t0)));
+      const y = m => (m - t0) * PX, H = Math.round(y(t1));
+      let lastY = -99;
+      const marks = [...new Set(slots.map(s => timeToMin(s.start)).concat(t1))].sort((a, b) => a - b).filter(m => { const ok = y(m) - lastY >= 19; if (ok) lastY = y(m); return ok; });
+      const head = d => `<button onclick="onTimetableDayHeader('${d.iso}')" title="${d.hol ? 'Festiu: ' + escapeHtml(d.hol.label) : 'Marcar aquest dia com a festiu'}" class="tt-day ${d.iso === todayIso ? 'today' : ''}"><b>${d.l}</b> ${d.date.getDate()}</button>`;
+      const block = (s, d) => {
+        const li = laneInfo[s.id] || { lane: 0, lanes: 1 }, h = Math.max(24, y(timeToMin(s.end)) - y(timeToMin(s.start)) - 4);
+        const pos = `top:${(y(timeToMin(s.start)) + 2).toFixed(1)}px;height:${h.toFixed(1)}px;left:calc(${(li.lane / li.lanes) * 100}% + 2px);width:calc(${100 / li.lanes}% - 4px)`;
+        const conflict = getSlotConflicts(s, s.id).length > 0 ? 'clash' : '';
+        if (s.kind === 'other') {
+          const ty = otherIc(s), c = d.hol ? null : getCancellation(s.id, d.iso);
+          return `<button onclick="openSlotSheet('__other','${s.id}','${d.iso}')" title="${escapeHtml(entryTitle(s))} · ${s.start} a ${s.end}" class="tt-o ${conflict} ${c ? 'off' : ''} ${h < 44 ? 'slim' : ''}" style="${pos}"><span class="tt-n"><i class="fa-solid ${ty.icon}"></i> ${escapeHtml(entryTitle(s))}</span>${h >= 44 ? `<span>${c ? 'No es fa' : escapeHtml(s.place || `${s.start} a ${s.end}`)}</span>` : ''}</button>`;
+        }
+        const st = slotStatus(s, d.iso), off = !!(st.cancel || st.holiday), plan = getSessionPlan(s.group, d.iso), has = planHasContent(plan), sda = planSdaFind(s.group, plan);
+        const status = off ? '' : st.session ? `<span class="tt-st ok no-print" title="Llista passada"><i class="fa-solid fa-check"></i>${st.f ? ` ${st.f}F` : ''}</span>` : st.isPast ? '<span class="tt-st late no-print" title="Llista sense passar">Llista</span>' : '';
+        const l2 = off ? (st.cancel ? 'No es fa · ' + cancelReasonLabel(st.cancel) : '') : has ? (sda ? sda.title : plan.title || 'Planificada') : '';
+        return `<div class="tt-c ${conflict} ${st.isNow ? 'now' : ''} ${off ? 'off' : ''}" style="${pos};${groupStyle(s.group)}">
+          ${has && !off ? `<span class="tt-ic" aria-hidden="true">${sdaIconHtml(sda || plan)}</span>` : ''}
+          <button onclick="openDiariFor('${s.gId}','${d.iso}')" title="${escapeHtml(s.group.name)} · ${s.start} a ${s.end}${has ? ' · ' + escapeHtml(plan.title || '') : ''}" class="tt-main"><span class="tt-n">${escapeHtml(s.group.name)}</span>
+            ${l2 && h > 38 ? `<span class="tt-l">${escapeHtml(l2)}</span>` : ''}${s.place && !off && h > (l2 ? 58 : 38) ? `<span class="tt-l"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(s.place)}</span>` : ''}</button>
+          ${status}<span class="tt-tools"><button onclick="openSlotSheet('${s.gId}','${s.id}','${d.iso}')" aria-label="Opcions de ${escapeHtml(s.group.name)}" class="tt-dots no-print"><i class="fa-solid fa-ellipsis"></i></button></span></div>`;
+      };
+      return `<div class="tt-grid hidden md:grid print:grid"><div></div>${days.map(head).join('')}
+        <div class="relative" style="height:${H}px">${marks.map(m => `<span class="tt-h" style="top:${y(m).toFixed(1)}px">${minToTime(m)}</span>`).join('')}</div>
+        ${days.map(d => `<div class="tt-col ${d.iso === todayIso ? 'today' : ''}" style="height:${H}px">${marks.slice(1, -1).map(m => `<i class="tt-line" style="top:${y(m).toFixed(1)}px"></i>`).join('')}
+          ${slots.filter(s => s.day === d.n).map(s => block(s, d)).join('')}
+          ${d.hol ? `<div class="tt-hol"><span><i class="fa-solid fa-umbrella-beach"></i>${escapeHtml(d.hol.label)}</span></div>` : ''}
+          ${d.iso === todayIso && !d.hol && nowMin > t0 && nowMin < t1 ? `<i class="tt-now no-print" style="top:${y(nowMin).toFixed(1)}px"></i>` : ''}</div>`).join('')}</div>`;
+    }
+    // Files d'un dia (mòbil)
+    function dayRowsHtml(d, list, mode) {
+      const todayIso = todayISO();
+      return `<div class="v-card md:hidden print:hidden"><button onclick="${mode === 'tt' ? `onTimetableDayHeader('${d.iso}')` : `window.appState.plannerDate='${d.iso}'; setPlannerMode('day')`}" class="tt-mday ${d.iso === todayIso ? 'today' : ''}"><b>${d.l} ${d.date.getDate()}</b><span>${d.hol ? escapeHtml(d.hol.label) : d.iso === todayIso ? 'Avui' : ''}</span></button>
+        ${d.hol ? '' : list.length ? list.map(e => {
+          const other = e.kind === 'other', c = getCancellation(e.id, d.iso, other ? undefined : e.gId), time = `<div class="v-time">${e.start}<span>${e.end}</span></div>`;
+          const dots = `<button onclick="openSlotSheet('${other ? '__other' : e.gId}','${e.id}','${d.iso}')" aria-label="Opcions de ${escapeHtml(entryTitle(e))}" class="w-10 h-11 shrink-0 rounded-xl"><i class="fa-solid fa-ellipsis"></i></button>`;
+          if (other) return `<div class="v-hrow ${c ? 'opacity-50' : ''}">${time}<span class="v-ic bg-zinc-100 text-zinc-500"><i class="fa-solid ${otherIc(e).icon}"></i></span><div class="flex-1 min-w-0"><b class="block truncate">${escapeHtml(entryTitle(e))}</b><span class="text-zinc-500">${c ? 'No es fa' : escapeHtml(e.place || '')}</span></div>${dots}</div>`;
+          const plan = getSessionPlan(e.group, d.iso), has = planHasContent(plan), sda = planSdaFind(e.group, plan), ses = e.group.sessions && e.group.sessions[d.iso];
+          return `<div class="v-hrow ${c ? 'opacity-60' : ''}">${time}<span class="v-ic" style="${groupStyle(e.group)}">${sdaIconHtml(sda || plan)}</span><button onclick="${mode === 'tt' ? `openDiariFor('${e.gId}','${d.iso}')` : `openSessionPlanModal('${e.gId}','${d.iso}')`}" class="flex-1 min-w-0 text-left"><span class="block truncate"><b>${escapeHtml(e.group.name)}</b>${e.place ? ` <span class="text-zinc-500">· ${escapeHtml(e.place)}</span>` : ''}${ses ? ' <i class="fa-solid fa-circle-check text-emerald-600 text-sm" title="Llista passada"></i>' : ''}</span>
+            <span class="block truncate ${c || has ? '' : 'text-amber-700 font-semibold'}">${c ? 'No es fa · ' + escapeHtml(cancelReasonLabel(c)) : has ? escapeHtml(plan.title || 'Sessió planificada') : 'Sense planificar'}</span></button>${dots}</div>`;
+        }).join('') : '<div class="px-4 py-3 text-zinc-500">Res a l\'horari</div>'}</div>`;
+    }
+    { let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { try { if (window.appState.currentScreen === 'timetable') renderTimetable(); } catch (e) {} }, 250); }); }
+
+    // Planner setmanal: una targeta per sessió, ordenades per hora
+    function plannerCardHtml(e, d) {
+      const cancel = d.hol ? null : getCancellation(e.id, d.iso, e.kind === 'other' ? undefined : e.gId);
+      if (e.kind === 'other') return d.hol ? '' : `<button onclick="openSlotSheet('__other','${e.id}','${d.iso}')" class="pl-o ${cancel ? 'opacity-50 line-through' : ''}"><i class="fa-solid ${otherIc(e).icon}"></i><span class="flex-1 min-w-0 truncate text-left">${escapeHtml(entryTitle(e))}</span><span>${e.start}</span></button>`;
+      const g = e.group, p = getSessionPlan(g, d.iso), has = planHasContent(p), sda = planSdaFind(g, p), ses = g.sessions && g.sessions[d.iso], off = d.hol || cancel;
+      if (d.hol && !has) return '';
+      const body = off ? `<div class="p-3">${cancel ? `<b class="text-zinc-600">No es fa · ${escapeHtml(cancelReasonLabel(cancel))}</b>` : ''}${has ? `<div class="text-amber-800 font-semibold">Hi havia: ${escapeHtml(p.title || 'sessió planificada')}</div><button onclick="openPlanShift('${e.gId}','${d.iso}')" class="v-btn w-full justify-center mt-2"><i class="fa-solid fa-forward"></i>Endarrerir</button>` : ''}</div>`
+        : has ? `<button onclick="openSessionPlanModal('${e.gId}','${d.iso}')" class="pl-body"><b class="line-clamp-2">${escapeHtml(p.title || 'Sessió planificada')}</b>${sda ? `<span class="block text-zinc-500 line-clamp-2">${escapeHtml(sda.title)}</span>` : ''}${e.place ? `<span class="block text-zinc-500 truncate"><i class="fa-solid fa-location-dot text-[11px]"></i> ${escapeHtml(e.place)}</span>` : ''}</button>`
+        : `<div class="p-2.5"><button onclick="openSessionPlanModal('${e.gId}','${d.iso}')" class="pl-add"><i class="fa-solid fa-plus"></i>Planificar</button></div>`;
+      return `<div class="pl-c ${off ? 'opacity-70' : ''}"><div class="pl-h" style="${groupStyle(g)}"><span class="pl-ic text-xl leading-none shrink-0">${sdaIconHtml(sda || p)}</span><button onclick="enterClass('${e.gId}')" class="flex-1 min-w-0 text-left leading-tight"><b class="block truncate">${escapeHtml(g.name)}</b><span class="text-[13px] font-semibold whitespace-nowrap">${e.start}${ses ? ' <i class="fa-solid fa-circle-check ml-0.5" title="Llista passada"></i>' : ''}</span></button>
+        <button onclick="openSlotSheet('${e.gId}','${e.id}','${d.iso}')" aria-label="Opcions de ${escapeHtml(g.name)}" class="tt-dots"><i class="fa-solid fa-ellipsis"></i></button></div>${body}</div>`;
+    }
+    function renderPlannerWeek(content) {
+      const monday = mondayOf(window.appState.plannerDate), todayIso = todayISO();
+      const days = TT_DAYS.map((d, i) => { const date = new Date(monday); date.setDate(monday.getDate() + i); const iso = dateToISO(date); return { ...d, iso, date, hol: getHoliday(iso) }; });
+      const fri = days[4].date, sm = monday.getMonth() === fri.getMonth();
+      document.getElementById('plannerLabel').textContent = `${monday.getDate()}${sm ? '' : ' ' + monday.toLocaleDateString('ca-ES', { month: 'short' })} – ${fri.getDate()} ${fri.toLocaleDateString('ca-ES', { month: sm ? 'long' : 'short' })}`;
+      const sub = document.getElementById('plannerSub');
+      const by = days.map(d => { window.appState.deptRefIso = d.iso; const l = getAllEntries().filter(e => e.day === d.n); window.appState.deptRefIso = null; return l; });
+      if (!by.some(l => l.length)) { sub.textContent = `Setmana ${isoWeekNumber(monday)}`; content.innerHTML = plannerEmptyState(); return; }
+      let tot = 0, done = 0;
+      days.forEach((d, i) => { if (!d.hol) by[i].forEach(e => { if (e.kind === 'class' && !getCancellation(e.id, d.iso, e.gId)) { tot++; if (planHasContent(getSessionPlan(e.group, d.iso))) done++; } }); });
+      sub.textContent = tot ? `${done} de ${tot} sessions planificades` : 'Aquesta setmana no hi ha classes';
+      const note = d => getNoticesForDate(d.iso).map(n => `<div title="${escapeHtml(n.text)}" class="pl-note ${n.level === 'important' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}"><i class="fa-solid fa-bullhorn mr-1"></i>${escapeHtml(n.text)}</div>`).join('');
+      content.innerHTML = `${tot ? `<div class="pl-bar"><div style="width:${Math.round(done / tot * 100)}%"></div></div>` : ''}
+        <div class="hidden md:grid grid-cols-5 gap-2.5 items-start">${days.map((d, i) => `<div class="space-y-2.5 min-w-0"><button onclick="window.appState.plannerDate='${d.iso}'; setPlannerMode('day')" title="Veure el dia" class="tt-day w-full ${d.iso === todayIso ? 'today' : ''}"><b>${d.l}</b> ${d.date.getDate()}</button>${note(d)}
+          ${d.hol ? `<div class="pl-hol"><i class="fa-solid fa-umbrella-beach"></i>${escapeHtml(d.hol.label)}</div>` : ''}${by[i].map(e => plannerCardHtml(e, d)).join('') || (d.hol ? '' : '<div class="pl-none">Sense classes</div>')}</div>`).join('')}</div>
+        <div class="md:hidden space-y-3">${days.map((d, i) => note(d) + dayRowsHtml(d, by[i], 'pl')).join('')}</div>`;
+    }
+    function renderPlannerDay(content) {
+      let iso = window.appState.plannerDate; const dw = isoToDate(iso).getDay();
+      if (dw === 0 || dw === 6) { iso = dateToISO(mondayOf(iso)); window.appState.plannerDate = iso; }
+      const dt = isoToDate(iso), hol = getHoliday(iso);
+      document.getElementById('plannerLabel').textContent = capFirst(dt.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
+      const sub = document.getElementById('plannerSub'); sub.textContent = iso === todayISO() ? 'Avui' : `Setmana ${isoWeekNumber(dt)}`;
+      if (!getAllEntries().length) { content.innerHTML = plannerEmptyState(); return; }
+      window.appState.deptRefIso = iso; const ds = getAllEntries().filter(e => e.day === dt.getDay()); window.appState.deptRefIso = null;
+      if (hol) { content.innerHTML = `<div class="pl-hol !py-12 text-lg"><i class="fa-solid fa-umbrella-beach"></i>${escapeHtml(hol.label)}</div>`; return; }
+      if (!ds.length) { content.innerHTML = '<div class="v-empty">Aquest dia no tens res a l\'horari.</div>'; return; }
+      content.innerHTML = `<div class="space-y-3">${ds.map(e => {
+        const other = e.kind === 'other', cancel = getCancellation(e.id, iso, other ? undefined : e.gId);
+        const dots = `<button onclick="openSlotSheet('${other ? '__other' : e.gId}','${e.id}','${iso}')" aria-label="Opcions de ${escapeHtml(entryTitle(e))}" class="tt-dots"><i class="fa-solid fa-ellipsis"></i></button>`;
+        if (other) return `<div class="pl-o !px-5 ${cancel ? 'opacity-50' : ''}"><b class="w-14">${e.start}</b><i class="fa-solid ${otherIc(e).icon}"></i><span class="flex-1 min-w-0 truncate">${escapeHtml(entryTitle(e))}${e.place ? ' · ' + escapeHtml(e.place) : ''}${cancel ? ' · No es fa' : ''}</span>${dots}</div>`;
+        const g = e.group, p = getSessionPlan(g, iso), has = planHasContent(p), sda = planSdaFind(g, p), ses = g.sessions && g.sessions[iso];
+        return `<div class="v-card ${cancel ? 'opacity-70' : ''}"><div class="flex items-center gap-3.5 px-5 py-3" style="${groupStyle(g)}"><span class="text-3xl leading-none">${sdaIconHtml(sda || p)}</span><button onclick="enterClass('${e.gId}')" class="flex-1 min-w-0 text-left leading-snug"><b class="text-xl block truncate">${escapeHtml(g.name)}</b><span class="font-semibold">${e.start} a ${e.end}${e.place ? ' · ' + escapeHtml(e.place) : ''}${ses ? ' · <i class="fa-solid fa-check"></i> Llista passada' : ''}</span></button>${dots}</div>
+          <div class="px-5 py-4 space-y-3 pl-day">${cancel ? `<b class="text-lg">No es fa · ${escapeHtml(cancelReasonLabel(cancel))}</b>` : has ? `<div><b class="text-lg leading-tight">${escapeHtml(p.title || 'Sessió planificada')}</b>${sda ? `<div class="text-zinc-500">${escapeHtml(sda.title)}</div>` : ''}</div>
+            ${p.objectiu ? `<div><i class="fa-solid fa-bullseye text-zinc-400 mr-1.5"></i>${escapeHtml(p.objectiu)}</div>` : ''}${evalKeysBadges(g, p)}<div class="space-y-1.5">${planPartsSummary(p)}</div>${p.material ? `<div><i class="fa-solid fa-box-open text-zinc-400 mr-1.5"></i>${escapeHtml(p.material)}</div>` : ''}` : '<div class="text-amber-700 font-bold">Sense planificar</div>'}
+            ${cancel ? '' : `<div class="flex flex-wrap gap-2"><button onclick="openSessionPlanModal('${e.gId}','${iso}')" class="v-btn ${has ? '' : 'dark'}"><i class="fa-solid ${has ? 'fa-pen' : 'fa-plus'}"></i>${has ? 'Editar el pla' : 'Planificar'}</button><button onclick="openDiariFor('${e.gId}','${iso}')" class="v-btn"><i class="fa-solid fa-list-check"></i>Diari</button></div>`}</div></div>`;
+      }).join('')}</div>`;
+    }
+
     // ---------- CLASSES ----------
     function progressRing(pct, color) {
       const p = pct === null || pct === undefined ? 0 : pct;
@@ -16400,8 +16396,7 @@
         if (!groups[window.appData.activeGroupId]) window.appData.activeGroupId = Object.keys(groups)[0];
         document.getElementById('plannerSub').textContent = 'Properes sessions de cada classe';
         document.getElementById('plannerClassChips').innerHTML = Object.keys(groups).map(g => `
-          <button onclick="selectPlannerClass('${g}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-semibold transition ${g === window.appData.activeGroupId ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400'}">
-            <span class="w-2.5 h-2.5 rounded-full border border-black/10 ${groupDotClass(groups[g])}"></span>${escapeHtml(groups[g].name)}
+          <button onclick="selectPlannerClass('${g}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-[15px] font-bold transition ${g === window.appData.activeGroupId ? 'ring-2 ring-zinc-900' : 'opacity-75 hover:opacity-100'}" style="${groupStyle(groups[g])}">${escapeHtml(groups[g].name)}
           </button>`).join('');
         const v = document.getElementById('viewPlanif');
         if (v) v.classList.remove('hidden');
@@ -16421,186 +16416,6 @@
           <p class="text-sm text-zinc-500">El Planner fa servir l'horari per saber quan tens cada classe.</p>
           <button onclick="goToTimetable()" class="inline-flex items-center gap-1.5 bg-zinc-900 text-white text-sm font-semibold px-4 py-2 rounded-xl"><i class="fa-regular fa-clock text-xs"></i> Anar a l'horari</button>
         </div>`;
-    }
-
-    function plannerBlockInner(e, iso, compact) {
-      const g = e.group;
-      const p = getSessionPlan(g, iso);
-      const has = planHasContent(p);
-      return `
-        <div class="flex items-start justify-between gap-1">
-          <span class="text-[11px] font-extrabold truncate">${escapeHtml(g.name)}</span>
-          <span class="text-[10px] font-mono opacity-70 shrink-0">${e.start}–${e.end}</span>
-        </div>
-        ${has ? `<div class="text-[13px] font-bold leading-snug mt-0.5 text-zinc-900 ${compact ? 'truncate' : 'line-clamp-2'}">${escapeHtml(p.title || 'Sessió planificada')}</div>
-                 ${!compact && p.objectiu ? `<div class="text-[11px] text-zinc-600 mt-0.5 line-clamp-2">${escapeHtml(p.objectiu)}</div>` : ''}`
-              : `<div class="text-[12px] font-semibold mt-1 opacity-60"><i class="fa-solid fa-plus text-[9px] mr-1"></i>Planificar</div>`}`;
-    }
-
-    function renderPlannerWeek(content) {
-      const monday = mondayOf(window.appState.plannerDate);
-      const days = TT_DAYS.map((d, i) => {
-        const date = new Date(monday); date.setDate(monday.getDate() + i);
-        const iso = dateToISO(date);
-        return { ...d, iso, date, hol: getHoliday(iso) };
-      });
-      const fri = days[4].date;
-      document.getElementById('plannerSub').textContent = `${monday.getFullYear()} · Setmana ${isoWeekNumber(monday)} · ${monday.getDate()}–${fri.getDate()} ${fri.toLocaleDateString('ca-ES', { month: 'long' })}`;
-
-      const entries = getAllEntries();
-      if (!entries.length) { content.innerHTML = plannerEmptyState(); return; }
-
-      const todayIso = todayISO();
-      const now = new Date();
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      let minStart = Math.floor(Math.min(...entries.map(s => timeToMin(s.start))) / 60) * 60;
-      let maxEnd = Math.ceil(Math.max(...entries.map(s => timeToMin(s.end))) / 60) * 60;
-      const PX = 1.75, PAD = 10;
-      const height = (maxEnd - minStart) * PX + PAD * 2;
-      const yOf = m => (m - minStart) * PX + PAD;
-      const hours = [];
-      for (let m = minStart; m <= maxEnd; m += 60) hours.push(m);
-
-      // carrils per a solapaments
-      const lane = {};
-      TT_DAYS.forEach(d => {
-        const ds = entries.filter(s => s.day === d.n).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
-        const ends = [];
-        ds.forEach(s => {
-          let l = ends.findIndex(e => e <= timeToMin(s.start));
-          if (l === -1) { l = ends.length; ends.push(0); }
-          ends[l] = timeToMin(s.end);
-          lane[s.id] = { l };
-        });
-        ds.forEach(s => {
-          const ov = ds.filter(o => timeToMin(o.start) < timeToMin(s.end) && timeToMin(o.end) > timeToMin(s.start));
-          lane[s.id].n = Math.max(...ov.map(o => lane[o.id].l)) + 1;
-        });
-      });
-
-      const planned = days.reduce((acc, d) => acc + entries.filter(e => e.kind === 'class' && e.day === d.n && !d.hol && !getCancellation(e.id, d.iso, e.gId) && planHasContent(getSessionPlan(e.group, d.iso))).length, 0);
-      const totalCls = days.reduce((acc, d) => acc + entries.filter(e => e.kind === 'class' && e.day === d.n && !d.hol && !getCancellation(e.id, d.iso, e.gId)).length, 0);
-
-      content.innerHTML = `
-        <div class="text-xs text-zinc-500 mb-2"><b class="text-zinc-800">${planned} de ${totalCls}</b> sessions d'aquesta setmana planificades</div>
-        <div class="bg-white border border-zinc-200 rounded-3xl overflow-hidden">
-          <div class="grid" style="grid-template-columns: 56px repeat(5, minmax(0, 1fr))">
-            <div class="border-b border-zinc-200"></div>
-            ${days.map(d => `
-              <div class="py-3 text-center border-b border-l border-zinc-200 ${d.iso === todayIso ? 'bg-zinc-900 text-white' : d.hol ? 'bg-zinc-100 text-zinc-500' : ''}">
-                <div class="text-[13px] font-semibold ${d.iso === todayIso ? 'text-zinc-300' : 'text-zinc-500'}">${d.date.toLocaleDateString('ca-ES', { weekday: 'short' })} <span class="font-black ${d.iso === todayIso ? 'text-white' : 'text-zinc-900'}">${d.date.getDate()}</span></div>
-                <div class="text-[11px] ${d.iso === todayIso ? 'text-zinc-400' : 'text-zinc-400'}">${d.hol ? escapeHtml(d.hol.label) : d.date.toLocaleDateString('ca-ES', { month: 'long' })}</div>
-                ${getNoticesForDate(d.iso).map(n => `<div title="${escapeHtml(n.text)}" class="mx-1.5 mt-1 text-[10px] font-semibold leading-tight px-1.5 py-1 rounded-md text-left ${n.level === 'important' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}"><i class="fa-solid fa-bullhorn mr-1"></i>${escapeHtml(n.text.length > 40 ? n.text.slice(0, 40) + '…' : n.text)}</div>`).join('')}
-              </div>`).join('')}
-            <div class="relative" style="height:${height}px">
-              ${hours.map(m => `<div class="absolute right-2 text-[11px] font-mono text-zinc-400 -translate-y-1/2" style="top:${yOf(m)}px">${minToTime(m)}</div>`).join('')}
-            </div>
-            ${days.map(d => {
-              const ds = entries.filter(s => s.day === d.n);
-              return `
-                <div class="relative border-l border-zinc-200 ${d.iso === todayIso ? 'bg-zinc-50/70' : ''}" style="height:${height}px">
-                  ${hours.map(m => `<div class="absolute left-0 right-0 border-t border-dashed border-zinc-100" style="top:${yOf(m)}px"></div>`).join('')}
-                  ${d.hol ? `<div class="absolute inset-0 z-20" style="background:repeating-linear-gradient(135deg, rgba(228,228,231,.8) 0 8px, rgba(244,244,245,.8) 8px 16px)"></div>` : ''}
-                  ${d.iso === todayIso && nowMin > minStart && nowMin < maxEnd ? `<div class="absolute left-0 right-0 border-t-2 border-rose-500 z-10" style="top:${yOf(nowMin)}px"></div>` : ''}
-                  ${ds.map(e => {
-                    const top = yOf(timeToMin(e.start));
-                    const h = Math.max(26, (timeToMin(e.end) - timeToMin(e.start)) * PX - 4);
-                    const li = lane[e.id] || { l: 0, n: 1 };
-                    const pos = `top:${top + 2}px;height:${h}px;left:calc(${(li.l / li.n) * 100}% + 4px);width:calc(${100 / li.n}% - 8px)`;
-                    const cancel = getCancellation(e.id, d.iso, e.gId);
-                    if (e.kind === 'other') {
-                      const ty = OTHER_SLOT_TYPES[e.type] || OTHER_SLOT_TYPES.altre;
-                      return `<div class="absolute rounded-lg border border-dashed ${ty.cls} opacity-60 px-2 py-1 overflow-hidden ${cancel ? 'line-through' : ''}" style="${pos}">
-                        <div class="text-[11px] font-semibold truncate"><i class="fa-solid ${ty.icon} text-[9px] mr-1"></i>${escapeHtml(entryTitle(e))}</div>
-                        ${h > 36 ? `<div class="text-[10px] font-mono opacity-70">${e.start}–${e.end}</div>` : ''}
-                      </div>`;
-                    }
-                    const theme = getGroupPastelTheme(e.group);
-                    return `
-                      <div class="absolute rounded-xl border-l-4 border ${theme.badgeBg} ${cancel ? 'opacity-40' : ''} overflow-hidden group/pb" style="${pos}">
-                        <button onclick="openSessionPlanModal('${e.gId}','${d.iso}')" class="w-full h-full text-left px-2.5 py-1.5 bg-white/40 hover:bg-white/70 transition">
-                          ${cancel ? `<div class="text-[11px] font-extrabold line-through">${escapeHtml(e.group.name)}</div><div class="text-[10px] font-semibold"><i class="fa-solid fa-ban mr-0.5"></i>${escapeHtml(cancelReasonLabel(cancel))}</div>` : plannerBlockInner(e, d.iso, h < 70)}
-                        </button>
-                        ${!cancel ? `<button onclick="event.stopPropagation(); openDiariFor('${e.gId}','${d.iso}')" title="Passar llista" class="absolute bottom-1 right-1 w-7 h-7 rounded-lg bg-white/90 hover:bg-white text-zinc-600 opacity-0 group-hover/pb:opacity-100 transition"><i class="fa-solid fa-clipboard-check text-[10px]"></i></button>` : ''}
-                        ${!d.hol ? `<button onclick="event.stopPropagation(); openCancelModal({ slotId: '${e.id}', gId: '${e.gId}', iso: '${d.iso}' })" title="${cancel ? 'Sí que es fa / canviar motiu' : 'Aquest dia no es fa'}" class="absolute top-1 right-1 w-6 h-6 rounded-md bg-white/90 hover:bg-rose-50 ${cancel ? 'text-emerald-600' : 'text-zinc-400 hover:text-rose-600 opacity-0 group-hover/pb:opacity-100'} transition"><i class="fa-solid ${cancel ? 'fa-rotate-left' : 'fa-ban'} text-[9px]"></i></button>` : ''}
-                      </div>`;
-                  }).join('')}
-                </div>`;
-            }).join('')}
-          </div>
-        </div>`;
-    }
-
-    function renderPlannerDay(content) {
-      let iso = window.appState.plannerDate;
-      const dt = isoToDate(iso);
-      if (dt.getDay() === 0 || dt.getDay() === 6) { // cap de setmana → dilluns següent
-        const m = mondayOf(iso); iso = dateToISO(m); window.appState.plannerDate = iso;
-      }
-      const txt = formatLongDateCa(iso);
-      document.getElementById('plannerSub').textContent = `${txt}${iso === todayISO() ? ' · Avui' : ''}`;
-      const entries = getAllEntries();
-      if (!entries.length) { content.innerHTML = plannerEmptyState(); return; }
-      const dow = isoToDate(iso).getDay();
-      const ds = entries.filter(e => e.day === dow);
-      const hol = getHoliday(iso);
-      if (hol) {
-        content.innerHTML = `<div class="bg-zinc-100 border border-zinc-300 rounded-3xl p-10 text-center text-base font-bold text-zinc-600" style="background-image:repeating-linear-gradient(135deg, rgba(228,228,231,.7) 0 8px, transparent 8px 16px)"><i class="fa-regular fa-calendar-xmark mr-2"></i>${escapeHtml(hol.label)}</div>`;
-        return;
-      }
-      if (!ds.length) { content.innerHTML = `<div class="bg-white border border-zinc-200 rounded-3xl p-10 text-center text-sm text-zinc-400">Aquest dia no tens res a l'horari.</div>`; return; }
-
-      content.innerHTML = `<div class="space-y-3">${ds.map(e => {
-        const cancel = getCancellation(e.id, iso, e.gId);
-        if (e.kind === 'other') {
-          const ty = OTHER_SLOT_TYPES[e.type] || OTHER_SLOT_TYPES.altre;
-          return `
-            <div class="flex gap-4 items-center ${cancel ? 'opacity-50' : ''}">
-              <div class="w-16 shrink-0 text-right font-mono text-sm font-bold text-zinc-400">${e.start}</div>
-              <div class="flex-1 rounded-2xl border border-dashed ${ty.cls} px-4 py-2.5 text-sm font-semibold ${cancel ? 'line-through' : ''}"><i class="fa-solid ${ty.icon} text-xs mr-1.5"></i>${escapeHtml(entryTitle(e))} <span class="font-mono text-xs opacity-60 ml-1">${e.start}–${e.end}</span>${e.place ? `<span class="text-xs opacity-60 ml-2">${escapeHtml(e.place)}</span>` : ''}</div>
-            </div>`;
-        }
-        const g = e.group;
-        const p = getSessionPlan(g, iso);
-        const has = planHasContent(p);
-        const sda = has && planSdaFind(g, p);
-        const theme = getGroupPastelTheme(g);
-        const session = g.sessions && g.sessions[iso];
-        return `
-          <div class="flex gap-4 ${cancel ? 'opacity-50' : ''}">
-            <div class="w-16 shrink-0 text-right pt-4">
-              <div class="font-mono text-lg font-black text-zinc-900 leading-none">${e.start}</div>
-              <div class="font-mono text-xs text-zinc-400 mt-1">${e.end}</div>
-            </div>
-            <div class="flex-1 min-w-0 bg-white border border-zinc-200 rounded-2xl overflow-hidden flex">
-              <div class="w-2 shrink-0 ${theme.avatarBg}"></div>
-              <div class="flex-1 min-w-0 p-4 space-y-2">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="text-sm font-black font-mono px-2 py-0.5 rounded-lg border ${theme.badgeBg}">${escapeHtml(g.name)}</span>
-                      ${e.place ? `<span class="text-xs text-zinc-400"><i class="fa-solid fa-location-dot mr-0.5"></i>${escapeHtml(e.place)}</span>` : ''}
-                      ${session ? '<span class="text-xs font-bold text-emerald-700"><i class="fa-solid fa-check mr-0.5"></i>llista passada</span>' : ''}
-                    </div>
-                    ${cancel ? `<div class="text-base font-bold text-zinc-600 mt-2"><i class="fa-solid fa-ban mr-1"></i>No es fa · ${escapeHtml(cancelReasonLabel(cancel))}</div>`
-                      : has ? `<div class="text-lg font-bold text-zinc-900 mt-2">${escapeHtml(p.title || 'Sessió planificada')}</div>${sda ? `<div class="text-xs font-semibold text-amber-800">${escapeHtml(sda.title)}</div>` : ''}`
-                      : `<div class="text-base font-semibold text-zinc-400 mt-2">Sense planificar</div>`}
-                  </div>
-                  ${!cancel ? `<div class="flex flex-wrap gap-2 shrink-0">
-                    <button onclick="openSessionPlanModal('${e.gId}','${iso}')" class="btn-sec"><i class="fa-solid ${has ? 'fa-pen' : 'fa-plus'}"></i>${has ? 'Editar' : 'Planificar'}</button>
-                    <button onclick="openDiariFor('${e.gId}','${iso}')" class="btn-sec"><i class="fa-solid fa-clipboard-check"></i>Diari</button>
-                    ${!session ? `<button onclick="openCancelModal({ slotId: '${e.id}', gId: '${e.gId}', iso: '${iso}' })" class="btn-sec"><i class="fa-solid fa-ban"></i>No es fa</button>` : ''}
-                  </div>` : `<button onclick="openCancelModal({ slotId: '${e.id}', gId: '${e.gId}', iso: '${iso}' })" class="btn-sec shrink-0" style="opacity:1"><i class="fa-solid fa-rotate-left"></i>Sí que es fa</button>`}
-                </div>
-                ${has && !cancel ? `
-                  ${p.objectiu ? `<div class="text-sm text-zinc-700"><i class="fa-solid fa-bullseye text-zinc-400 mr-1.5"></i>${escapeHtml(p.objectiu)}</div>` : ''}
-                  ${evalKeysBadges(g, p)}
-                  <div class="space-y-1">${planPartsSummary(p)}</div>
-                  ${p.material ? `<div class="text-xs text-zinc-500"><i class="fa-solid fa-box-open text-zinc-400 mr-1"></i>${escapeHtml(p.material)}</div>` : ''}` : ''}
-              </div>
-            </div>
-          </div>`;
-      }).join('')}</div>`;
     }
 
     window.onload = function() {
