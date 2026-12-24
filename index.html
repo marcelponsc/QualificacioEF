@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EF Competencial · Quadern LOMLOE Pro</title>
+  <title>Dossier d'Educació Física</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,8 +280,8 @@
     html.demo-mode #xmasGarland { top: 40px; }
     .dp-ce { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; border: 1px solid; }
     .dp-ce b { font-weight: 900; }
-    .dp-ce.CE1 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-    .dp-ce.CE2 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .dp-ce.CE1 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .dp-ce.CE2 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
     .dp-ce.CE3 { background: #fdf4ff; color: #a21caf; border-color: #f5d0fe; }
     .dp-ce.CE4 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
     .dp-ce.CE5 { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
@@ -296,9 +296,108 @@
     .legal-text li { margin: 3px 0; }
     html.ed-individual:not(.has-centre) .dept-only { display: none !important; }
     html:not(.ed-individual) .ind-only { display: none !important; }
+    /* ===== ASPECTE NOU ===== */
+    .page-head { border-bottom: 0; padding-bottom: 2px; }
+    .page-title { font-weight: 800; letter-spacing: -.035em; font-size: 32px; }
+    .page-sub { font-weight: 500; color: #52525b; }
+    .nav-item { color: #3f3f46; } .nav-item i { color: #3f3f46; font-size: 16px; }
+    .seg { background: #e9e6df; border: 0; padding: 3px; font-size: 14px; } .seg > button { color: #3f3f46; padding: 7px 13px; }
+    .bnav-item { font-size: 11px; color: #3f3f46; margin: 5px 2px; border-radius: 12px; padding: 6px 0 5px; }
+    .bnav-item.active { background: #18181b; color: #fff; } .bnav-item.active i { color: #fff; }
+    .v-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+    .v-card { background: #fff; border: 1px solid #e4e4e7; border-radius: 20px; overflow: hidden; }
+    .v-h3 { font-size: 18px; font-weight: 800; padding: 14px 18px 12px; }
+    .v-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 14px; background: #fff; border: 1px solid #d9d9de; font-weight: 700; font-size: 14px; color: #18181b; white-space: nowrap; }
+    .v-btn:hover { background: #fafafa; border-color: #a1a1aa; } .v-btn.dark { background: #18181b; border-color: #18181b; color: #fff; }
+    .v-sq { width: 42px; height: 42px; border-radius: 14px; background: #fff; border: 1px solid #d9d9de; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+    .v-sq:hover { background: #fafafa; }
+    .v-in { background: #fff; border: 1px solid #d9d9de; border-radius: 12px; padding: 9px 12px; font-size: 16px; outline: none; color: #18181b; min-width: 0; } .v-in:focus { border-color: #18181b; }
+    .v-menu { position: relative; } .v-menu > summary { list-style: none; cursor: pointer; } .v-menu > summary::-webkit-details-marker { display: none; }
+    .v-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 45; width: 270px; max-width: 84vw; background: #fff; border: 1px solid #e4e4e7; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.16); padding: 6px; }
+    .v-menu.up .v-pop { top: auto; bottom: calc(100% + 6px); }
+    .v-pop > button { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; font-size: 15px; font-weight: 600; text-align: left; color: #27272a; }
+    .v-pop > button:hover { background: #f4f4f5; } .v-pop > button i { width: 18px; text-align: center; color: #52525b; } .v-pop > button.danger, .v-pop > button.danger i { color: #be123c; } .v-pop hr { margin: 5px 8px; border-color: #ececef; }
+    .v-ic { width: 44px; height: 44px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .v-hero { border-radius: 26px; padding: 22px 26px; position: relative; overflow: hidden; }
+    .v-hero > * { position: relative; } .v-hero > .v-heroic { position: absolute; right: 28px; top: 22px; font-size: 180px; line-height: 1; opacity: .17; }
+    .v-herot { display: block; font-size: 52px; font-weight: 800; letter-spacing: -.045em; line-height: 1.12; text-align: left; }
+    .v-herop { background: rgba(255,255,255,.6); border-radius: 16px; padding: 12px 16px; margin: 14px 0; max-width: 620px; }
+    .v-hbtns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .v-hbtn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 18px; border-radius: 15px; font-weight: 700; background: rgba(255,255,255,.65); }
+    .v-hrow { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid #ececef; font-size: 15px; line-height: 1.35; }
+    .v-time { width: 52px; font-weight: 800; font-size: 17px; line-height: 1.15; flex-shrink: 0; } .v-time span { display: block; font-size: 13px; font-weight: 500; color: #71717a; }
+    .v-okbtn { color: #15803d; font-weight: 700; white-space: nowrap; min-height: 42px; display: inline-flex; align-items: center; gap: 6px; }
+    .v-pend { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 18px; border-top: 1px solid #ececef; font-size: 15px; line-height: 1.3; } .v-pend:hover { background: #fafafa; } .v-pend .v-ic { width: 38px; height: 38px; font-size: 16px; border-radius: 12px; }
+    .v-cls { background: #fff; border: 1px solid #e4e4e7; border-radius: 24px; font-size: 15px; line-height: 1.35; }
+    .v-clst { border-radius: 23px 23px 0 0; padding: 18px 20px 16px; min-height: 186px; display: flex; flex-direction: column; position: relative; overflow: hidden; cursor: pointer; }
+    .v-clsic { position: absolute; right: -4px; bottom: -14px; font-size: 112px; line-height: 1; opacity: .16; }
+    .v-clsn { font-size: 29px; font-weight: 800; letter-spacing: -.04em; line-height: 1.12; text-align: left; }
+    /* Capçalera de la classe */
+    .v-chead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+    #classTitleName { font-size: 27px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+    .ctab { padding: 9px 13px; border-radius: 12px; border: 0; font-size: 15px; color: #3f3f46; } .ctab.active { background: #18181b; color: #fff; } .ctab i { display: none; }
+    .v-search { position: relative; } .v-search i { position: absolute; left: 14px; top: 14px; font-size: 14px; pointer-events: none; }
+    #studentSearchInput { width: 42px; height: 42px; padding: 0 0 0 38px; border-radius: 14px; border: 1px solid #d9d9de; background: #fff; font-size: 16px; outline: none; cursor: pointer; transition: width .15s; }
+    #studentSearchInput::placeholder { color: transparent; } #studentSearchInput:focus, #studentSearchInput:not(:placeholder-shown) { width: 190px; cursor: text; } #studentSearchInput:focus::placeholder { color: #71717a; }
+    @media (max-width: 767px) { #classTitleName { font-size: 21px; } .v-chead { gap: 10px 8px; } .v-chead .seg > button { padding: 8px 9px; } .v-chead #classTitleDot { width: 10px !important; } #classTabs { order: 5; width: 100%; } .ctab { flex: 1; justify-content: center; padding: 10px 6px; } }
+    @media (min-width: 768px) and (max-width: 1023px) { .ctab { padding: 9px 9px; } #classTitleName { font-size: 24px; } .v-chead { gap: 8px; } #classRow2 .seg > button { padding: 7px 10px; } #sdaSelect { max-width: 170px; } }
+    /* Diari */
+    .v-date { display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 4px; }
+    .v-date > button { width: 40px; height: 42px; border-radius: 12px; } .v-date > button:hover { background: #f4f4f5; }
+    .v-date label { position: relative; padding: 0 6px; cursor: pointer; } #diariDateLabel { text-align: center; line-height: 1.2; } #diariDateLabel b { display: block; font-size: 15px; } #diariDateLabel span { font-size: 13px; color: #52525b; }
+    #diariDateInput { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } #diariDateInput::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+    .v-date:focus-within { border-color: #18181b; }
+    #diariTaskSeg { border-radius: 15px; padding: 4px; } #diariTaskSeg > button { font-size: 16px; font-weight: 700; padding: 9px 18px; border-radius: 12px; }
+    .v-plan { border-radius: 16px; overflow: hidden; } .v-planbar { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; min-height: 46px; font-size: 16px; }
+    .v-planbody { background: rgba(255,255,255,.72); color: #27272a; padding: 14px 16px; display: grid; gap: 10px; font-size: 15px; } .v-planbody [class*="text-["] { font-size: 13px; }
+    .v-count { font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 10px; white-space: nowrap; }
+    .v-cols { background: #fff; border: 1px solid #e4e4e7; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+    .v-cols > div:empty { display: none; } .v-cols > div { min-width: 0; box-shadow: -1px 0 0 #e4e4e7; }
+    .v-row { border-top: 1px solid #ececef; padding: 4px 11px; margin-top: -1px; margin-bottom: 1px; } .v-line { display: flex; align-items: center; gap: 6px; min-height: 40px; }
+    .v-av { width: 34px; height: 34px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+    .v-name { flex: 1; min-width: 0; text-align: left; line-height: 1.15; padding-left: 2px; } .v-n1, .v-n2 { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .v-n1 { font-size: 15px; font-weight: 700; } .v-n2 { font-size: 13px; color: #52525b; }
+    .v-n2x { display: flex; gap: 5px; align-items: baseline; min-width: 0; } .v-n2x .v-n2 { min-width: 0; } .v-mean { font-size: 12.5px; font-weight: 700; color: #6d28d9; white-space: nowrap; flex-shrink: 0; }
+    .v-key { width: 41px; height: 39px; border-radius: 11px; background: #f4f4f5; color: #63636b; font-weight: 800; font-size: 14px; flex-shrink: 0; position: relative; } .v-key:hover { background: #e4e4e7; }
+    .v-key.v-dots { width: 34px; } .v-dots.on { background: #18181b; color: #fff; font-size: 12px; } .v-obs { position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 9px; background: #f59e0b; border: 2px solid #fff; }
+    .v-key.k-P { background: #dcfce7; color: #166534; } .v-key.k-F { background: #dc2626; color: #fff; } .v-key.k-R { background: #fcd34d; color: #78350f; } .v-key.k-FJ { background: #7dd3fc; color: #0c4a6e; }
+    .l-NA, .v-key.l-NA { background: #fee2e2; color: #b91c1c; } .l-EPA, .v-key.l-EPA { background: #fef3c7; color: #92400e; } .l-AS, .v-key.l-AS { background: #dbeafe; color: #1d4ed8; } .l-AN, .v-key.l-AN { background: #dcfce7; color: #166534; } .l-AE, .v-key.l-AE { background: #15803d; color: #fff; }
+    .v-key.l-NA, .v-key.l-EPA, .v-key.l-AS, .v-key.l-AN { box-shadow: inset 0 0 0 1.5px currentColor; }
+    .v-tags { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 0 5px 42px; } .v-tag { font-size: 12.5px; font-weight: 700; padding: 1px 8px; border-radius: 7px; }
+    .v-more { display: grid; gap: 9px; background: #f7f7f8; border-radius: 14px; padding: 10px; margin: 2px 0 8px; font-size: 14px; }
+    .v-opt { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; min-width: 42px; justify-content: center; padding: 0 12px; border-radius: 12px; background: #fff; border: 1px solid #d9d9de; font-weight: 700; font-size: 14px; } .v-opt.on { background: #18181b; color: #fff; border-color: #18181b; }
+    .v-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; } .v-chips::-webkit-scrollbar { display: none; }
+    .v-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 15px; border-radius: 13px; background: #fff; border: 1px solid #d9d9de; font-weight: 700; font-size: 15px; white-space: nowrap; flex-shrink: 0; } .v-chip.on { background: #18181b; color: #fff; border-color: #18181b; } .v-chip.act { background: #ede9fe; border-color: #ddd6fe; color: #5b21b6; }
+    .v-pin { width: 8px; height: 8px; border-radius: 9px; background: #f59e0b; }
+    .v-rubbar { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #3f3f46; } .v-mini { min-height: 34px; padding: 0 11px; border-radius: 10px; background: #fff; border: 1px solid #d9d9de; font-weight: 700; font-size: 13px; white-space: nowrap; }
+    .v-rub { width: 100%; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; text-align: left; } .v-rub > span { border-radius: 13px; padding: 7px 11px; line-height: 1.25; } .v-rub > span > span { font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .v-rub b { display: block; font-size: 14px; } .v-rub.full > span > span { display: block; white-space: pre-line; }
+    @media (max-width: 767px) { .v-rub { display: flex; overflow-x: auto; } .v-rub > span { flex: 0 0 172px; } }
+    .v-empty { background: #fff; border: 1px dashed #d4d4d8; border-radius: 20px; padding: 26px; text-align: center; color: #52525b; }
+    @media (max-width: 480px) {
+      .v-hero { padding: 18px; } .v-hero > .v-heroic { font-size: 124px; right: -12px; top: 10px; } .v-herot { font-size: 42px; } .v-hbtn { flex: 1; padding: 0 10px; } .v-hbtn:first-child { flex-basis: 100%; }
+      .v-date { flex: 1; } .v-date label { flex: 1; } #diariTaskSeg { width: 100%; order: 9; } #diariTaskSeg > button { flex: 1; }
+      .v-row { padding: 4px 8px; } .v-line { gap: 5px; } .v-key { width: 38px; } .v-key.v-dots { width: 30px; } .v-tags { padding-left: 40px; }
+    }
+    /* Quadern */
+    #sdaGridTitleBar { display: none !important; }
+    #sdaTableScrollWrapper { max-height: calc(100dvh - 205px); min-height: 340px; }
+    #sdaGridBody td { height: 43px; } #sdaGridBody .gc { position: relative; }
+    .gc-code { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; pointer-events: none; }
+    .grade-cell-input { width: 58px !important; height: 35px !important; font-size: 15px !important; font-weight: 700; border-radius: 10px !important; margin: 0 auto; display: block; } .gc .grade-cell-input:placeholder-shown { border: 1.5px dashed #c8c8cf; }
+    .grid-levels .gc-code { display: flex; } .grid-levels .gc:focus-within .gc-code { display: none; } .grid-levels .gc .grade-cell-input:not(:focus) { color: transparent !important; }
+    .g-lvl > span { font-size: 14px !important; font-weight: 800; min-width: 52px; justify-content: center; height: 33px; border-radius: 10px; } .g-sc { font-size: 12.5px; color: #52525b; font-weight: 600; }
+    .grid-levels .g-sc { display: none; }
+    /* Decoració més discreta */
+    body.th-gar main { padding-top: 40px !important; } #xmasGarland { height: 44px !important; }
+    @media (max-width: 640px) { body.th-gar main { padding-top: 38px !important; } }
+    @media (min-width: 1024px) { #xmasGarland { left: 14rem; } }
+    .xmas-lt { width: 8px; height: 11px; }
+    body.on-class #xmasSnow { display: none; } #homeXmasBanner { display: none !important; }
+    .xmas-head-deco { container-type: inline-size; justify-content: flex-end; } @container (max-width: 230px) { .xmas-head-deco svg, svg.deco-s { display: none; } }
+    @media screen { #screenHome .text-zinc-400, #screenClasses .text-zinc-400, #screenClassWorkspace .text-zinc-400 { color: #71717a; }
+      #screenClassWorkspace .text-\[9px\], #screenClassWorkspace .text-\[10px\], #screenHome .text-\[10px\] { font-size: 12px; } #screenClassWorkspace .text-\[11px\], #screenHome .text-\[11px\] { font-size: 13px; } }
   </style>
 </head>
-<body class="min-h-full flex flex-col text-zinc-900 bg-[#fafafa] md:pl-20 lg:pl-64 pb-20 md:pb-0">
+<body class="min-h-full flex flex-col text-zinc-900 bg-[#fafafa] md:pl-20 lg:pl-56 pb-20 md:pb-0">
 
   <!-- ================= PANTALLA D'ACCÉS PRIVADA ================= -->
   <div id="loginOverlay" class="fixed inset-0 z-50 overflow-y-auto bg-[#0e1a2b]">
@@ -322,7 +421,7 @@
             <div class="w-12 h-12 rounded-2xl bg-white text-[#0e1a2b] flex items-center justify-center p-2.5 shadow-lg">
               <svg viewBox="0 0 24 24" fill="none" class="w-full h-full" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="5" r="2.2" fill="currentColor" stroke="none"/><path d="M5 19l4-3 3 2 4-5-2-4-4 1-2 4"/><path d="M12 11l2-3 4 1"/></svg>
             </div>
-            <div class="text-[11px] font-bold uppercase tracking-[.2em] text-white/60">EF Competencial · LOMLOE</div>
+            <div class="text-[11px] font-bold uppercase tracking-[.2em] text-white/60">Quadern LOMLOE</div>
           </div>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.02]">Dossier<br><span class="text-[#4ade80]">d'Educació</span> Física</h1>
           <p class="login-centre-only mt-4 text-base sm:text-lg text-white/75 font-medium">Departament d'Educació Física · Institut Ciutat de Balaguer</p>
@@ -378,7 +477,7 @@
   </div>
 
   <!-- ================= MENÚ LATERAL (iPad / ordinador) ================= -->
-  <aside id="appSidebar" class="no-print hidden md:flex fixed inset-y-0 left-0 z-40 flex-col w-20 lg:w-64 bg-white border-r border-zinc-200/80">
+  <aside id="appSidebar" class="no-print hidden md:flex fixed inset-y-0 left-0 z-40 flex-col w-20 lg:w-56 bg-white border-r border-zinc-200/80">
     <button onclick="goToHome()" class="flex items-center gap-3 px-4 lg:px-5 h-20 shrink-0 text-left group">
       <div id="sidebarLogoBox" class="w-11 h-11 rounded-2xl bg-zinc-900 text-white flex items-center justify-center p-2 shadow-subtle group-hover:bg-zinc-800 transition mx-auto lg:mx-0 overflow-hidden">
         <svg viewBox="0 0 24 24" fill="none" class="w-full h-full stroke-current stroke-[2.2] stroke-linecap-round stroke-linejoin-round">
@@ -388,17 +487,17 @@
         </svg>
       </div>
       <div class="hidden lg:block min-w-0">
-        <div class="text-sm font-black tracking-tight text-zinc-900">EF Competencial</div>
+        <div class="text-[15px] font-extrabold tracking-tight leading-[1.15] text-zinc-900">Dossier d'Educació Física</div>
         <div class="text-[11px] text-zinc-400 font-medium truncate" id="sidebarCentre">Quadern LOMLOE</div>
       </div>
     </button>
 
     <nav class="flex-1 overflow-y-auto px-2 lg:px-3 py-2 space-y-0.5" id="sidebarNav">
-      <button data-nav="home" onclick="goToHome()" class="nav-item"><i class="fa-regular fa-sun"></i><span>Avui</span></button>
+      <button data-nav="home" onclick="goToHome()" class="nav-item"><i class="fa-solid fa-house"></i><span>Avui</span></button>
       <button data-nav="classes" onclick="goToClasses()" class="nav-item"><i class="fa-solid fa-users"></i><span>Classes</span></button>
-      <button data-nav="timetable" onclick="goToTimetable()" class="nav-item"><i class="fa-regular fa-clock"></i><span>Horari</span></button>
-      <button data-nav="planner" onclick="goToPlanner()" class="nav-item"><i class="fa-regular fa-calendar-check"></i><span>Planner</span></button>
-      <button data-nav="library" onclick="goToSdaLibrary()" class="nav-item"><i class="fa-regular fa-folder-open"></i><span>SdAs</span></button>
+      <button data-nav="timetable" onclick="goToTimetable()" class="nav-item"><i class="fa-solid fa-clock"></i><span>Horari</span></button>
+      <button data-nav="planner" onclick="goToPlanner()" class="nav-item"><i class="fa-solid fa-calendar-week"></i><span>Planner</span></button>
+      <button data-nav="library" onclick="goToSdaLibrary()" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>SdAs</span></button>
       <button data-nav="dept" onclick="goToDept()" class="nav-item dept-only"><i class="fa-solid fa-people-group"></i><span>Departament</span></button>
 
       <div class="hidden lg:block pt-5 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Les meves classes</div>
@@ -423,11 +522,11 @@
 
   <!-- ================= BARRA INFERIOR (mòbil) ================= -->
   <nav id="appBottomNav" class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-zinc-200 grid grid-cols-6 pb-[env(safe-area-inset-bottom)]">
-    <button data-nav="home" onclick="goToHome()" class="bnav-item"><i class="fa-regular fa-sun"></i><span>Avui</span></button>
+    <button data-nav="home" onclick="goToHome()" class="bnav-item"><i class="fa-solid fa-house"></i><span>Avui</span></button>
     <button data-nav="classes" onclick="goToClasses()" class="bnav-item"><i class="fa-solid fa-users"></i><span>Classes</span></button>
-    <button data-nav="timetable" onclick="goToTimetable()" class="bnav-item"><i class="fa-regular fa-clock"></i><span>Horari</span></button>
-    <button data-nav="planner" onclick="goToPlanner()" class="bnav-item"><i class="fa-regular fa-calendar-check"></i><span>Planner</span></button>
-    <button data-nav="library" onclick="goToSdaLibrary()" class="bnav-item"><i class="fa-regular fa-folder-open"></i><span>SdAs</span></button>
+    <button data-nav="timetable" onclick="goToTimetable()" class="bnav-item"><i class="fa-solid fa-clock"></i><span>Horari</span></button>
+    <button data-nav="planner" onclick="goToPlanner()" class="bnav-item"><i class="fa-solid fa-calendar-week"></i><span>Planner</span></button>
+    <button data-nav="library" onclick="goToSdaLibrary()" class="bnav-item"><i class="fa-solid fa-layer-group"></i><span>SdAs</span></button>
     <button data-nav="dept" onclick="goToDept()" class="bnav-item dept-only"><i class="fa-solid fa-people-group"></i><span>Dept.</span></button>
     <button data-nav="settings" onclick="goToSettings()" class="bnav-item"><i class="fa-solid fa-gear"></i><span>Ajustos</span></button>
   </nav>
@@ -443,10 +542,10 @@
 
 
   <!-- ================= COS PRINCIPAL ================= -->
-  <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 lg:py-8">
+  <main class="flex-1 max-w-[1400px] w-full mx-auto px-3.5 sm:px-6 lg:px-7 py-5 lg:py-6">
 
     <!-- ===== AVUI ===== -->
-    <section id="screenHome" class="space-y-6">
+    <section id="screenHome" class="space-y-4">
       <div class="page-head">
         <div>
           <h1 id="homeGreeting" class="page-title">Avui</h1>
@@ -461,11 +560,13 @@
         </div>
       </div>
 
-      <div id="homeNotices"></div>
-
-      <div class="space-y-5 max-w-4xl">
-        <div id="homeToday"></div>
-        <div id="homeContinueCard"></div>
+      <div class="space-y-4">
+        <div id="homeHero"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-4 items-start">
+          <div id="homeToday"></div>
+          <div class="space-y-4"><div id="homePend"></div><div id="homeNotices"></div></div>
+        </div>
+        <div id="homeContinueCard" class="hidden"></div>
         <div class="hidden">
           <div id="homeKpis"></div>
           <div id="homeTodoSection"></div>
@@ -487,14 +588,15 @@
             <button data-t="3" onclick="setHomeTrim(3)">3r Trim</button>
           </div>
           <div class="seg" id="clsViewSeg">
-            <button data-v="list" onclick="setClassesView('list')"><i class="fa-solid fa-list mr-1"></i>Llista</button>
-            <button data-v="mosaic" onclick="setClassesView('mosaic')"><i class="fa-solid fa-grip mr-1"></i>Mosaic</button>
+            <button data-v="mosaic" onclick="setClassesView('mosaic')" title="Targetes" aria-label="Targetes"><i class="fa-solid fa-grip"></i></button>
+            <button data-v="list" onclick="setClassesView('list')" title="Llista" aria-label="Llista"><i class="fa-solid fa-list"></i></button>
           </div>
+          <button onclick="openNewGroupModal()" class="v-btn dark hidden md:inline-flex"><i class="fa-solid fa-plus"></i>Nova classe</button>
         </div>
       </div>
       <div id="classesList"></div>
       <div id="homeClassesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-      <button onclick="openNewGroupModal()" title="Nova classe" class="fab no-print"><i class="fa-solid fa-plus"></i></button>
+      <button onclick="openNewGroupModal()" title="Nova classe" class="fab no-print md:!hidden"><i class="fa-solid fa-plus"></i></button>
     </section>
 
     <!-- ===== PLANNER ===== -->
@@ -658,12 +760,12 @@
               <textarea id="setAttRAE" rows="2" onchange="saveAttitudeRule()" class="flex-1 border border-zinc-200 rounded-xl p-2 text-xs outline-none resize-y"></textarea>
             </div>
             <div class="flex gap-2 items-start">
-              <div class="w-14 shrink-0"><div class="h-8 rounded-lg flex items-center justify-center text-xs font-black bg-blue-600 text-white">AN</div>
+              <div class="w-14 shrink-0"><div class="h-8 rounded-lg flex items-center justify-center text-xs font-black bg-green-300 text-green-950">AN</div>
                 <input type="number" id="setAttVAN" min="0" max="4" step="0.25" onchange="saveAttitudeRule()" title="Valor (0–4)" class="mt-1 w-full border border-zinc-200 rounded-lg p-1 text-center font-mono font-bold text-xs outline-none"></div>
               <textarea id="setAttRAN" rows="2" onchange="saveAttitudeRule()" class="flex-1 border border-zinc-200 rounded-xl p-2 text-xs outline-none resize-y"></textarea>
             </div>
             <div class="flex gap-2 items-start">
-              <div class="w-14 shrink-0"><div class="h-8 rounded-lg flex items-center justify-center text-xs font-black bg-yellow-400 text-zinc-900">AS</div>
+              <div class="w-14 shrink-0"><div class="h-8 rounded-lg flex items-center justify-center text-xs font-black bg-sky-500 text-white">AS</div>
                 <input type="number" id="setAttVAS" min="0" max="4" step="0.25" onchange="saveAttitudeRule()" title="Valor (0–4)" class="mt-1 w-full border border-zinc-200 rounded-lg p-1 text-center font-mono font-bold text-xs outline-none"></div>
               <textarea id="setAttRAS" rows="2" onchange="saveAttitudeRule()" class="flex-1 border border-zinc-200 rounded-xl p-2 text-xs outline-none resize-y"></textarea>
             </div>
@@ -861,113 +963,91 @@
     </section>
 
     <!-- ZONA DE TREBALL DE LA CLASSE -->
-    <div id="screenClassWorkspace" class="hidden space-y-5">
-      <div class="no-print space-y-4">
-        <div class="page-head !pb-0 !border-0">
-          <div class="min-w-0">
-            <button onclick="goToClasses()" class="text-xs font-semibold text-zinc-400 hover:text-zinc-900 transition"><i class="fa-solid fa-chevron-left text-[10px] mr-1"></i>Classes</button>
-            <h1 class="page-title flex items-center gap-3"><span id="classTitleDot" class="w-4 h-4 rounded-full shrink-0"></span><span id="classTitleName" class="truncate">--</span></h1>
-            <p id="classTitleSub" class="page-sub"></p>
+    <div id="screenClassWorkspace" class="hidden space-y-3">
+      <div class="no-print space-y-3">
+        <div class="v-chead">
+          <button onclick="goToClasses()" aria-label="Tornar a Classes" class="md:hidden px-1 py-2"><i class="fa-solid fa-chevron-left"></i></button>
+          <span id="classTitleDot" class="v-dot !w-4 !h-8 !rounded-md"></span>
+          <h1 id="classTitleName" class="truncate flex-1 md:flex-none min-w-0 md:max-w-[240px]">--</h1>
+          <p id="classTitleSub" class="hidden"></p>
+          <div id="classTabs" class="flex gap-0.5">
+            <button data-tab="quadern" onclick="switchView(window.appState.lastQuadernView || 'sda')" class="ctab">Quadern</button>
+            <button data-tab="diari" onclick="switchView('diari')" class="ctab">Diari</button>
+            <button data-tab="alumnes" onclick="switchView(window.appState.lastAlumnesView || 'roster')" class="ctab">Alumnes</button>
+            <button data-tab="stats" onclick="switchView('stats')" class="ctab">Analítica</button>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2 ml-auto">
             <div class="seg">
-              <button id="trimBtn1_class" onclick="setTrim(1)">1r Trim</button>
-              <button id="trimBtn2_class" onclick="setTrim(2)">2n Trim</button>
-              <button id="trimBtn3_class" onclick="setTrim(3)">3r Trim</button>
+              <button id="trimBtn1_class" onclick="setTrim(1)" title="1r trimestre">1r</button>
+              <button id="trimBtn2_class" onclick="setTrim(2)" title="2n trimestre">2n</button>
+              <button id="trimBtn3_class" onclick="setTrim(3)" title="3r trimestre">3r</button>
             </div>
-            <div class="relative">
-              <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-zinc-400 text-[11px]"></i>
-              <input type="text" id="studentSearchInput" placeholder="Cercar alumne/a..." oninput="filterStudents(this.value)" class="pl-8 pr-3 h-9 bg-white border border-zinc-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-zinc-900 w-40 sm:w-52 font-medium">
-            </div>
+            <div class="v-search"><input type="text" id="studentSearchInput" aria-label="Cercar alumne/a" placeholder="Cercar alumne/a" oninput="filterStudents(this.value)"><i class="fa-solid fa-magnifying-glass"></i></div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-zinc-200">
-          <div id="classTabs" class="flex gap-1 -mb-px overflow-x-auto">
-            <button data-tab="quadern" onclick="switchView(window.appState.lastQuadernView || 'sda')" class="ctab"><i class="fa-solid fa-table-cells"></i>Quadern</button>
-            <button data-tab="diari" onclick="switchView('diari')" class="ctab"><i class="fa-solid fa-clipboard-check"></i>Diari</button>
-            <button data-tab="alumnes" onclick="switchView(window.appState.lastAlumnesView || 'roster')" class="ctab"><i class="fa-solid fa-user-graduate"></i>Alumnes</button>
-            <button data-tab="stats" onclick="switchView('stats')" class="ctab"><i class="fa-solid fa-chart-pie"></i>Analítica</button>
+        <div id="classRow2" class="flex flex-wrap items-center gap-2.5">
+          <div class="only-sda flex items-center gap-2 bg-white border border-zinc-200 rounded-2xl p-1.5 pr-2 max-w-full">
+            <span id="sdaSelIcon" class="v-ic !w-9 !h-9 !rounded-xl !text-lg"></span>
+            <select id="sdaSelect" onchange="renderSdaGrid()" aria-label="SdA" class="bg-transparent text-base font-bold text-zinc-900 outline-none cursor-pointer min-w-0 max-w-[230px] truncate"></select>
           </div>
-          <div id="classSubSeg" class="seg mb-2"></div>
+          <div id="classSubSeg" class="seg max-w-full overflow-x-auto"></div>
+          <div class="only-sda flex items-center gap-2 ml-auto">
+            <button onclick="openSdaActs()" id="btnSdaActs" class="v-btn" title="Activitats avaluables de la SdA"><i class="fa-solid fa-clipboard-check"></i><span class="hidden sm:inline md:hidden lg:inline">Activitats</span> <span id="btnSdaActsN" class="text-sm bg-violet-100 text-violet-800 rounded-md px-1.5">0</span></button>
+            <details class="v-menu"><summary class="v-sq" aria-label="Més opcions de la SdA"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop">
+              <button onclick="openSdaModal(true)"><i class="fa-solid fa-plus"></i>Nova SdA</button>
+              <button onclick="openSdaModal(false)"><i class="fa-solid fa-pen"></i>Editar la SdA</button>
+              <button onclick="openSdaPoster()"><i class="fa-solid fa-print"></i>Fitxa de la SdA</button>
+              <button onclick="openSdaDocs()" id="btnSdaDocs"><i class="fa-solid fa-paperclip"></i>Documents <span id="btnSdaDocsN" class="ml-auto text-sm bg-sky-100 text-sky-800 rounded-md px-1.5">0</span></button>
+              <hr>
+              <button onclick="toggleGridShow()" id="btnGridShow"><i class="fa-solid fa-arrow-right-arrow-left"></i><span id="btnGridShowTxt">Veure les notes en números</span></button>
+              <button onclick="toggleAllCeColumns()" id="btnToggleAllCols"><i class="fa-solid fa-table-columns"></i><span id="toggleAllColsText">Plegar Detalls</span></button>
+              <hr>
+              <button onclick="deleteSdaFromToolbar()" class="danger"><i class="fa-regular fa-trash-can"></i>Eliminar la SdA</button>
+              <p class="hidden lg:block px-3 py-2 text-[13px] text-zinc-500">Amb teclat: e = AE, n = AN, a = AS, p = EPA, x = esborrar</p>
+            </div></details>
+          </div>
         </div>
       </div>
 
       <!-- VISTA 1: GRAELLA SdA -->
       <section id="viewSda" class="space-y-4">
-        <div class="bg-white border border-zinc-200/80 rounded-2xl p-3 shadow-subtle flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <span class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">SdA:</span>
-            <select id="sdaSelect" onchange="renderSdaGrid()" class="bg-zinc-50 border border-zinc-200 text-xs font-bold text-zinc-900 rounded-xl px-3 py-1.5 focus:ring-2 focus:ring-zinc-900 outline-none cursor-pointer">
-            </select>
-            <button onclick="openSdaModal(false)" class="inline-flex items-center gap-1 text-xs font-semibold text-zinc-600 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200/70 px-2.5 py-1.5 rounded-xl transition">
-              <i class="fa-solid fa-pen text-[10px]"></i> Editar SdA
-            </button>
-            <button onclick="openSdaPoster()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2.5 py-1.5 rounded-xl transition" title="Veure i imprimir la fitxa de la SdA">
-              <i class="fa-solid fa-print text-[10px]"></i> Fitxa SdA
-            </button>
-            <button onclick="openSdaActs()" id="btnSdaActs" class="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-800 bg-violet-50 hover:bg-violet-100 border border-violet-200 px-2.5 py-1.5 rounded-xl transition" title="Activitats avaluables de la SdA">
-              <i class="fa-solid fa-clipboard-check text-[10px]"></i> Activitats <span id="btnSdaActsN" class="font-mono text-[10px] bg-white/80 rounded px-1">0</span>
-            </button>
-            <button onclick="openSdaDocs()" id="btnSdaDocs" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2.5 py-1.5 rounded-xl transition" title="Documents de la SdA">
-              <i class="fa-solid fa-paperclip text-[10px]"></i> Documents <span id="btnSdaDocsN" class="font-mono text-[10px] bg-white/80 rounded px-1">0</span>
-            </button>
-            <button onclick="deleteSdaFromToolbar()" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1.5 rounded-xl transition" title="Eliminar aquesta SdA">
-              <i class="fa-regular fa-trash-can text-[10px]"></i> Eliminar
-            </button>
-            <button onclick="toggleAllCeColumns()" id="btnToggleAllCols" class="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200/70 px-2.5 py-1.5 rounded-xl transition">
-              <i class="fa-solid fa-table-columns text-[10px]"></i> <span id="toggleAllColsText">Plegar Detalls</span>
-            </button>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="hidden md:inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 bg-zinc-50 px-2.5 py-1 rounded-lg border border-zinc-200/60 font-mono">
-              <i class="fa-regular fa-keyboard text-zinc-500"></i> Dreceres: e:4, n:3, a:2, p:1, x:0
-            </span>
-            <button onclick="openSdaModal(true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-zinc-900 hover:bg-zinc-800 shadow-subtle transition">
-              <i class="fa-solid fa-plus text-[10px]"></i> Nova SdA
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white border border-zinc-200/90 rounded-2xl shadow-card overflow-hidden">
-          <div id="sdaGridTitleBar" class="bg-zinc-900 text-white px-4 py-3 flex items-center justify-between text-xs sticky top-0 z-40"></div>
-          <div class="overflow-auto max-h-[72vh] relative" id="sdaTableScrollWrapper">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead id="sdaGridHead" class="select-none sticky top-0 z-30 shadow-subtle"></thead>
-              <tbody id="sdaGridBody" class="divide-y divide-zinc-100 bg-white tabular-nums"></tbody>
+        <div class="bg-white border border-zinc-200 rounded-[20px] overflow-hidden">
+          <div id="sdaGridTitleBar"></div>
+          <div class="overflow-auto relative" id="sdaTableScrollWrapper">
+            <table class="w-full text-left border-collapse">
+              <thead id="sdaGridHead" class="select-none sticky top-0 z-30"></thead>
+              <tbody id="sdaGridBody" class="bg-white tabular-nums"></tbody>
             </table>
           </div>
         </div>
       </section>
 
       <!-- VISTA DIARI: SESSIONS, ASSISTÈNCIA I PRÀCTICA -->
-      <section id="viewDiari" class="space-y-4 hidden">
-        <div class="bg-white border border-zinc-200/90 rounded-2xl p-3 shadow-subtle space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="inline-flex rounded-xl bg-zinc-100 p-0.5 text-xs font-semibold border border-zinc-200">
-              <button id="diariModeSession" onclick="setDiariMode('session')" class="px-3 py-1.5 rounded-lg transition">Sessió</button>
-              <button id="diariModeSummary" onclick="setDiariMode('summary')" class="px-3 py-1.5 rounded-lg transition">Resum d'assistència</button>
+      <section id="viewDiari" class="space-y-2.5 hidden">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="diariDateBar" class="contents">
+            <div class="v-date">
+              <button onclick="moveDiariDate(-1)" aria-label="Sessió anterior" title="Sessió anterior"><i class="fa-solid fa-chevron-left"></i></button>
+              <label><span id="diariDateLabel" class="block"></span><input type="date" id="diariDateInput" aria-label="Canviar el dia" onchange="if (this.value) setDiariDate(this.value)"></label>
+              <button onclick="moveDiariDate(1)" aria-label="Sessió següent" title="Sessió següent"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
-            <div class="flex items-center gap-1.5 text-[11px]">
-              <span class="font-semibold text-zinc-400">Horari:</span>
-              <div id="diariScheduleChips" class="flex gap-1"></div>
-            </div>
+            <button id="diariTodayBtn" onclick="setDiariDate(todayISO())" class="v-btn">Avui</button>
+            <div id="diariTaskSeg" class="seg ml-auto"></div>
           </div>
-
-          <!-- Navegació de dates (només mode sessió) -->
-          <div id="diariDateBar" class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center gap-1">
-              <button onclick="moveDiariDate(-1)" class="w-9 h-9 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600" title="Sessió anterior"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-              <input type="date" id="diariDateInput" onchange="setDiariDate(this.value)" class="h-9 border border-zinc-200 rounded-xl px-2 text-xs font-semibold outline-none focus:ring-2 focus:ring-zinc-900">
-              <button onclick="moveDiariDate(1)" class="w-9 h-9 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600" title="Sessió següent"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-              <button onclick="setDiariDate(todayISO())" class="h-9 px-3 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-zinc-700">Avui</button>
-            </div>
-            <div id="diariDateLabel" class="text-sm font-bold text-zinc-900"></div>
-          </div>
+          <button id="diariBackSession" onclick="setDiariMode('session')" class="v-btn hidden"><i class="fa-solid fa-arrow-left"></i>Tornar al Diari</button>
+          <details class="v-menu"><summary class="v-sq !h-[50px]" aria-label="Més opcions del Diari"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop">
+            <button onclick="setDiariMode('summary')"><i class="fa-solid fa-chart-simple"></i>Resum d'assistència</button>
+            <button onclick="openSessionPlanModal(window.appData.activeGroupId, window.appState.diariDate)"><i class="fa-solid fa-calendar-check"></i>Pla de la sessió</button>
+            <button onclick="diariAllPresent()" class="needs-session"><i class="fa-solid fa-user-check"></i>Tothom present</button>
+            <button onclick="openCancelModal({ gId: window.appData.activeGroupId, iso: window.appState.diariDate, wholeDay: true })"><i class="fa-solid fa-ban"></i>Aquest dia no es fa</button>
+            <button onclick="diariDeleteSession()" class="needs-session danger"><i class="fa-regular fa-trash-can"></i>Eliminar la sessió</button>
+            <hr><div class="px-3 pt-1 pb-2"><div class="text-[13px] font-semibold text-zinc-500 mb-1.5">Horari de la classe</div><div id="diariScheduleChips" class="flex flex-wrap gap-1.5"></div></div>
+          </div></details>
         </div>
 
         <!-- MODE SESSIÓ -->
-        <div id="diariSessionPanel" class="space-y-3"></div>
+        <div id="diariSessionPanel" class="space-y-2.5"></div>
 
         <!-- MODE RESUM -->
         <div id="diariSummaryPanel" class="space-y-3 hidden"></div>
@@ -1370,7 +1450,7 @@
           </div>
         </div>
         <div class="flex items-center justify-between p-3 bg-zinc-50 rounded-xl border border-zinc-200">
-          <div><b class="text-indigo-600 font-mono">AN</b> Notable</div>
+          <div><b class="text-green-600 font-mono">AN</b> Notable</div>
           <div class="flex items-center gap-1.5">
             <span>&ge;</span>
             <input type="number" id="th_an" step="0.05" class="w-20 text-center font-mono font-bold bg-white border border-zinc-300 rounded-lg p-1.5">
@@ -3518,7 +3598,7 @@
 
     // ================== PANTALLA D'INICI ==================
 
-    const LEVEL_BAR_COLORS = { NA: 'bg-rose-400', EPA: 'bg-amber-400', AS: 'bg-sky-400', AN: 'bg-indigo-400', AE: 'bg-emerald-400' };
+    const LEVEL_BAR_COLORS = { NA: 'bg-rose-400', EPA: 'bg-amber-400', AS: 'bg-sky-400', AN: 'bg-green-300', AE: 'bg-green-700' };
 
     function getSdaInputKeys(sda) {
       const keys = [];
@@ -4428,7 +4508,7 @@
       const iso = window.appState.diariDate;
       if (val === sessionGradeOf(group, sdaId, stId, key, iso)) return;
       setSessionGrade(group, sdaId, stId, key, iso, val);
-      inputEl.className = `diari-grade w-16 h-10 text-center rounded-lg font-mono text-sm outline-none border border-zinc-200 focus:ring-2 focus:ring-zinc-900 ${getScoreColorClass(val)}`;
+      inputEl.className = `diari-grade w-20 h-10 text-center rounded-xl font-mono text-base outline-none border border-zinc-300 focus:ring-2 focus:ring-zinc-900 ${getScoreColorClass(val)}`;
       const hint = inputEl.parentElement && inputEl.parentElement.querySelector('.diari-avg');
       if (hint) { const h = getGradeHist(group, sdaId, stId, key); const n = h ? Object.keys(h).length : 0; const g = group.grades[sdaId] && group.grades[sdaId][stId] ? group.grades[sdaId][stId][key] : undefined; hint.textContent = n > 1 && g !== undefined ? `mitj. ${fs(g)} (${n})` : ''; }
     };
@@ -4502,31 +4582,25 @@
       const slots = getGroupTimetable(group).slice().sort((a, b) => a.day - b.day || timeToMin(a.start) - timeToMin(b.start));
       const legacyDays = (group.schedule || []).filter(d => !slots.some(s => s.day === d));
 
-      document.getElementById('diariModeSession').className = `px-3 py-1.5 rounded-lg transition ${mode === 'session' ? 'bg-white text-zinc-900 shadow-subtle font-bold' : 'text-zinc-500 hover:text-zinc-900'}`;
-      document.getElementById('diariModeSummary').className = `px-3 py-1.5 rounded-lg transition ${mode === 'summary' ? 'bg-white text-zinc-900 shadow-subtle font-bold' : 'text-zinc-500 hover:text-zinc-900'}`;
+      document.getElementById('diariBackSession').classList.toggle('hidden', mode === 'session');
       document.getElementById('diariScheduleChips').innerHTML =
         slots.map(s => `<button onclick="openSlotModal('${window.appData.activeGroupId}','${s.id}')" class="h-7 px-2 rounded-lg text-[11px] font-semibold border bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400">${TT_DAYS.find(d => d.n === s.day).s} <span class="font-mono">${s.start}</span></button>`).join('') +
         legacyDays.map(d => `<button onclick="openSlotModal(null, null, { gId: '${window.appData.activeGroupId}', day: ${d} })" title="Falta l'hora" class="h-7 px-2 rounded-lg text-[11px] font-semibold border bg-amber-50 text-amber-800 border-amber-200">${TT_DAYS.find(x => x.n === d).s} ?</button>`).join('') +
         `<button onclick="openSlotModal(null, null, { gId: '${window.appData.activeGroupId}' })" class="h-7 px-2 rounded-lg text-[11px] font-semibold border border-dashed border-zinc-300 text-zinc-500 hover:text-zinc-900"><i class="fa-solid fa-plus text-[9px]"></i> Hora</button>`;
-      document.getElementById('diariDateBar').classList.toggle('hidden', mode !== 'session');
+      { const b = document.getElementById('diariDateBar'); b.classList.toggle('hidden', mode !== 'session'); b.classList.toggle('contents', mode === 'session'); }
       document.getElementById('diariSessionPanel').classList.toggle('hidden', mode !== 'session');
       document.getElementById('diariSummaryPanel').classList.toggle('hidden', mode !== 'summary');
 
       if (mode === 'summary') renderDiariSummary(group);
-      else { renderDiariSession(group); prependDiariPlanCard(group); }
+      else renderDiariSession(group);
     };
 
     function renderDiariSession(group) {
       const iso = window.appState.diariDate;
       const panel = document.getElementById('diariSessionPanel');
       document.getElementById('diariDateInput').value = iso;
-      const dow = isoToDate(iso).getDay();
-      const sched = getGroupDays(group);
-      const isClassDay = !sched.length || sched.includes(dow);
-      const daySlot = getGroupTimetable(group).find(s => s.day === dow);
       const dayStatus = getClassDayStatus(group, window.appData.activeGroupId, iso);
-      const offLabel = dayStatus.holiday ? escapeHtml(dayStatus.holiday.label) : dayStatus.cancel ? 'No es fa · ' + escapeHtml(cancelReasonLabel(dayStatus.cancel)) : '';
-      document.getElementById('diariDateLabel').innerHTML = `${formatLongDateCa(iso)}${iso === todayISO() ? ' <span class="ml-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">AVUI</span>' : ''}${daySlot ? ` <span class="ml-1 text-[11px] font-mono font-semibold text-zinc-500">${daySlot.start}–${daySlot.end}${daySlot.place ? ' · ' + escapeHtml(daySlot.place) : ''}</span>` : ''}${!isClassDay ? ' <span class="ml-1 text-[10px] font-semibold text-zinc-400">(no és dia d\'EF)</span>' : ''}${dayStatus.off ? ` <span class="ml-1 text-[10px] font-bold text-zinc-600 bg-zinc-100 border border-zinc-300 px-1.5 py-0.5 rounded"><i class="fa-solid ${dayStatus.holiday ? 'fa-calendar-xmark' : 'fa-ban'} mr-0.5"></i>${offLabel}</span>` : ''}`;
+      renderDiariTop(group, iso, dayStatus);
 
       const session = getGroupSessions(group)[iso];
       let students = group.students || [];
@@ -4554,7 +4628,7 @@
 
       if (!session) {
         const pastDates = getSessionSortedDates(group);
-        panel.innerHTML = `
+        panel.innerHTML = `${diariPlanBar(group, iso, null)}
           <div class="bg-white border border-dashed border-zinc-300 rounded-2xl p-6 text-center space-y-3">
             <p class="text-sm font-semibold text-zinc-700">Encara no has passat llista aquest dia.</p>
             <p class="text-xs text-zinc-400">Tothom comença com a present i fent pràctica: només cal marcar les excepcions.</p>
@@ -4567,140 +4641,9 @@
         return;
       }
 
-      const trimSdas = (group.sdas || []).filter(s => s.trim === session.trim);
-      const sda = (group.sdas || []).find(s => s.id === session.sdaId);
-      const evalOptions = getSdaEvalOptions(sda);
-      const evalKeys = getDiariEvalKeys(group, session, iso).filter(k => evalOptions.some(o => o.key === k));
-      const evalCols = evalOptions.filter(o => evalKeys.includes(o.key));
-
-      // Comptadors
-      const all = group.students || [];
-      const c = { P: 0, F: 0, FJ: 0, E: 0, R: 0, NP: 0, SR: 0, L: 0 };
-      all.forEach(st => {
-        const r = getRecord(session, st.id);
-        c[r.a || 'P']++;
-        if (r.p && !isAbsentCode(r.a)) c[r.p]++;
-        if (r.sr && !isAbsentCode(r.a)) c.SR++;
-      });
-      const practicing = all.length - c.F - c.FJ - c.E - c.NP - c.L;
-      const counter = (n, label, cls) => `<div class="flex-1 min-w-[70px] rounded-xl border ${cls} px-2 py-1.5 text-center"><div class="text-lg font-black font-mono leading-none">${n}</div><div class="text-[10px] font-semibold mt-0.5">${label}</div></div>`;
-
-      const minP = getMinPractice(group);
-      const attOn = getAttitudeRule().enabled;
-      const canEval = evalCols.length > 0 || attOn;
-      const task = canEval && window.appState.diariTask === 'avaluar' ? 'avaluar' : 'llista';
-      const rows = task === 'avaluar' ? renderDiariEvalRows(group, session, sda, evalCols, students) : students.map((st, idx) => {
-        const r = getRecord(session, st.id);
-        const a = r.a || 'P';
-        const absent = isAbsentCode(a);
-        const stats = getStudentAttendanceStats(group, st.id, session.trim);
-        const stGrades = (sda && group.grades && group.grades[sda.id] && group.grades[sda.id][st.id]) || {};
-        const obsOpen = window.appState.diariOpenObs === st.id;
-
-        return `
-          <div class="px-3 py-2.5 ${absent ? 'bg-rose-50/40' : ''}">
-            <div class="flex flex-col lg:flex-row lg:items-center gap-2">
-              <div class="flex items-center gap-2 min-w-0 lg:w-56 shrink-0">
-                <span class="text-[10px] font-mono text-zinc-400 w-5 text-right shrink-0">${idx + 1}</span>
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-zinc-900 truncate">${escapeHtml(st.name)}</div>
-                  ${r.absPer ? (() => { const T = PERIOD_TYPES[periodType(r.absPer)]; return `<button onclick="openStudentFitxa(${st.id})" title="${escapeHtml((r.absPer.reason ? r.absPer.reason + ' · ' : '') + injuryPeriodText(r.absPer))}" class="mt-0.5 inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-md ${r.aAuto ? T.chip : 'bg-zinc-100 text-zinc-500 line-through'}"><i class="fa-solid ${T.icon}"></i>${T.badge}${r.absPer.reason ? ': ' + escapeHtml(r.absPer.reason.length > 22 ? r.absPer.reason.slice(0, 22) + '…' : r.absPer.reason) : ''}</button>`; })() : ''}
-                  ${r.inj ? `<button onclick="openStudentFitxa(${st.id})" title="${escapeHtml((r.inj.reason ? r.inj.reason + ' · ' : '') + injuryPeriodText(r.inj))}" class="mt-0.5 inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-md ${r.injOff ? 'bg-zinc-100 text-zinc-500 line-through' : 'bg-sky-100 text-sky-700'}"><i class="fa-solid fa-user-injured"></i>Lesionat${r.inj.reason ? ': ' + escapeHtml(r.inj.reason.length > 22 ? r.inj.reason.slice(0, 22) + '…' : r.inj.reason) : ''}</button>` : ''}
-                  <div class="text-[10px] text-zinc-400 flex items-center gap-1.5">Pràctica T${session.trim}: ${practicePctBadge(stats.pct, minP)}${stats.pos || stats.neg ? `<span class="font-mono">+${stats.pos} / −${stats.neg}</span>` : ''}</div>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-1.5 lg:flex-1">
-                <div class="flex gap-1">
-                  ${Object.keys(ATT_CODES).map(code => `
-                    <button onclick="diariSetAttendance(${st.id}, '${code}')" title="${ATT_CODES[code].label}" class="min-w-[38px] h-9 px-2 rounded-xl border text-xs font-black transition ${a === code ? ATT_CODES[code].on : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">${ATT_CODES[code].short}</button>
-                  `).join('')}
-                </div>
-                <div class="flex gap-1 ${absent ? 'opacity-30 pointer-events-none' : ''}">
-                  ${Object.keys(PRACTICE_CODES).map(code => `
-                    <button onclick="diariTogglePractice(${st.id}, '${code}')" title="${PRACTICE_CODES[code].label}" class="h-9 px-2 rounded-xl border text-[10px] font-bold transition inline-flex items-center gap-1 ${(code === 'SR' ? r.sr : r.p === code) ? PRACTICE_CODES[code].on : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}"><i class="fa-solid ${PRACTICE_CODES[code].icon} hidden sm:inline"></i><span>${PRACTICE_CODES[code].short}</span></button>
-                  `).join('')}
-                </div>
-                ${getAttitudeRule().enabled && getAttitudeRule().mode === 'tres' ? `<div class="flex items-center gap-1 ${absent ? 'opacity-30 pointer-events-none' : ''}">${att3Buttons(st.id, r.act, true)}</div>` : ''}
-                <div class="flex items-center gap-1 ${getAttitudeRule().mode === 'tres' ? 'hidden' : ''}">
-                  <button onclick="diariAttitude(${st.id}, 'neg', 1)" oncontextmenu="event.preventDefault(); diariAttitude(${st.id}, 'neg', -1)" title="Actitud negativa (clic dret o mantenir per restar)" class="h-9 min-w-[38px] px-2 rounded-xl border text-xs font-black transition ${r.neg ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">−${r.neg > 1 ? r.neg : ''}</button>
-                  <button onclick="diariAttitude(${st.id}, 'pos', 1)" oncontextmenu="event.preventDefault(); diariAttitude(${st.id}, 'pos', -1)" title="Actitud positiva (clic dret per restar)" class="h-9 min-w-[38px] px-2 rounded-xl border text-xs font-black transition ${r.pos ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">+${r.pos > 1 ? r.pos : ''}</button>
-                  ${r.pos || r.neg ? `<button onclick="updateRecordReset(${st.id})" title="Esborrar actitud d'avui" class="h-9 px-1.5 text-zinc-300 hover:text-zinc-600"><i class="fa-solid fa-rotate-left text-[10px]"></i></button>` : ''}
-                </div>
-                <button onclick="diariToggleObs(${st.id})" title="Observació" class="relative h-9 w-9 rounded-xl border transition ${obsOpen ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">
-                  <i class="fa-regular fa-comment-dots text-xs"></i>
-                  <span id="diariObsInd_${st.id}" class="${r.obs ? '' : 'hidden'} absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border-2 border-white"></span>
-                </button>
-
-              </div>
-            </div>
-            ${obsOpen ? `
-              <textarea id="diariObs_${st.id}" rows="2" oninput="diariSetObs(${st.id}, this.value)" placeholder="Observació d'avui per a ${escapeHtml(st.name.split(',')[1] ? st.name.split(',')[1].trim() : st.name)}..." class="mt-2 w-full lg:ml-56 lg:w-[calc(100%-14rem)] plan-textarea"></textarea>` : ''}
-          </div>`;
-      }).join('');
-
-      panel.innerHTML = `
-        <div class="bg-white border border-zinc-200/90 rounded-2xl p-3 shadow-subtle space-y-3">
-          <div class="flex flex-wrap gap-2">
-            ${counter(c.P + c.R, 'presents', 'border-emerald-200 bg-emerald-50 text-emerald-800')}
-            ${counter(c.F + c.FJ, 'faltes', 'border-rose-200 bg-rose-50 text-rose-800')}
-            ${counter(c.R, 'retards', 'border-amber-200 bg-amber-50 text-amber-800')}
-            ${counter(practicing, 'fan pràctica', 'border-zinc-200 bg-zinc-50 text-zinc-800')}
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-            <div class="flex items-center gap-2">
-              <span class="font-semibold text-zinc-400 shrink-0">Trim.</span>
-              <select onchange="diariSetSessionField('trim', this.value)" class="flex-1 bg-zinc-50 border border-zinc-200 rounded-xl px-2 py-1.5 font-semibold outline-none">
-                ${[1, 2, 3].map(t => `<option value="${t}" ${session.trim === t ? 'selected' : ''}>${t}${['', 'r', 'n', 'r'][t]} trimestre</option>`).join('')}
-              </select>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="font-semibold text-zinc-400 shrink-0">SdA</span>
-              <select onchange="diariSetSessionField('sdaId', this.value)" class="flex-1 min-w-0 bg-zinc-50 border border-zinc-200 rounded-xl px-2 py-1.5 font-semibold outline-none">
-                <option value="">— Cap —</option>
-                ${trimSdas.map(s => `<option value="${s.id}" ${s.id === session.sdaId ? 'selected' : ''}>${escapeHtml(s.title)}</option>`).join('')}
-              </select>
-              ${sda && sdaDocsCount(sda) ? `<button onclick="openSdaDocs('${sda.id}')" title="Documents de la SdA" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 font-semibold"><i class="fa-solid fa-paperclip text-[10px] mr-1"></i>${sdaDocsCount(sda)}</button>` : ''}
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span class="font-semibold text-zinc-400 shrink-0 mr-1"><i class="fa-solid fa-pen-to-square mr-1"></i>Avaluar avui:</span>
-            ${evalOptions.length ? evalOptions.map(o => `
-              <button onclick="diariToggleEvalKey('${o.key}')" title="${escapeHtml(o.label)}" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${evalKeys.includes(o.key) ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-500 border-zinc-200 hover:border-zinc-400'}"><b>${o.short}</b> <span class="font-normal opacity-80">${escapeHtml(o.label.length > 28 ? o.label.slice(0, 28) + '…' : o.label)}</span></button>`).join('')
-              : '<span class="text-[11px] text-zinc-400 italic">Tria la SdA de la sessió per poder posar notes.</span>'}
-          </div>
-          ${sda ? `<div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span class="font-semibold text-zinc-400 shrink-0 mr-1"><i class="fa-solid fa-clipboard-check mr-1"></i>Activitats:</span>
-            ${sdaActsCount(sda) ? sdaActs(sda).slice().sort((x, y) => (y.date === iso) - (x.date === iso)).map(a => `<button onclick="openActGrade('${sda.id}', '${a.id}')" title="Avaluar «${escapeHtml(a.title)}»" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${a.date === iso ? 'bg-violet-600 text-white border-violet-600' : 'bg-violet-50 text-violet-800 border-violet-200 hover:border-violet-400'}">${escapeHtml(a.title)}</button>`).join('') : ''}
-            <button onclick="openSdaActs('${sda.id}')" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold text-violet-600 hover:bg-violet-50"><i class="fa-solid fa-plus text-[9px] mr-0.5"></i>${sdaActsCount(sda) ? 'Gestionar' : 'Crear una activitat avaluable'}</button>
-          </div>` : ''}
-          <input type="text" value="${escapeHtml(session.note || '')}" oninput="diariSetSessionField('note', this.value)" placeholder="Què s'ha treballat avui? (opcional)" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-zinc-900 focus:bg-white">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <span class="text-zinc-400"><i class="fa-regular fa-lightbulb mr-1"></i>Tothom és present per defecte: marca només les excepcions. ${evalCols.length ? 'Per posar notes, passa a <b>Avaluar</b>.' : ''}</span>
-            <div class="flex gap-1.5">
-              <button onclick="diariAllPresent()" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 font-semibold text-zinc-700">Tothom present</button>
-              <button onclick="diariDeleteSession()" class="px-2.5 py-1.5 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-rose-50 font-semibold">Eliminar sessió</button>
-            </div>
-          </div>
-        </div>
-
-        ${canEval ? `
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="seg !text-sm">
-              <button onclick="setDiariTask('llista')" class="${task === 'llista' ? 'active' : ''}"><i class="fa-solid fa-clipboard-check mr-1.5"></i>Passar llista</button>
-              <button onclick="setDiariTask('avaluar')" class="${task === 'avaluar' ? 'active' : ''}"><i class="fa-solid fa-pen-to-square mr-1.5"></i>Avaluar (${[evalCols.length ? evalCols.length : '', attOn ? 'actitud' : ''].filter(Boolean).join(' + ')})</button>
-            </div>
-          </div>
-          ${task === 'avaluar' && (evalCols.length || (getAttitudeRule().enabled && getAttitudeRule().mode === 'tres')) ? renderDiariEvalHeader(sda, evalCols) : ''}` : ''}
-        <div class="bg-white border border-zinc-200 rounded-2xl shadow-card overflow-hidden divide-y divide-zinc-100">
-          ${rows || '<div class="p-6 text-center text-xs text-zinc-400">Cap alumne coincideix amb la cerca.</div>'}
-        </div>
-        ${renderSessionHistory(group, getSessionSortedDates(group))}`;
-
-      if (window.appState.diariOpenObs !== null && window.appState.diariOpenObs !== undefined) {
-        const ta = document.getElementById(`diariObs_${window.appState.diariOpenObs}`);
-        if (ta) ta.value = getRecord(session, window.appState.diariOpenObs).obs || '';
-      }
+      panel.innerHTML = `${window.appState.diariTask === 'avaluar' && !window.appState.diariPlanShow && session.sdaId ? '' : diariPlanBar(group, iso, session)}
+        ${renderDiariBody(group, session, students, iso)}
+        <details class="v-hist"><summary class="v-btn cursor-pointer">Sessions registrades</summary><div class="mt-3">${renderSessionHistory(group, getSessionSortedDates(group))}</div></details>`;
     }
 
     window.updateRecordReset = function(stId) {
@@ -6266,7 +6209,7 @@
 <div class="page">
   <div class="cover">${logo}<div><h0>Programació anual d'Educació Física</h0>
     <div class="sub">${E(settings.centre || '')} · Curs ${E(getSchoolYearLabel())}${teacher ? ' · Docent: ' + E(teacher) : ''}</div>
-    <div class="small muted">Document generat el ${fmt(today)} a partir del quadern EF Competencial (LOMLOE · Decret 175/2022).</div></div></div>
+    <div class="small muted">Document generat el ${fmt(today)} a partir del Dossier d’Educació Física (LOMLOE · Decret 175/2022).</div></div></div>
   ${body}
 </div>
 <script>window.addEventListener('load', function(){ setTimeout(function(){ try { window.print(); } catch(e){} }, 600); });<\/script>
@@ -7544,8 +7487,8 @@
       if (val < th.epa) r = { code: "NA", badge: "bg-rose-50 text-rose-700 ring-rose-200 font-bold" };
       else if (val < th.as) r = { code: "EPA", badge: "bg-amber-50 text-amber-800 ring-amber-200 font-bold" };
       else if (val < th.an) r = { code: "AS", badge: "bg-sky-50 text-sky-800 ring-sky-200 font-bold" };
-      else if (val < th.ae) r = { code: "AN", badge: "bg-indigo-50 text-indigo-800 ring-indigo-200 font-bold" };
-      else r = { code: "AE", badge: "bg-emerald-50 text-emerald-800 ring-emerald-200 font-bold" };
+      else if (val < th.ae) r = { code: "AN", badge: "bg-green-100 text-green-800 ring-green-200 font-bold" };
+      else r = { code: "AE", badge: "bg-green-700 text-white ring-green-700 font-bold" };
       r.label = r.code;
       if (isN10(g)) {
         // Batxillerat: només nota numèrica, sense etiquetes de nivell
@@ -7564,8 +7507,8 @@
       if (num < th.epa) return 'bg-rose-100/70 text-rose-900 font-bold';
       if (num < th.as) return 'bg-amber-100/70 text-amber-950 font-bold';
       if (num < th.an) return 'bg-sky-100/70 text-sky-950 font-bold';
-      if (num < th.ae) return 'bg-indigo-100/70 text-indigo-950 font-bold';
-      return 'bg-emerald-100/80 text-emerald-950 font-bold';
+      if (num < th.ae) return 'bg-green-100 text-green-800 font-bold';
+      return 'bg-green-700 text-white focus:text-zinc-900 font-bold';
     }
 
     // ===== "Sense roba / material": resta nota d'un objectiu concret =====
@@ -7751,9 +7694,9 @@
     };
     const ATT3 = {
       NA: { label: 'No assolit', on: 'bg-rose-600 text-white border-rose-600', soft: 'bg-rose-50 border-rose-200 text-rose-700' },
-      AS: { label: 'Assoliment satisfactori', on: 'bg-yellow-400 text-zinc-900 border-yellow-400', soft: 'bg-yellow-50 border-yellow-200 text-yellow-800' },
-      AN: { label: 'Assoliment notable', on: 'bg-blue-600 text-white border-blue-600', soft: 'bg-blue-50 border-blue-200 text-blue-700' },
-      AE: { label: 'Assoliment excel·lent', on: 'bg-emerald-600 text-white border-emerald-600', soft: 'bg-emerald-50 border-emerald-200 text-emerald-700' }
+      AS: { label: 'Assoliment satisfactori', on: 'bg-sky-500 text-white border-sky-500', soft: 'bg-sky-50 border-sky-200 text-sky-800' },
+      AN: { label: 'Assoliment notable', on: 'bg-green-300 text-green-950 border-green-300', soft: 'bg-green-50 border-green-200 text-green-800' },
+      AE: { label: 'Assoliment excel·lent', on: 'bg-green-700 text-white border-green-700', soft: 'bg-green-200 border-green-400 text-green-900' }
     };
     const ATT_LEGACY = { DOL: 'NA', NOR: 'AN', BON: 'AE' };
     // Valor numèric de l'actitud d'una sessió (opció, nivell o número importat)
@@ -8002,6 +7945,8 @@
         students = students.filter(s => s.name.toLowerCase().includes(window.appState.searchFilter));
       }
 
+      applyGridShow();
+      { const ic = document.getElementById('sdaSelIcon'); if (ic) { ic.style.cssText = groupStyle(curGroup); ic.innerHTML = sdaIconHtml(sda || {}); } }
       if (!sda) {
         titleBar.innerHTML = `<span class="font-bold">Sense SdA activa al trimestre ${window.appState.currentTrim}</span>`;
         head.innerHTML = `<tr><th class="p-3">Cap SdA</th></tr>`;
@@ -8020,86 +7965,21 @@
 
       const activeCes = CES().filter(ce => sda.competences && sda.competences[ce.id] && sda.competences[ce.id].active);
 
-      let r1 = `<tr class="border-b border-zinc-200">
-        <th rowspan="4" class="py-2.5 px-2.5 w-12 min-w-[48px] max-w-[48px] text-center font-mono text-zinc-500 font-bold bg-zinc-100 border-r border-zinc-200 sticky top-0 left-0 z-40">#</th>
-        <th rowspan="4" class="py-2.5 px-3.5 w-56 min-w-[224px] max-w-[224px] font-bold text-zinc-900 bg-zinc-100 border-r border-zinc-200 sticky top-0 left-12 z-40 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.06)]">Alumne/a</th>`;
-      
+      const wt = Math.round(Number(sda.trimWeight) || 0);
+      let r1 = `<tr><th rowspan="2" class="px-4 py-2 w-[232px] min-w-[172px] sm:min-w-[232px] bg-white border-b border-zinc-200 sticky left-0 z-40 text-[15px] font-extrabold text-zinc-900">${students.length} alumne${students.length === 1 ? '' : 's'}<div class="text-[13px] font-medium text-zinc-500">SdA: ${wt}% del trimestre</div></th>`;
+      let r2 = '<tr>';
       activeCes.forEach(ce => {
-        const theme = CE_COLOR_THEMES[ce.id] || CE_COLOR_THEMES.CE1;
-        const conf = sda.competences[ce.id];
-        const isCollapsed = !!window.appState.collapsedCes[ce.id];
-        const oasCount = (conf.oas && conf.oas.length > 0) ? conf.oas.length : 1;
-        const colspan = isCollapsed ? 2 : (oasCount + 2);
-
-        r1 += `
-          <th colspan="${colspan}" class="py-2 px-2 text-center border-r border-zinc-200 font-bold text-xs ${theme.header}">
-            <div class="flex items-center justify-between px-1">
-              <span class="truncate">${ce.name}</span>
-              <button type="button" onclick="toggleCeColumn('${ce.id}')" title="${isCollapsed ? 'Desplegar OAs' : 'Plegar OAs'}" class="ml-1 px-1.5 py-0.5 rounded bg-black/10 hover:bg-black/20 text-[10px] transition">
-                <i class="fa-solid ${isCollapsed ? 'fa-angles-right' : 'fa-angles-left'}"></i>
-              </button>
-            </div>
-          </th>`;
+        const theme = CE_COLOR_THEMES[ce.id] || CE_COLOR_THEMES.CE1, conf = sda.competences[ce.id], isCollapsed = !!window.appState.collapsedCes[ce.id];
+        const oas = conf.oas && conf.oas.length ? conf.oas : null;
+        const nm = ce.name.replace(/^CE\d\.\s*/, '');
+        r1 += `<th colspan="${isCollapsed ? 1 : (oas ? oas.length : 1) + 1}" class="p-0 ${theme.header}"><button type="button" onclick="toggleCeColumn('${ce.id}')" title="${escapeHtml(nm)} · Criteris: ${escapeHtml(conf.curricularCriteria || 'sense criteris')} · ${isCollapsed ? 'Desplegar' : 'Plegar'} els objectius" class="w-full px-2.5 py-2 text-center">
+          <span class="text-[15px] font-extrabold leading-tight ${isCollapsed ? '' : 'line-clamp-1'}">${ce.id} <span class="font-semibold text-[13px]">${conf.weight || 0}%</span>${isCollapsed ? '' : ' · ' + escapeHtml(nm)}</span><span class="block text-[12.5px] font-medium opacity-75">${!isCollapsed && conf.curricularCriteria ? 'Criteris ' + escapeHtml(conf.curricularCriteria) : ''} <i class="fa-solid ${isCollapsed ? 'fa-angles-right' : 'fa-angles-left'} text-[11px] ml-0.5"></i></span></button></th>`;
+        const oh = (label, w, k) => { const t = String(label || '').replace(/^\s*O[AG]\d+\s*[:.\-–]\s*/i, ''), roba = getRobaTargetKey(sda) === k; return `<th class="px-2 py-1.5 bg-white border-b border-zinc-200 text-center align-top min-w-[104px] max-w-[170px]" title="${escapeHtml(label)}${roba ? ' · Es resta nota per cada «sense roba» del Diari' : ''}"><span class="line-clamp-2 text-[13.5px] font-semibold leading-tight text-zinc-700">${roba ? '<i class="fa-solid fa-shirt text-orange-500 mr-1"></i>' : ''}${escapeHtml(t)}</span><span class="text-[12.5px] font-medium text-zinc-500">${w}%</span></th>`; };
+        if (!isCollapsed) r2 += oas ? oas.map(oa => oh(oa.label, oa.weight || 0, `${ce.id}_${oa.id}`)).join('') : oh('Avaluació directa', 100, `${ce.id}_direct`);
+        r2 += `<th class="px-2 py-1.5 border-b border-zinc-200 text-center text-[13.5px] font-bold min-w-[78px] ${theme.critHeader}">${isN10() ? 'Nota' : 'Global'}</th>`;
       });
-      r1 += `<th colspan="2" class="py-2.5 px-3 text-center border-l border-zinc-300 bg-zinc-900 text-white font-bold uppercase tracking-wider text-[11px]">Qualificació SdA</th></tr>`;
-
-      let r2 = `<tr class="border-b border-zinc-200 text-[11px]">`;
-      activeCes.forEach(ce => {
-        const theme = CE_COLOR_THEMES[ce.id] || CE_COLOR_THEMES.CE1;
-        const conf = sda.competences[ce.id];
-        const isCollapsed = !!window.appState.collapsedCes[ce.id];
-        const oasCount = (conf.oas && conf.oas.length > 0) ? conf.oas.length : 1;
-
-        if (!isCollapsed) {
-          r2 += `<th colspan="${oasCount}" class="py-1 px-2 text-center border-r border-zinc-200 font-mono text-[10px] ${theme.critHeader} font-semibold">${conf.curricularCriteria || '<span class="text-zinc-300 italic font-normal">Sense criteris</span>'}</th>`;
-        }
-        r2 += `<th colspan="2" rowspan="2" class="py-1 px-2 text-center border-r border-zinc-200 ${theme.scoreCe} text-[11px]">${isN10() ? 'Nota' : 'Assoliment'} ${ce.id}</th>`;
-      });
-      r2 += `<th colspan="2" rowspan="2" class="py-1 px-2 text-center border-l border-zinc-300 bg-zinc-800 text-zinc-200 font-semibold text-[11px]">Consolidació SdA</th></tr>`;
-
-      let r3 = `<tr class="border-b border-zinc-200 text-[10px]">`;
-      activeCes.forEach(ce => {
-        const conf = sda.competences[ce.id];
-        const isCollapsed = !!window.appState.collapsedCes[ce.id];
-
-        if (!isCollapsed) {
-          if (conf.oas && conf.oas.length > 0) {
-            conf.oas.forEach((oa, oaIdx) => {
-              const oaTheme = getOaColorTheme(ce.id, oaIdx);
-              const isRoba = getRobaTargetKey(sda) === `${ce.id}_${oa.id}`;
-              r3 += `<th class="py-1.5 px-2 border-r border-zinc-200 font-medium max-w-[120px] truncate ${oaTheme.header}" title="${oa.label}${isRoba ? ' · Es resta nota per cada «sense roba» del Diari' : ''}">${isRoba ? '<i class="fa-solid fa-shirt text-rose-500 mr-1"></i>' : ''}${oa.label}</th>`;
-            });
-          } else {
-            const oaTheme = getOaColorTheme(ce.id, 0);
-            const isRobaD = getRobaTargetKey(sda) === `${ce.id}_direct`;
-            r3 += `<th class="py-1.5 px-2 border-r border-zinc-200 font-normal italic ${oaTheme.header}">${isRobaD ? '<i class="fa-solid fa-shirt text-rose-500 mr-1"></i>' : ''}Avaluació directa</th>`;
-          }
-        }
-      });
-      r3 += `</tr>`;
-
-      let r4 = `<tr class="border-b border-zinc-200 text-xs font-semibold">`;
-      activeCes.forEach(ce => {
-        const theme = CE_COLOR_THEMES[ce.id] || CE_COLOR_THEMES.CE1;
-        const conf = sda.competences[ce.id];
-        const isCollapsed = !!window.appState.collapsedCes[ce.id];
-
-        if (!isCollapsed) {
-          if (conf.oas && conf.oas.length > 0) {
-            conf.oas.forEach((oa, oaIdx) => {
-              const oaTheme = getOaColorTheme(ce.id, oaIdx);
-              r4 += `<th class="py-1 px-1.5 text-center border-r border-zinc-200 font-mono text-[10px] ${oaTheme.header}">${oa.weight || 0}%</th>`;
-            });
-          } else {
-            const oaTheme = getOaColorTheme(ce.id, 0);
-            r4 += `<th class="py-1 px-1.5 text-center border-r border-zinc-200 font-mono text-[10px] ${oaTheme.header}">100%</th>`;
-          }
-        }
-        r4 += `<th class="py-1 px-2 text-center border-r border-zinc-200 ${theme.weightHeader} font-mono">${conf.weight || 0}%</th>`;
-        r4 += `<th class="py-1 px-2 text-center border-r border-zinc-200 ${theme.weightHeader} text-[10px]">${isN10() ? '' : 'Nivell'}</th>`;
-      });
-      r4 += `<th class="py-1 px-2 text-center border-l border-zinc-300 bg-zinc-900 text-white font-mono text-[10px]">Nota</th>`;
-      r4 += `<th class="py-1 px-2 text-center bg-zinc-900 text-white text-[10px]">${isN10() ? '' : 'Nivell'}</th></tr>`;
+      r1 += `<th rowspan="2" class="px-3 py-2 bg-white border-b border-zinc-200 text-center text-[15px] font-extrabold min-w-[84px]">Nota<br>SdA</th></tr>`;
+      const r3 = '', r4 = ''; r2 += '</tr>';
 
       head.innerHTML = r1 + r2 + r3 + r4;
 
@@ -8118,13 +7998,13 @@
         const isExempt = isStudentExempt(curGroup, sda.id, st.id);
 
         rowsHtml += `<tr id="row_${sda.id}_${st.id}" class="${isExempt ? 'bg-sky-50/40 ' : ''}hover:bg-zinc-50/70 transition-colors group">
-          <td class="py-1 px-2.5 w-12 min-w-[48px] max-w-[48px] text-center text-zinc-400 font-mono text-xs border-r border-zinc-200 bg-white sticky left-0 z-20">${rIdx + 1}</td>
-          <td class="py-1 px-3.5 w-56 min-w-[224px] max-w-[224px] font-semibold text-zinc-900 border-r border-zinc-200 bg-white sticky left-12 z-20 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.06)]">
-            <div class="flex items-center justify-between gap-1.5">
-              <span class="truncate text-xs" title="${st.name}">${st.name}</span>
+          <td class="py-0 px-3 w-[232px] min-w-[172px] sm:min-w-[232px] max-w-[232px] bg-white border-b border-zinc-100 sticky left-0 z-20">
+            <div class="flex items-center gap-2.5">
+              <span class="hidden sm:contents">${studentAvatar(st, rIdx)}</span>
+              <span class="v-name" title="${escapeHtml(st.name)}">${studentNameHtml(st)}</span>
               <span class="flex items-center gap-1 shrink-0">
               ${isPenalized ? '<span class="inline-flex items-center text-[9px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-1 rounded shrink-0"><i class="fa-solid fa-person-running mr-0.5"></i>< %</span>' : ''}
-              <button type="button" onclick="toggleSdaExempt('${sda.id}', ${st.id})" class="exempt-btn inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded border transition ${isExempt ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-zinc-300 border-zinc-200 hover:text-sky-700 hover:border-sky-300'}" title="${isExempt ? 'Exempt d\'aquesta SdA. Clica per treure-ho.' : 'Marcar com a exempt d\'aquesta SdA'}"><i class="fa-solid fa-user-slash${isExempt ? ' mr-0.5' : ''}"></i>${isExempt ? 'Exempt' : ''}</button>
+              <button type="button" onclick="toggleSdaExempt('${sda.id}', ${st.id})" class="exempt-btn inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded border transition ${isExempt ? 'bg-sky-600 text-white border-sky-600' : 'border-transparent text-zinc-300 hover:text-sky-700 hover:border-sky-300'}" title="${isExempt ? 'Exempt d\'aquesta SdA. Clica per treure-ho.' : 'Marcar com a exempt d\'aquesta SdA'}"><i class="fa-solid fa-user-slash${isExempt ? ' mr-0.5' : ''}"></i>${isExempt ? 'Exempt' : ''}</button>
               </span>
             </div>
           </td>`;
@@ -8145,13 +8025,13 @@
                 const colorClass = getScoreColorClass(val);
                 const dval = toDisp(val);
 
-                rowsHtml += `<td class="p-0.5 border-r border-zinc-200 text-center ${oaTheme.cell}">
-                  <input type="text" value="${val !== '' ? toDisp(val) : ''}" title="${histTitle(curGroup, sda.id, st.id, gradeKey)}"
+                rowsHtml += `<td class="gc p-0.5 border-b border-zinc-100 text-center">
+                  <input type="text" inputmode="decimal" placeholder=" " value="${val !== '' ? toDisp(val) : ''}" title="${histTitle(curGroup, sda.id, st.id, gradeKey)}"
                     data-row="${rIdx}" data-col="${colCounter}"
                     onkeydown="handleSpreadsheetInput(event, ${rIdx}, ${colCounter}, '${sda.id}', ${st.id}, '${gradeKey}')"
                     onfocus="this.select()"
                     onblur="saveCellCommit('${sda.id}', ${st.id}, '${gradeKey}', this)" ${isExempt ? 'disabled' : ''}
-                    class="grade-cell-input ${isExempt ? 'opacity-30 cursor-not-allowed ' : ''}w-full h-8 text-center rounded-lg font-mono text-xs outline-none transition focus:ring-2 focus:ring-zinc-900 focus:bg-white ${colorClass}">
+                    class="grade-cell-input ${isExempt ? 'opacity-30 cursor-not-allowed ' : ''}w-full h-8 text-center rounded-lg font-mono text-xs outline-none transition focus:ring-2 focus:ring-zinc-900 focus:bg-white ${colorClass}"><span class="gc-code ${colorClass}" style="background:none">${val !== '' ? getLevel(val).code : ''}</span>
                   ${robaBadge(sda, st.id, gradeKey, val)}
                 </td>`;
                 colCounter++;
@@ -8162,13 +8042,13 @@
               const val = stGrades[gradeKey] !== undefined ? stGrades[gradeKey] : '';
               const colorClass = getScoreColorClass(val);
 
-              rowsHtml += `<td class="p-0.5 border-r border-zinc-200 text-center ${oaTheme.cell}">
-                <input type="text" value="${val !== '' ? toDisp(val) : ''}" title="${histTitle(curGroup, sda.id, st.id, gradeKey)}"
+              rowsHtml += `<td class="gc p-0.5 border-b border-zinc-100 text-center">
+                <input type="text" inputmode="decimal" placeholder=" " value="${val !== '' ? toDisp(val) : ''}" title="${histTitle(curGroup, sda.id, st.id, gradeKey)}"
                   data-row="${rIdx}" data-col="${colCounter}"
                   onkeydown="handleSpreadsheetInput(event, ${rIdx}, ${colCounter}, '${sda.id}', ${st.id}, '${gradeKey}')"
                   onfocus="this.select()"
                   onblur="saveCellCommit('${sda.id}', ${st.id}, '${gradeKey}', this)" ${isExempt ? 'disabled' : ''}
-                  class="grade-cell-input ${isExempt ? 'opacity-30 cursor-not-allowed ' : ''}w-full h-8 text-center rounded-lg font-mono text-xs outline-none transition focus:ring-2 focus:ring-zinc-900 focus:bg-white ${colorClass}">
+                  class="grade-cell-input ${isExempt ? 'opacity-30 cursor-not-allowed ' : ''}w-full h-8 text-center rounded-lg font-mono text-xs outline-none transition focus:ring-2 focus:ring-zinc-900 focus:bg-white ${colorClass}"><span class="gc-code ${colorClass}" style="background:none">${val !== '' ? getLevel(val).code : ''}</span>
                 ${robaBadge(sda, st.id, gradeKey, val)}
               </td>`;
               colCounter++;
@@ -8176,11 +8056,9 @@
           }
 
           rowsHtml += `
-            <td id="cell_${sda.id}_${st.id}_${ce.id}_score" class="py-1 px-2 text-center font-mono font-bold border-r border-zinc-200 ${theme.scoreCe} text-xs">
-              ${ceScore !== null ? fs(ceScore) : '<span class="text-zinc-300 font-normal">—</span>'}
-            </td>
-            <td id="cell_${sda.id}_${st.id}_${ce.id}_lvl" class="py-1 px-2 text-center border-r border-zinc-200 ${theme.levelCe}">
-              <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ring-1 ring-inset ${lvl.badge}">${lvl.label}</span>
+            <td class="p-0.5 text-center border-b border-zinc-100 ${theme.levelCe}">
+              <span id="cell_${sda.id}_${st.id}_${ce.id}_lvl" class="g-lvl"><span class="inline-flex items-center px-1.5 ring-1 ring-inset ${lvl.badge}">${lvl.label}</span></span>
+              <span id="cell_${sda.id}_${st.id}_${ce.id}_score" class="${isN10() ? 'font-bold' : 'g-sc'}">${ceScore !== null ? fs(ceScore) : ''}</span>
             </td>
           `;
         });
@@ -8189,12 +8067,10 @@
         const overallSdaLvl = getLevel(overallSdaScore);
 
         rowsHtml += `
-          <td id="cell_${sda.id}_${st.id}_overall_score" class="py-1 px-2.5 text-center font-mono font-black text-zinc-900 border-l border-zinc-300 bg-zinc-50 text-xs"${isExempt ? ' colspan="2"' : ''}>
-            ${isExempt ? EXEMPT_BADGE : (overallSdaScore !== null ? fs(overallSdaScore) : '<span class="text-zinc-300 font-normal">—</span>')}
+          <td class="p-0.5 px-2 text-center border-b border-zinc-100">
+            ${isExempt ? `<span id="cell_${sda.id}_${st.id}_overall_score">${EXEMPT_BADGE}</span>` : `<span id="cell_${sda.id}_${st.id}_overall_lvl" class="g-lvl"><span class="inline-flex items-center px-2 ring-1 ring-inset ${overallSdaLvl.badge}">${overallSdaLvl.label}</span></span>
+            <span id="cell_${sda.id}_${st.id}_overall_score" class="${isN10() ? 'font-extrabold text-base' : 'g-sc'}">${overallSdaScore !== null ? fs(overallSdaScore) : ''}</span>`}
           </td>
-          ${isExempt ? '' : `<td id="cell_${sda.id}_${st.id}_overall_lvl" class="py-1 px-2 text-center bg-zinc-50">
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ring-1 ring-inset ${overallSdaLvl.badge}">${overallSdaLvl.label}</span>
-          </td>`}
         </tr>`;
       });
 
@@ -8263,6 +8139,7 @@
       }
 
       inputEl.className = `grade-cell-input w-full h-8 text-center rounded-lg font-mono text-xs outline-none transition focus:ring-2 focus:ring-zinc-900 focus:bg-white cell-saved ${getScoreColorClass(val)}`;
+      { const cd = inputEl.parentNode.querySelector('.gc-code'); if (cd) { cd.textContent = val === null ? '' : getLevel(val).code; cd.className = `gc-code ${getScoreColorClass(val)}`; } }
       setTimeout(() => inputEl.classList.remove('cell-saved'), 400);
 
       updateLiveRow(sdaId, stId);
@@ -9661,8 +9538,8 @@
     const avalNum = v => v !== null && v !== undefined && !isNaN(v) ? fs(v) : '—';
     // Nota del trimestre destacada: bloc gran amb el color del nivell (o de la franja a Batxillerat)
     const AVAL_NOTA_COLORS = {
-      NA: 'bg-rose-600 text-white', EPA: 'bg-orange-500 text-white', AS: 'bg-amber-300 text-zinc-900', AN: 'bg-blue-600 text-white', AE: 'bg-emerald-600 text-white',
-      fail: 'bg-rose-600 text-white', mid: 'bg-amber-300 text-zinc-900', good: 'bg-blue-600 text-white', top: 'bg-emerald-600 text-white'
+      NA: 'bg-rose-600 text-white', EPA: 'bg-amber-300 text-amber-950', AS: 'bg-sky-500 text-white', AN: 'bg-green-300 text-green-950', AE: 'bg-green-700 text-white',
+      fail: 'bg-rose-600 text-white', mid: 'bg-sky-500 text-white', good: 'bg-green-300 text-green-950', top: 'bg-green-700 text-white'
     };
     function avalNotaT(v) {
       if (v === null || v === undefined || isNaN(v)) return '<span class="text-zinc-300 font-mono text-base">—</span>';
@@ -9799,7 +9676,7 @@
 
       const kpi = (label, val, cls) => `<div class="rounded-2xl border ${cls} px-3 py-2.5"><div class="text-xl font-black font-mono leading-none">${val}</div><div class="text-[11px] font-semibold mt-1 opacity-80">${label}</div></div>`;
       const distr = ['NA', 'EPA', 'AS', 'AN', 'AE'].map(code => ({ code, n: count(code) }));
-      const distrCls = { NA: 'bg-rose-400', EPA: 'bg-amber-400', AS: 'bg-sky-400', AN: 'bg-indigo-400', AE: 'bg-emerald-500' };
+      const distrCls = { NA: 'bg-rose-400', EPA: 'bg-amber-400', AS: 'bg-sky-400', AN: 'bg-green-300', AE: 'bg-green-700' };
 
       const header = `
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
@@ -9807,10 +9684,10 @@
           ${kpi('Mitjana', mean !== null ? fs(mean) : '—', 'bg-white border-zinc-200 text-zinc-900')}
           ${isN10(g) ? `
           ${kpi('Nota 9 – 10', countB('top'), 'bg-emerald-50 border-emerald-200 text-emerald-800')}
-          ${kpi('Nota 7 – 9', countB('good'), 'bg-indigo-50 border-indigo-200 text-indigo-800')}
+          ${kpi('Nota 7 – 9', countB('good'), 'bg-green-50 border-green-200 text-green-800')}
           ${kpi('Nota 5 – 7', countB('mid'), 'bg-sky-50 border-sky-200 text-sky-800')}` : `
           ${kpi('AE', count('AE'), 'bg-emerald-50 border-emerald-200 text-emerald-800')}
-          ${kpi('AN', count('AN'), 'bg-indigo-50 border-indigo-200 text-indigo-800')}
+          ${kpi('AN', count('AN'), 'bg-green-50 border-green-200 text-green-800')}
           ${kpi('AS', count('AS'), 'bg-sky-50 border-sky-200 text-sky-800')}`}
           ${kpi('No superen', susp, 'bg-rose-50 border-rose-200 text-rose-800')}
           ${kpi('Amb alertes', risk, 'bg-amber-50 border-amber-200 text-amber-800')}
@@ -11206,7 +11083,7 @@
       return `
         <p class="text-[11px] text-zinc-400">Darrera actualització: desembre de 2026</p>
         <h4>1. Qui és el responsable</h4>
-        <p>Aquesta aplicació («EF Competencial · Quadern LOMLOE») la manté <b>${escapeHtml(o.name)}</b>. Per a qualsevol qüestió sobre les teves dades pots escriure a <b>${escapeHtml(o.email)}</b>.</p>
+        <p>Aquesta aplicació («Dossier d'Educació Física») la manté <b>${escapeHtml(o.name)}</b>. Per a qualsevol qüestió sobre les teves dades pots escriure a <b>${escapeHtml(o.email)}</b>.</p>
         <h4>2. Quines dades es guarden</h4>
         <ul>
           <li><b>Del teu compte:</b> nom, correu electrònic (els dona Google en iniciar sessió), el centre si l'indiques, la data d'alta, la data de l'última connexió i la versió de l'app.</li>
@@ -11460,7 +11337,7 @@
             <div class="flex flex-wrap gap-1.5 mt-2.5">
               ${f.status !== 'llegit' && f.status !== 'fet' ? `<button onclick="adminFbStatus('${f.id}', 'llegit')" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-semibold">Marcar llegit</button>` : ''}
               ${f.status !== 'fet' ? `<button onclick="adminFbStatus('${f.id}', 'fet')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-semibold"><i class="fa-solid fa-check mr-1"></i>Fet</button>` : `<button onclick="adminFbStatus('${f.id}', 'llegit')" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-semibold">Reobrir</button>`}
-              ${f.contact !== false && f.email ? `<a href="mailto:${encodeURIComponent(f.email)}?subject=${encodeURIComponent('Re: el teu suggeriment sobre EF Competencial')}" class="px-2.5 py-1.5 rounded-lg bg-sky-50 text-sky-700 text-[11px] font-semibold"><i class="fa-regular fa-envelope mr-1"></i>Respondre</a>` : '<span class="text-[11px] text-zinc-400 self-center">No vol que l\'escriguem</span>'}
+              ${f.contact !== false && f.email ? `<a href="mailto:${encodeURIComponent(f.email)}?subject=${encodeURIComponent('Re: el teu suggeriment sobre el Dossier d’Educació Física')}" class="px-2.5 py-1.5 rounded-lg bg-sky-50 text-sky-700 text-[11px] font-semibold"><i class="fa-regular fa-envelope mr-1"></i>Respondre</a>` : '<span class="text-[11px] text-zinc-400 self-center">No vol que l\'escriguem</span>'}
               <button onclick="adminFbDelete('${f.id}')" class="ml-auto px-2.5 py-1.5 rounded-lg text-rose-500 hover:bg-rose-50 text-[11px] font-semibold"><i class="fa-regular fa-trash-can"></i></button>
             </div>
           </div>`; }).join('') || '<div class="text-center text-sm text-zinc-400 py-8">No hi ha suggeriments aquí.</div>'}</div>`;
@@ -11562,17 +11439,17 @@
     function centreInviteText() {
       const n = (window.centreInfo || {}).name || '';
       const me = (window.currentUserInfo || {}).name || '';
-      return `Hola!\n\nT'he convidat a l'espai de centre «${n}» a EF Competencial, el quadern d'Educació Física que fem servir. Així podrem compartir les SdA, l'horari del departament i els avisos (les classes i les notes de cadascú continuen sent privades).\n\nPer unir-t'hi:\n1. Obre aquest enllaç: ${centreInviteLink()}\n2. Entra amb el teu compte de Google.\n3. Confirma que vols unir-te al centre.\n\nSi l'enllaç no funciona, entra a ${location.origin}${location.pathname} i ves a Configuració › Espai de centre › Unir-me amb un codi: ${fmtCentreCode(window.centreId)}\n\n${me}`;
+      return `Hola!\n\nT'he convidat a l'espai de centre «${n}» al Dossier d’Educació Física, el quadern que fem servir. Així podrem compartir les SdA, l'horari del departament i els avisos (les classes i les notes de cadascú continuen sent privades).\n\nPer unir-t'hi:\n1. Obre aquest enllaç: ${centreInviteLink()}\n2. Entra amb el teu compte de Google.\n3. Confirma que vols unir-te al centre.\n\nSi l'enllaç no funciona, entra a ${location.origin}${location.pathname} i ves a Configuració › Espai de centre › Unir-me amb un codi: ${fmtCentreCode(window.centreId)}\n\n${me}`;
     }
     window.uiInviteByEmail = function() {
       const raw = (document.getElementById('centreInviteEmails').value || '');
       const emails = raw.split(/[\s,;]+/).map(e => e.trim()).filter(e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e));
       if (!emails.length) { alert('Escriu almenys un correu (separa\'ls amb comes).'); return; }
-      const subject = `Invitació a l'espai d'EF de ${(window.centreInfo || {}).name || 'centre'} a EF Competencial`;
+      const subject = `Invitació a l'espai d'EF de ${(window.centreInfo || {}).name || 'centre'} al Dossier d’Educació Física`;
       location.href = `mailto:${emails.join(',')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(centreInviteText())}`;
     };
     window.uiShareInvite = function() {
-      navigator.share({ title: 'Invitació a EF Competencial', text: centreInviteText() }).catch(() => {});
+      navigator.share({ title: 'Invitació al Dossier d’Educació Física', text: centreInviteText() }).catch(() => {});
     };
     // Enllaç d'invitació (?unir=CODI): es recorda fins que el docent entra i ho confirma
     try {
@@ -11593,7 +11470,7 @@
       catch (e) { alert('No t\'hi has pogut unir: la invitació no és vàlida o el centre té les inscripcions tancades.'); }
     };
     window.uiCopyCentreCode = function() {
-      const txt0 = `T'convido a l'espai de centre «${(window.centreInfo || {}).name || ''}» a EF Competencial.\n1. Entra a ${location.origin} amb el teu compte de Google.\n2. Ves a Configuració › Espai de centre › Unir-me amb un codi.\n3. Codi: ${fmtCentreCode(window.centreId)}`.replace("T'convido", 'Et convido');
+      const txt0 = `T'convido a l'espai de centre «${(window.centreInfo || {}).name || ''}» al Dossier d’Educació Física.\n1. Entra a ${location.origin} amb el teu compte de Google.\n2. Ves a Configuració › Espai de centre › Unir-me amb un codi.\n3. Codi: ${fmtCentreCode(window.centreId)}`.replace("T'convido", 'Et convido');
       const txt = centreInviteText();
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => alert('Invitació copiada. Enganxa-la en un correu o missatge.'), () => prompt('Copia aquesta invitació:', txt));
     };
@@ -11629,9 +11506,9 @@
           <li><b>Configuració</b>: posa el nom del centre, les <b>dates dels trimestres</b> i com vols valorar l'actitud.</li>
           <li><b>Crea les classes</b> amb el botó <b>+</b> (o «Nova classe» al menú) i afegeix-hi els alumnes.</li>
           <li><b>Posa l'horari</b> de cada classe (dies i hores): així el Diari i el Planner saben quan tens classe.</li>
-          <li><b>Crea una SdA</b> dins la classe (Quadern › Nova SdA): competències, criteris, objectius i rúbriques.</li>
+          <li><b>Crea una SdA</b> dins la classe (Quadern › ··· › Nova SdA): competències, criteris, objectius i rúbriques.</li>
           <li>Cada dia, al <b>Diari</b>: passa llista i avalua.</li>
-          <li>Al final del trimestre, mira el <b>Resum trimestral</b> i la <b>Sessió d'avaluació</b>.</li>
+          <li>Al final del trimestre, mira al Quadern les pestanyes <b>Trimestre</b> i <b>Avaluació</b>.</li>
         </ol>
         <p>Tot es desa sol i es sincronitza entre els teus dispositius quan has iniciat sessió.</p>` },
       { id: 'classes', icon: 'fa-users', title: 'Classes i alumnes', html: `
@@ -11640,7 +11517,7 @@
         <p><b>Importar d'iDoceo</b>: a Configuració › Importar d'iDoceo pots portar l'assistència i els alumnes des de l'exportació XLS.</p>
         <p class="tip">Posa només el mínim de dades dels alumnes (nom i cognoms) i cap dada de salut.</p>` },
       { id: 'sda', icon: 'fa-layer-group', title: 'SdA (situacions d\'aprenentatge)', html: `
-        <p>Les crees des del <b>Quadern › Nova SdA</b> o des de <b>SdAs</b> al menú. L'editor té diverses pestanyes:</p>
+        <p>Les crees des del <b>Quadern › ··· › Nova SdA</b> o des de <b>SdAs</b> al menú. L'editor té diverses pestanyes:</p>
         <ul>
           <li><b>1 · Dades bàsiques</b>: títol, nivell («2n ESO»…), trimestre i pes dins el trimestre.</li>
           <li><b>3 · Competències i qualificació</b>: tria les competències específiques, els criteris oficials i crea els <b>objectius (OA)</b> amb el seu pes. Cada OA té el botó <b>Rúbrica</b> per escriure què vol dir NA, EPA, AS, AN i AE (o «Omplir rúbriques buides» perquè l'app en proposi una).</li>
@@ -11654,8 +11531,8 @@
         <p>Dins la classe, pestanya <b>Diari</b>. Cada dia de classe tens:</p>
         <ul>
           <li><b>Passar llista</b>: present, falta, retard, falta justificada, lesió, expulsió, sense roba… Les lesions i faltes justificades amb dates es marquen soles.</li>
-          <li><b>Actitud</b>: NA, AS, AN o AE amb la seva rúbrica (botó ⓘ). L'actitud del trimestre és la mitjana de les sessions.</li>
-          <li><b>Avaluar</b>: tria la SdA de la sessió, marca els objectius que avalues avui i posa la nota de cada alumne. Si un objectiu l'avalues en diverses sessions, la nota final és la mitjana.</li>
+          <li><b>Actitud</b>: NA, AS, AN o AE amb la seva rúbrica. La poses a <b>Avaluar › Actitud</b> o al botó ··· de cada alumne, on també hi ha sense roba, lesió, expulsió i observacions. L'actitud del trimestre és la mitjana de les sessions.</li>
+          <li><b>Avaluar</b>: tria l'objectiu a dalt, mira la rúbrica i posa la nota de cada alumne. La SdA de la sessió es canvia a «Veure el pla». Si un objectiu l'avalues en diverses sessions, la nota final és la mitjana.</li>
           <li><b>Activitats</b>: si la SdA en té, les pots puntuar des d'aquí.</li>
         </ul>
         <p class="tip">El % mínim de pràctica (per defecte 80%) es configura a la vista d'assistència. Les faltes justificades i les lesions no hi compten.</p>` },
@@ -11684,7 +11561,7 @@
         </ol>
         <p>A l'ESO la nota es mostra com NA, EPA, AS, AN o AE; al Batxillerat, de 0 a 10. Els llindars es canvien a Configuració › Avaluació.</p>` },
       { id: 'avaluacio', icon: 'fa-user-check', title: 'Sessió d\'avaluació i comentaris', html: `
-        <p>Al Quadern tens <b>Resum trimestral</b> (totes les notes en una taula), <b>Sessió d'avaluació</b> (vista per a la reunió, alumne a alumne) i <b>Final de curs</b>.</p>
+        <p>Al Quadern tens <b>Trimestre</b> (totes les notes en una taula), <b>Avaluació</b> (vista per a la reunió, alumne a alumne) i <b>Final</b> (nota de tot el curs).</p>
         <ul>
           <li>Pots <b>generar el comentari</b> de cada alumne i afegir-hi frases predeterminades o pròpies.</li>
           <li>Pots fer un alumne <b>exempt</b> d'una SdA: no cal posar-li notes i aquella SdA no li compta.</li>
@@ -11705,7 +11582,7 @@
           <li><b>Esborrar el compte</b>: Configuració › El meu compte. S'esborren el compte i totes les dades.</li>
         </ul>` },
       { id: 'faq', icon: 'fa-circle-question', title: 'Preguntes freqüents', html: `
-        <p><b>Un alumne té bones notes però surt suspès.</b><br>Segurament no arriba al % mínim de pràctica. Ho veuràs al Resum trimestral; si ho consideres, el pots aprovar a mà.</p>
+        <p><b>Un alumne té bones notes però surt suspès.</b><br>Segurament no arriba al % mínim de pràctica. Ho veuràs a Quadern › Trimestre; si ho consideres, el pots aprovar a mà.</p>
         <p><b>No em surten els criteris de 3r o 4t.</b><br>Comprova que el nivell de la SdA (pestanya 1) o el nom de la classe diguin «3r ESO» o «4t ESO».</p>
         <p><b>He canviat una nota a la graella del Quadern i ha desaparegut la mitjana.</b><br>Una nota escrita directament a la graella substitueix la mitjana de les sessions d'aquell objectiu.</p>
         <p><b>Faig servir l'app a l'iPad i a l'ordinador.</b><br>Entra amb el mateix compte de Google als dos i les dades se sincronitzen soles.</p>
@@ -11752,7 +11629,7 @@
 
     // Visita guiada: passos que assenyalen el menú
     const TOUR_STEPS = [
-      { sel: null, title: 'Benvingut/da a EF Competencial!', text: 'Et fem una volta ràpida (1 minut) perquè vegis on és cada cosa. La pots saltar i tornar-la a veure des d\'Ajuda.' },
+      { sel: null, title: 'Benvingut/da al Dossier!', text: 'Et fem una volta ràpida (1 minut) perquè vegis on és cada cosa. La pots saltar i tornar-la a veure des d\'Ajuda.' },
       { sel: '[data-nav="settings"]', title: '1. Configuració', text: 'Comença aquí: el nom del centre, les dates dels trimestres, com valores l\'actitud i el % que compta.' },
       { sel: '#sidebarClassList, [data-nav="classes"]', title: '2. Les teves classes', text: 'Crea cada grup amb el botó «Nova classe» (o el +) i afegeix-hi els alumnes. Posa-li el curs al nom, ex. «2n ESO B».' },
       { sel: '[data-nav="library"]', title: '3. SdAs', text: 'Programa les situacions d\'aprenentatge amb els criteris i sabers oficials, objectius, rúbriques, sessions, activitats avaluables i documents.' },
@@ -13674,11 +13551,11 @@
     const LEVEL_NAMES = { NA: 'No assolit', EPA: 'En procés', AS: 'Assoliment satisfactori', AN: 'Assoliment notable', AE: 'Assoliment excel·lent' };
     const LEVEL_ON = {
       NA: 'bg-rose-500 text-white border-rose-500', EPA: 'bg-amber-400 text-amber-950 border-amber-400', AS: 'bg-sky-500 text-white border-sky-500',
-      AN: 'bg-indigo-500 text-white border-indigo-500', AE: 'bg-emerald-500 text-white border-emerald-500'
+      AN: 'bg-green-300 text-green-950 border-green-300', AE: 'bg-green-700 text-white border-green-700'
     };
     const LEVEL_SOFT = {
       NA: 'bg-rose-50 border-rose-200 text-rose-900', EPA: 'bg-amber-50 border-amber-200 text-amber-900', AS: 'bg-sky-50 border-sky-200 text-sky-900',
-      AN: 'bg-indigo-50 border-indigo-200 text-indigo-900', AE: 'bg-emerald-50 border-emerald-200 text-emerald-900'
+      AN: 'bg-green-50 border-green-200 text-green-900', AE: 'bg-green-200 border-green-400 text-green-950'
     };
 
     // Valor numèric que es desa en tocar cada nivell (segons l'escala configurada)
@@ -13929,118 +13806,10 @@
       renderDiariView();
     };
 
-    // Capçalera del mode Avaluar: rúbriques i tipus d'entrada
-    function renderDiariEvalHeader(sda, evalCols) {
-      const open = window.appState.diariRubricOpen;
-      const mode = window.appState.diariGradeInput;
-      const attOn = getAttitudeRule().enabled && getAttitudeRule().mode === 'tres';
-      return `
-        <div class="bg-white border border-zinc-200 rounded-2xl p-3 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1.5">
-              ${evalCols.map(o => {
-                const has = !!getRubric(sda, o.key);
-                return `<button onclick="toggleDiariRubric('${o.key}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${open === o.key ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'}">
-                  <i class="fa-solid fa-table-list text-[10px]"></i><b>${o.short}</b> ${has ? 'Rúbrica' : '<span class="opacity-70">Sense rúbrica</span>'}</button>`;
-              }).join('')}
-              ${evalCols.some(o => { const r = getRubric(sda, o.key) || {}; return LEVEL_CODES.some(c => !r[c]); }) ? `<button onclick="fillEmptyRubricsUI('${sda.id}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-dashed border-violet-300 text-[11px] font-semibold text-violet-700 hover:bg-violet-50"><i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>Omplir rúbriques buides</button>` : ''}
-              ${attOn ? `<button onclick="toggleDiariRubric('__act')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${open === '__act' ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-violet-600 border-violet-200 hover:border-violet-400'}">
-                  <i class="fa-solid fa-hand-holding-heart text-[10px]"></i><b>Actitud</b> Rúbrica</button>` : ''}
-            </div>
-            <div class="seg ${evalCols.length ? '' : 'hidden'}">
-              <button onclick="setDiariGradeInput('buttons')" class="${mode === 'buttons' ? 'active' : ''}"><i class="fa-solid fa-hand-pointer mr-1"></i>Botons</button>
-              <button onclick="setDiariGradeInput('numbers')" class="${mode === 'numbers' ? 'active' : ''}"><i class="fa-solid fa-keyboard mr-1"></i>Números</button>
-            </div>
-          </div>
-          ${open === '__act' && attOn ? (() => {
-            const rub = getAttitudeRule().rub;
-            return `
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-bold text-violet-700">Actitud a classe</span>
-                  <button onclick="goToSettings()" class="font-semibold text-zinc-600 hover:text-zinc-900"><i class="fa-solid fa-pen text-[9px] mr-1"></i>Editar rúbrica</button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-1.5">
-                  ${Object.keys(ATT3).map(c => `<div class="rounded-xl border ${ATT3[c].soft} p-2"><div class="text-[11px] font-black">${c}</div><div class="text-[11px] leading-snug mt-0.5 whitespace-pre-line text-zinc-700">${escapeHtml(rub[c] || '')}</div></div>`).join('')}
-                </div>
-              </div>`;
-          })() : ''}
-          ${open && evalCols.some(o => o.key === open) ? (() => {
-            const o = evalCols.find(x => x.key === open);
-            const r = getRubric(sda, o.key) || {};
-            return `
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-bold text-zinc-700">${o.short} · ${escapeHtml(o.label)}</span>
-                  <button onclick="openRubricModal('${sda.id}','${o.key}')" class="font-semibold text-zinc-600 hover:text-zinc-900"><i class="fa-solid fa-pen text-[9px] mr-1"></i>${Object.keys(r).length ? 'Editar rúbrica' : 'Crear rúbrica'}</button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-5 gap-1.5">
-                  ${LEVEL_CODES.map(c => `<div class="rounded-xl border ${LEVEL_SOFT[c]} p-2"><div class="text-[11px] font-black">${c}</div><div class="text-[11px] leading-snug mt-0.5 whitespace-pre-line">${r[c] ? escapeHtml(r[c]) : '<span class="opacity-50 italic">—</span>'}</div></div>`).join('')}
-                </div>
-              </div>`;
-          })() : ''}
-        </div>`;
-    }
-
     // Files del mode Avaluar
     window.diariSetAttitudeLevel = function(stId, code) {
       updateRecord(stId, rec => { rec.act = rec.act === code ? null : code; });
     };
-
-    function renderDiariEvalRows(group, session, sda, evalCols, students) {
-      const mode = window.appState.diariGradeInput;
-      const attRule = getAttitudeRule();
-      return students.map((st, idx) => {
-        const r = getRecord(session, st.id);
-        const a = r.a || 'P';
-        const absent = a === 'F' || a === 'FJ';
-        const g = (sda && group.grades && group.grades[sda.id] && group.grades[sda.id][st.id]) || {};
-        const cells = evalCols.map((o, ci) => {
-          const avg = g[o.key];
-          const hist = sda ? getGradeHist(group, sda.id, st.id, o.key) : null;
-          const nH = hist ? Object.keys(hist).length : 0;
-          // Si l'objectiu ja s'ha avaluat en altres sessions, aquí es mostra la nota D'AQUESTA sessió
-          // Cada sessió té la seva pròpia nota: aquí només es marca la d'AQUEST dia (la mitjana surt a part)
-          const v = sda ? sessionGradeOf(group, sda.id, st.id, o.key, window.appState.diariDate) : avg;
-          const has = v !== undefined && v !== null && v !== '';
-          const code = has ? getLevel(v).code : null;
-          const avgTxt = (avg !== undefined && avg !== null && (nH > 1 || !has)) ? (nH ? `mitj. ${fs(avg, group)} (${nH})` : `actual ${fs(avg, group)}`) : '';
-          if (mode === 'numbers') {
-            return `<label class="flex flex-col items-center gap-0.5" title="${escapeHtml(o.label)}">
-              <span class="text-[9px] font-bold text-zinc-400 leading-none">${o.short}</span>
-              <input type="text" inputmode="decimal" value="${has ? toDisp(v, group) : ''}" data-idx="${idx}" data-col="${ci}" placeholder="–"
-                onfocus="this.select()" onkeydown="diariGradeKeydown(event, ${idx}, ${ci})" onblur="diariSetGrade('${sda.id}', ${st.id}, '${o.key}', this)"
-                class="diari-grade w-16 h-10 text-center rounded-lg font-mono text-sm outline-none border border-zinc-200 focus:ring-2 focus:ring-zinc-900 ${getScoreColorClass(has ? v : '')}">
-              <span class="diari-avg text-[9px] font-mono text-indigo-500 leading-none h-2.5">${avgTxt}</span>
-            </label>`;
-          }
-          const rub = getRubric(sda, o.key) || {};
-          return `<div class="flex flex-col gap-0.5">
-            <span class="text-[9px] font-bold text-zinc-400 leading-none">${o.short}${has ? ` <span class="font-mono text-zinc-500">${fs(v, group)}</span>` : ''}${avgTxt ? ` <span class="font-mono text-indigo-500">${avgTxt}</span>` : ''}${(() => { const pen = getRobaPenalty(group, sda, st.id, o.key); return pen ? ` <span class="text-rose-600" title="${pen.n} cop(s) sense roba"><i class="fa-solid fa-shirt"></i> −${pen.minus} → ${getEffectiveGrade(group, sda, st.id, o.key, v)}</span>` : ''; })()}</span>
-            <div class="flex gap-0.5">
-              ${LEVEL_CODES.map(c => `<button onclick="diariSetLevel('${sda.id}', ${st.id}, '${o.key}', '${c}')" title="${c} · ${LEVEL_NAMES[c]}${rub[c] ? '\n' + escapeHtml(rub[c]) : ''}"
-                class="h-10 min-w-[40px] px-1.5 rounded-lg border text-[11px] font-black transition ${code === c ? LEVEL_ON[c] : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">${c}</button>`).join('')}
-            </div>
-          </div>`;
-        }).join('') + (attRule.enabled ? `<div class="flex flex-col gap-0.5 ${absent ? 'opacity-30 pointer-events-none' : ''} ${evalCols.length ? 'lg:pl-3 lg:border-l lg:border-zinc-200' : ''}">
-            <span class="text-[9px] font-bold text-violet-500 leading-none"><i class="fa-solid fa-hand-holding-heart mr-0.5"></i>ACTITUD${typeof r.act === 'number' ? ` <span class="font-mono text-violet-400" title="Importat d'iDoceo">${fs(r.act)}</span>` : ''}${r.pos || r.neg ? ` <span class="font-mono text-zinc-400">+${r.pos || 0}/−${r.neg || 0}</span>` : ''}</span>
-            <div class="flex gap-0.5">
-              ${attRule.mode === 'tres' ? att3Buttons(st.id, r.act) : LEVEL_CODES.map(c => { const actCode = typeof r.act === 'number' ? getLevel(r.act).code : (ATT3[r.act] ? getLevel(actValue(r.act)).code : r.act); return `<button onclick="diariSetAttitudeLevel(${st.id}, '${c}')" title="Actitud d'avui: ${c} · ${LEVEL_NAMES[c]}"
-                class="h-10 min-w-[40px] px-1.5 rounded-lg border text-[11px] font-black transition ${actCode === c ? LEVEL_ON[c] : 'bg-white text-zinc-400 border-zinc-200 hover:border-zinc-400'}">${c}</button>`; }).join('')}
-            </div>
-          </div>` : '');
-        return `
-          <div class="px-3 py-2.5 flex flex-col lg:flex-row lg:items-center gap-2 ${absent ? 'bg-rose-50/40' : ''}">
-            <div class="flex items-center gap-2 min-w-0 lg:w-56 shrink-0">
-              <span class="text-[10px] font-mono text-zinc-400 w-5 text-right shrink-0">${idx + 1}</span>
-              <span class="text-xs font-bold text-zinc-900 truncate">${escapeHtml(st.name)}</span>
-              ${a !== 'P' ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded ${ATT_CODES[a].on}">${a}</span>` : ''}
-              ${r.p ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${PRACTICE_CODES[r.p].on}">${PRACTICE_CODES[r.p].short}</span>` : ''}
-            </div>
-            <div class="flex flex-wrap items-end gap-3 lg:ml-auto">${cells}</div>
-          </div>`;
-      }).join('');
-    }
 
     // ================== FITXA DE L'ALUMNE ==================
 
@@ -14362,6 +14131,7 @@
       window.appState.currentScreen = name;
       const navKey = name === 'class' ? 'classes' : name;
       document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === navKey));
+      document.body.classList.toggle('on-class', name === 'class');
       renderSidebarClasses();
       window.scrollTo(0, 0);
     }
@@ -14377,7 +14147,7 @@
       const groups = window.appData.groups || {};
       box.innerHTML = Object.keys(groups).map(g => `
         <button onclick="enterClass('${g}')" class="side-class ${window.appState.currentScreen === 'class' && window.appData.activeGroupId === g ? 'active' : ''}">
-          <span class="w-3 h-3 rounded-full border border-black/10 shrink-0 ${groupDotClass(groups[g])}"></span>
+          <span class="v-dot" style="background:${groupHex(groups[g])[2]}"></span>
           <span class="truncate">${escapeHtml(groups[g].name)}</span>
         </button>`).join('') + `
         <button onclick="openNewGroupModal()" class="side-class text-zinc-400 hover:text-zinc-900"><i class="fa-solid fa-plus w-3 text-[10px]"></i><span>Nova classe</span></button>`;
@@ -14562,14 +14332,13 @@
         </div>`;
       };
       box.innerHTML = `
-        <div class="bg-white border ${list.some(n => n.level === 'important') ? 'border-rose-200' : 'border-zinc-200'} rounded-3xl overflow-hidden shadow-subtle">
-          <div class="flex items-center gap-2 px-4 py-3 border-b border-zinc-100">
-            <i class="fa-solid fa-bullhorn text-amber-500"></i>
-            <h3 class="text-sm font-bold text-zinc-900 flex-1">Avisos ${list.length ? `<span class="font-mono text-xs text-zinc-400 ml-1">${list.length}</span>` : ''}</h3>
-            <button onclick="openNoticeModal()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-zinc-900 text-white"><i class="fa-solid fa-plus mr-1"></i>Afegir avís</button>
+        <div class="v-card">
+          <div class="flex items-center gap-2 pr-3">
+            <h3 class="v-h3 flex-1">Avisos ${list.length ? `<span class="font-mono text-xs text-zinc-400 ml-1">${list.length}</span>` : ''}</h3>
+            <button onclick="openNoticeModal()" class="v-btn"><i class="fa-solid fa-plus"></i>Afegir</button>
           </div>
           ${list.length ? `<div class="divide-y divide-zinc-100">${list.map(item).join('')}</div>`
-            : `<div class="px-4 py-3 text-xs text-zinc-400">Cap avís. Afegeix-ne per recordar coses com "El 18 de desembre no tenim el camp de futbol".</div>`}
+            : `<div class="px-[18px] pb-4 text-sm text-zinc-500">Cap avís. Afegeix-ne per recordar coses com "El 18 de desembre no tenim el camp de futbol".</div>`}
         </div>`;
     };
 
@@ -14653,112 +14422,377 @@
       renderHomeAgenda();
     };
 
+    // ================== ASPECTE NOU (2027): colors pastel, dibuixos de les SdA i menús «···» ==================
+    const PASTEL_HEX = {
+      'pastel-blue': ['#c9e0fd', '#1e3a8a', '#8fbcf8'], 'pastel-green': ['#c8efd3', '#14532d', '#86d9a0'], 'pastel-purple': ['#e6d5fb', '#581c87', '#c4a1f2'],
+      'pastel-orange': ['#fdd9bd', '#7c2d12', '#f7b07c'], 'pastel-rose': ['#fcd3de', '#881337', '#f59db4'], 'pastel-amber': ['#fde7b6', '#78350f', '#f7cb6b'],
+      'pastel-teal': ['#bdede6', '#134e4a', '#76d3c6'], 'pastel-indigo': ['#d5d9fc', '#312e81', '#a3abf5']
+    };
+    function groupHex(g) { return PASTEL_HEX[(g && g.color) || 'pastel-blue'] || PASTEL_HEX['pastel-blue']; }
+    function groupStyle(g) { const h = groupHex(g); return `background:${h[0]};color:${h[1]}`; }
+    const BAD_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.12em;display:inline-block" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><ellipse cx="8.6" cy="8" rx="5" ry="6.2" transform="rotate(-38 8.6 8)"/><path d="M5 6l6.5 7M7.6 3.8l5.5 6.4M4.6 10.4l7-6M7 12.6l6.3-5.4" stroke-width=".9"/><path d="M12.4 12.9L20 21.5" stroke-width="2.4"/><path d="M18.2 10.2l1.2-5.4 3.2 2.6z" fill="currentColor" stroke-width="1"/><circle cx="18" cy="11" r="1.5" fill="currentColor" stroke="none"/></svg>';
+    // Dibuix de cada SdA segons les paraules del títol
+    const SDA_ICON_RULES = [
+      [/badminton|volant/, 'bad'], [/aquati|natacio|piscina|nedar|crol|salvament/, 'person-swimming'], [/orientacio|mapa|brujola/, 'compass'],
+      [/padel|tennis|pala|raqueta|pickleball/, 'table-tennis-paddle-ball'], [/basquet|basket/, 'basketball'], [/futbol|futsal/, 'futbol'],
+      [/volei|datchball|dodge|camp dividit|fistball|mata|cementiri/, 'volleyball'], [/rugbi|rugby|tag/, 'football'], [/beisbol|softbol|bat i/, 'baseball-bat-ball'], [/hoquei|floorball|stick/, 'hockey-puck'],
+      [/handbol|colpbol|pilota|frisbee|ultimate|invasio/, 'bullseye'], [/acro|circ|gimnas|parkour|equilibri|malabar/, 'person-falling'], [/dansa|ball|ritme|coreogra|expressio|corporal|teatre/, 'music'],
+      [/combat|judo|lluita|esgrima|defensa/, 'hand-fist'], [/patin|skate/, 'person-skating'], [/bici|btt|cicl/, 'person-biking'], [/escala|rocodrom/, 'mountain'], [/senderis|natura|excursio|muntanya|trekking/, 'person-hiking'],
+      [/esqui|neu/, 'person-skiing'], [/atlet|cursa|correr|velocitat|relleu|resisten|marxa/, 'person-running'], [/forma|salut|condicio|fisica|forca|entren|habits|fitness|cos/, 'heart-pulse'],
+      [/ioga|relaxa|postural|pilates/, 'spa'], [/mon|cultur|tradicional|populars/, 'earth-europe'], [/torneig|lliga|olimp|competic/, 'trophy'], [/joc/, 'dice']
+    ];
+    function sdaIconName(sda) {
+      if (sda && sda.icon) return sda.icon;
+      const t = String((sda && sda.title) || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const r = SDA_ICON_RULES.find(x => x[0].test(t));
+      return r ? r[1] : 'person-running';
+    }
+    function sdaIconHtml(sda) { const n = sdaIconName(sda); return n === 'bad' ? BAD_SVG : `<i class="fa-solid fa-${n}" aria-hidden="true"></i>`; }
+    window.sdaIconHtml = sdaIconHtml;
+    // «Cognoms, Nom» → [nom, cognoms]
+    function splitName(n) { const p = String(n || '').split(','); return p.length > 1 ? [p.slice(1).join(',').trim(), p[0].trim()] : [String(n || '').trim(), '']; }
+    const AV_COLORS = ['#dbeafe', '#fce7f3', '#dcfce7', '#fef3c7', '#e0e7ff'];
+    function studentAvatar(st, idx) {
+      const [a, b] = splitName(st.name); const w = b ? [a, b] : a.split(/\s+/);
+      const ini = (w[0] || '').charAt(0) + ((w[1] || '').charAt(0));
+      return `<span class="v-av" style="background:${AV_COLORS[idx % 5]}">${escapeHtml(ini.toUpperCase())}</span>`;
+    }
+    function studentNameHtml(st, extra = '') {
+      const [a, b] = splitName(st.name);
+      return `<b class="v-n1">${escapeHtml(a)}</b>${b || extra ? `<span class="v-n2x">${extra}<span class="v-n2">${escapeHtml(b)}</span></span>` : ''}`;
+    }
+    // Menús «···»: es tanquen en tocar fora o en triar una opció
+    document.addEventListener('click', e => {
+      document.querySelectorAll('details.v-menu[open]').forEach(d => {
+        if (!d.contains(e.target) || e.target.closest('.v-pop button')) d.open = false;
+      });
+    });
+
+    // Quadern: veure les notes com a nivells (AN) o com a números (3,00)
+    if (!window.appState.gridShow) { try { window.appState.gridShow = localStorage.getItem('EF_GRID_SHOW') || 'levels'; } catch (e) { window.appState.gridShow = 'levels'; } }
+    function applyGridShow() {
+      const lv = window.appState.gridShow === 'levels' && !isN10();
+      const v = document.getElementById('viewSda'); if (v) v.classList.toggle('grid-levels', lv);
+      const b = document.getElementById('btnGridShowTxt'); if (b) b.textContent = window.appState.gridShow === 'levels' ? 'Veure les notes en números' : 'Veure les notes en nivells';
+      const w = document.getElementById('btnGridShow'); if (w) w.classList.toggle('hidden', isN10());
+    }
+    window.toggleGridShow = function() {
+      window.appState.gridShow = window.appState.gridShow === 'levels' ? 'numbers' : 'levels';
+      try { localStorage.setItem('EF_GRID_SHOW', window.appState.gridShow); } catch (e) {}
+      applyGridShow();
+    };
+
+    // ---------- DIARI ----------
+    window.diariToggleMore = function(stId) {
+      window.appState.diariMore = window.appState.diariMore === stId ? null : stId;
+      renderDiariView();
+    };
+    window.setDiariActiveKey = function(k) {
+      window.appState.diariActiveKey = k; window.appState.diariRubFull = false;
+      renderDiariView();
+    };
+    window.toggleDiariPlan = function() { window.appState.diariPlanShow = !window.appState.diariPlanShow; renderDiariView(); };
+    window.toggleRubFull = function() { window.appState.diariRubFull = !window.appState.diariRubFull; renderDiariView(); };
+
+    function twoCols(rows) {
+      const h = Math.ceil(rows.length / 2);
+      return `<div class="v-cols"><div>${rows.slice(0, h).join('')}</div><div>${rows.slice(h).join('')}</div></div>`;
+    }
+
+    function diariPlanBar(group, iso, session) {
+      const gId = window.appData.activeGroupId;
+      const p = getSessionPlan(group, iso); const has = planHasContent(p);
+      const sda = (session && (group.sdas || []).find(s => s.id === session.sdaId)) || planSdaFind(group, p);
+      const open = !!window.appState.diariPlanShow;
+      const trimSdas = session ? (group.sdas || []).filter(s => s.trim === session.trim) : [];
+      const title = has ? (p.title || 'Sessió') : 'Sessió sense planificar';
+      return `<div class="v-plan" style="${groupStyle(group)}">
+        <button onclick="toggleDiariPlan()" class="v-planbar" aria-expanded="${open}">
+          <span class="text-2xl leading-none shrink-0">${sdaIconHtml(sda || p)}</span>
+          <span class="flex-1 min-w-0 truncate text-left">${sda ? `<b>${escapeHtml(sda.title)}</b> · ` : ''}${escapeHtml(title)}</span>
+          <span class="font-bold shrink-0"><span class="hidden sm:inline">${open ? 'Amagar' : 'Veure el pla'}</span> <i class="fa-solid fa-chevron-${open ? 'up' : 'down'} text-xs ml-1"></i></span>
+        </button>
+        ${open ? `<div class="v-planbody">
+          ${has ? `${p.objectiu ? `<div><i class="fa-solid fa-bullseye mr-1.5 opacity-60"></i>${escapeHtml(p.objectiu)}</div>` : ''}
+            ${evalKeysBadges(group, p)}<div class="space-y-1">${planPartsSummary(p)}</div>
+            ${p.material ? `<div><i class="fa-solid fa-box-open mr-1.5 opacity-60"></i>${escapeHtml(p.material)}</div>` : ''}` : ''}
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openSessionPlanModal('${gId}','${iso}')" class="v-btn"><i class="fa-solid fa-pen"></i>${has ? 'Editar el pla' : 'Planificar'}</button>
+            ${sda && sdaDocsCount(sda) ? `<button onclick="openSdaDocs('${sda.id}')" class="v-btn"><i class="fa-solid fa-paperclip"></i>Documents (${sdaDocsCount(sda)})</button>` : ''}
+          </div>
+          ${session ? `<div class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-2">
+            <select onchange="diariSetSessionField('trim', this.value)" aria-label="Trimestre de la sessió" class="v-in">${[1, 2, 3].map(t => `<option value="${t}" ${session.trim === t ? 'selected' : ''}>${t}${['', 'r', 'n', 'r'][t]} trimestre</option>`).join('')}</select>
+            <select onchange="diariSetSessionField('sdaId', this.value)" aria-label="SdA de la sessió" class="v-in"><option value="">— Sense SdA —</option>${trimSdas.map(s => `<option value="${s.id}" ${s.id === session.sdaId ? 'selected' : ''}>${escapeHtml(s.title)}</option>`).join('')}</select>
+          </div>
+          <input type="text" value="${escapeHtml(session.note || '')}" oninput="diariSetSessionField('note', this.value)" placeholder="Què s'ha treballat avui? (opcional)" class="v-in w-full">` : ''}
+        </div>` : ''}
+      </div>`;
+    }
+
+    function diariListRow(group, session, st, idx, minP) {
+      const r = getRecord(session, st.id);
+      const a = r.a || 'P', absent = isAbsentCode(a);
+      const stats = getStudentAttendanceStats(group, st.id, session.trim);
+      const more = window.appState.diariMore === st.id;
+      const att = getAttitudeRule();
+      const tag = (txt, cls, tip) => `<span class="v-tag ${cls}" ${tip ? `title="${escapeHtml(tip)}"` : ''}>${txt}</span>`;
+      const tags = [];
+      if (r.absPer) { const T = PERIOD_TYPES[periodType(r.absPer)]; tags.push(tag(`<i class="fa-solid ${T.icon}"></i> ${T.badge}`, r.aAuto ? T.chip : 'bg-zinc-100 text-zinc-500 line-through', (r.absPer.reason ? r.absPer.reason + ' · ' : '') + injuryPeriodText(r.absPer))); }
+      if (r.inj) tags.push(tag('<i class="fa-solid fa-user-injured"></i> Lesionat', r.injOff ? 'bg-zinc-100 text-zinc-500 line-through' : 'bg-sky-100 text-sky-800', (r.inj.reason ? r.inj.reason + ' · ' : '') + injuryPeriodText(r.inj)));
+      if (!absent) {
+        if (r.p && !(r.p === 'L' && r.inj)) tags.push(tag(PRACTICE_CODES[r.p].short, PRACTICE_CODES[r.p].on));
+        if (r.sr) tags.push(tag('<i class="fa-solid fa-shirt"></i> Sense roba', PRACTICE_CODES.SR.on));
+      }
+      if (r.pos) tags.push(tag(`+${r.pos}`, 'bg-emerald-100 text-emerald-800')); if (r.neg) tags.push(tag(`−${r.neg}`, 'bg-rose-100 text-rose-800'));
+      if (stats.pct !== null && stats.pct < minP) tags.push(tag(`${Math.round(stats.pct)}% pràctica`, 'bg-rose-50 text-rose-700', `Per sota del mínim (${minP}%)`));
+      const key = (code, on) => `<button onclick="diariSetAttendance(${st.id}, '${code}')" title="${ATT_CODES[code].label}" aria-pressed="${on}" class="v-key ${on ? 'k-' + code : ''}">${ATT_CODES[code].short}</button>`;
+      return `<div class="v-row">
+        <div class="v-line">
+          ${studentAvatar(st, idx)}
+          <button onclick="openStudentFitxa(${st.id})" class="v-name" title="Obrir la fitxa">${studentNameHtml(st)}</button>
+          ${['P', 'F', 'R', 'FJ'].map(c => key(c, a === c)).join('')}
+          <button onclick="diariToggleMore(${st.id})" aria-label="Més opcions de ${escapeHtml(st.name)}" aria-expanded="${more}" class="v-key v-dots ${more || a === 'E' ? 'on' : ''}">${a === 'E' ? 'Exp' : '<i class="fa-solid fa-ellipsis"></i>'}<span id="diariObsInd_${st.id}" class="${r.obs ? '' : 'hidden'} v-obs"></span></button>
+        </div>
+        ${tags.length ? `<div class="v-tags">${tags.join('')}</div>` : ''}
+        ${more ? `<div class="v-more">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="diariSetAttendance(${st.id}, 'E')" title="${ATT_CODES.E.label}" class="v-opt ${a === 'E' ? 'on' : ''}"><i class="fa-solid fa-door-open"></i>Expulsat</button>
+            ${absent ? '' : Object.keys(PRACTICE_CODES).map(code => `<button onclick="diariTogglePractice(${st.id}, '${code}')" title="${PRACTICE_CODES[code].label}" class="v-opt ${(code === 'SR' ? r.sr : r.p === code) ? 'on' : ''}"><i class="fa-solid ${PRACTICE_CODES[code].icon}"></i>${{ NP: 'No fa pràctica', SR: 'Sense roba', L: 'Lesió' }[code]}</button>`).join('')}
+            <button onclick="openStudentFitxa(${st.id})" class="v-opt"><i class="fa-regular fa-id-card"></i>Fitxa · ${stats.pct === null ? '—' : Math.round(stats.pct) + '%'} pràctica</button>
+          </div>
+          ${absent ? '' : att.enabled && att.mode === 'tres' ? `<div class="flex flex-wrap items-center gap-1"><span class="font-semibold mr-1">Actitud</span>${att3Buttons(st.id, r.act, true)}</div>`
+            : att.mode !== 'tres' ? `<div class="flex items-center gap-1"><span class="font-semibold mr-1">Actitud</span>
+              <button onclick="diariAttitude(${st.id}, 'neg', 1)" class="v-opt">−${r.neg || ''}</button><button onclick="diariAttitude(${st.id}, 'pos', 1)" class="v-opt">+${r.pos || ''}</button>
+              ${r.pos || r.neg ? `<button onclick="updateRecordReset(${st.id})" title="Esborrar actitud d'avui" class="v-opt"><i class="fa-solid fa-rotate-left"></i></button>` : ''}</div>` : ''}
+          <textarea id="diariObs_${st.id}" rows="2" oninput="diariSetObs(${st.id}, this.value)" placeholder="Observació d'avui per a ${escapeHtml(splitName(st.name)[0])}..." class="v-in w-full">${escapeHtml(r.obs || '')}</textarea>
+        </div>` : ''}
+      </div>`;
+    }
+
+    // Avaluar: un objectiu cada vegada, amb la rúbrica a la vista
+    function diariEvalPanel(group, session, sda, evalOptions, evalKeys, students, iso) {
+      const att = getAttitudeRule(); const attOn = att.enabled;
+      const mode = window.appState.diariGradeInput;
+      if (!evalOptions.length && !attOn) return `<div class="v-empty">Tria la SdA de la sessió a «Veure el pla» per poder posar notes.</div>`;
+      const ids = evalOptions.map(o => o.key).concat(attOn ? ['__act'] : []);
+      let key = window.appState.diariActiveKey;
+      if (!ids.includes(key)) key = evalKeys[0] || ids[0];
+      const isAct = key === '__act';
+      const opt = evalOptions.find(o => o.key === key);
+      const clean = l => String(l || '').replace(/^\s*O[AG]\d+\s*[:.\-–]\s*/i, '');
+      const short = l => { const t = clean(l); return t.length > 30 ? t.slice(0, 29).trim() + '…' : t; };
+      const valOf = st => isAct ? getRecord(session, st.id).act : sessionGradeOf(group, sda.id, st.id, key, iso);
+      const hasV = v => v !== undefined && v !== null && v !== '';
+      const here = (group.students || []).filter(st => !isAbsentCode(getRecord(session, st.id).a));
+      const done = here.filter(st => hasV(valOf(st))).length;
+      const acts = sda ? sdaActs(sda).slice().sort((x, y) => (y.date === iso) - (x.date === iso)) : [];
+      const tres = isAct && att.mode === 'tres';
+      const codes = tres ? Object.keys(ATT3) : LEVEL_CODES;
+      const rub = isAct ? (tres ? att.rub : {}) : (getRubric(sda, key) || {});
+      const anyRub = codes.some(c => rub[c] && String(rub[c]).trim());
+      const missing = !isAct && codes.some(c => !rub[c] || !String(rub[c]).trim());
+      const full = window.appState.diariRubFull;
+      const chips = `<div class="v-chips">
+        ${evalOptions.map(o => `<button onclick="setDiariActiveKey('${o.key}')" title="${escapeHtml(o.short + ' · ' + clean(o.label))}" class="v-chip ${o.key === key ? 'on' : ''}">${evalKeys.includes(o.key) ? '<span class="v-pin" title="Previst per avui"></span>' : ''}${escapeHtml(short(o.label) || o.short)}</button>`).join('')}
+        ${attOn ? `<button onclick="setDiariActiveKey('__act')" class="v-chip ${isAct ? 'on' : ''}">Actitud</button>` : ''}
+        ${acts.map(a => `<button onclick="openActGrade('${sda.id}', '${a.id}')" title="Activitat avaluable" class="v-chip act"><i class="fa-solid fa-clipboard-check"></i>${escapeHtml(a.title)}</button>`).join('')}
+        ${sda ? `<button onclick="openSdaActs('${sda.id}')" title="Activitats avaluables" aria-label="Activitats avaluables" class="v-chip act"><i class="fa-solid fa-plus"></i>${acts.length ? '' : 'Activitat'}</button>` : ''}
+      </div>`;
+      const rubTools = `<div class="v-rubbar">
+        <span class="flex-1 min-w-0 truncate">${isAct ? "<b>Actitud d'avui</b>" : `<b>${opt.short}</b> · ${escapeHtml(clean(opt.label))}`}</span>
+        <span class="whitespace-nowrap">${done} de ${here.length} amb nota</span>
+        ${isAct ? `<button onclick="goToSettings()" title="Editar la rúbrica" aria-label="Editar la rúbrica" class="v-mini"><i class="fa-solid fa-pen"></i></button>`
+          : `${missing ? `<button onclick="fillEmptyRubricsUI('${sda.id}')" class="v-mini"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Omplir rúbrica</button>` : ''}
+            <button onclick="openRubricModal('${sda.id}','${key}')" title="Editar la rúbrica" aria-label="Editar la rúbrica" class="v-mini"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="setDiariGradeInput('${mode === 'numbers' ? 'buttons' : 'numbers'}')" title="Canviar entre botons i números" class="v-mini">${mode === 'numbers' ? 'Botons' : 'Números'}</button>`}
+      </div>`;
+      const rubHtml = anyRub ? `<button onclick="toggleRubFull()" title="${full ? 'Escurçar' : 'Llegir la rúbrica sencera'}" class="v-rub ${full ? 'full' : ''}" style="--n:${codes.length}">${codes.map(c => `<span class="l-${c}"><b>${c}</b><span>${escapeHtml(rub[c] || '—')}</span></span>`).join('')}</button>` : '';
+      const rows = students.map((st, idx) => {
+        const r = getRecord(session, st.id); const a = r.a || 'P';
+        if (isAbsentCode(a)) return `<div class="v-row"><div class="v-line opacity-60">${studentAvatar(st, idx)}<div class="v-name">${studentNameHtml(st)}</div><span class="font-semibold text-sm">${a === 'E' ? 'Expulsat' : 'Absent avui'}</span></div></div>`;
+        const v = valOf(st), has = hasV(v);
+        let keysHtml, tags = [], mean = '';
+        if (isAct) {
+          const cur = tres ? actAs3(r.act) : (typeof r.act === 'number' ? getLevel(r.act).code : (ATT3[r.act] ? getLevel(actValue(r.act)).code : r.act));
+          keysHtml = codes.map(c => `<button onclick="diariSetAttitudeLevel(${st.id}, '${c}')" aria-pressed="${cur === c}" ${rub[c] ? `title="${escAttr(rub[c])}"` : ''} class="v-key ${cur === c ? 'l-' + c : ''}">${c}</button>`).join('');
+        } else {
+          const g = (group.grades && group.grades[sda.id] && group.grades[sda.id][st.id]) || {};
+          const avg = g[key]; const hist = getGradeHist(group, sda.id, st.id, key); const nH = hist ? Object.keys(hist).length : 0;
+          const avgTxt = hasV(avg) && (nH > 1 || !has) ? (fs(avg, group)) : '';
+          if (avgTxt) mean = `<span class="v-mean" title="${nH ? `Mitjana de ${nH} sessions` : 'Nota actual'}">x̄ ${avgTxt}</span>`;
+          const pen = getRobaPenalty(group, sda, st.id, key);
+          if (pen) tags.push(`<span class="v-tag bg-orange-100 text-orange-800" title="${pen.n} cop(s) sense roba"><i class="fa-solid fa-shirt"></i> −${pen.minus} → ${getEffectiveGrade(group, sda, st.id, key, v)}</span>`);
+          if (mode === 'numbers') keysHtml = `<input type="text" inputmode="decimal" value="${has ? toDisp(v, group) : ''}" data-idx="${idx}" data-col="0" placeholder="–" aria-label="Nota de ${escapeHtml(st.name)}" onfocus="this.select()" onkeydown="diariGradeKeydown(event, ${idx}, 0)" onblur="diariSetGrade('${sda.id}', ${st.id}, '${key}', this)" class="diari-grade w-20 h-10 text-center rounded-xl font-mono text-base outline-none border border-zinc-300 focus:ring-2 focus:ring-zinc-900 ${getScoreColorClass(has ? v : '')}"><span class="diari-avg hidden"></span>`;
+          else { const code = has ? getLevel(v).code : null; keysHtml = codes.map(c => `<button onclick="diariSetLevel('${sda.id}', ${st.id}, '${key}', '${c}')" aria-pressed="${code === c}" title="${c} · ${LEVEL_NAMES[c]}" class="v-key ${code === c ? 'l-' + c : ''}">${c}</button>`).join(''); }
+        }
+        if (a === 'R') tags.push('<span class="v-tag bg-amber-100 text-amber-800">Retard</span>');
+        if (r.p) tags.push(`<span class="v-tag ${PRACTICE_CODES[r.p].on}">${PRACTICE_CODES[r.p].short}</span>`);
+        return `<div class="v-row"><div class="v-line">${studentAvatar(st, idx)}<div class="v-name">${studentNameHtml(st, mean)}</div>${keysHtml}</div>${tags.length ? `<div class="v-tags">${tags.join('')}</div>` : ''}</div>`;
+      });
+      return chips + rubTools + rubHtml + (rows.length ? twoCols(rows) : '<div class="v-empty">Cap alumne coincideix amb la cerca.</div>');
+    }
+
+    function renderDiariTop(group, iso, dayStatus) {
+      const session = getGroupSessions(group)[iso];
+      const slot = getGroupTimetable(group).find(s => s.day === isoToDate(iso).getDay());
+      const lab = document.getElementById('diariDateLabel');
+      const sub = [slot ? `${slot.start} a ${slot.end}` : (getGroupDays(group).length ? "No és dia d'EF" : ''), slot && slot.place ? slot.place : ''].filter(Boolean).join(' · ');
+      const off = dayStatus.holiday ? dayStatus.holiday.label : dayStatus.cancel ? 'No es fa · ' + cancelReasonLabel(dayStatus.cancel) : '';
+      const lt = formatLongDateCa(iso);
+      lab.innerHTML = `<b>${lt.charAt(0).toUpperCase() + lt.slice(1)}</b><span>${escapeHtml(off || sub || 'Toca per canviar el dia')}</span>`;
+      document.getElementById('diariTodayBtn').classList.toggle('hidden', iso === todayISO());
+      const task = window.appState.diariTask === 'avaluar' ? 'avaluar' : 'llista';
+      document.getElementById('diariTaskSeg').innerHTML = [['llista', 'fa-list-check', 'Passar llista'], ['avaluar', 'fa-star', 'Avaluar']].map(([t, i, l]) => `<button onclick="setDiariTask('${t}')" aria-pressed="${task === t}" class="${task === t ? 'active' : ''}"><i class="fa-solid ${i} mr-2"></i>${l}</button>`).join('');
+      document.querySelectorAll('#viewDiari .needs-session').forEach(e => e.classList.toggle('hidden', !session));
+    }
+
+    function renderDiariBody(group, session, students, iso) {
+      const sda = (group.sdas || []).find(s => s.id === session.sdaId);
+      const evalOptions = getSdaEvalOptions(sda);
+      const evalKeys = getDiariEvalKeys(group, session, iso).filter(k => evalOptions.some(o => o.key === k));
+      const all = group.students || [];
+      const c = { P: 0, F: 0, FJ: 0, E: 0, R: 0, NP: 0, SR: 0, L: 0 };
+      all.forEach(st => { const r = getRecord(session, st.id); c[r.a || 'P']++; if (r.p && !isAbsentCode(r.a)) c[r.p]++; if (r.sr && !isAbsentCode(r.a)) c.SR++; });
+      const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+      const cnt = [[c.P + c.R, 'present', 'presents', 'bg-emerald-100 text-emerald-800', 1], [c.F, 'falta', 'faltes', 'bg-rose-100 text-rose-700'], [c.FJ, 'justificada', 'justificades', 'bg-sky-100 text-sky-800'], [c.R, 'retard', 'retards', 'bg-amber-100 text-amber-800'],
+        [c.E, 'expulsat', 'expulsats', 'bg-violet-100 text-violet-800'], [c.SR, 'sense roba', 'sense roba', 'bg-orange-100 text-orange-800'], [c.NP + c.L, 'no fa pràctica', 'no fan pràctica', 'bg-zinc-200 text-zinc-700']]
+        .filter(x => x[0] || x[4]).map(x => `<span class="v-count ${x[3]}">${pl(x[0], x[1], x[2])}</span>`).join('');
+      if (window.appState.diariTask === 'avaluar') return diariEvalPanel(group, session, sda, evalOptions, evalKeys, students, iso);
+      const minP = getMinPractice(group);
+      const rows = students.map((st, idx) => diariListRow(group, session, st, idx, minP));
+      return `<div class="flex flex-wrap items-center gap-1.5">${cnt}<span class="hidden lg:inline ml-auto text-sm text-zinc-500">Tothom surt present: marca només les excepcions</span></div>
+        ${rows.length ? twoCols(rows) : '<div class="v-empty">Cap alumne coincideix amb la cerca.</div>'}`;
+    }
+
+    // ---------- AVUI ----------
+    function homeEntries(iso) {
+      if (getHoliday(iso)) return [];
+      const dow = isoToDate(iso).getDay();
+      window.appState.deptRefIso = iso;
+      const e = getAllEntries().filter(x => x.day === dow);
+      window.appState.deptRefIso = null;
+      return e;
+    }
+    function homeHeroHtml(e, iso) {
+      const today = todayISO(); const now = new Date(); const nm = now.getHours() * 60 + now.getMinutes();
+      const grp = e.group, gId = e.gId, plan = getSessionPlan(grp, iso), has = planHasContent(plan), sda = planSdaFind(grp, plan);
+      const st = timeToMin(e.start), en = timeToMin(e.end);
+      const mins = n => n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ' ' + (n % 60) + ' min' : ''}` : `${n} minut${n === 1 ? '' : 's'}`;
+      const dn = isoToDate(iso).toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      const when = iso !== today ? `${iso < today ? 'Dia passat' : 'Propera classe'} · ${dn}` : nm < st ? `Comença d'aquí a ${mins(st - nm)}` : nm < en ? `Ara mateix · queden ${mins(en - nm)}` : 'Classe acabada';
+      const place = e.deptSpace ? e.deptSpace.name : e.place;
+      const session = grp.sessions && grp.sessions[iso];
+      const h = groupHex(grp);
+      const firstPart = has ? (plan.objectiu || Object.values(plan.parts || {}).map(x => x && x.text).filter(Boolean)[1] || Object.values(plan.parts || {}).map(x => x && x.text).filter(Boolean)[0] || '') : '';
+      const planBtn = p => `<button onclick="openSessionPlanModal('${gId}', '${iso}')" class="v-hbtn" ${p ? `style="background:${h[1]};color:#fff"` : ''}><i class="fa-solid fa-calendar-check"></i>${has ? 'Planificació' : 'Planificar'}</button>`;
+      return `<div class="v-hero" style="background:${h[0]};color:${h[1]}">
+        <div class="v-heroic" aria-hidden="true">${sdaIconHtml(sda || plan)}</div>
+        <div class="font-bold">${when}</div>
+        <button onclick="enterClass('${gId}')" class="v-herot">${escapeHtml(grp.name)}</button>
+        <div class="font-semibold sm:text-lg">${e.start || '--:--'}${e.end ? ` a ${e.end}` : ''}${place ? ` · ${escapeHtml(place)}` : ''} · ${(grp.students || []).length} alumnes</div>
+        <div class="v-herop"><b class="text-[17px]">${has ? `${sda ? escapeHtml(sda.title) + ' · ' : ''}${escapeHtml(plan.title || 'Sessió planificada')}` : 'Encara no has planificat aquesta sessió'}</b>
+          ${firstPart ? `<div class="line-clamp-2">${escapeHtml(firstPart)}</div>` : ''}${has && plan.material ? `<div class="line-clamp-1">Material: ${escapeHtml(plan.material)}</div>` : ''}</div>
+        <div class="v-hbtns">${iso > today ? planBtn(1) + `<button onclick="enterClass('${gId}')" class="v-hbtn"><i class="fa-solid fa-users"></i>Obrir la classe</button>`
+          : `<button onclick="setHomeTask('llista'); openDiariFor('${gId}', '${iso}')" class="v-hbtn" style="background:${h[1]};color:#fff"><i class="fa-solid fa-list-check"></i>${session ? 'Obrir llista' : 'Passar llista'}</button>
+             <button onclick="setHomeTask('avaluar'); openDiariFor('${gId}', '${iso}')" class="v-hbtn"><i class="fa-solid fa-star"></i>Avaluar</button>${planBtn(0)}`}</div>
+      </div>`;
+    }
+    window.setHomeTask = function(t) { window.appState.diariTask = t; };
+    function homeRowHtml(e, iso) {
+      const start = e.start || '--:--', end = e.end || '';
+      const time = `<div class="v-time">${start}<span>${end}</span></div>`;
+      if (e.kind === 'other') {
+        const ty = OTHER_SLOT_TYPES[e.type] || OTHER_SLOT_TYPES.altre, c = getCancellation(e.id, iso);
+        return `<div class="v-hrow ${c ? 'opacity-50' : ''}">${time}<span class="v-ic bg-zinc-100 text-zinc-500"><i class="fa-solid ${ty.icon}"></i></span><div class="flex-1 min-w-0"><b>${escapeHtml(entryTitle(e))}</b><div class="text-zinc-500 truncate">${c ? 'No es fa' : escapeHtml(e.place || ty.label || '')}</div></div></div>`;
+      }
+      const grp = e.group, gId = e.gId, today = todayISO();
+      const cancelled = getCancellation(e.id, iso, gId), session = grp.sessions && grp.sessions[iso];
+      const plan = getSessionPlan(grp, iso), has = planHasContent(plan), sda = planSdaFind(grp, plan);
+      const place = e.deptSpace ? e.deptSpace.name : e.place;
+      let f = 0; if (session) (grp.students || []).forEach(st => { const r = getRecord(session, st.id); if (r.a === 'F' || r.a === 'FJ') f++; });
+      const act = cancelled ? '' : session ? `<button onclick="openDiariFor('${gId}', '${iso}')" class="v-okbtn"><i class="fa-solid fa-circle-check"></i><span class="hidden sm:inline">${f ? `${f} falt${f === 1 ? 'a' : 'es'}` : 'Llista feta'}</span></button>`
+        : iso > today ? `<button onclick="openSessionPlanModal('${gId}', '${iso}')" class="v-btn">${has ? 'Obrir' : 'Planificar'}</button>` : `<button onclick="setHomeTask('llista'); openDiariFor('${gId}', '${iso}')" class="v-btn">Passar llista</button>`;
+      return `<div class="v-hrow ${cancelled ? 'opacity-60' : ''}">${time}<button onclick="enterClass('${gId}')" aria-label="Obrir ${escapeHtml(grp.name)}" class="v-ic" style="${groupStyle(grp)}">${sdaIconHtml(sda || plan)}</button>
+        <div class="flex-1 min-w-0"><div class="truncate"><b>${escapeHtml(grp.name)}</b>${place ? ` <span class="text-zinc-500">· ${escapeHtml(place)}</span>` : ''}</div>
+        <div class="truncate ${cancelled || has ? '' : 'text-amber-700 font-semibold'}">${cancelled ? 'No es fa · ' + escapeHtml(cancelReasonLabel(cancelled)) : has ? `${sda ? escapeHtml(sda.title) + ' · ' : ''}${escapeHtml(plan.title || 'Sessió planificada')}` : 'Sense planificar'}</div></div>${act}</div>`;
+    }
+    function homePending() {
+      const out = [], today = todayISO(), groups = window.appData.groups || {};
+      const f = iso => isoToDate(iso).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long' });
+      const lists = [], plans = [], notes = [];
+      Object.keys(groups).forEach(gId => {
+        const g = groups[gId]; if (!(g.students || []).length) return;
+        const ses = Object.keys(g.sessions || {}).sort();
+        try {
+          if (ses.length) getClassDates(g, gId, shiftIso(today, -1), { count: 3, dir: -1, includeOff: false, maxDays: 14 }).forEach(d => { if (d.iso > ses[0] && !g.sessions[d.iso]) lists.push([d.iso, g.name, `openDiariFor('${gId}', '${d.iso}')`]); });
+          const nx = getClassDates(g, gId, shiftIso(today, 1), { count: 1, includeOff: false, maxDays: 21 })[0];
+          if (nx && !planHasContent(getSessionPlan(g, nx.iso))) plans.push([nx.iso, g.name, `openSessionPlanModal('${gId}', '${nx.iso}')`]);
+        } catch (e) {}
+        (g.sdas || []).filter(s => s.trim === window.appState.currentTrim).forEach(s => { const p = getSdaProgress(g, s); if (p.filled && p.studentsPending) notes.push([p.studentsPending, g.name, s, `openSdaFromHome('${gId}', '${s.id}')`]); });
+      });
+      lists.sort((a, b) => b[0].localeCompare(a[0])).slice(0, 2).forEach(x => out.push({ i: 'list-check', c: 'bg-sky-100 text-sky-800', t: 'Llista sense passar', d: `${x[1]}, ${f(x[0])}`, a: x[2] }));
+      notes.slice(0, 2).forEach(x => out.push({ i: 'pen', c: 'bg-rose-100 text-rose-700', t: `${x[0]} alumne${x[0] === 1 ? '' : 's'} sense totes les notes`, d: `${x[1]}, ${x[2].title}`, a: x[3] }));
+      plans.sort((a, b) => a[0].localeCompare(b[0])).slice(0, 2).forEach(x => out.push({ i: 'calendar-plus', c: 'bg-amber-100 text-amber-800', t: 'Sessió sense planificar', d: `${x[1]}, ${f(x[0])}`, a: x[2] }));
+      return out;
+    }
     window.renderHomeAgenda = function() {
-      const box = document.getElementById('homeToday');
-      if (!box) return;
+      const box = document.getElementById('homeToday'), hero = document.getElementById('homeHero'), pend = document.getElementById('homePend');
+      if (!box || !hero || !pend) return;
       const today = todayISO();
-      const groups = window.appData.groups || {};
-      const hasTimetable = getAllEntries().length > 0;
-      if (!hasTimetable) {
-        box.innerHTML = `
-          <div class="bg-white border border-dashed border-zinc-300 rounded-3xl p-6 text-center space-y-2">
-            <i class="fa-regular fa-calendar text-2xl text-zinc-300"></i>
-            <p class="text-sm font-bold text-zinc-800">Encara no tens l'horari</p>
-            <p class="text-xs text-zinc-500">Afegeix el dia i l'hora de les teves classes i aquí veuràs les classes de cada dia.</p>
-            <button onclick="goToTimetable()" class="mt-1 text-xs font-bold px-3 py-2 rounded-xl bg-zinc-900 text-white">Crear l'horari</button>
-          </div>`;
+      const items = homePending();
+      pend.innerHTML = `<div class="v-card"><h3 class="v-h3">Pendent</h3>${items.length ? items.map(p => `<button onclick="${p.a}" class="v-pend"><span class="v-ic ${p.c}"><i class="fa-solid fa-${p.i}"></i></span><span class="min-w-0"><b>${escapeHtml(p.t)}</b><span class="block text-zinc-500 truncate">${escapeHtml(p.d)}</span></span></button>`).join('') : '<div class="px-4 pb-4 text-zinc-500"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Ho tens tot al dia.</div>'}</div>`;
+      if (!getAllEntries().length) {
+        hero.innerHTML = '';
+        box.innerHTML = `<div class="v-card p-6 text-center space-y-2"><b class="text-lg">Encara no tens l'horari</b><p class="text-zinc-500">Afegeix el dia i l'hora de les teves classes i aquí veuràs què toca cada dia.</p><button onclick="goToTimetable()" class="v-btn dark">Crear l'horari</button></div>`;
         return;
       }
-      // Dia a mostrar: el triat, avui si té classes, o la propera jornada
-      let iso = window.appState.homeDay;
-      let auto = false;
-      if (!iso) { iso = dayHasClasses(today) ? today : (findClassDay(today, 1) || today); auto = iso !== today; }
+      const isClass = (e, d) => e.kind === 'class' && !getCancellation(e.id, d, e.gId);
+      let iso = window.appState.homeDay || (dayHasClasses(today) ? today : (findClassDay(today, 1) || today));
       window.appState.homeDayShown = iso;
-      const d = isoToDate(iso);
-      const dow = d.getDay();
-      const isToday = iso === today;
-      const isPast = iso < today;
-      const dayName = d.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-      const diff = Math.round((d - isoToDate(today)) / 86400000);
-      const rel = isToday ? 'Avui' : diff === 1 ? 'Demà' : diff === -1 ? 'Ahir' : '';
+      const now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+      const entries = homeEntries(iso);
+      let hE = entries.find(e => isClass(e, iso) && (iso !== today || timeToMin(e.end) > nm)), hIso = iso;
+      if (!hE && iso === today && !window.appState.homeDay) { const n = findClassDay(today, 1); if (n) { hE = homeEntries(n).find(e => isClass(e, n)); hIso = n; } }
+      hero.innerHTML = hE ? homeHeroHtml(hE, hIso) : '';
+      const rest = entries.filter(e => !(hE && hIso === iso && e.id === hE.id));
       const hol = getHoliday(iso);
-      const now = new Date(); const nowMin = now.getHours() * 60 + now.getMinutes();
-
-      window.appState.deptRefIso = iso;
-      const entries = getAllEntries().filter(e => e.day === dow);
-      window.appState.deptRefIso = null;
-      const notices = (window.getNoticesForDate ? getNoticesForDate(iso) : []);
-
-      const card = e => {
-        const start = e.start || '--:--', end = e.end || '';
-        if (e.kind === 'other') {
-          const ty = OTHER_SLOT_TYPES[e.type] || OTHER_SLOT_TYPES.altre;
-          const c = getCancellation(e.id, iso);
-          return `<div class="flex items-center gap-3 border border-dashed ${ty.cls} ${c ? 'opacity-50' : ''} rounded-2xl px-4 py-2.5">
-            <div class="w-14 shrink-0 text-center"><div class="text-sm font-black font-mono leading-none">${start}</div><div class="text-[10px] font-mono opacity-60 mt-0.5">${end}</div></div>
-            <div class="flex-1 min-w-0 text-xs font-bold truncate"><i class="fa-solid ${ty.icon} text-[10px] mr-1 opacity-70"></i>${escapeHtml(entryTitle(e))}<span class="font-normal opacity-70">${c ? ' · No es fa' : e.place ? ' · ' + escapeHtml(e.place) : ''}</span></div>
-          </div>`;
-        }
-        const grp = e.group, gId = e.gId;
-        const theme = getGroupPastelTheme(grp);
-        const cancelled = getCancellation(e.id, iso, gId);
-        const session = grp.sessions && grp.sessions[iso];
-        const plan = getSessionPlan(grp, iso);
-        const planned = planHasContent(plan);
-        const sda = planSdaFind(grp, plan);
-        const isNow = isToday && timeToMin(e.start) <= nowMin && nowMin < timeToMin(e.end);
-        let f = 0, n = (grp.students || []).length;
-        if (session) (grp.students || []).forEach(st => { const r = getRecord(session, st.id); if (r.a === 'F' || r.a === 'FJ') f++; });
-        if (cancelled) return `<div class="flex items-center gap-3 bg-white border border-zinc-200 rounded-2xl px-4 py-3 opacity-60">
-            <div class="w-14 shrink-0 text-center"><div class="text-sm font-black font-mono leading-none line-through text-zinc-400">${start}</div></div>
-            <div class="flex-1 min-w-0"><span class="text-xs font-bold font-mono px-2 py-0.5 rounded border ${theme.badgeBg} line-through">${escapeHtml(grp.name)}</span>
-            <div class="text-[11px] text-zinc-500 mt-1"><i class="fa-solid fa-ban mr-1"></i>No es fa · ${escapeHtml(cancelReasonLabel(cancelled))}</div></div>
-          </div>`;
-        return `<div class="bg-white border ${isNow ? 'border-zinc-900 ring-2 ring-zinc-900/10' : session ? 'border-emerald-200' : 'border-zinc-200'} rounded-2xl px-4 py-3 shadow-subtle flex flex-col sm:flex-row sm:items-center gap-3">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
-              <div class="w-14 shrink-0 text-center"><div class="text-base font-black font-mono leading-none text-zinc-900">${start}</div><div class="text-[11px] font-mono text-zinc-400 mt-0.5">${end}</div></div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-bold px-2 py-0.5 rounded-lg border ${theme.badgeBg}">${escapeHtml(grp.name)}</span>
-                  ${isNow ? '<span class="text-[10px] font-black text-white bg-zinc-900 px-1.5 py-0.5 rounded">ARA</span>' : ''}
-                  <span class="text-[11px] text-zinc-400">${n} alumnes${e.place && !e.deptSpace ? ' · ' + escapeHtml(e.place) : ''}</span>
-                  ${e.deptSpace ? `<span class="text-[10px] font-bold text-white px-1.5 py-0.5 rounded-md" style="background:${e.deptSpace.color}"><i class="fa-solid fa-location-dot mr-0.5"></i>${escapeHtml(e.deptSpace.name)}</span>` : ''}
-                </div>
-                <div class="text-xs mt-1 truncate ${planned ? 'text-zinc-800 font-semibold' : 'text-zinc-400'}">
-                  ${planned ? `<i class="fa-regular fa-calendar-check text-emerald-600 mr-1"></i>${escapeHtml(plan.title || 'Sessió planificada')}${sda ? ` <span class="font-normal text-zinc-400">· ${escapeHtml(sda.title)}</span>` : ''}` : '<i class="fa-regular fa-calendar mr-1"></i>Sense planificar'}
-                </div>
-                ${session ? `<div class="text-[11px] text-emerald-700 mt-0.5"><i class="fa-solid fa-check mr-1"></i>Llista passada · ${f} falt${f === 1 ? 'a' : 'es'}</div>` : ''}
-              </div>
-            </div>
-            <div class="flex gap-2 shrink-0 sm:justify-end">
-              <button onclick="openSessionPlanModal('${gId}', '${iso}')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-zinc-100 text-zinc-700 hover:bg-zinc-200"><i class="fa-regular fa-pen-to-square mr-1"></i>${planned ? 'Planificació' : 'Planificar'}</button>
-              ${iso > today ? '' : !isPast || session || isToday ? `<button onclick="openDiariFor('${gId}', '${iso}')" class="text-xs font-bold px-3 py-2 rounded-xl ${session ? 'bg-white border border-zinc-200 text-zinc-700' : 'bg-zinc-900 text-white'}"><i class="fa-solid fa-clipboard-check mr-1"></i>${session ? 'Obrir llista' : 'Passar llista'}</button>`
-                : `<button onclick="openDiariFor('${gId}', '${iso}')" class="text-xs font-bold px-3 py-2 rounded-xl bg-amber-100 text-amber-800"><i class="fa-solid fa-clipboard-check mr-1"></i>Llista pendent</button>`}
-            </div>
-          </div>`;
-      };
-
-      const nClasses = entries.filter(e => e.kind === 'class' && !getCancellation(e.id, iso, e.gId)).length;
-      box.innerHTML = `
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex-1 min-w-0">
-              <div class="text-[11px] font-bold uppercase tracking-wider ${isToday ? 'text-emerald-600' : 'text-zinc-400'}">${rel || (auto ? 'Propera jornada' : (isPast ? 'Dia passat' : 'Propera jornada'))}${auto && !rel ? '' : ''}</div>
-              <h2 class="text-lg font-black text-zinc-900 tracking-tight first-letter:uppercase">${escapeHtml(dayName)}</h2>
-              <div class="text-xs text-zinc-500">${hol ? escapeHtml(hol.label) : `${nClasses} classe${nClasses === 1 ? '' : 's'}`}${auto ? ' · avui no tens classe' : ''}</div>
-            </div>
-            <div class="flex items-center gap-1">
-              <button onclick="homeDayNav(-1)" title="Dia anterior amb classes" class="w-10 h-10 rounded-xl bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-50"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-              ${window.appState.homeDay ? `<button onclick="homeDayNav(0)" class="h-10 px-3 rounded-xl bg-white border border-zinc-200 text-xs font-bold text-zinc-700 hover:bg-zinc-50">Avui</button>` : ''}
-              <button onclick="homeDayNav(1)" title="Dia següent amb classes" class="w-10 h-10 rounded-xl bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-50"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-            </div>
-          </div>
-          ${notices.map(nt => `<div class="flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-xl ${nt.level === 'important' ? 'bg-rose-50 text-rose-800 border border-rose-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}"><i class="fa-solid fa-bullhorn"></i>${escapeHtml(nt.text)}</div>`).join('')}
-          ${hol ? `<div class="text-xs bg-zinc-100 border border-zinc-300 rounded-2xl px-4 py-3 text-zinc-700"><i class="fa-regular fa-calendar-xmark mr-1.5"></i><b>${escapeHtml(hol.label)}</b>: no hi ha classes.</div>`
-            : entries.length ? `<div class="space-y-2">${entries.map(card).join('')}</div>`
-            : `<div class="text-xs text-zinc-400 bg-white border border-zinc-200 rounded-2xl px-4 py-3">Aquest dia no tens classes a l'horari.</div>`}
-        </div>`;
+      const dn = isoToDate(iso).toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      const notices = window.getNoticesForDate ? getNoticesForDate(iso) : [];
+      box.innerHTML = `<div class="v-card"><div class="flex items-center gap-1 pr-2">
+          <h3 class="v-h3 flex-1 min-w-0">${iso === today ? 'La resta del dia' : dn.charAt(0).toUpperCase() + dn.slice(1)}</h3>
+          ${window.appState.homeDay ? '<button onclick="homeDayNav(0)" class="v-btn">Avui</button>' : ''}
+          <button onclick="homeDayNav(-1)" title="Dia anterior amb classes" aria-label="Dia anterior amb classes" class="v-sq"><i class="fa-solid fa-chevron-left"></i></button>
+          <button onclick="homeDayNav(1)" title="Dia següent amb classes" aria-label="Dia següent amb classes" class="v-sq"><i class="fa-solid fa-chevron-right"></i></button></div>
+        ${notices.map(nt => `<div class="mx-4 mb-2 font-semibold px-3 py-2 rounded-xl ${nt.level === 'important' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}"><i class="fa-solid fa-bullhorn mr-2"></i>${escapeHtml(nt.text)}</div>`).join('')}
+        ${hol ? `<div class="px-4 pb-4"><b>${escapeHtml(hol.label)}</b>: no hi ha classes.</div>` : rest.length ? rest.map(e => homeRowHtml(e, iso)).join('') : `<div class="px-4 pb-4 text-zinc-500">${entries.length ? 'No tens cap altra classe aquest dia.' : 'Aquest dia no tens classes.'}</div>`}</div>`;
     };
+    setInterval(() => { try { if (window.appState.currentScreen === 'home' && !document.hidden) renderHomeAgenda(); } catch (e) {} }, 60000);
+
+    // ---------- CLASSES ----------
+    function progressRing(pct, color) {
+      const p = pct === null || pct === undefined ? 0 : pct;
+      return `<svg width="66" height="66" viewBox="0 0 66 66" role="img" aria-label="Notes posades: ${pct === null ? 'cap' : p + '%'}"><circle cx="33" cy="33" r="27" fill="none" stroke="#ffffffb3" stroke-width="8"/>${p ? `<circle cx="33" cy="33" r="27" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(p * 1.696).toFixed(1)} 170" transform="rotate(-90 33 33)"/>` : ''}<text x="33" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="${color}">${pct === null ? '—' : p + '%'}</text></svg>`;
+    }
+    function classCardHtml(gId, trim) {
+      const g = window.appData.groups[gId], h = groupHex(g), s = getClassTrimSummary(g, trim), today = todayISO();
+      const next = getNextClassSlot(g, gId), plan = next ? getSessionPlan(g, next.iso) : null, has = planHasContent(plan);
+      const inTrim = x => x && x.trim === trim;
+      const ps = planSdaFind(g, plan);
+      const cur = (inTrim(ps) && ps) || (s.sdaRows.find(r => r.progress.pct < 100) || s.sdaRows[s.sdaRows.length - 1] || {}).sda;
+      const day = next ? (next.iso === today ? 'Avui' : isoToDate(next.iso).toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric' })) : '';
+      return `<div class="v-cls">
+        <div class="v-clst" style="background:${h[0]};color:${h[1]}" onclick="enterClass('${gId}')">
+          <div class="v-clsic" aria-hidden="true">${sdaIconHtml(cur)}</div>
+          <div class="flex items-start gap-2 relative"><div class="flex-1 min-w-0"><button class="v-clsn" onclick="event.stopPropagation(); enterClass('${gId}')">${escapeHtml(g.name)}</button><div class="font-semibold">${(g.students || []).length} alumnes</div></div><span title="Notes posades aquest trimestre">${progressRing(s.progressPct, h[1])}</span></div>
+          <div class="relative mt-auto"><div class="font-semibold text-sm">${cur ? 'SdA actual' : ''}</div><b class="text-lg leading-tight line-clamp-1">${cur ? escapeHtml(cur.title) : 'Cap SdA aquest trimestre'}</b></div>
+        </div>
+        <div class="p-4 pt-3.5 space-y-3">
+          <div class="flex gap-2.5"><i class="fa-solid fa-clock mt-1"></i><div class="flex-1 min-w-0">${next ? `<b>${day.charAt(0).toUpperCase() + day.slice(1)}, ${next.slot.start}</b><div class="truncate ${has ? 'text-zinc-500' : 'text-amber-700 font-bold'}">${has ? escapeHtml(plan.title || 'Planificada') : 'Sense planificar'}</div>` : '<b>Sense horari</b><div class="text-zinc-500">Afegeix-hi les hores</div>'}</div>
+            ${s.naStudents.length ? `<button onclick="openClassView('${gId}','trim')" class="self-start v-count bg-rose-100 text-rose-700">${s.naStudents.length} NA</button>` : ''}</div>
+          <div class="flex gap-2"><button onclick="openDiariFor('${gId}')" class="v-btn flex-1 justify-center">Diari</button><button onclick="openClassView('${gId}','sda')" class="v-btn flex-1 justify-center">Quadern</button>
+            <details class="v-menu up"><summary aria-label="Més opcions de ${escapeHtml(g.name)}" class="v-sq"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop"><button onclick="openEditGroupModal('${gId}')"><i class="fa-solid fa-pen"></i>Modificar la classe</button><button onclick="openClassView('${gId}','roster')"><i class="fa-solid fa-user-plus"></i>Alumnes</button><button onclick="deleteGroup('${gId}')" class="danger"><i class="fa-regular fa-trash-can"></i>Eliminar la classe</button></div></details></div>
+        </div></div>`;
+    }
 
     // ===== Lectura d'horaris (iEduca): paraules amb posició → sessions d'EF =====
     function schedNorm(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase(); }
@@ -15890,17 +15924,17 @@
     function buildGarland(th) {
       const g = th.garland; if (!g) return null;
       const gar = document.createElement('div'); gar.id = 'xmasGarland'; gar.className = 'no-print'; gar.setAttribute('aria-hidden', 'true');
-      const W = 1000, seg = 125, sag = 30;
-      const yAt = x => 6 + Math.sin(((x % seg) / seg) * Math.PI) * sag;
-      let path = 'M0 6'; for (let x = seg; x <= W; x += seg) path += ` C${x - seg * 0.75} ${6 + sag * 1.33} ${x - seg * 0.25} ${6 + sag * 1.33} ${x} 6`;
-      const width = window.innerWidth - (window.innerWidth >= 1024 ? 256 : window.innerWidth >= 768 ? 80 : 0);
+      const W = 1000, seg = 125, sag = 13;
+      const yAt = x => 2 + Math.sin(((x % seg) / seg) * Math.PI) * sag;
+      let path = 'M0 2'; for (let x = seg; x <= W; x += seg) path += ` C${x - seg * 0.75} ${2 + sag * 1.33} ${x - seg * 0.25} ${2 + sag * 1.33} ${x} 2`;
+      const width = window.innerWidth - (window.innerWidth >= 1024 ? 224 : window.innerWidth >= 768 ? 80 : 0);
       const small = window.innerWidth < 640;
       let html = '';
       let rope;
       if (g.type === 'fir') {
-        rope = `<path d="${path}" fill="none" stroke="#24553a" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-          <path d="${path}" fill="none" stroke="#2f7a45" stroke-width="12" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>
-          <path d="${path}" fill="none" stroke="#4a9a5e" stroke-width="6" stroke-dasharray="1 4" vector-effect="non-scaling-stroke"/>`;
+        rope = `<path d="${path}" fill="none" stroke="#24553a" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path d="${path}" fill="none" stroke="#2f7a45" stroke-width="5" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>
+          <path d="${path}" fill="none" stroke="#4a9a5e" stroke-width="2.5" stroke-dasharray="1 4" vector-effect="non-scaling-stroke"/>`;
       } else {
         rope = `<path d="${path}" fill="none" stroke="#8a7a66" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
       }
@@ -15911,7 +15945,7 @@
       }
       if (g.type === 'bunting') {
         const nF = Math.max(14, Math.min(56, Math.round(width / 22))), stepF = W / nF;
-        const fs = small ? 14 : 18;
+        const fs = small ? 12 : 14;
         for (let i = 0; i < nF; i++) {
           const x = i * stepF + stepF / 2; const c = g.colors[i % g.colors.length];
           html += `<div style="position:absolute;left:${(x / W * 100).toFixed(2)}%;top:${(yAt(x) - 1).toFixed(1)}px;margin-left:${-fs / 2}px"><svg width="${fs}" height="${fs * 0.95}" viewBox="0 0 24 22"><path d="M1 0 L23 0 L12 21Z" fill="${c}" stroke="#00000022" stroke-width=".8"/></svg></div>`;
@@ -15919,7 +15953,7 @@
       }
       if (g.type === 'string' && g.item) {
         const nI = Math.max(10, Math.min(40, Math.round(width / (g.every || 32)))), stepI = W / nI;
-        const isz = small ? 14 : 18;
+        const isz = small ? 12 : 14;
         for (let i = 0; i < nI; i++) {
           const x = i * stepI + stepI / 2; const [nm, ...a] = g.item(i);
           html += `<div style="position:absolute;left:${(x / W * 100).toFixed(2)}%;top:${(yAt(x) - isz / 2).toFixed(1)}px;margin-left:${-isz / 2}px;transform:rotate(${(i % 2 ? 1 : -1) * 18}deg)">${tiSvg(nm, isz, ...a)}</div>`;
@@ -15928,9 +15962,9 @@
       if (g.hang) {
         let k = 0;
         for (let x = seg; x < W; x += seg) {
-          const len = small ? 6 + (k % 3) * 6 : 10 + ((k * 7) % 4) * 9;
+          const len = 2 + (k % 3) * 3;
           const [nm, ...a] = g.hang[k % g.hang.length];
-          const sz = small ? 20 : 26;
+          const sz = small ? 15 : 18;
           html += `<div class="xmas-bb" style="left:${(x / W * 100).toFixed(2)}%;top:4px;animation-delay:${-(k * 0.7)}s"><div style="width:1px;height:${len}px;background:#8a8a80;margin:0 auto"></div><div style="margin-left:${-sz / 2}px">${tiSvg(nm, sz, ...a)}</div></div>`;
           k++;
         }
@@ -16054,7 +16088,10 @@
       const d = new Date();
       const dateTxt = d.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long' });
       const lbl = document.getElementById('homeSchoolYearLabel');
-      if (lbl) lbl.textContent = `${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)} · Curs ${getSchoolYearLabel()} · ${window.appState.currentTrim}${['', 'r', 'n', 'r'][window.appState.currentTrim]} trimestre`;
+      if (lbl) {
+        const k = currentThemeKey(), b = k && THEMES[k] && THEMES[k].banner;
+        lbl.textContent = `${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)} · ${window.appState.currentTrim}${['', 'r', 'n', 'r'][window.appState.currentTrim]} trimestre${b ? ' · ' + b.title() : ''}`;
+      }
       [1, 2, 3].forEach(n => {
         const b = document.getElementById(`homeTrimBtn${n}`);
         if (b) b.className = n === window.appState.currentTrim ? 'active' : '';
@@ -16084,10 +16121,10 @@
       const group = getCurrentGroup();
       if (!group) return;
       document.getElementById('classTitleName').textContent = group.name;
-      document.getElementById('classTitleDot').className = `w-4 h-4 rounded-full shrink-0 border border-black/10 ${groupDotClass(group)}`;
+      document.getElementById('classTitleDot').style.background = groupHex(group)[2];
       const slots = getGroupTimetable(group).slice().sort((a, b) => a.day - b.day || timeToMin(a.start) - timeToMin(b.start));
       const n = (group.students || []).length;
-      document.getElementById('classTitleSub').textContent = `${n} alumne${n === 1 ? '' : 's'}${slots.length ? ' · ' + slots.map(s => `${TT_DAYS.find(d => d.n === s.day).s} ${s.start}`).join(', ') : ''}`;
+      document.getElementById('classTitleName').title = document.getElementById('classTitleSub').textContent = `${n} alumne${n === 1 ? '' : 's'}${slots.length ? ' · ' + slots.map(s => `${TT_DAYS.find(d => d.n === s.day).s} ${s.start}`).join(', ') : ''}`;
       [1, 2, 3].forEach(t => {
         const b = document.getElementById(`trimBtn${t}_class`);
         if (b) b.className = t === window.appState.currentTrim ? 'active' : '';
@@ -16109,19 +16146,21 @@
       document.querySelectorAll('#classTabs .ctab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       const seg = document.getElementById('classSubSeg');
       const subs = tab === 'quadern'
-        ? [['sda', 'Per SdA'], ['trim', 'Resum trimestral'], ['aval', 'Sessió d\'avaluació'], ['final', 'Final de curs']]
+        ? [['sda', 'Per SdA'], ['trim', 'Trimestre'], ['aval', 'Avaluació'], ['final', 'Final']]
         : tab === 'alumnes' ? [['roster', 'Llista'], ['fitxa', 'Fitxa'], ['report', 'Butlletins']] : [];
       seg.innerHTML = subs.map(([v, l]) => `<button onclick="switchView('${v}')" class="${v === view ? 'active' : ''}">${l}</button>`).join('');
+      document.querySelectorAll('#classRow2 .only-sda').forEach(e => e.classList.toggle('hidden', view !== 'sda'));
+      document.getElementById('classRow2').classList.toggle('hidden', !subs.length);
     }
 
     // --- Pantalla Classes ---
     if (!window.appState.classesView) {
-      try { window.appState.classesView = localStorage.getItem('EF_CLASSES_VIEW') || 'list'; } catch (e) { window.appState.classesView = 'list'; }
+      try { window.appState.classesView = localStorage.getItem('EF_CLASSES_VIEW2') || 'mosaic'; } catch (e) { window.appState.classesView = 'mosaic'; }
     }
 
     window.setClassesView = function(v) {
       window.appState.classesView = v;
-      try { localStorage.setItem('EF_CLASSES_VIEW', v); } catch (e) {}
+      try { localStorage.setItem('EF_CLASSES_VIEW2', v); } catch (e) {}
       renderClassesScreen();
     };
 
@@ -16150,10 +16189,8 @@
       document.querySelectorAll('#clsViewSeg button').forEach(b => b.classList.toggle('active', b.dataset.v === view));
       const totalSt = keys.reduce((a, g) => a + (groups[g].students || []).length, 0);
       document.getElementById('homeClassesCount').textContent = `${keys.length} classe${keys.length === 1 ? '' : 's'} · ${totalSt} alumnes`;
-      document.getElementById('homeClassesGrid').classList.toggle('hidden', view !== 'mosaic');
+      document.getElementById('homeClassesGrid').classList.add('hidden');
       const list = document.getElementById('classesList');
-      list.classList.toggle('hidden', view !== 'list');
-      if (view !== 'list') return;
 
       if (!keys.length) {
         list.innerHTML = `<div class="bg-white border border-dashed border-zinc-300 rounded-3xl p-10 text-center space-y-3">
@@ -16162,6 +16199,7 @@
         return;
       }
 
+      if (view === 'mosaic') { list.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 min-[1100px]:grid-cols-3 gap-4">${keys.map(k => classCardHtml(k, trim)).join('')}</div>`; return; }
       const today = todayISO();
       list.innerHTML = `<div class="bg-white border border-zinc-200 rounded-3xl overflow-hidden">
         ${keys.map(gId => {
@@ -16173,7 +16211,7 @@
           const nextPlan = next ? getSessionPlan(g, next.iso) : null;
           return `
             <div class="cls-row" onclick="enterClass('${gId}')">
-              <span class="w-4 h-4 rounded-full border border-black/10 shrink-0 ${groupDotClass(g)}"></span>
+              <span class="v-dot !w-4 !h-8" style="background:${groupHex(g)[2]}"></span>
               <div class="flex-1 min-w-0">
                 <div class="text-lg font-bold text-zinc-900 truncate">${escapeHtml(g.name)}</div>
                 <div class="text-xs text-zinc-500 truncate">${(g.students || []).length} alumnes · ${s.sdaRows.length} SdA${s.sdaRows.length === 1 ? '' : 's'} al trimestre${s.naStudents.length ? ` · <span class="text-rose-600 font-semibold">${s.naStudents.length} amb NA</span>` : ''}</div>
@@ -16287,7 +16325,7 @@
       const th = gradeThresholds;
       document.getElementById('setThresholds').innerHTML = [
         ['NA', `< ${th.epa}`, 'bg-rose-50 text-rose-700 border-rose-200'], ['EPA', `≥ ${th.epa}`, 'bg-amber-50 text-amber-700 border-amber-200'],
-        ['AS', `≥ ${th.as}`, 'bg-sky-50 text-sky-700 border-sky-200'], ['AN', `≥ ${th.an}`, 'bg-indigo-50 text-indigo-700 border-indigo-200'],
+        ['AS', `≥ ${th.as}`, 'bg-sky-50 text-sky-700 border-sky-200'], ['AN', `≥ ${th.an}`, 'bg-green-50 text-green-700 border-green-200'],
         ['AE', `≥ ${th.ae}`, 'bg-emerald-50 text-emerald-700 border-emerald-200']
       ].map(([c, v, cls]) => `<span class="text-xs font-bold px-2 py-1 rounded-lg border ${cls}">${c} <span class="font-mono font-semibold">${v}</span></span>`).join('');
       const hols = getHolidays().slice().sort((a, b) => a.from.localeCompare(b.from)).filter(h => (h.to || h.from) >= todayISO());
