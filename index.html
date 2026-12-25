@@ -412,6 +412,23 @@
     .ft-sw { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 18px; background: #f4f4f5; cursor: pointer; } .ft-sw:has(input:checked) { background: #eaf7f4; } .ft-sw i { width: 52px; height: 32px; border-radius: 99px; background: #d4d4d8; position: relative; flex-shrink: 0; transition: background .2s; } .ft-sw i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .2s; } .ft-sw input:checked + i { background: #0f766e; } .ft-sw input:checked + i::after { transform: translateX(20px); } .ft-sw input:focus-visible + i { outline: 3px solid #60a5fa; outline-offset: 2px; }
     @media (max-width: 640px) { .ft-r { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 10px 14px; } .ft-r .ft-b { grid-column: 1 / -1; grid-row: 2; margin: 5px 8px 8px; } .ft-p { display: none; } .ft-in { width: 68px; } .ft-t td:first-child, .ft-t th:first-child { min-width: 116px; } .ft-t td:first-child .v-av { display: none; } .ft-lg { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } }
     /*<FIT*/
+    /*FIT>*/
+    /* Horari del departament */
+    .dz-g { display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); column-gap: 8px; } .dz-h { padding: 9px 4px; border-radius: 14px; text-align: center; font-weight: 700; font-size: 16px; } .dz-h.t { background: #18181b; color: #fff; }
+    .dz-r { font-weight: 800; font-size: 15px; line-height: 1.15; padding-top: 9px; font-variant-numeric: tabular-nums; } .dz-r small { display: block; font-weight: 500; color: #71717a; font-size: 13px; }
+    .dz-c { background: #fff; border-radius: 16px; padding: 4px; display: flex; flex-direction: column; gap: 4px; min-height: 42px; min-width: 0; } .dz-c.e { background: rgb(255 255 255 / .45); } .dz-c.now { box-shadow: 0 0 0 2.5px #18181b; }
+    .dz-p { display: flex; align-items: center; gap: 7px; height: 34px; border-radius: 12px; padding: 0 5px 0 10px; min-width: 0; width: 100%; line-height: 1; text-align: left; } .dz-p:hover, .dz-b:hover, .dz-k:hover { filter: brightness(.96); } .dz-p b { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; max-width: 72%; }
+    .dz-p > span { font-size: 13px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .85; } .dz-p > span small { display: block; font-size: 11.5px; margin-top: 1px; } .dz-p > span:has(small) { font-size: 11.5px; line-height: 1.15; }
+    .dz-a { width: 27px; height: 27px; border-radius: 50%; background: rgb(255 255 255 / .75); display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; font-style: normal; letter-spacing: -.02em; flex-shrink: 0; color: #27272a; } .dz-a.me { background: #18181b; color: #fff; }
+    .dz-l { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; white-space: nowrap; } .dz-l i { width: 16px; height: 16px; border-radius: 6px; }
+    .dz-w { display: inline-flex; align-items: center; gap: 8px; height: 38px; border-radius: 12px; padding: 0 13px; font-weight: 700; font-size: 14px; white-space: nowrap; background: #fdeed0; color: #7c4a03; } .dz-w.err { background: #fee2e2; color: #991b1b; } .dz-w.ok { background: #dcf5e3; color: #14532d; }
+    .dz-t { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px 0 7px; border-radius: 14px; background: #fff; border: 1px solid #d9d9de; font-weight: 700; font-size: 14px; white-space: nowrap; flex-shrink: 0; } .dz-t.all { padding: 0 15px; } .dz-t .dz-a { background: #efede7; } .dz-t .dz-a.me { background: #18181b; } .dz-t.on { background: #18181b; color: #fff; border-color: #18181b; } .dz-t.on .dz-a { background: #fff; color: #18181b; }
+    .dz-s { position: relative; border-radius: 18px; background: #fff; overflow: hidden; } .dz-b { position: absolute; border-radius: 14px; padding: 8px 10px; line-height: 1.25; overflow: hidden; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; } .dz-b b { font-size: 17.5px; display: block; white-space: nowrap; } .dz-b.now { box-shadow: inset 0 0 0 2.5px #18181b; } .dz-b.bad { box-shadow: inset 0 0 0 2.5px #dc2626; }
+    .dz-b > span { font-size: 14px; display: flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 600; white-space: nowrap; } .dz-f { position: absolute; left: 6px; right: 6px; border-radius: 14px; border: 1.5px dashed #d8d3c7; display: grid; place-items: center; color: #77715f; font-size: 13.5px; font-weight: 600; } .dz-x { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(135deg, #ece8df 0 7px, #f7f5ef 7px 14px); display: grid; place-items: center; color: #575244; font-size: 13px; font-weight: 700; }
+    .dz-gr { display: grid; grid-template-columns: 78px 30px repeat(5, minmax(0, 1fr)) 24px; gap: 5px; align-items: center; padding: 5px 12px; border-top: 1px solid #ececef; } .dz-k { min-height: 36px; width: 100%; border-radius: 11px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .dz-nar .dz-p { padding-left: 8px; gap: 4px; } .dz-nar .dz-p b { font-size: 14px; max-width: none; flex: 1; } .dz-nar .dz-p > span { display: none; } .dz-nar .dz-p > span:has(small) { display: block; font-size: 0; flex: none; } .dz-nar .dz-p > span small { margin: 0; } .dz-nar .dz-g { grid-template-columns: 50px repeat(5, minmax(0, 1fr)); column-gap: 6px; } .dz-nar .dz-h { font-size: 14.5px; }
+    .dz-mob .dz-p { height: 46px; padding: 0 9px 0 14px; } .dz-mob .dz-p b { font-size: 17px; width: 84px; } .dz-mob .dz-p > span { font-size: 15px; } .dz-mob .dz-p > span:has(small) { font-size: 14px; } .dz-mob .dz-gr { grid-template-columns: 66px repeat(5, minmax(0, 1fr)) 18px; padding: 5px 9px; gap: 4px; } .dz-mob .dz-gr > .dz-a { display: none; } .dz-mob .dz-k { font-size: 12.5px; } .dz-mob .dz-b { padding: 8px; } .dz-mob .dz-b b { font-size: 15.5px; }
+    /*<FIT*/
     /* Marcador */
     .sc { position: fixed; inset: 0; z-index: 195; overflow: hidden; color: #fff; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-family: -apple-system, system-ui, Inter, 'Segoe UI', Roboto, sans-serif; background: #17171a; }
     .sc button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -16193,7 +16210,7 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
       const autosSorted = R.spaces.filter(sp => sp.mode !== 'manual').sort((a, b) => (b.prio || 0) - (a.prio || 0));
       document.getElementById('drSpaces').innerHTML = R.spaces.map((sp, i) => `
         <div class="flex flex-wrap items-center gap-2 py-2 border-b border-zinc-100">
-          <input type="color" value="${sp.color || '#71717a'}" ${dis} onchange="deptRulesDraft.spaces[${i}].color=this.value" class="w-8 h-8 rounded-lg border border-zinc-200 p-0.5 bg-white">
+          <input type="color" value="${window.deptPickColor ? deptPickColor(sp) : sp.color || '#71717a'}" ${dis} onchange="deptRulesDraft.spaces[${i}].color=this.value" class="w-8 h-8 rounded-lg border border-zinc-200 p-0.5 bg-white">
           <input type="text" value="${escapeHtml(sp.name)}" ${dis} onchange="deptRulesDraft.spaces[${i}].name=this.value" class="flex-1 min-w-[120px] border border-zinc-200 rounded-lg px-2 py-1.5 text-xs font-semibold">
           <label class="text-[11px] text-zinc-500">Grups a la vegada
             <input type="number" min="0" value="${sp.cap || 0}" ${dis} onchange="deptRulesDraft.spaces[${i}].cap=Math.max(0,parseInt(this.value)||0)" class="w-14 border border-zinc-200 rounded-lg px-1.5 py-1 text-xs font-mono ml-1">
@@ -16208,7 +16225,7 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
       document.getElementById('drPrio').innerHTML = autosSorted.map((sp, i) => `
         <div class="flex items-center gap-2 py-1">
           <span class="w-6 text-xs font-black text-zinc-400">${i + 1}.</span>
-          <span class="flex-1 text-xs font-semibold"><span class="inline-block w-2.5 h-2.5 rounded-sm mr-1.5" style="background:${sp.color}"></span>${escapeHtml(sp.name)}</span>
+          <span class="flex-1 text-xs font-semibold"><span class="inline-block w-2.5 h-2.5 rounded-sm mr-1.5" style="background:${window.deptPickColor ? deptPickColor(sp) : sp.color}"></span>${escapeHtml(sp.name)}</span>
           ${can ? `<button onclick="deptPrioMove('${sp.id}',-1)" ${i === 0 ? 'disabled' : ''} class="w-7 h-7 rounded-lg border border-zinc-200 text-zinc-500 disabled:opacity-30"><i class="fa-solid fa-arrow-up text-[10px]"></i></button>
           <button onclick="deptPrioMove('${sp.id}',1)" ${i === autosSorted.length - 1 ? 'disabled' : ''} class="w-7 h-7 rounded-lg border border-zinc-200 text-zinc-500 disabled:opacity-30"><i class="fa-solid fa-arrow-down text-[10px]"></i></button>` : ''}
         </div>`).join('');
@@ -16517,6 +16534,118 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
       return s && s.space ? spaceById(s.space) || null : null;
     }
     window.deptSpaceForSlot = deptSpaceForSlot;
+
+    /*FIT>*/
+    // ================== HORARI DEL DEPARTAMENT: ASPECTE NOU (setmana · espais · grups) ==================
+    // Només canvia com es dibuixa: les classes, els espais, les normes i qui pot editar són els de sempre.
+    (() => {
+      const E = escapeHtml, J = v => E(JSON.stringify(v)), D5 = [1, 2, 3, 4, 5], st = window.appState;
+      // Color propi dels espais que encara tenen el color de fàbrica; si se n'ha triat un altre, se'n fa el pastel
+      const BASE = { poli: ['#4f46e5', '#fdd9bd', '#7c2d12', '#f28b46'], futbol: ['#059669', '#c8efd3', '#14532d', '#45b870'], annex: ['#65a30d', '#fbeaa5', '#5f4204', '#e8c02f'], polivalent: ['#d97706', '#fcd3de', '#881337', '#ee7596'], piscina: ['#0284c7', '#c9e0fd', '#1e3a8a', '#5a9bf0'] };
+      const isBase = sp => sp && BASE[sp.id] && String(sp.color || '').toLowerCase() === BASE[sp.id][0];
+      const col = sp => !sp ? ['#e4e4e7', '#3f3f46'] : isBase(sp) ? BASE[sp.id].slice(1, 3) : pastelOf(sp.color);
+      window.deptPickColor = sp => isBase(sp) ? BASE[sp.id][3] : sp.color || '#71717a';
+      const css = sp => { const c = col(sp); return `background:${c[0]};color:${c[1]}`; };
+      const short = sp => { if (!sp) return 'Sense espai'; const n = String(sp.name || '').replace(/^(camp|pista)\s+(de\s+)?/i, ''); return /^poliesportiu$/i.test(n) ? 'Poli' : n.charAt(0).toUpperCase() + n.slice(1); };
+      const words = x => schedNorm(x).split(/[^A-Z0-9]+/).filter(w => w.length > 1 && !['DE', 'DEL', 'LA', 'ESO'].includes(w));
+      const gKey = n => n ? classKey(n) : '';
+      function teachersOf(ss) { return Array.from(new Set(ss.map(s => s.teacher || ''))).filter(Boolean).sort((a, b) => teacherShort(a).localeCompare(teacherShort(b), 'ca')); }
+      // Qui sóc jo: pel nom del compte i, si no quadra, per les classes que tinc
+      function meOf(ts, ss) {
+        const mine = words((window.currentUserInfo || {}).name || ''), by = ts.map(t => [t, words(t).filter(w => mine.includes(w)).length]).sort((a, b) => b[1] - a[1]);
+        if (by[0] && by[0][1] >= 2) return by[0][0];
+        const g = new Set(Object.values(window.appData.groups || {}).map(x => gKey(x && x.name)).filter(Boolean)), n = ts.map(t => [t, new Set(ss.filter(s => s.teacher === t && g.has(gKey(s.group))).map(s => gKey(s.group))).size]).sort((a, b) => b[1] - a[1]);
+        return n[0] && n[0][1] >= 2 && (!n[1] || n[0][1] > n[1][1]) ? n[0][0] : null;
+      }
+      function initials(ts) {
+        const o = {}, two = (t, k) => { const w = teacherShort(t).replace(/\./g, '').split(/\s+/); return (w[0] || '').slice(0, k).replace(/^./, c => c.toUpperCase()) + (k === 1 ? (w[1] || '').charAt(0).toUpperCase() : ''); };
+        ts.forEach(t => { o[t] = two(t, 1) || '?'; }); ts.forEach(t => { if (ts.some(u => u !== t && two(u, 1) === two(t, 1))) o[t] = two(t, 3); }); return o;
+      }
+      // Files: les hores que comencen dins d'una altra (patis diferents) van juntes
+      function rowsOf(ss) {
+        const all = ss.slice().sort((a, b) => tMin(a.start) - tMin(b.start) || tMin(a.end) - tMin(b.end)), R = [];
+        all.forEach(s => { const r = R[R.length - 1]; if (r && tMin(s.start) < tMin(r.first)) r.list.push(s); else R.push({ start: s.start, first: s.end, list: [s] }); });
+        R.forEach((r, i) => { const nx = R[i + 1] ? tMin(R[i + 1].start) : 1440; r.end = r.list.map(s => s.end).filter(e => tMin(e) <= nx).sort((a, b) => tMin(b) - tMin(a))[0] || r.first; });
+        return R;
+      }
+      window.setDeptView = v => { st.deptView = v; renderDept(); };
+      window.setDeptDay = d => { st.deptDay = d; renderDept(); };
+      window.openDeptWarnings = function() {
+        const W = deptWarnings(deptData(), deptTerm());
+        teamSheet('Avisos', `<div class="flex items-center gap-3 px-5 pt-5 pb-3"><b class="text-[22px] flex-1">${W.length ? `${W.length} ${W.length === 1 ? 'avís' : 'avisos'}` : 'Tot correcte'}</b><button onclick="closeTeamSheet()" class="v-sq" aria-label="Tancar"><i class="fa-solid fa-xmark"></i></button></div><div class="px-5 pb-5 space-y-2">${W.map(w => `<div class="flex gap-3 rounded-2xl px-4 py-3 leading-snug" style="${w.lvl === 'err' ? 'background:#fee2e2;color:#991b1b' : 'background:#fdf3dc;color:#6b4204'}"><i class="fa-solid fa-triangle-exclamation mt-1"></i><span>${E(w.txt)}</span></div>`).join('') || 'Totes les normes es compleixen.'}</div>`);
+      };
+
+      function paint(opt = {}) {
+        const box = document.getElementById('screenDept'); if (!box) return;
+        const d = deptData(), T = st.deptTerm || 1, ss = d.terms[T].sessions, can = deptCanEdit(), sh = window.sharedDept, today = todayISO(), dow = isoToDate(today).getDay();
+        const wd = opt.width || (box.clientWidth || document.querySelector('main').clientWidth || innerWidth), mob = wd < 620, nar = !mob && wd < 800, view = opt.view || st.deptView || 'setmana';
+        const isNow = deptTermForDate(today) === T && !getHoliday(today), now = new Date(), nm = now.getHours() * 60 + now.getMinutes(), live = (dd, a, b) => isNow && dd === dow && nm >= tMin(a) && nm < tMin(b);
+        if (!st.deptDay) st.deptDay = dow >= 1 && dow <= 5 ? dow : 1; const day = st.deptDay;
+        const ts = teachersOf(ss), me = opt.print ? null : meOf(ts, ss), ini = initials(ts); if (st.deptTeacher && st.deptTeacher !== 'all' && !ts.includes(st.deptTeacher)) st.deptTeacher = 'all'; const tf = st.deptTeacher || 'all';
+        const av = t => `<i class="dz-a ${t && t === me ? 'me' : ''}" title="${E(teacherShort(t))}">${E(ini[t] || '?')}</i>`, first = t => E(teacherShort(t).split(' ')[0]);
+        const W = ss.length ? deptWarnings(d, d.terms[T]) : [], warn = !ss.length ? '' : `<button onclick="openDeptWarnings()" class="dz-w ${W.some(w => w.lvl === 'err') ? 'err' : W.length ? '' : 'ok'}"><i class="fa-solid ${W.length ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>${W.length ? `${W.length} ${W.length === 1 ? 'avís' : 'avisos'}` : 'Tot correcte'}</button>`;
+        const mi = (fn, ic, tx) => `<button onclick="${fn}"><i class="fa-solid fa-${ic}"></i>${tx}</button>`;
+        const menu = `<details class="v-menu"><summary class="v-sq" aria-label="Més opcions del departament"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop">${mob ? mi('openDeptProg()', 'book-open', 'Programació') + '<hr>' : ''}${can ? mi('deptGenerateNow()', 'wand-magic-sparkles', 'Repartir els espais') + mi('openDeptSession(null)', 'plus', 'Afegir una sessió') + mi('openDeptImport()', 'file-import', 'Importar un horari') + (ts.length ? mi('openDeptTeachers()', 'user-pen', 'Noms dels professors') : '') : ''}${mi('openDeptRules()', 'sliders', 'Espais i normes')}${ss.length ? mi('printDept()', 'print', 'Imprimir') : ''}</div></details>`;
+        const head = `<div class="flex items-center gap-2.5"><h1 class="${mob ? 'text-[24px]' : 'text-[28px]'} font-extrabold tracking-tight flex-1 min-w-0 truncate">Departament</h1><div class="seg shrink-0">${[1, 2, 3].map(t => `<button onclick="setDeptTerm(${t})" aria-label="${t === 1 ? 'Primer' : t === 2 ? 'Segon' : 'Tercer'} trimestre" class="${t === T ? 'active' : ''} ${mob ? '!px-2.5' : ''}">${['1r', '2n', '3r'][t - 1]}</button>`).join('')}</div>${mob ? '' : '<button onclick="openDeptProg()" class="v-btn"><i class="fa-solid fa-book-open"></i>Programació</button>'}${menu}</div>`;
+        const who = !can ? `<div class="text-[15px] text-zinc-600"><i class="fa-solid fa-eye mr-1.5"></i>L'horari el gestiona <b>${E((sh.author && sh.author.name) || '')}</b>.</div>` : !window.currentUserInfo ? `<div class="text-[15px] rounded-2xl px-4 py-2.5" style="background:#fdf3dc;color:#6b4204"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Sense sessió iniciada: l'horari només es desa en aquest dispositiu.</div>` : '';
+        const filt = ts.length > 1 && view === 'setmana' ? `<div class="flex gap-2 overflow-x-auto" style="scrollbar-width:none"><button onclick="setDeptTeacherFilter('all')" aria-pressed="${tf === 'all'}" class="dz-t all ${tf === 'all' ? 'on' : ''}">Tothom</button>${(me ? [me, ...ts.filter(t => t !== me)] : ts).map(t => `<button onclick="setDeptTeacherFilter(${J(t)})" aria-pressed="${tf === t}" class="dz-t ${tf === t ? 'on' : ''}">${av(t)}${first(t)}</button>`).join('')}</div>` : '';
+        const used = d.spaces.filter(sp => sp.mode !== 'manual' || ss.some(s => s.space === sp.id)), none = ss.some(s => !spaceById(s.space));
+        const legend = `<div id="deptLegend" class="flex flex-wrap items-center gap-x-5 gap-y-2 flex-1">${used.map(sp => `<span class="dz-l"><i style="background:${col(sp)[0]}"></i>${E(short(sp) === 'Poli' ? sp.name : short(sp))}</span>`).join('')}${none ? '<span class="dz-l"><i style="background:#e4e4e7"></i>Sense espai</span>' : ''}${opt.print ? ts.filter(t => tf === 'all' || t === tf).map(t => `<span class="dz-l"><b>${E(ini[t])}</b> ${E(teacherShort(t))}</span>`).join('') : ''}</div>`;
+        const bar = !ss.length ? '' : `<div class="flex flex-wrap items-center gap-2.5"><div class="seg">${[['setmana', 'Setmana'], ['espais', 'Espais'], ['grups', 'Grups']].map(([k, l]) => `<button onclick="setDeptView('${k}')" class="${k === view ? 'active' : ''}">${l}</button>`).join('')}</div><span class="flex-1"></span>${mob || view === 'espais' ? warn : filt}</div>${mob ? filt : ''}${view === 'espais' || (mob && view === 'setmana') ? '' : `<div class="flex items-center gap-3">${legend}${mob ? '' : warn}</div>`}`;
+        const days = `<div class="flex gap-1.5">${D5.map(x => `<button onclick="setDeptDay(${x})" aria-pressed="${x === day}" class="v-chip ${mob ? 'flex-1 justify-center !px-0' : ''} ${x === day ? 'on' : ''}">${mob ? DEPT_DAY_SHORT[x] : DEPT_DAY_NAMES[x]}</button>`).join('')}</div>`;
+        const y = box.querySelector('.dz-scroll') ? box.querySelector('.dz-scroll').scrollLeft : 0;
+        let body = '';
+        const pill = (s, r) => { const sp = spaceById(s.space), nx = tMin(r.end), tm = s.start !== r.start ? s.start : tMin(s.end) > nx ? 'fins ' + s.end : '', nmS = mob ? (sp ? sp.name : 'Sense espai') : short(sp); return `<button onclick="openDeptSession('${s.id}')" class="dz-p" style="${css(sp)}" title="${E(`${s.group || '?'} · ${s.start} a ${s.end} · ${sp ? sp.name : 'Sense espai'} · ${teacherShort(s.teacher)}`)}"><b>${E(s.group || '?')}</b><span>${E(nmS)}${tm ? `<small>${tm}</small>` : ''}</span>${s.lock && sp && sp.mode !== 'manual' ? '<i class="fa-solid fa-lock text-[10px] opacity-50" title="Espai fixat"></i>' : ''}${av(s.teacher)}</button>`; };
+        const rank = id => { const i = d.spaces.findIndex(sp => sp.id === id); return i < 0 ? 99 : i; }, order = (a, b) => tMin(a.start) - tMin(b.start) || rank(a.space) - rank(b.space) || String(a.group).localeCompare(String(b.group), 'ca', { numeric: true });
+        const R = rowsOf(ss), at = (r, dd) => r.list.filter(s => s.day === dd && (tf === 'all' || s.teacher === tf)).sort(order), hour = r => `<div class="dz-r">${r.start}<small>${r.end}</small></div>`;
+        if (!ss.length) body = `<div class="v-empty space-y-3"><i class="fa-solid fa-table-cells text-4xl text-zinc-300"></i><div><b class="block text-lg text-zinc-900">Encara no hi ha classes en aquest trimestre</b>Importa l'horari de cada professor (captura d'iEduca o PDF)${T > 1 ? ' o copia el del trimestre anterior' : ''}.</div>${can ? `<div class="flex flex-wrap gap-2.5 justify-center"><button onclick="openDeptImport()" class="v-btn dark"><i class="fa-solid fa-file-import"></i>Importar un horari</button>${T > 1 && d.terms[T - 1].sessions.length ? `<button onclick="deptCopyPrev()" class="v-btn"><i class="fa-regular fa-copy"></i>Copiar el ${T === 2 ? '1r' : '2n'} trimestre</button>` : ''}</div>` : ''}</div>`;
+        else if (view === 'setmana' && mob) body = `${days}<div id="deptGrid" class="space-y-2.5">${R.map(r => { const l = at(r, day); return `<div class="flex gap-3"><div class="w-[50px] shrink-0">${hour(r)}</div><div class="dz-c flex-1 ${l.length ? '' : 'e'} ${live(day, r.start, r.end) ? 'now' : ''}">${l.map(s => pill(s, r)).join('') || '<span class="text-zinc-500 text-[15px] px-2 py-1.5">Cap classe</span>'}</div></div>`; }).join('')}</div>`;
+        else if (view === 'setmana') body = `<div id="deptGrid"><div class="dz-g mb-1.5"><div></div>${D5.map(x => `<div class="dz-h ${!opt.print && x === dow && isNow ? 't' : ''}">${DEPT_DAY_NAMES[x]}</div>`).join('')}</div><div class="space-y-1.5">${R.map(r => `<div class="dz-g">${hour(r)}${D5.map(x => { const l = at(r, x); return `<div class="dz-c ${l.length ? '' : 'e'} ${!opt.print && live(x, r.start, r.end) ? 'now' : ''}">${l.map(s => pill(s, r)).join('')}</div>`; }).join('')}</div>`).join('')}</div></div>`;
+        else if (view === 'espais') body = days + spacesHtml();
+        else body = groupsHtml();
+
+        function spacesHtml() {
+          const y0 = Math.min(...ss.map(s => tMin(s.start))), y1 = Math.max(...ss.map(s => tMin(s.end))), k = Math.max(1.32, Math.min(1.75, (innerHeight - (mob ? 330 : 300)) / (y1 - y0))), ht = (y1 - y0) * k, cols = d.spaces.map(sp => ({ sp })); if (ss.some(s => s.day === day && !spaceById(s.space))) cols.push({ sp: null });
+          const nowT = isNow && day === dow && nm >= y0 && nm <= y1, hh = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const colHtml = ({ sp }) => {
+            const l = ss.filter(s => s.day === day && (sp ? s.space === sp.id : !spaceById(s.space))).sort(order), cl = !sp ? [] : (d.closures || []).filter(c => c.space === sp.id && (c.days || []).includes(day)).map(c => [Math.max(y0, tMin(c.from)), Math.min(y1, tMin(c.to))]).filter(c => c[1] > c[0]).sort((a, b) => a[0] - b[0]);
+            const cm = []; cl.forEach(c => { const p = cm[cm.length - 1]; if (p && c[0] <= p[1]) p[1] = Math.max(p[1], c[1]); else cm.push(c.slice()); });
+            let out = cm.map(c => `<div class="dz-x" style="top:${(c[0] - y0) * k}px;height:${(c[1] - c[0]) * k}px">Tancat</div>`).join('');
+            // Forats lliures, partits per les hores de l'horari
+            if (sp && sp.mode !== 'manual') { const busy = l.map(s => [tMin(s.start), tMin(s.end)]).concat(cm).sort((a, b) => a[0] - b[0]); R.forEach((r, i) => { let a = tMin(r.start); const z = R[i + 1] ? Math.min(tMin(R[i + 1].start), Math.max(tMin(r.end), a)) : tMin(r.end); const gap = (p, q) => { if (q - p >= 40) out += `<div class="dz-f" style="top:${(p - y0) * k + 3}px;height:${(q - p) * k - 6}px">Lliure</div>`; }; busy.forEach(b => { if (b[1] <= a || b[0] >= z) return; gap(a, Math.min(b[0], z)); a = Math.max(a, b[1]); }); gap(a, z); }); }
+            const groups = []; l.forEach(s => { const g = groups[groups.length - 1]; if (g && tMin(s.start) < g.end) { g.list.push(s); g.end = Math.max(g.end, tMin(s.end)); } else groups.push({ list: [s], end: tMin(s.end) }); });
+            groups.forEach(g => { const la = [], pos = g.list.map(s => { let i = la.findIndex(e => e <= tMin(s.start)); if (i < 0) i = la.push(0) - 1; la[i] = tMin(s.end); return i; }), n = la.length; g.list.forEach((s, i) => { const h = (tMin(s.end) - tMin(s.start)) * k - 4, over = sp && sp.cap && n > sp.cap; out += `<button onclick="openDeptSession('${s.id}')" class="dz-b ${sp && deptSpaceClosed(d, sp.id, s) || over ? 'bad' : live(day, s.start, s.end) ? 'now' : ''}" style="${css(sp)};top:${(tMin(s.start) - y0) * k + 2}px;height:${h}px;left:calc(4px + ${pos[i]} * (100% - 6px) / ${n});width:calc((100% - 6px) / ${n} - 2px)" title="${E(`${s.group || '?'} · ${s.start} a ${s.end} · ${teacherShort(s.teacher)}`)}"><b>${E(s.group || '?')}</b><span>${av(s.teacher)}${n === 1 ? first(s.teacher) : ''}</span></button>`; }); });
+            return `<div class="dz-s" style="height:${ht}px">${out}</div>`;
+          };
+          const heads = cols.map(({ sp }) => `<div class="text-center font-bold ${nar ? 'text-[14px]' : 'text-[16px]'} py-2 px-1 rounded-[14px] truncate" style="${css(sp)}">${E(sp ? (short(sp) === 'Poli' ? sp.name : short(sp)) : 'Sense espai')}</div>`).join('');
+          return `<div class="dz-scroll ${mob ? 'overflow-x-auto' : ''}"><div style="display:grid;grid-template-columns:52px repeat(${cols.length},minmax(${mob ? '118px' : '0'},1fr));gap:8px"><div></div>${heads}<div class="relative" style="height:${ht}px">${R.filter(r => !nowT || Math.abs(tMin(r.start) - nm + 4) * k > 19).map(r => `<b class="absolute text-[14.5px] tabular-nums" style="top:${(tMin(r.start) - y0) * k + 2}px">${r.start}</b>`).join('')}${nowT ? `<b class="absolute text-[13px] tabular-nums z-[1]" style="top:${(nm - y0) * k - 10}px;left:-3px;background:#dc2626;color:#fff;border-radius:8px;padding:1px 6px;line-height:1.35">${hh}</b>` : ''}</div>${cols.map(colHtml).join('')}</div></div>`;
+        }
+        function groupsHtml() {
+          const G = {}, L = {}, top = d.spaces.filter(sp => sp.mode !== 'manual').sort((a, b) => (b.prio || 0) - (a.prio || 0))[0];
+          ss.forEach(s => { const k = groupKey(s.group) || '?'; (G[k] = G[k] || { name: s.group || 'Sense grup', list: [] }).list.push(s); });
+          Object.values(G).sort((a, b) => a.name.localeCompare(b.name, 'ca', { numeric: true })).forEach(g => { const m = /^\s*([1-4])/.exec(g.name), l = /bat/i.test(g.name) ? '9Batxillerat' : m ? `${m[1]}${['1r', '2n', '3r', '4t'][m[1] - 1]} ESO` : '99Altres'; (L[l] = L[l] || []).push(g); });
+          const card = l => `<div class="v-card" style="break-inside:avoid;margin-bottom:14px"><div class="dz-gr" style="border:0;padding-top:10px"><b class="text-[17px] whitespace-nowrap" style="grid-column:${mob ? '1' : '1/3'}">${l.replace(/^9+|^\d(?=\d)/, '')}</b>${D5.map(x => `<span class="text-center text-[13.5px] font-semibold text-zinc-500">${DEPT_DAY_SHORT[x]}</span>`).join('')}<span></span></div>${L[l].map(g => { const ok = !top || g.list.some(s => s.space === top.id); return `<div class="dz-gr"><b class="text-[16px] truncate">${E(g.name)}</b>${av(g.list[0].teacher)}${D5.map(x => `<div class="space-y-1">${g.list.filter(s => s.day === x).sort(order).map(s => { const sp = spaceById(s.space); return `<button onclick="openDeptSession('${s.id}')" class="dz-k" style="${css(sp)}" title="${E(`${DEPT_DAY_NAMES[x]} ${s.start} · ${sp ? sp.name : 'Sense espai'} · ${teacherShort(s.teacher)}`)}">${s.start}</button>`; }).join('')}</div>`).join('')}${top ? `<i class="fa-solid ${ok ? 'fa-check' : 'fa-triangle-exclamation'} text-center" style="color:${ok ? '#15803d' : '#b45309'}" title="${ok ? 'Va' : 'No va'} al ${E(top.name)}"></i>` : '<span></span>'}</div>`; }).join('')}</div>`;
+          return `<div style="columns:${mob || nar ? 1 : 2};column-gap:14px">${Object.keys(L).sort().map(card).join('')}</div>${top ? `<p class="text-[14px] text-zinc-600"><i class="fa-solid fa-triangle-exclamation" style="color:#b45309"></i> No va cap cop al ${E(top.name)}.</p>` : ''}`;
+        }
+        const docs = `<details class="v-hist" id="deptDocsWrap"><summary class="v-btn cursor-pointer">Horaris originals</summary><div class="mt-3" id="deptDocs"></div></details>`, open = (document.getElementById('deptDocsWrap') || {}).open;
+        const html = `<div class="space-y-3.5 ${mob ? 'dz-mob' : nar ? 'dz-nar' : ''}">${head}${who}${bar}${body}${docs}</div>`;
+        if (opt.print) return html;
+        box.className = 'space-y-4' + (box.classList.contains('hidden') ? ' hidden' : ''); box.innerHTML = html;
+        const sc = box.querySelector('.dz-scroll'); if (sc) sc.scrollLeft = y;
+        renderDeptDocs(); const w = document.getElementById('deptDocsWrap'); w.open = !!open; w.classList.toggle('hidden', !document.getElementById('deptDocs').innerHTML.trim());
+      }
+      window.renderDept = () => paint();
+      window.onDeptDocsChange = () => { if (st.currentScreen === 'dept') paint(); };
+      // En imprimir surt sempre la setmana sencera, es miri la vista que es miri
+      const oldPrint = window.printDept;
+      window.printDept = function() {
+        const box = document.getElementById('screenDept'); box.innerHTML = paint({ print: true, view: 'setmana', width: 1060 });
+        try { oldPrint(); } finally { paint(); }
+      };
+      let rz = null; window.addEventListener('resize', () => { if (st.currentScreen !== 'dept') return; clearTimeout(rz); rz = setTimeout(paint, 150); });
+      setInterval(() => { if (st.currentScreen === 'dept' && document.visibilityState === 'visible' && !document.querySelector('#screenDept details.v-menu[open]')) paint(); }, 60000);
+    })();
+    /*<FIT*/
     const _getAllEntriesBase = getAllEntries;
     getAllEntries = function() {
       const list = _getAllEntriesBase();
