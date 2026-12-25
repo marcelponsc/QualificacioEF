@@ -412,7 +412,25 @@
     .ft-sw { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 18px; background: #f4f4f5; cursor: pointer; } .ft-sw:has(input:checked) { background: #eaf7f4; } .ft-sw i { width: 52px; height: 32px; border-radius: 99px; background: #d4d4d8; position: relative; flex-shrink: 0; transition: background .2s; } .ft-sw i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .2s; } .ft-sw input:checked + i { background: #0f766e; } .ft-sw input:checked + i::after { transform: translateX(20px); } .ft-sw input:focus-visible + i { outline: 3px solid #60a5fa; outline-offset: 2px; }
     @media (max-width: 640px) { .ft-r { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 10px 14px; } .ft-r .ft-b { grid-column: 1 / -1; grid-row: 2; margin: 5px 8px 8px; } .ft-p { display: none; } .ft-in { width: 68px; } .ft-t td:first-child, .ft-t th:first-child { min-width: 116px; } .ft-t td:first-child .v-av { display: none; } .ft-lg { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } }
     /*<FIT*/
-    /*FIT>*/
+    /* Pàgina de la SdA */
+    .sp-h { border-radius: 26px; padding: 20px 24px; position: relative; overflow: hidden; } .sp-h .bg { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 150px; line-height: 1; opacity: .13; pointer-events: none; }
+    .sp-b { background: rgb(255 255 255 / .72); border-radius: 13px; height: 44px; padding: 0 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 9px; font-size: 15px; color: inherit; cursor: pointer; list-style: none; } .sp-b::-webkit-details-marker { display: none; } .sp-b:hover { background: #fff; } .sp-b.d { background: #18181b; color: #fff; }
+    .sp-g { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: start; } .sp-k { background: #fff; border: 1px solid #e6e3da; border-radius: 22px; padding: 16px 18px; min-width: 0; } .sp-k > h2 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 10px; }
+    .sp-s { position: relative; } .sp-s > summary, .sp-s > div.l { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 7px 0; cursor: pointer; list-style: none; line-height: 1.3; } .sp-s > div.l { cursor: default; } .sp-s > summary::-webkit-details-marker { display: none; }
+    .sp-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13.5px; background: #efede7; color: #52525b; position: relative; z-index: 1; } .sp-s.ln::before { content: ''; position: absolute; left: 14px; top: 26px; bottom: -14px; width: 2.5px; background: #e6e3da; } .sp-s.ln:has(+ .sp-f)::before { bottom: -46px; } .sp-s.ok.ln::before { background: var(--c); } .sp-s.ok .sp-n { background: var(--c); color: var(--i); } .sp-s.now .sp-n { background: #18181b; color: #fff; }
+    .sp-s.now { background: #f4f2ec; border-radius: 14px; margin: 2px -10px; padding: 1px 10px; } .sp-s.now.ln::before { left: 24px; } .sp-f { font-size: 13.5px; font-weight: 700; color: #52525b; margin: 9px 0 1px 42px; } .sp-f:first-child { margin-top: 0; } .sp-d { margin: 0 0 8px 42px; font-size: 15px; line-height: 1.45; color: #3f3f46; display: grid; gap: 5px; }
+    .sp-bar { height: 9px; border-radius: 9px; background: #efede7; overflow: hidden; } .sp-bar i { display: block; height: 100%; border-radius: 9px; } .sp-c { padding: 3px 10px; border-radius: 9px; font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 1.45; } .sp-x { background: #f4f2ec; border-radius: 12px; padding: 9px 13px; font-size: 15px; font-weight: 600; text-align: left; max-width: 100%; } .sp-x:hover { background: #ebe8df; } .sp-x i { color: #71717a; margin-right: 8px; }
+    .sp-o > summary { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 15.5px; line-height: 1.3; cursor: pointer; list-style: none; } .sp-o > summary::-webkit-details-marker { display: none; } .sp-o .lv { display: grid; grid-template-columns: 44px 1fr; gap: 6px 10px; font-size: 14px; line-height: 1.4; padding: 4px 0 10px; } .sp-o .lv b { text-align: center; border-radius: 8px; padding: 2px 0; height: 24px; line-height: 20px; }
+    .sd-c.open .sd-top { cursor: pointer; } .sd-c.open .sd-top:hover { filter: brightness(.98); } .sd-top button.sd-t { text-align: left; } .sd-top button.sd-t::after { content: ''; position: absolute; inset: -60px -300px -200px -20px; }
+    @media (max-width: 900px) { .sp-g { grid-template-columns: 1fr; } } @media (max-width: 640px) { .sp-h { padding: 17px 18px; border-radius: 22px; } .sp-h .bg { font-size: 110px; right: -10px; top: 40%; } .sp-b { padding: 0 13px; } }
+    /* Editor de la SdA */
+    #sdaModal { z-index: 49; padding: 0; background: #f7f4ed; backdrop-filter: none; align-items: stretch; } .se { width: 100%; display: flex; flex-direction: column; min-height: 0; font-size: 16px; } .se-h { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 14px 20px 12px; }
+    .se-g { flex: 1; min-height: 0; display: grid; grid-template-columns: 268px 1fr; gap: 16px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px 16px; } .se-n { background: #fff; border: 1px solid #e6e3da; border-radius: 22px; padding: 10px; align-self: start; max-height: 100%; overflow-y: auto; } .se-p { background: #fff; border: 1px solid #e6e3da; border-radius: 22px; overflow-y: auto; min-height: 0; padding: 22px 24px; display: flex; flex-direction: column; }
+    #sdaModal .sda-tab-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 15px; font-weight: 600; font-size: 16px; color: #18181b; text-align: left; } #sdaModal .sda-tab-btn.active { color: #fff; } .sda-tab-btn i.se-i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; flex-shrink: 0; background: #efede7; color: #71717a; } .sda-tab-btn i.se-i.y { background: #d3f3dd; color: #14532d; } .sda-tab-btn i.se-i.m { background: #fdeed0; color: #7c4a03; }
+    .se-p h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; } .se-p h2 + p { font-size: 15.5px; color: #52525b; margin-top: 2px; } .se-p :is(label, span, div).font-semibold, .se-p :is(.text-xs, .text-sm) { font-size: 15px; } .se-p [class*="text-[11px]"], .se-p [class*="text-[10px]"]:not(i) { font-size: 14px; } .se-p .uppercase { text-transform: none; letter-spacing: 0; font-size: 16px !important; } .se-p .text-zinc-400:not(i):not(button) { color: #71717a; }
+    .se-p :is(input[type=text], input[type=number], input[type=date], input:not([type]), select, textarea) { font-size: 16px !important; border-radius: 13px; border-color: #d9d9de; font-family: inherit; } .se-p .plan-textarea { padding: 11px 13px; line-height: 1.45; } .se-p .target-group-trim { font-size: 14px !important; } .se-p input[type=number] { min-width: 68px; } .se-p .plan-chip span { font-size: 14.5px; padding: 7px 13px; } .se-p input[type=checkbox] { width: 19px; height: 19px; flex-shrink: 0; accent-color: #18181b; } .se-p .max-h-36 { max-height: 15rem; } .se-p button { min-height: 32px; } .se-p .oa-rub-btn { font-size: 13px; } .se-p .modal-oa-item { flex-wrap: wrap; } .se-p .modal-oa-item input[type=text] { min-width: 200px; }
+    .se-f { margin-top: auto; padding-top: 22px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 820px) { .se-h { padding: 10px 12px; gap: 9px; } .se-g { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 10px; padding: 0 12px 10px; } .se-n { display: flex; gap: 4px; overflow-x: auto; overflow-y: hidden; padding: 6px; scrollbar-width: none; align-self: auto; } #sdaModal .sda-tab-btn { width: auto; padding: 7px 12px 7px 8px; gap: 8px; font-size: 15px; } #seLeft { display: none; } .se-p :is(.flex.justify-between, .flex.items-center.justify-between) { flex-wrap: wrap; } .se-p { padding: 18px 16px; } }
     /* Horari del departament */
     .dz-g { display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); column-gap: 8px; } .dz-h { padding: 9px 4px; border-radius: 14px; text-align: center; font-weight: 700; font-size: 16px; } .dz-h.t { background: #18181b; color: #fff; }
     .dz-r { font-weight: 800; font-size: 15px; line-height: 1.15; padding-top: 9px; font-variant-numeric: tabular-nums; } .dz-r small { display: block; font-weight: 500; color: #71717a; font-size: 13px; }
@@ -428,7 +446,6 @@
     .dz-gr { display: grid; grid-template-columns: 78px 30px repeat(5, minmax(0, 1fr)) 24px; gap: 5px; align-items: center; padding: 5px 12px; border-top: 1px solid #ececef; } .dz-k { min-height: 36px; width: 100%; border-radius: 11px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .dz-nar .dz-p { padding-left: 8px; gap: 4px; } .dz-nar .dz-p b { font-size: 14px; max-width: none; flex: 1; } .dz-nar .dz-p > span { display: none; } .dz-nar .dz-p > span:has(small) { display: block; font-size: 0; flex: none; } .dz-nar .dz-p > span small { margin: 0; } .dz-nar .dz-g { grid-template-columns: 50px repeat(5, minmax(0, 1fr)); column-gap: 6px; } .dz-nar .dz-h { font-size: 14.5px; }
     .dz-mob .dz-p { height: 46px; padding: 0 9px 0 14px; } .dz-mob .dz-p b { font-size: 17px; width: 84px; } .dz-mob .dz-p > span { font-size: 15px; } .dz-mob .dz-p > span:has(small) { font-size: 14px; } .dz-mob .dz-gr { grid-template-columns: 66px repeat(5, minmax(0, 1fr)) 18px; padding: 5px 9px; gap: 4px; } .dz-mob .dz-gr > .dz-a { display: none; } .dz-mob .dz-k { font-size: 12.5px; } .dz-mob .dz-b { padding: 8px; } .dz-mob .dz-b b { font-size: 15.5px; }
-    /*<FIT*/
     /* Marcador */
     .sc { position: fixed; inset: 0; z-index: 195; overflow: hidden; color: #fff; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-family: -apple-system, system-ui, Inter, 'Segoe UI', Roboto, sans-serif; background: #17171a; }
     .sc button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -1757,30 +1774,30 @@
     </div>
   </div>
 
-  <div id="sdaModal" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4 hidden no-print">
-    <div class="bg-white rounded-3xl shadow-card max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden border border-zinc-200">
-      <div class="px-6 py-4 bg-zinc-900 text-white flex justify-between items-center">
-        <h3 class="text-sm font-bold flex items-center gap-2">
-          <i class="fa-regular fa-folder-open text-zinc-400"></i> Situació d'Aprenentatge (SdA)
-        </h3>
-        <button onclick="closeSdaModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+  <div id="sdaModal" class="fixed inset-0 flex hidden no-print" role="dialog" aria-modal="true" aria-label="Editor de la SdA">
+    <div class="se">
+      <div class="se-h">
+        <button type="button" onclick="seClose()" class="v-sq shrink-0" aria-label="Tancar l'editor"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex-1 min-w-0 leading-tight"><div id="seTitle" class="text-[20px] sm:text-[25px] font-extrabold tracking-tight truncate"></div><span id="seState" class="text-[14.5px] text-zinc-600" aria-live="polite"></span></div>
+        <button type="button" onclick="seFitxa()" class="v-btn hidden sm:inline-flex"><i class="fa-solid fa-file-lines"></i>Fitxa</button>
+        <button type="button" id="seDone" onclick="seDone()" class="v-btn dark">Fet</button>
+        <details class="v-menu"><summary class="v-sq" aria-label="Més opcions de l'editor"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop"><button type="button" onclick="seFitxa()"><i class="fa-solid fa-file-lines"></i>Desar i veure la fitxa</button><button type="button" id="seUndo" onclick="seUndo()"><i class="fa-solid fa-rotate-left"></i>Desfer els canvis</button><button type="button" id="modalDeleteSdaBtn" onclick="deleteCurrentEditingSda()" class="danger"><i class="fa-regular fa-trash-can"></i>Eliminar la SdA</button></div></details>
       </div>
-
-      <nav id="sdaModalTabs" class="flex items-center gap-1 px-3 py-2 bg-zinc-50 border-b border-zinc-200 overflow-x-auto text-[11px] font-semibold">
-        <button type="button" data-tab="basics" onclick="switchSdaModalTab('basics')" class="sda-tab-btn">1 · Dades bàsiques</button>
-        <button type="button" data-tab="context" onclick="switchSdaModalTab('context')" class="sda-tab-btn">2 · Context i justificació</button>
-        <button type="button" data-tab="ces" onclick="switchSdaModalTab('ces')" class="sda-tab-btn">3 · Competències i qualificació</button>
-        <button type="button" data-tab="sabers" onclick="switchSdaModalTab('sabers')" class="sda-tab-btn">4 · Sabers i metodologia</button>
-        <button type="button" data-tab="activitats" onclick="switchSdaModalTab('activitats')" class="sda-tab-btn">5 · Seqüència d'activitats</button>
-        <button type="button" data-tab="sessions" onclick="switchSdaModalTab('sessions'); refreshPlanSesActs();" class="sda-tab-btn">6 · Sessions</button>
-        <button type="button" data-tab="avaluacio" onclick="switchSdaModalTab('avaluacio')" class="sda-tab-btn">7 · DUA, avaluació i producte</button>
-        <button type="button" data-tab="docs" onclick="switchSdaModalTab('docs')" class="sda-tab-btn"><i class="fa-solid fa-paperclip mr-1"></i>8 · Documents</button>
-      </nav>
-
-      <div class="p-5 sm:p-6 overflow-y-auto flex-1 text-xs">
-
-        <!-- PESTANYA 1: DADES BÀSIQUES -->
-        <div data-panel="basics" class="sda-tab-panel space-y-5">
+      <div class="se-g">
+        <nav id="sdaModalTabs" class="se-n" aria-label="Apartats de la SdA">
+          <button type="button" data-tab="basics" onclick="switchSdaModalTab('basics')" class="sda-tab-btn"><i class="se-i"></i><span>Dades i classes</span></button>
+          <button type="button" data-tab="context" onclick="switchSdaModalTab('context')" class="sda-tab-btn"><i class="se-i"></i><span>Repte i pregunta</span></button>
+          <button type="button" data-tab="ces" onclick="switchSdaModalTab('ces')" class="sda-tab-btn"><i class="se-i"></i><span>Què avaluo</span></button>
+          <button type="button" data-tab="sabers" onclick="switchSdaModalTab('sabers')" class="sda-tab-btn"><i class="se-i"></i><span>Sabers i mètode</span></button>
+          <button type="button" data-tab="activitats" onclick="switchSdaModalTab('activitats')" class="sda-tab-btn"><i class="se-i"></i><span>Activitats i sessions</span></button>
+          <button type="button" data-tab="dua" onclick="switchSdaModalTab('dua')" class="sda-tab-btn"><i class="se-i"></i><span>Atenció a tothom</span></button>
+          <button type="button" data-tab="producte" onclick="switchSdaModalTab('producte')" class="sda-tab-btn"><i class="se-i"></i><span>Producte final</span></button>
+          <button type="button" data-tab="docs" onclick="switchSdaModalTab('docs')" class="sda-tab-btn"><i class="se-i"></i><span>Documents</span></button>
+          <div id="seLeft" class="text-[14.5px] leading-snug mx-1.5 mt-3 mb-1.5 pt-3 border-t border-zinc-200 text-zinc-600"></div>
+        </nav>
+        <div class="se-p">
+          <div data-panel="basics" class="sda-tab-panel space-y-5 ">
+          <div><h2>Dades i classes</h2><p>Com es diu, quan es fa i amb qui.</p></div>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div class="sm:col-span-2">
               <div class="flex items-center justify-between mb-1"><label class="font-semibold text-zinc-700">Títol de la SdA</label>
@@ -1857,8 +1874,8 @@
           <p class="text-[11px] text-zinc-400"><i class="fa-regular fa-lightbulb mr-1"></i>Als camps de text llargs, <b>cada línia es converteix en un punt</b> a la fitxa impresa. Pots posar <b>**paraules**</b> entre dos asteriscs per destacar-les.</p>
         </div>
 
-        <!-- PESTANYA 2: CONTEXT I JUSTIFICACIÓ -->
-        <div data-panel="context" class="sda-tab-panel space-y-4 hidden">
+          <div data-panel="context" class="sda-tab-panel space-y-5 hidden">
+          <div><h2>Repte i pregunta</h2><p>El que farà que l'alumnat hi vulgui entrar.</p></div>
           <div>
             <label class="block font-semibold text-zinc-700 mb-1">Pregunta generadora / lema <span class="font-normal text-zinc-400">(surt destacada a la capçalera)</span></label>
             <input type="text" id="plan_pregunta" placeholder="Ex: Com puc estar en forma tota la vida?" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-medium focus:ring-2 focus:ring-zinc-900">
@@ -1891,8 +1908,8 @@
           </div>
         </div>
 
-        <!-- PESTANYA 3: COMPETÈNCIES I QUALIFICACIÓ -->
-        <div data-panel="ces" class="sda-tab-panel space-y-3 hidden">
+          <div data-panel="ces" class="sda-tab-panel space-y-5 hidden">
+          <div><h2>Què avaluo</h2><p>Competències, criteris, objectius i el pes de cadascun.</p></div>
           <div class="flex items-center justify-between">
             <span class="font-bold text-zinc-800 text-[11px] uppercase tracking-wider">Competències Específiques, criteris i OAs</span>
             <button type="button" onclick="fillDraftRubrics()" class="ml-auto mr-2 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-dashed border-violet-300 text-violet-700 hover:bg-violet-50"><i class="fa-solid fa-wand-magic-sparkles text-[10px] mr-1"></i>Omplir rúbriques buides</button>
@@ -1900,10 +1917,24 @@
           </div>
           <p class="text-[11px] text-zinc-400">Aquesta part defineix com es qualifica la SdA a la graella i també surt a la fitxa impresa.</p>
           <div id="modalCeCardsContainer" class="space-y-3.5"></div>
-        </div>
+        
+          <div class="border-t border-zinc-200 pt-5 mt-5 space-y-5"><div id="plan_actsBox"></div><div class="space-y-3">
+              <div>
+                <span class="block font-semibold text-zinc-700 mb-1.5">Instruments d'avaluació</span>
+                <div id="plan_chips_instruments" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div>
+                <span class="block font-semibold text-zinc-700 mb-1.5">Moments i agents</span>
+                <div id="plan_chips_moments" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div>
+                <label class="block font-semibold text-zinc-700 mb-1">Notes sobre l'avaluació</label>
+                <textarea id="plan_avaluacioText" rows="3" placeholder="Com i quan s'aplicaran els instruments..." class="plan-textarea"></textarea>
+              </div>
+            </div></div></div>
 
-        <!-- PESTANYA 4: SABERS I METODOLOGIA -->
-        <div data-panel="sabers" class="sda-tab-panel space-y-5 hidden">
+          <div data-panel="sabers" class="sda-tab-panel space-y-5 hidden">
+          <div><h2>Sabers i mètode</h2><p>Què aprendran i com treballareu.</p></div>
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <span class="font-semibold text-zinc-700">Sabers <span class="font-normal text-zinc-400">(per blocs del Decret 175/2022)</span></span>
@@ -1935,42 +1966,8 @@
           </div>
         </div>
 
-        <!-- PESTANYA 6: SESSIONS -->
-        <div data-panel="sessions" class="sda-tab-panel space-y-3 hidden">
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex-1 min-w-[200px]">
-              <div class="font-semibold text-zinc-700">Sessions de la SdA <span id="plan_sesCount" class="ml-1 text-[11px] font-mono font-bold text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-md">0</span></div>
-              <div class="text-[11px] text-zinc-500">Escriu cada sessió (escalfament, part principal, tornada a la calma i material). Després es posen soles al Planner amb «Repartir una SdA».</div>
-            </div>
-            <button type="button" onclick="planSesFromActivities()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"><i class="fa-solid fa-list-ol text-[10px] mr-1"></i>Completar des de la seqüència</button>
-            <button type="button" onclick="addPlanSesRow(null, true)" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white"><i class="fa-solid fa-plus text-[10px] mr-1"></i>Afegir sessió</button>
-          </div>
-          <div id="plan_sesList" class="space-y-2"></div>
-          <div id="plan_sesEmpty" class="text-center text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-6">Encara no hi ha sessions. Afegeix-ne una o crea-les a partir de la seqüència d'activitats.</div>
-        </div>
-
-        <div data-panel="docs" class="sda-tab-panel space-y-3 hidden">
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex-1 min-w-[200px]">
-              <div class="font-semibold text-zinc-700">Documents de la SdA <span id="plan_docsCount" class="ml-1 text-[11px] font-mono font-bold text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-md">0</span></div>
-              <div class="text-[11px] text-zinc-500">Diari de l'alumne, fitxes, rúbriques, fotos… Queden guardats amb la SdA i els tindràs cada any que la facis servir. Màxim 10 MB per fitxer.</div>
-            </div>
-            <input type="file" id="plan_docsFile" multiple class="hidden" onchange="planDocFilesChosen(this)">
-            <button type="button" onclick="planDocPickFiles()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white"><i class="fa-solid fa-upload text-[10px] mr-1"></i>Pujar fitxers</button>
-          </div>
-          <div id="plan_docsList" class="space-y-2"></div>
-          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3 space-y-2">
-            <div class="font-semibold text-zinc-600"><i class="fa-solid fa-link mr-1 text-zinc-400"></i>O afegeix un enllaç (Google Drive, Docs, un vídeo…)</div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="plan_docLinkName" placeholder="Nom (ex.: Diari d'aprenentatge)" class="sm:w-1/3 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none">
-              <input id="plan_docLinkUrl" placeholder="https://drive.google.com/…" class="flex-1 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();planDocAddLink();}">
-              <button type="button" onclick="planDocAddLink()" class="px-3 py-2 rounded-lg bg-white border border-zinc-300 font-semibold text-zinc-700 hover:bg-zinc-100"><i class="fa-solid fa-plus text-[10px] mr-1"></i>Afegir</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- PESTANYA 5: SEQÜÈNCIA D'ACTIVITATS -->
-        <div data-panel="activitats" class="sda-tab-panel space-y-3 hidden">
+          <div data-panel="activitats" class="sda-tab-panel space-y-5 hidden">
+          <div><h2>Activitats i sessions</h2><p>Primer el camí de la SdA; després, si vols, cada sessió.</p></div>
           <div class="flex items-center justify-between">
             <span class="font-semibold text-zinc-700">Activitats per fases</span>
             <div class="flex items-center gap-3">
@@ -1993,12 +1990,24 @@
               <textarea id="plan_tic" rows="3" placeholder="Classroom, Kahoot, apps..." class="plan-textarea"></textarea>
             </div>
           </div>
-        </div>
+        
+          <div id="seSes" class="border-t border-zinc-200 pt-5 mt-5 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex-1 min-w-[200px]">
+              <div class="font-semibold text-zinc-700">Sessions de la SdA <span id="plan_sesCount" class="ml-1 text-[11px] font-mono font-bold text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-md">0</span></div>
+              <div class="text-[11px] text-zinc-500">Escriu cada sessió (escalfament, part principal, tornada a la calma i material). Després es posen soles al Planner amb «Repartir una SdA».</div>
+            </div>
+            <button type="button" onclick="planSesFromActivities()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"><i class="fa-solid fa-list-ol text-[10px] mr-1"></i>Completar des de la seqüència</button>
+            <button type="button" onclick="addPlanSesRow(null, true)" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white"><i class="fa-solid fa-plus text-[10px] mr-1"></i>Afegir sessió</button>
+          </div>
+          <div id="plan_sesList" class="space-y-2"></div>
+          <div id="plan_sesEmpty" class="text-center text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-6">Encara no hi ha sessions. Afegeix-ne una o crea-les a partir de la seqüència d'activitats.</div>
+        </div></div>
 
-        <!-- PESTANYA 6: DUA, AVALUACIÓ I PRODUCTE -->
-        <div data-panel="avaluacio" class="sda-tab-panel space-y-4 hidden">
+          <div data-panel="dua" class="sda-tab-panel space-y-5 hidden">
+          <div><h2>Atenció a tothom</h2><p>Disseny Universal per a l'Aprenentatge (DUA) i mesures de suport.</p></div>
           <div>
-            <span class="block font-bold text-zinc-800 text-[11px] uppercase tracking-wider mb-2">Disseny Universal per a l'Aprenentatge (DUA)</span>
+            
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
                 <label class="block font-semibold text-zinc-700 mb-1">Implicació <span class="font-normal text-zinc-400">(el perquè)</span></label>
@@ -2018,23 +2027,10 @@
             <label class="block font-semibold text-zinc-700 mb-1">Mesures i suports addicionals / intensius</label>
             <textarea id="plan_mesures" rows="2" placeholder="Adaptacions per a alumnat amb NESE, exempcions parcials, rols alternatius..." class="plan-textarea"></textarea>
           </div>
-          <div id="plan_actsBox" class="pt-2 border-t border-zinc-100"></div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-zinc-100">
-            <div class="space-y-3">
-              <div>
-                <span class="block font-semibold text-zinc-700 mb-1.5">Instruments d'avaluació</span>
-                <div id="plan_chips_instruments" class="flex flex-wrap gap-1.5"></div>
-              </div>
-              <div>
-                <span class="block font-semibold text-zinc-700 mb-1.5">Moments i agents</span>
-                <div id="plan_chips_moments" class="flex flex-wrap gap-1.5"></div>
-              </div>
-              <div>
-                <label class="block font-semibold text-zinc-700 mb-1">Notes sobre l'avaluació</label>
-                <textarea id="plan_avaluacioText" rows="3" placeholder="Com i quan s'aplicaran els instruments..." class="plan-textarea"></textarea>
-              </div>
-            </div>
-            <div class="space-y-3">
+          </div>
+
+          <div data-panel="producte" class="sda-tab-panel space-y-5 hidden">
+          <div><h2>Producte final</h2><p>Què faran o demostraran al final.</p></div><div class="space-y-3">
               <div>
                 <label class="block font-semibold text-zinc-700 mb-1">Producte final <span class="font-normal text-zinc-400">(títol curt)</span></label>
                 <input type="text" id="plan_producteTitol" placeholder="Ex: El meu pla d'entrenament" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-semibold focus:ring-2 focus:ring-zinc-900">
@@ -2043,21 +2039,30 @@
                 <label class="block font-semibold text-zinc-700 mb-1">Descripció del producte final</label>
                 <textarea id="plan_producte" rows="6" placeholder="Què elaborarà o demostrarà l'alumnat al final de la SdA..." class="plan-textarea"></textarea>
               </div>
+            </div></div>
+
+          <div data-panel="docs" class="sda-tab-panel space-y-5 hidden">
+          <div><h2>Documents</h2><p>Tot el que fas servir en aquesta SdA.</p></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex-1 min-w-[200px]">
+              <div class="font-semibold text-zinc-700">Documents de la SdA <span id="plan_docsCount" class="ml-1 text-[11px] font-mono font-bold text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-md">0</span></div>
+              <div class="text-[11px] text-zinc-500">Diari de l'alumne, fitxes, rúbriques, fotos… Queden guardats amb la SdA i els tindràs cada any que la facis servir. Màxim 10 MB per fitxer.</div>
+            </div>
+            <input type="file" id="plan_docsFile" multiple class="hidden" onchange="planDocFilesChosen(this)">
+            <button type="button" onclick="planDocPickFiles()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white"><i class="fa-solid fa-upload text-[10px] mr-1"></i>Pujar fitxers</button>
+          </div>
+          <div id="plan_docsList" class="space-y-2"></div>
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3 space-y-2">
+            <div class="font-semibold text-zinc-600"><i class="fa-solid fa-link mr-1 text-zinc-400"></i>O afegeix un enllaç (Google Drive, Docs, un vídeo…)</div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="plan_docLinkName" placeholder="Nom (ex.: Diari d'aprenentatge)" class="sm:w-1/3 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none">
+              <input id="plan_docLinkUrl" placeholder="https://drive.google.com/…" class="flex-1 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();planDocAddLink();}">
+              <button type="button" onclick="planDocAddLink()" class="px-3 py-2 rounded-lg bg-white border border-zinc-300 font-semibold text-zinc-700 hover:bg-zinc-100"><i class="fa-solid fa-plus text-[10px] mr-1"></i>Afegir</button>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="px-4 sm:px-6 py-3.5 bg-zinc-50 border-t border-zinc-200 flex flex-wrap gap-2 justify-between items-center text-xs">
-        <div>
-          <button type="button" id="modalDeleteSdaBtn" onclick="deleteCurrentEditingSda()" class="hidden px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl font-semibold transition">
-            <i class="fa-regular fa-trash-can mr-1.5"></i> Eliminar SdA
-          </button>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="closeSdaModal()" class="px-3.5 py-1.5 border border-zinc-300 rounded-xl font-semibold text-zinc-600">Cancel·lar</button>
-          <button type="button" onclick="saveSdaFromModal()" class="px-4 py-1.5 bg-white hover:bg-zinc-100 border border-zinc-300 text-zinc-900 rounded-xl font-semibold">Desar</button>
-          <button type="button" onclick="saveSdaFromModal(true)" class="px-4 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-xl font-semibold"><i class="fa-solid fa-print mr-1.5 text-[10px]"></i>Desar i veure fitxa</button>
+          <div id="seFoot" class="se-f"></div>
         </div>
       </div>
     </div>
@@ -6821,6 +6826,7 @@
     window.renderSdaLibrary = function() {
       const content = document.getElementById('libContent');
       if (!content) return;
+      if (paintSdaPage()) return;
       const groups = window.appData.groups || {};
       const all = collectLibrarySdas();
 
@@ -6887,7 +6893,7 @@
         const k = libKeyAttr(item.key);
         const btn = (fn, icon, label, cls = 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100') =>
           `<button onclick='${fn}(${k})' title="${label}" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition ${cls}"><i class="${icon} text-[10px]"></i>${compact ? '' : `<span class="hidden sm:inline">${label}</span>`}</button>`;
-        return btn('libOpenPoster', 'fa-solid fa-print', 'Fitxa', 'text-amber-800 bg-amber-50 hover:bg-amber-100') +
+        return btn('openSdaPage', 'fa-solid fa-eye', 'Obrir') + btn('libOpenPoster', 'fa-solid fa-print', 'Fitxa', 'text-amber-800 bg-amber-50 hover:bg-amber-100') +
           btn('libEdit', 'fa-solid fa-pen', 'Editar') +
           btn('openSdaLook', 'fa-solid fa-palette', 'Dibuix i color') +
           btn('libDuplicate', 'fa-regular fa-copy', 'Duplicar') +
@@ -6896,8 +6902,8 @@
 
       if (libFilters.view === 'table') {
         content.innerHTML = `
-          <div class="bg-white border border-zinc-200 rounded-2xl shadow-card overflow-hidden">
-            <div class="overflow-x-auto">
+          <div class="bg-white border border-zinc-200 rounded-2xl shadow-card overflow-hidden relative">
+            <div class="overflow-x-auto relative">
               <table class="w-full text-left text-xs">
                 <thead class="border-b border-zinc-200 text-zinc-600">
                   <tr>
@@ -6933,8 +6939,8 @@
         return;
       }
 
-      // Vista de targetes, agrupades per trimestre
-      content.innerHTML = [1, 2, 3].map(t => libTrimBlock(t, items.filter(i => i.trim === t), sdaCardHtml)).join('');
+      // Vista de targetes: ara, properes i acabades
+      content.innerHTML = sdaBlocks(items);
     };
 
     // ================== COLORS DE LES SdA ==================
@@ -8480,6 +8486,7 @@
     };
 
     window.saveSdaFromModal = function(openPosterAfter = false) {
+      const quiet = openPosterAfter === 'quiet', created = {};
       const etapaSda = window.appState.sdaEditorEtapa || 'eso';
       let targetGroupIds = Array.from(document.querySelectorAll('.target-group-checkbox:checked')).map(cb => cb.value);
       
@@ -8597,6 +8604,7 @@
           };
           if (window.appState.modalSourceSda && window.appState.modalSourceSda.icon) targetSda.icon = window.appState.modalSourceSda.icon;
           grp.sdas.push(targetSda);
+          created[gId] = targetSda.id;
         } else {
           targetSda.trim = gTrim;
           targetSda.title = title;
@@ -8613,6 +8621,16 @@
         if (gId === window.appData.activeGroupId) activeGroupSdaId = targetSda.id;
         savedCopies.push({ gId, sda: targetSda });
       });
+
+      if (window.seDrop) seDrop(isEditing ? created : {});
+      if (quiet) {
+        const src = (savedCopies.find(c => c.sda.id === window.appState.editingSdaId) || savedCopies[0] || {}).sda;
+        if (src) { window.appState.modalSourceSda = { ...src, competences: { ...((srcSda && srcSda.competences) || {}), ...src.competences } }; window.appState.editingSdaOriginal = { title: src.title, trim: src.trim, linkId: src.linkId || null, id: src.id }; }
+        savedCopies.forEach(c => { if (!centreChanged && window.syncGroupEntityToCloud) window.syncGroupEntityToCloud(c.gId); });
+        saveToStorage();
+        if (centreChanged && window.syncWholeAppToCloud) window.syncWholeAppToCloud();
+        return;
+      }
 
       // Biblioteca del departament: publicar, actualitzar o retirar
       const prevKey = (savedCopies.find(c => c.sda.shareKey) || {}).sda;
@@ -9813,10 +9831,6 @@
 
     // ---------- Editor (modal) ----------
 
-    window.switchSdaModalTab = function(tab) {
-      document.querySelectorAll('#sdaModalTabs .sda-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('#sdaModal .sda-tab-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== tab));
-    };
 
     function renderPlanChips(field, selected) {
       const cont = document.getElementById(`plan_chips_${field}`);
@@ -11353,14 +11367,14 @@
         <p><b>Importar d'iDoceo</b>: a Configuració › Importar d'iDoceo pots portar l'assistència i els alumnes des de l'exportació XLS.</p>
         <p class="tip">Posa només el mínim de dades dels alumnes (nom i cognoms) i cap dada de salut.</p>` },
       { id: 'sda', icon: 'fa-layer-group', title: 'SdA (situacions d\'aprenentatge)', html: `
-        <p>Les crees des del <b>Quadern › ··· › Nova SdA</b> o des de <b>SdAs</b> al menú. L'editor té diverses pestanyes:</p>
+        <p>Les crees des del <b>Quadern › ··· › Nova SdA</b> o des de <b>SdAs</b> al menú. A l'editor, un ✓ o un ! diu què tens fet i què falta en cada apartat. En una SdA que ja existeix, els canvis es desen sols. Toca una SdA per veure'n la pàgina: per quina sessió va cada classe, què avalues i les reflexions de cada sessió. El <b>Full per a l'alumnat</b> s'imprimeix des d'allà.</p>
         <ul>
-          <li><b>1 · Dades bàsiques</b>: títol, nivell («2n ESO»…), trimestre i pes dins el trimestre.</li>
-          <li><b>3 · Competències i qualificació</b>: tria les competències específiques, els criteris oficials i crea els <b>objectius (OA)</b> amb el seu pes. Cada OA té el botó <b>Rúbrica</b> per escriure què vol dir NA, EPA, AS, AN i AE (o «Omplir rúbriques buides» perquè l'app en proposi una).</li>
-          <li><b>4 · Sabers</b>: els sabers oficials del cicle, per triar-los amb un toc.</li>
-          <li><b>5 · Seqüència d'activitats</b> i <b>6 · Sessions</b>: el pla de cada sessió, que després pots portar al Planner.</li>
-          <li><b>7 · DUA, avaluació i producte</b>: instruments i <b>activitats avaluables</b>.</li>
-          <li><b>8 · Documents</b>: puja fitxes, diaris d'aprenentatge, fotos… o enllaços de Drive.</li>
+          <li><b>Dades i classes</b>: títol, nivell («2n ESO»…), trimestre i pes dins el trimestre.</li>
+          <li><b>Què avaluo</b>: tria les competències específiques, els criteris oficials i crea els <b>objectius (OA)</b> amb el seu pes. Cada OA té el botó <b>Rúbrica</b> per escriure què vol dir NA, EPA, AS, AN i AE (o «Omplir rúbriques buides» perquè l'app en proposi una).</li>
+          <li><b>Sabers i mètode</b>: els sabers oficials del cicle, per triar-los amb un toc.</li>
+          <li><b>Activitats i sessions</b>: el pla de cada sessió, que després pots portar al Planner.</li>
+          <li><b>Atenció a tothom</b> (DUA) i <b>Producte final</b>. Els instruments i les <b>activitats avaluables</b> són a «Què avaluo».</li>
+          <li><b>Documents</b>: puja fitxes, diaris d'aprenentatge, fotos… o enllaços de Drive.</li>
         </ul>
         <p>Quan una SdA la fas en diversos grups, l'app les manté enllaçades: si en canvies una, es canvien totes.</p>` },
       { id: 'diari', icon: 'fa-clipboard-list', title: 'Diari: assistència i avaluació', html: `
@@ -11421,7 +11435,7 @@
         </ul>` },
       { id: 'faq', icon: 'fa-circle-question', title: 'Preguntes freqüents', html: `
         <p><b>Un alumne té bones notes però surt suspès.</b><br>Segurament no arriba al % mínim de pràctica. Ho veuràs a Quadern › Trimestre; si ho consideres, el pots aprovar a mà.</p>
-        <p><b>No em surten els criteris de 3r o 4t.</b><br>Comprova que el nivell de la SdA (pestanya 1) o el nom de la classe diguin «3r ESO» o «4t ESO».</p>
+        <p><b>No em surten els criteris de 3r o 4t.</b><br>Comprova que el nivell de la SdA (a «Dades i classes») o el nom de la classe diguin «3r ESO» o «4t ESO».</p>
         <p><b>He canviat una nota a la graella del Quadern i ha desaparegut la mitjana.</b><br>Una nota escrita directament a la graella substitueix la mitjana de les sessions d'aquell objectiu.</p>
         <p><b>Faig servir l'app a l'iPad i a l'ordinador.</b><br>Entra amb el mateix compte de Google als dos i les dades se sincronitzen soles.</p>
         <p><b>Vull que la decoració de Nadal (o de qualsevol època) no surti.</b><br>Configuració › Decoració per temes › Desactivat.</p>` }
@@ -15587,22 +15601,179 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
       return `<div class="sd-top" style="background:${pal[0]};color:${pal[1]}"><div class="sd-ic" aria-hidden="true">${icon}</div>${extra ? `<div class="text-sm font-bold relative">${extra}</div>` : ''}<b class="sd-t">${escapeHtml(title)}</b>${plan.pregunta ? `<div class="sd-q">${escapeHtml(plan.pregunta)}</div>` : ''}</div>`;
     }
     const sesTxt = n => n ? `${n} ${n === 1 ? 'sessió' : 'sessions'}` : '';
+    // ---------- PÀGINA DE LA SdA ----------
+    // Només llegeix: dates, sessions, notes i equips surten del Planner, el Diari i el Quadern
+    const sdDate = iso => { const s = isoToDate(iso).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long' }); return s; };
+    const sdEl = n => { const m = sdDate(n); return /^(1|11)\s/.test(m) ? `l'${m}` : `el ${m}`; };
+    // Per quina sessió va una classe amb aquesta SdA
+    function sdaRun(c) {
+      const g = c.group, id = c.sda.id, today = todayISO(), plan = c.sda.plan || {}, set = new Set();
+      Object.entries(g.plans || {}).forEach(([iso, p]) => { if (p && (p.sdaId === id || (p.extra && p.extra.sdaId === id)) && !getHoliday(iso)) set.add(iso); });
+      Object.entries(g.sessions || {}).forEach(([iso, s]) => { if (s && s.sdaId === id && !(g.plans && g.plans[iso] && g.plans[iso].sdaId && g.plans[iso].sdaId !== id)) set.add(iso); });
+      const isos = [...set].filter(x => /^\d{4}-\d\d-\d\d$/.test(x)).sort(), done = isos.filter(x => x < today).length, next = isos.find(x => x >= today) || null;
+      const total = Math.max(getSdaTotalSessions(plan) || 0, asList(plan.sessionsDesades).length, isos.length), T = trimForDate(today), t = c.sda.trim, pr = getSdaProgress(g, c.sda);
+      let state;
+      if (done && next) state = 'curs';
+      else if (done) state = done < total && t === T ? 'curs' : 'fet';
+      else if (next) state = next === today ? 'curs' : 'nova';
+      else state = t < T ? 'fet' : t === T && pr.filled ? (pr.pct >= 95 ? 'fet' : 'curs') : 'nova';
+      return { c, isos, done, next, total, state, pr, n: state === 'curs' && isos.length ? Math.min(total, done + (next || done < total ? 1 : 0)) : state === 'fet' ? total : 0, last: isos[isos.length - 1] || null };
+    }
+    function sdaStatus(item) {
+      const runs = item.copies.map(sdaRun), act = runs.filter(r => r.state === 'curs'), st = act.length ? 'curs' : runs.every(r => r.state === 'fet') ? 'fet' : 'nova', p = item.plan;
+      const start = runs.filter(r => r.state === 'nova' && r.next).map(r => r.next).sort()[0] || null, ns = act.map(r => r.n).filter(Boolean), lo = Math.min(...ns), hi = Math.max(...ns), N = Math.max(0, ...runs.map(r => r.total));
+      const ready = Object.values(item.competences || {}).some(x => x && x.active) && (asList(p.activitats).length || asList(p.sessionsDesades).length);
+      return { runs, st, start, N, ready, pct: st === 'fet' ? 100 : ns.length && N ? Math.round(hi / N * 100) : 0, txt: st === 'curs' ? (ns.length ? `Sessió ${lo === hi ? hi : `${lo}-${hi}`} de ${N}` : sesTxt(N)) : st === 'fet' ? sesTxt(N) : start ? `Comença ${sdEl(start)}` : `${item.trims.map(t => t + ['', 'r', 'n', 'r'][t]).join(' i ')} trimestre` };
+    }
+    const SD_TAG = { curs: ['En curs', 'background:#18181b;color:#fff'], fet: ['Acabada', 'background:#d3f3dd;color:#14532d'], ok: ['A punt', 'background:#efede7;color:#3f3f46'], no: ['Falta programar', 'background:#fdeed0;color:#7c4a03'] };
+    const sdaTag = s => SD_TAG[s.st === 'nova' ? (s.ready ? 'ok' : 'no') : s.st];
+    const shortCls = n => String(n || '').replace(/\s*ESO\s*/i, ' ').trim();
+    const sdaMenuItems = (item, k) => { const nd = sdaDocsCount(item.ref.sda), mi = (fn, ic, t, cls = '') => `<button onclick='${fn}(${k})' class="${cls}"><i class="fa-solid fa-${ic}"></i>${t}</button>`; return { mi, tail: mi('openSdaLook', 'palette', 'Canviar el dibuix i el color') + mi('libDocs', 'paperclip', `Documents${nd ? ` (${nd})` : ''}`) + mi('libDuplicate', 'copy', 'Duplicar') + '<hr>' + mi('libDelete', 'trash-can', 'Eliminar', 'danger') }; };
     function sdaCardHtml(item) {
-      const k = libKeyAttr(item.key), p = item.plan, pal = libItemPastel(item), comp = getPlanCompleteness(p), manualIc = item.copies.map(c => c.sda.icon).find(Boolean);
-      let f = 0, tot = 0; const pr = item.copies.map(c => { const x = getSdaProgress(c.group, c.sda); f += x.filled; tot += x.total; return x; });
-      const pct = tot ? Math.round(f / tot * 100) : 0, nd = sdaDocsCount(item.ref.sda), shared = item.copies.some(c => c.sda.shared);
-      const extra = [(item.trims || []).length > 1 ? item.trims.map(t => t + ['', 'r', 'n', 'r'][t]).join(' i ') + ' trimestre' : '', shared ? '<i class="fa-solid fa-people-group"></i> Compartida' : ''].filter(Boolean).join(' · ');
-      const mi = (fn, ic, t, cls = '') => `<button onclick='${fn}(${k})' class="${cls}"><i class="fa-solid fa-${ic}"></i>${t}</button>`;
-      return `<div class="v-cls sd-c">${sdaCardTop(item.title, p, pal, sdaIconHtml(manualIc ? { icon: manualIc } : item.ref.sda), extra)}
-        <div class="sd-b"><div class="flex items-center gap-1.5 flex-wrap">${ceChipsHtml(item.competences, item.ref.sda.etapa)}<span class="ml-auto text-zinc-500">${sesTxt(getSdaTotalSessions(p)) || 'Sessions per definir'}</span></div>
-          ${p.producteTitol ? `<div class="line-clamp-2"><span class="text-zinc-500">Producte:</span> <b>${escapeHtml(p.producteTitol)}</b></div>` : ''}
-          <div><div class="flex justify-between text-sm mb-1"><span class="text-zinc-500">Notes posades</span><b>${tot ? pct + '%' : '—'}</b></div><div class="sd-bar"><div style="width:${pct}%;background:${pal[2]}"></div></div></div>
-          <div class="flex flex-wrap gap-1.5">${item.copies.map((c, i) => `<button onclick="openSdaFromHome('${c.gId}','${c.sda.id}')" title="Obrir el Quadern de ${escapeHtml(c.group.name)}${(item.trims || []).length > 1 ? ` · ${c.sda.trim}${['', 'r', 'n', 'r'][c.sda.trim]} trimestre` : ''}" class="sd-g" style="${groupStyle(c.group)}">${escapeHtml(c.group.name)}${item.copies.length > 1 ? ` <span>${pr[i].total ? pr[i].pct + '%' : '—'}</span>` : ''}</button>`).join('')}</div>
-          ${comp < 100 ? `<div class="text-sm text-zinc-500">Programació completada al ${comp}%</div>` : ''}
-          <div class="flex gap-2 mt-auto pt-1"><button onclick='libEdit(${k})' class="v-btn flex-1 justify-center">Editar</button><button onclick='libOpenPoster(${k})' class="v-btn flex-1 justify-center">Fitxa</button>
-            <details class="v-menu up"><summary class="v-sq" aria-label="Més opcions de ${escapeHtml(item.title)}"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop">${mi('openSdaLook', 'palette', 'Canviar el dibuix i el color')}${mi('libDocs', 'paperclip', `Documents${nd ? ` (${nd})` : ''}`)}${mi('libDuplicate', 'copy', 'Duplicar')}<hr>${mi('libDelete', 'trash-can', 'Eliminar', 'danger')}</div></details></div>
+      const k = libKeyAttr(item.key), p = item.plan, pal = libItemPastel(item), s = sdaStatus(item), tg = sdaTag(s), M = sdaMenuItems(item, k), icon = item.copies.map(c => c.sda.icon).find(Boolean), shared = item.copies.some(c => c.sda.shared);
+      return `<div class="v-cls sd-c open"><div class="sd-top" style="background:${pal[0]};color:${pal[1]}"><div class="sd-ic" aria-hidden="true">${sdaIconHtml(icon ? { icon } : item.ref.sda)}</div>${shared ? '<div class="text-sm font-bold relative"><i class="fa-solid fa-people-group"></i> Compartida</div>' : ''}<button class="sd-t" onclick='openSdaPage(${k})'>${escapeHtml(item.title)}</button>${p.pregunta ? `<div class="sd-q pointer-events-none">${escapeHtml(p.pregunta)}</div>` : ''}</div>
+        <div class="sd-b"><div class="flex items-center gap-2 flex-wrap"><span class="sp-c" style="${tg[1]}">${tg[0]}</span><span class="ml-auto text-zinc-600 font-medium">${s.txt}</span></div>
+          <div class="sp-bar"><i style="width:${s.pct}%;background:${pal[2]}"></i></div>
+          <div class="flex items-end gap-1.5 mt-auto"><div class="flex flex-wrap gap-1.5 flex-1">${item.copies.map(c => `<button onclick="openSdaFromHome('${c.gId}','${c.sda.id}')" title="Obrir el Quadern de ${escapeHtml(c.group.name)}" class="sd-g" style="${groupStyle(c.group)}">${escapeHtml(shortCls(c.group.name))}</button>`).join('')}</div>
+            <details class="v-menu up"><summary class="v-sq" aria-label="Més opcions de ${escapeHtml(item.title)}"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop">${M.mi('libEdit', 'pen', 'Editar')}${M.mi('libOpenPoster', 'file-lines', 'Fitxa')}${M.mi('openSdaSheet', 'user-graduate', 'Full per a l\'alumnat')}<hr>${M.tail}</div></details></div>
         </div></div>`;
     }
+    function sdaBlocks(items) {
+      const S = new Map(items.map(i => [i, sdaStatus(i)])), of = st => items.filter(i => S.get(i).st === st), by = (a, b) => (S.get(a).start || `9${a.trim}`).localeCompare(S.get(b).start || `9${b.trim}`) || a.trim - b.trim;
+      const blk = (t, l) => l.length ? `<div class="mb-6"><h3 class="text-lg font-extrabold mb-2.5">${t} <span class="font-medium text-zinc-500">${l.length}</span></h3><div class="grid grid-cols-1 sm:grid-cols-2 min-[1100px]:grid-cols-3 gap-4">${l.map(sdaCardHtml).join('')}</div></div>` : '';
+      return blk('Ara', of('curs')) + blk('Properes', of('nova').sort(by)) + blk('Acabades', of('fet').sort((a, b) => b.trim - a.trim));
+    }
+    window.openSdaPage = function(key) { const it = findLibraryItem(key); if (!it) return; window.appState.sdaPage = { gId: it.ref.gId, id: it.ref.sda.id }; window.appData.activeGroupId = it.ref.gId; renderSdaLibrary(); window.scrollTo(0, 0); };
+    window.closeSdaPage = function() { window.appState.sdaPage = null; renderSdaLibrary(); window.scrollTo(0, 0); };
+    // Retorna true si s'està veient la pàgina d'una SdA
+    function paintSdaPage() {
+      const scr = document.getElementById('screenSdaLibrary'), ref = window.appState.sdaPage, item = ref && collectLibrarySdas().find(i => i.copies.some(c => c.gId === ref.gId && c.sda.id === ref.id));
+      let box = document.getElementById('sdaPage'); if (!item) window.appState.sdaPage = null;
+      [...scr.children].forEach(e => { if (e.id !== 'sdaPage') e.classList.toggle('hidden', !!item); });
+      if (!item) { if (box) box.remove(); return false; }
+      if (!box) { box = document.createElement('div'); box.id = 'sdaPage'; box.className = 'space-y-3.5'; scr.appendChild(box); }
+      box.innerHTML = sdaPageHtml(item); return true;
+    }
+    function sdaSteps(item, runs) {
+      const p = item.plan, acts = asList(p.activitats), saved = asList(p.sessionsDesades), out = [];
+      if (saved.length) saved.forEach((s, i) => out.push({ t: s.title || `Sessió ${i + 1}`, d: s.objectiu || '', fase: (acts[s.actIdx] || {}).fase || '', a: i + 1, b: i + 1, s }));
+      else if (acts.length) { let n = 0; acts.forEach(a => { const q = Math.max(1, Math.round(a.sessions || 1)); out.push({ t: a.titol || 'Activitat', d: a.descripcio || '', fase: a.fase || '', a: n + 1, b: n + q }); n += q; }); }
+      else { const r = runs.slice().sort((x, y) => y.isos.length - x.isos.length)[0]; if (r) r.isos.forEach((iso, i) => { const q = (r.c.group.plans || {})[iso] || {}; out.push({ t: q.title || `Sessió ${i + 1}`, d: q.objectiu || '', fase: '', a: i + 1, b: i + 1, s: q.parts ? q : null }); }); }
+      return out;
+    }
+    const SD_LV = { NA: ['#ffe4e4', '#991b1b'], EPA: ['#fdeed0', '#7c4a03'], AS: ['#dcebfe', '#1e3a8a'], AN: ['#d3f3dd', '#14532d'], AE: ['#15803d', '#fff'] };
+    // Objectius amb el seu pes real dins la SdA
+    function sdaGoals(sda) {
+      return getSdaEvalOptions(sda).map(o => { const cf = sda.competences[o.ce], act = Object.values(sda.competences).filter(x => x && x.active), W = act.reduce((a, x) => a + (Number(x.weight) || 0), 0) || 100, l = asList(cf.oas), oa = l.find(x => `${o.ce}_${x.id}` === o.key), w = l.reduce((a, x) => a + (Number(x.weight) || 0), 0) || 1; return { ce: o.ce, label: String(o.label).replace(/^\s*O[AG]\s*\d+\s*[:.\-]\s*/i, ''), pct: Math.round((Number(cf.weight) || 0) / W * (oa ? (Number(oa.weight) || 0) / w : 1) * 100), rub: (oa && oa.rubric) || (!oa && cf.rubric) || null }; });
+    }
+    function sdaPageHtml(item) {
+      const k = libKeyAttr(item.key), p = item.plan, sda = item.ref.sda, pal = libItemPastel(item), S = sdaStatus(item), M = sdaMenuItems(item, k), icon = item.copies.map(c => c.sda.icon).find(Boolean), E = escapeHtml, steps = sdaSteps(item, S.runs);
+      const cls = c => `<span class="sp-c" style="${groupStyle(c.group)}">${E(c.group.name)}</span>`, started = S.runs.filter(r => r.done || r.state === 'fet'), minDone = started.length && S.runs.every(r => r.state !== 'nova' || r.done) ? Math.min(...S.runs.map(r => r.state === 'fet' ? 999 : r.done)) : started.length ? Math.min(...started.map(r => r.state === 'fet' ? 999 : r.done)) : 0;
+      let fase = null; const line = steps.map((x, i) => {
+        const here = S.runs.filter(r => r.state === 'curs' && r.isos.length && r.n >= x.a && r.n <= x.b), ok = !here.length && minDone >= x.b, f = x.fase && x.fase !== fase ? `<div class="sp-f">${E((PLAN_FASES.find(z => z.id === x.fase) || {}).name || x.fase)}</div>` : ''; if (x.fase) fase = x.fase;
+        const nS = x.b - x.a + 1, sub = [nS > 1 ? `${nS} sessions` : '', x.d].filter(Boolean).join(' · '), parts = x.s ? SESSION_PARTS.map(q => { const z = x.s.parts && x.s.parts[q.id]; return z && z.text ? `<div><b>${q.label}${z.min ? ` (${z.min} min)` : ''}:</b> ${E(z.text)}</div>` : ''; }).join('') + (x.s.material ? `<div><b>Material:</b> ${E(x.s.material)}</div>` : '') : '';
+        const row = `<span class="sp-n">${ok ? '<i class="fa-solid fa-check"></i>' : x.a}</span><span class="min-w-0"><b class="text-[16px] block">${E(x.t)}</b>${sub ? `<span class="text-[14px] text-zinc-600 line-clamp-2">${E(sub)}</span>` : ''}</span><span class="flex flex-wrap gap-1.5 justify-end">${here.map(r => `<span class="sp-c" style="${groupStyle(r.c.group)}">${E(shortCls(r.c.group.name))}</span>`).join('')}${parts ? '<i class="fa-solid fa-chevron-down text-zinc-400 text-xs self-center"></i>' : ''}</span>`, c = `sp-s ${here.length ? 'now' : ok ? 'ok' : ''} ${i < steps.length - 1 ? 'ln' : ''}`;
+        return f + (parts ? `<details class="${c}"><summary>${row}</summary><div class="sp-d">${parts}</div></details>` : `<div class="${c}"><div class="l">${row}</div></div>`);
+      }).join('');
+      const goals = sdaGoals(sda), docs = sdaDocs(sda), av = asList(p.avaluables), teams = item.copies.map(c => { const l = asList(((c.group.teams || {}).fixed || {})[c.sda.id]); const n = l.length ? asList(l[0].teams).length : 0; return n ? { c, n } : null; }).filter(Boolean);
+      const refl = item.copies.flatMap(c => Object.entries(c.group.plans || {}).filter(([, q]) => q && q.sdaId === c.sda.id && String(q.reflexio || '').trim()).map(([iso, q]) => ({ iso, c, q }))).sort((a, b) => a.iso.localeCompare(b.iso));
+      return `<button onclick="closeSdaPage()" class="font-bold text-[16px] min-h-[36px]"><i class="fa-solid fa-chevron-left mr-2"></i>SdAs</button>
+        <div class="sp-h !overflow-visible" style="background:${pal[0]};color:${pal[1]}"><div class="absolute inset-0 overflow-hidden rounded-[inherit] pointer-events-none" aria-hidden="true"><div class="bg">${sdaIconHtml(icon ? { icon } : sda)}</div></div><div class="relative"><div class="font-semibold text-[15px]">${[p.nivell, `${item.trims.map(t => t + ['', 'r', 'n', 'r'][t]).join(' i ')} trimestre`, sesTxt(S.N)].filter(Boolean).map(E).join(' · ')}</div><h1 class="text-[26px] sm:text-[32px] font-extrabold tracking-tight leading-tight mt-1">${E(item.title)}</h1>${p.pregunta ? `<div class="text-[17px] sm:text-[18px] mt-1 leading-snug">${E(p.pregunta)}</div>` : ''}
+          <div class="flex flex-wrap gap-2 mt-4"><button onclick='libEdit(${k})' class="sp-b d"><i class="fa-solid fa-pen"></i>Editar</button><button onclick='libOpenPoster(${k})' class="sp-b"><i class="fa-solid fa-file-lines"></i>Fitxa</button><button onclick='openSdaSheet(${k})' class="sp-b"><i class="fa-solid fa-user-graduate"></i>Full per a l'alumnat</button><details class="v-menu"><summary class="sp-b" aria-label="Més opcions"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop !left-auto text-zinc-900">${M.tail}</div></details></div></div></div>
+        <div class="sp-g"><div class="sp-k" style="--c:${pal[0]};--i:${pal[1]}"><h2>Sessions</h2>${line || `<div class="text-zinc-600 text-[15.5px] space-y-3"><p>Encara no hi ha activitats ni sessions.</p><button onclick='libEdit(${k}); switchSdaModalTab("activitats")' class="v-btn"><i class="fa-solid fa-plus"></i>Afegir-ne</button></div>`}</div>
+          <div class="space-y-3.5 min-w-0"><div class="sp-k"><h2>Com van les classes</h2>${S.runs.map(r => { const pc = r.state === 'fet' ? 100 : r.n && r.total ? r.n / r.total * 100 : 0; return `<button onclick="openSdaFromHome('${r.c.gId}','${r.c.sda.id}')" title="Obrir el Quadern" class="w-full text-left py-1.5"><span class="flex items-center gap-3">${cls(r.c)}<span class="sp-bar flex-1"><i style="width:${pc}%;background:${groupHex(r.c.group)[2]}"></i></span><span class="text-[15px] font-semibold whitespace-nowrap">${r.state === 'fet' ? 'Acabada' : r.state === 'curs' ? (r.n ? `Sessió ${r.n} de ${r.total}` : 'En curs') : r.next ? `Comença ${sdEl(r.next)}` : 'Sense dates'}</span></span><span class="block text-[14px] text-zinc-600 mt-0.5">${r.pr.total ? `${r.pr.pct}% de les notes posades` : 'Encara sense objectius per avaluar'}</span></button>`; }).join('')}</div>
+            <div class="sp-k"><h2>Què avaluo</h2>${goals.map(o => { const row = `<span class="sp-c !text-[13px]" style="${ceStyle(o.ce)}">${E(o.ce)}</span><span class="flex-1 min-w-0">${E(o.label)}</span><b>${o.pct}%</b>`, lv = o.rub ? ['NA', 'EPA', 'AS', 'AN', 'AE'].filter(z => o.rub[z]) : []; return lv.length ? `<details class="sp-o"><summary title="Veure la rúbrica">${row}</summary><div class="lv">${lv.map(z => `<b style="background:${SD_LV[z][0]};color:${SD_LV[z][1]}">${z}</b><span>${E(o.rub[z])}</span>`).join('')}</div></details>` : `<div class="sp-o"><summary style="cursor:default">${row}</summary></div>`; }).join('') || '<div class="text-zinc-600 text-[15.5px]">Encara no hi ha cap competència triada.</div>'}${av.length ? `<div class="border-t border-zinc-100 mt-2 pt-2.5 flex flex-wrap gap-2">${av.map(a => `<button onclick="openSdaActs('${sda.id}')" class="sp-x"><i class="fa-solid fa-clipboard-check"></i>${E(a.title || 'Activitat')}${a.date ? ` · ${sdDate(a.date)}` : ''}</button>`).join('')}</div>` : ''}</div>
+            ${docs.length || teams.length ? `<div class="sp-k"><h2>Documents i equips</h2><div class="flex flex-wrap gap-2">${docs.map(d => `<button onclick="openSdaDocItem('${sda.id}','${d.id}')" class="sp-x truncate"><i class="fa-solid ${d.kind === 'link' ? 'fa-link' : 'fa-file-lines'}"></i>${E(d.name || 'Document')}</button>`).join('')}${teams.map(({ c, n }) => { const r = S.runs.find(x => x.c === c), iso = r.next || r.last; return `<button ${iso ? `onclick="setHomeTask('equips'); openDiariFor('${c.gId}','${iso}')"` : 'disabled'} class="sp-x"><i class="fa-solid fa-people-group"></i>${n} equips de ${E(shortCls(c.group.name))}</button>`; }).join('')}</div></div>` : ''}
+            <div class="sp-k" style="background:#fdf6df;border-color:#f3e4b0"><h2>Per a l'any vinent</h2>${refl.length ? `<div class="text-[15.5px] leading-snug space-y-2.5">${refl.map(x => `<div><div class="text-[13.5px] font-semibold" style="color:#6b5a1e">${E(shortCls(x.c.group.name))} · ${sdDate(x.iso)}${x.q.title ? ` · ${E(x.q.title)}` : ''}</div>${E(x.q.reflexio)}</div>`).join('')}</div>` : '<div class="text-[15px]" style="color:#6b5a1e">Aquí sortiran les reflexions que escriguis al pla de cada sessió.</div>'}</div></div></div>`;
+    }
+    const ceStyle = ce => ({ CE1: 'background:#dcebfe;color:#1e3a8a', CE2: 'background:#d3f3dd;color:#14532d', CE3: 'background:#fdeed0;color:#7c4a03', CE4: 'background:#ece5fd;color:#4c1d95', CE5: 'background:#fde0e4;color:#881337' }[ce] || 'background:#efede7;color:#3f3f46');
+
+    // ---------- FULL PER A L'ALUMNAT ----------
+    window.openSdaSheet = function(key) {
+      const item = findLibraryItem(key); if (!item) return; const p = item.plan, sda = item.ref.sda, pal = libItemPastel(item), E = escapeHtml, acts = asList(p.activitats), saved = asList(p.sessionsDesades), md = t => E(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+      const FN = { inici: 'Per començar', desenvolupament: 'Aprendre', aplicacio: 'Posar-ho en pràctica', tancament: 'Acabar i valorar' }, fs = PLAN_FASES.map(f => { const a = acts.filter(x => x.fase === f.id && x.titol); return a.length ? [FN[f.id] || f.name, a.map(x => x.titol).join(', ')] : null; }).filter(Boolean);
+      const what = fs.length ? fs : saved.slice(0, 8).map(s => [s.title, '']).filter(x => x[0]), goals = sdaGoals(sda), C = ['#d3f3dd', '#c9e0fd', '#fcd3de', '#fdeed0', '#d5f1ec', '#ece5fd'], batx = sda.etapa === 'batx';
+      const LV = [['AE', 'Ho faig sol i sempre, i ajudo els companys a fer-ho millor.'], ['AN', 'Ho faig bé gairebé sempre, sense ajuda.'], ['AS', 'Me\'n surto en situacions senzilles o amb una mica d\'ajuda.'], ['EPA', 'Hi estic començant: encara em costa i necessito ajuda sovint.'], ['NA', 'Encara no me\'n surto. Demano ajuda i ho torno a provar.']];
+      const doc = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${E(item.title)} · Full per a l'alumnat</title><style>*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font:16.5px/1.42 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#18181b;background:#f4f4f5}#pbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;background:#18181b;color:#fff;font-weight:600;font-size:15px}#pbar button{background:${pal[0]};color:${pal[1]};border:0;border-radius:10px;padding:10px 18px;font:800 15px system-ui}.p{max-width:832px;margin:16px auto;background:#fff;padding:34px 38px}.h{background:${pal[0]};color:${pal[1]};border-radius:24px;padding:24px 28px}h1{font-size:36px;letter-spacing:-.03em;line-height:1.1;margin:5px 0 8px}h2{font-size:20px;margin:23px 0 10px;letter-spacing:-.01em}.q{font-size:20px;line-height:1.3}.st{display:grid;grid-template-columns:repeat(${Math.min(4, Math.max(1, what.length))},1fr);gap:10px}.st div{background:#f4f2ec;border-radius:16px;padding:13px 14px;font-size:15px;line-height:1.35}.st b{display:block;font-size:16.5px;margin-bottom:2px}.o{display:grid;grid-template-columns:repeat(${goals.length > 4 ? 2 : Math.min(3, goals.length || 1)},1fr);gap:10px}.o div{border-radius:16px;padding:${goals.length > 4 ? '10px 14px' : '14px 15px'};line-height:1.32}.o b{font-size:${goals.length > 4 ? 19 : 25}px;display:block;letter-spacing:-.02em}table{width:100%;border-collapse:separate;border-spacing:0 6px}td{padding:8px 14px;font-size:15.5px;background:#faf9f5}td:first-child{width:62px;text-align:center;font-weight:800;border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}.f{background:#ffe9a8;border-radius:20px;padding:16px 20px;margin-top:20px;font-size:17px}[contenteditable]:focus{outline:2.5px dashed ${pal[2]};outline-offset:4px;border-radius:8px}@media(max-width:600px){.p{padding:18px 16px;margin:0}h1{font-size:28px}.st,.o{grid-template-columns:1fr 1fr}}@media print{#pbar{display:none}body{background:#fff}.p{margin:0;max-width:none;padding:0}@page{size:A4;margin:12mm}.st div,.o div,tr,.f{break-inside:avoid}}</style></head><body><div id="pbar"><button onclick="window.print()">Imprimir o desar en PDF</button><span>Toca qualsevol text per retocar-lo abans d'imprimir</span></div>
+        <div class="p" contenteditable="true" spellcheck="false"><div class="h"><b>Educació Física${p.nivell ? ' · ' + E(p.nivell) : ''}</b><h1>${E(item.title)}</h1>${p.pregunta ? `<div class="q">${md(p.pregunta)}</div>` : ''}</div>
+        ${what.length ? `<h2>Què farem</h2><div class="st">${what.map(([a, b], i) => `<div><b>${i + 1}. ${E(a)}</b>${E(b)}</div>`).join('')}</div>` : ''}
+        ${goals.length ? `<h2>Què et valoraré</h2><div class="o">${goals.map((o, i) => `<div style="background:${C[i % C.length]}"><b>${o.pct}%</b>${E(o.label)}</div>`).join('')}</div>` : ''}
+        ${batx ? '' : `<h2>Com sabràs a quin nivell ets</h2><table>${LV.map(([a, b]) => `<tr><td style="background:${SD_LV[a][0]};color:${SD_LV[a][1]}">${a}</td><td>${b}</td></tr>`).join('')}</table>`}
+        ${p.producteTitol ? `<div class="f"><b>El repte final:</b> ${md(p.producteTitol)}${/[.!?]$/.test(p.producteTitol) ? '' : '.'}</div>` : ''}</div></body></html>`;
+      let w; try { w = window.open('', '_blank'); } catch (e) { w = null; } if (w && w.document) { w.document.open(); w.document.write(doc); w.document.close(); } else alert('El navegador ha bloquejat la finestra. Permet les finestres emergents i torna-ho a provar.');
+    };
+
+    // ---------- EDITOR DE LA SdA: apartats, què falta i desar sol ----------
+    const SE_TABS = [['basics', 'Dades i classes'], ['context', 'Repte i pregunta'], ['ces', 'Què avaluo'], ['sabers', 'Sabers i mètode'], ['activitats', 'Activitats i sessions'], ['dua', 'Atenció a tothom'], ['producte', 'Producte final'], ['docs', 'Documents']];
+    let se = null; // { snap: còpies tal com eren en obrir, made: còpies creades en aquesta edició, dirty, timer, tab }
+    const seOpen = () => !document.getElementById('sdaModal').classList.contains('hidden');
+    const seVal = id => ((document.getElementById(id) || {}).value || '').trim();
+    function seCheck() {
+      const q = s => document.querySelectorAll('#sdaModal ' + s), ces = CES().filter(c => (document.getElementById('check_' + c.id) || {}).checked), sum = ces.reduce((a, c) => a + (parseFloat(seVal('weight_' + c.id)) || 0), 0);
+      return { basics: !!seVal('modalSdaTitle') && q('.target-group-checkbox:checked').length > 0, context: !!seVal('plan_repte') && !!seVal('plan_justificacio'), ces: ces.length > 0 && Math.abs(sum - 100) < .5, sabers: [...q('#plan_sabersList .plan-saber-text')].some(x => x.value.trim()) && q('input[name="plan_metodologies"]:checked').length > 0,
+        activitats: [...q('.plan-act-titol, .plan-ses-title')].some(x => x.value.trim()), dua: ['duaImplicacio', 'duaRepresentacio', 'duaAccio'].some(f => seVal('plan_' + f)), producte: !!seVal('plan_producteTitol'), docs: (window.appState.sdaDocsDraft || []).length ? true : null };
+    }
+    function sePaint() {
+      if (!se) return; const c = seCheck(), miss = SE_TABS.filter(([k]) => c[k] === false).length, t = document.getElementById('seTitle'); if (t) t.textContent = seVal('modalSdaTitle') || 'SdA nova';
+      document.querySelectorAll('#sdaModalTabs .sda-tab-btn').forEach(b => { const v = c[b.dataset.tab], i = b.querySelector('.se-i'); i.className = 'se-i ' + (v ? 'y' : v === false ? 'm' : ''); i.innerHTML = `<span class="fa-solid ${v ? 'fa-check' : v === false ? 'fa-exclamation' : 'fa-paperclip'}"></span>`; i.title = v ? 'Fet' : v === false ? 'Per completar' : 'Opcional'; });
+      const l = document.getElementById('seLeft'); if (l) l.innerHTML = miss ? `${miss === 1 ? 'Falta' : 'Falten'} <b class="text-zinc-900">${miss} apartat${miss === 1 ? '' : 's'}</b>. Els pots deixar per més endavant.` : '<b class="text-zinc-900">Tot complet.</b>';
+      const ed = !!window.appState.editingSdaId; document.getElementById('seState').textContent = !ed ? 'Encara no està desada' : se.dirty ? (se.tab === 'ces' ? 'Es desa en canviar d\'apartat' : 'Desant…') : se.saved ? 'Desat' : 'Els canvis es desen sols'; document.getElementById('seDone').textContent = ed ? 'Fet' : 'Desar la SdA'; document.getElementById('seUndo').classList.toggle('hidden', !ed || !se.snap); document.getElementById('modalDeleteSdaBtn').classList.toggle('hidden', !ed);
+    }
+    function seStart() {
+      const o = window.appState.editingSdaOriginal, snap = o ? collectLibrarySdas().flatMap(i => i.copies).filter(c => c.sda.id === o.id || (o.linkId && c.sda.linkId === o.linkId) || (!o.linkId && !c.sda.linkId && c.sda.title === o.title && c.sda.trim === o.trim)).map(c => ({ gId: c.gId, id: c.sda.id, json: JSON.stringify(c.sda) })) : null;
+      if (se) clearTimeout(se.timer); se = { snap, made: {}, dirty: false, saved: false, tab: 'basics' }; sePaint();
+    }
+    // Desa sense tancar. Una SdA nova no es crea fins que es prem «Desar la SdA».
+    function seCommit() {
+      if (!se) return; clearTimeout(se.timer); if (!se.dirty || !window.appState.editingSdaId) return;
+      if (!seVal('modalSdaTitle') || !document.querySelector('.target-group-checkbox:checked')) return;
+      se.dirty = false; saveSdaFromModal('quiet'); se.saved = true; sePaint();
+    }
+    window.seDrop = function(created) {
+      // Una classe marcada i desmarcada en la mateixa edició no es queda la còpia
+      Object.assign(se.made, created); let ch = false;
+      document.querySelectorAll('.target-group-checkbox:not(:checked)').forEach(b => { const id = se.made[b.value], g = window.appData.groups[b.value]; if (!id || !g || (g.grades && g.grades[id] && Object.keys(g.grades[id]).length)) return; g.sdas = (g.sdas || []).filter(s => s.id !== id); delete se.made[b.value]; ch = true; if (window.syncGroupEntityToCloud) window.syncGroupEntityToCloud(b.value); }); return ch;
+    };
+    window.seTouch = function(soft) { if (!se || !seOpen()) return; se.dirty = true; clearTimeout(se.timer); if (!soft && se.tab !== 'ces') se.timer = setTimeout(seCommit, 1200); sePaint(); };
+    window.seDone = function() {
+      if (!se) return closeSdaModal(); const neu = !window.appState.editingSdaId;
+      if (!seVal('modalSdaTitle')) { switchSdaModalTab('basics'); document.getElementById('modalSdaTitle').focus(); alert('Posa un títol a la SdA.'); return; }
+      if (!document.querySelector('.target-group-checkbox:checked')) { switchSdaModalTab('basics'); alert('Marca almenys una classe.'); return; }
+      if (neu || se.dirty || se.saved || seDocsNew()) saveSdaFromModal(); else closeSdaModal();
+    };
+    const seDocsNew = () => JSON.stringify(sdaDocs(window.appState.modalSourceSda)) !== JSON.stringify((window.appState.sdaDocsDraft || []).map(d => { const c = { ...d }; delete c.pending; return c; }));
+    window.seClose = function() {
+      if (!se) return closeSdaModal(); if (window.appState.editingSdaId) { if (!seVal('modalSdaTitle') || !document.querySelector('.target-group-checkbox:checked')) { if (confirm('Falta el títol o la classe. Vols sortir sense desar els últims canvis?')) closeSdaModal(); return; } return seDone(); }
+      if ((!se.dirty && !seVal('modalSdaTitle')) || confirm('Aquesta SdA encara no està desada. Vols sortir i descartar-la?')) closeSdaModal();
+    };
+    window.seFitxa = function() { if (!seVal('modalSdaTitle') || !document.querySelector('.target-group-checkbox:checked')) return seDone(); saveSdaFromModal(true); };
+    window.seUndo = function() {
+      if (!se || !se.snap || !confirm('Vols deixar la SdA tal com era abans d\'obrir l\'editor?')) return;
+      clearTimeout(se.timer); const touched = new Set();
+      se.snap.forEach(x => { const g = window.appData.groups[x.gId], i = g ? (g.sdas || []).findIndex(s => s.id === x.id) : -1; if (i >= 0) { g.sdas[i] = JSON.parse(x.json); touched.add(x.gId); } });
+      Object.entries(se.made).forEach(([gId, id]) => { const g = window.appData.groups[gId]; if (g && !(g.grades && g.grades[id] && Object.keys(g.grades[id]).length)) { g.sdas = (g.sdas || []).filter(s => s.id !== id); touched.add(gId); } });
+      saveToStorage(); if (window.syncGroupEntityToCloud) touched.forEach(g => window.syncGroupEntityToCloud(g)); const id = window.appState.editingSdaId; openSdaModal(false, id);
+    };
+    window.seStep = function(d) { const i = SE_TABS.findIndex(t => t[0] === se.tab) + d; if (i >= 0 && i < SE_TABS.length) switchSdaModalTab(SE_TABS[i][0]); };
+    window.switchSdaModalTab = function(tab) {
+      const to = { sessions: 'activitats', avaluacio: 'ces' }[tab] || tab; if (se && se.tab !== to) seCommit(); if (se) se.tab = to;
+      document.querySelectorAll('#sdaModalTabs .sda-tab-btn').forEach(b => { const on = b.dataset.tab === to; b.classList.toggle('active', on); b.setAttribute('aria-current', on ? 'step' : 'false'); if (on && innerWidth <= 820) b.parentElement.scrollTo({ left: b.offsetLeft - 40, behavior: 'smooth' }); });
+      document.querySelectorAll('#sdaModal .sda-tab-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== to)); if (to === 'activitats') refreshPlanSesActs();
+      const i = SE_TABS.findIndex(t => t[0] === to), f = document.getElementById('seFoot'); f.innerHTML = `${i ? `<button type="button" onclick="seStep(-1)" class="v-btn"><i class="fa-solid fa-arrow-left"></i>${SE_TABS[i - 1][1]}</button>` : '<span></span>'}${i < SE_TABS.length - 1 ? `<button type="button" onclick="seStep(1)" class="v-btn dark">Següent: ${SE_TABS[i + 1][1]}<i class="fa-solid fa-arrow-right"></i></button>` : ''}`;
+      const b = document.querySelector('.se-p'); if (b) b.scrollTop = tab === 'sessions' ? document.getElementById('seSes').offsetTop - 20 : 0; sePaint();
+    };
+    { // Obrir, tancar i detectar canvis
+      const wrap = (n, before, after) => { const o = window[n]; window[n] = function() { if (before) before(); const r = o.apply(this, arguments); if (after) after(); return r; }; };
+      const oOpen = window.openSdaModal; let depth = 0; window.openSdaModal = function() { depth++; try { return oOpen.apply(this, arguments); } finally { if (!--depth) { seStart(); document.body.style.overflow = 'hidden'; } } };
+      wrap('openSdaModalWithData', null, () => { seStart(); document.body.style.overflow = 'hidden'; });
+      wrap('closeSdaModal', () => { if (se) clearTimeout(se.timer); }, () => { se = null; document.body.style.overflow = ''; });
+      wrap('libDuplicate', null, () => { if (seOpen()) seStart(); });
+      wrap('openCriteriaModal', () => { if (seOpen()) seCommit(); });
+      const m = document.getElementById('sdaModal'); m.addEventListener('input', () => seTouch(true)); m.addEventListener('change', () => seTouch()); m.addEventListener('click', e => { const b = e.target.closest('.se-p button'); if (b && !b.closest('#seFoot')) setTimeout(() => { if (seOpen()) seTouch(); }, 0); });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && se && seOpen()) seCommit(); }); window.addEventListener('pagehide', () => { if (se && seOpen()) seCommit(); });
+      const oGo = window.goToSdaLibrary; if (oGo) window.goToSdaLibrary = function() { window.appState.sdaPage = null; return oGo.apply(this, arguments); };
+    }
+
     function sharedCardHtml(i, me, have) {
       const k = libKeyAttr(i.key), mine = me && i.author && i.author.uid === me.uid, pal = pastelOf(sharedItemColor(i));
       const date = i.updatedAt ? new Date(i.updatedAt).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }) : '';
@@ -16535,7 +16706,6 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
     }
     window.deptSpaceForSlot = deptSpaceForSlot;
 
-    /*FIT>*/
     // ================== HORARI DEL DEPARTAMENT: ASPECTE NOU (setmana · espais · grups) ==================
     // Només canvia com es dibuixa: les classes, els espais, les normes i qui pot editar són els de sempre.
     (() => {
@@ -16645,7 +16815,6 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
       let rz = null; window.addEventListener('resize', () => { if (st.currentScreen !== 'dept') return; clearTimeout(rz); rz = setTimeout(paint, 150); });
       setInterval(() => { if (st.currentScreen === 'dept' && document.visibilityState === 'visible' && !document.querySelector('#screenDept details.v-menu[open]')) paint(); }, 60000);
     })();
-    /*<FIT*/
     const _getAllEntriesBase = getAllEntries;
     getAllEntries = function() {
       const list = _getAllEntriesBase();
