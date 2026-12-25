@@ -16,6 +16,7 @@
   <script>
     // Edició de l'app: 'centre' (departament d'EF de l'institut) o 'individual' (versió pública per a qualsevol docent d'EF)
     window.EDITION = 'centre';
+    window.FIT_ON = true;
     // Només per a l'edició individual (els omple make_individual.py)
     window.APP_OWNER = { name: '', email: '' };
     window.ADMIN_EMAILS = [];
@@ -386,6 +387,31 @@
     .grid-levels .gc-code { display: flex; } .grid-levels .gc:focus-within .gc-code { display: none; } .grid-levels .gc .grade-cell-input:not(:focus) { color: transparent !important; }
     .g-lvl > span { font-size: 14px !important; font-weight: 800; min-width: 52px; justify-content: center; height: 33px; border-radius: 10px; } .g-sc { font-size: 12.5px; color: #52525b; font-weight: 600; }
     .grid-levels .g-sc { display: none; }
+    /*FIT>*/
+    /* Condició física */
+    .ft-chip { background: #ccefe9; border-color: #b0e2da; color: #0f4f48; } .v-chip.ft-chip.on { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .ft-in { width: 78px; height: 42px; border-radius: 12px; background: #f4f4f5; border: 2px solid transparent; text-align: center; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; outline: none; } .ft-in.f { background: #ccefe9; color: #0f4f48; } .ft-in.nr { font-size: 13px; color: #52525b; } .ft-in:focus { background: #fff; border-color: #18181b; } .ft-in.bad { background: #fff1f2; border-color: #e11d48; color: #9f1239; }
+    .ft-p { font-size: 13px; color: #52525b; white-space: nowrap; font-variant-numeric: tabular-nums; } .ft-d { font-size: 13px; font-weight: 700; color: #71717a; min-width: 40px; text-align: right; white-space: nowrap; } .ft-d.up { color: #0f766e; font-weight: 800; }
+    .ft-k { width: 30px; height: 38px; border-radius: 10px; color: #a1a1aa; flex-shrink: 0; } .ft-k:hover { background: #f4f4f5; color: #3f3f46; }
+    .ft-z2 { background: #86d3c5; color: #0b3f39; } .ft-z1 { background: #d5f1ec; color: #0f4f48; } .ft-z0 { background: #ece8df; color: #3f3f46; } .ft-zx { background: #fff; color: #3f3f46; box-shadow: inset 0 0 0 1px #e4e4e7; }
+    .ft-l { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: #3f3f46; white-space: nowrap; } .ft-l i { width: 14px; height: 14px; border-radius: 5px; }
+    .ft-tw { overflow-x: auto; } .ft-t { width: 100%; border-collapse: separate; border-spacing: 0; } .ft-t th { font-size: 14px; font-weight: 700; padding: 8px 5px; text-align: center; line-height: 1.2; vertical-align: bottom; } .ft-t th button { font-weight: 700; } .ft-t th small { display: block; font-weight: 500; color: #71717a; font-size: 12.5px; }
+    .ft-t td { border-top: 1px solid #ececef; padding: 4px 4px; text-align: center; min-width: 84px; } .ft-t td:first-child, .ft-t th:first-child { text-align: left; padding-left: 12px; position: sticky; left: 0; background: #fff; z-index: 1; min-width: 150px; }
+    .ft-c { display: flex; align-items: center; justify-content: center; gap: 6px; height: 38px; border-radius: 12px; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; } .ft-c small { font-size: 11px; opacity: .8; } .ft-c.no { font-size: 13px; font-weight: 600; color: #71717a; }
+    .ft-r { display: grid; grid-template-columns: 212px 1fr 128px; gap: 18px; align-items: center; padding: 10px 18px; border-top: 1px solid #ececef; } .ft-r > button { display: flex; align-items: center; gap: 12px; text-align: left; line-height: 1.2; min-height: 40px; }
+    .ft-b { position: relative; height: 16px; display: flex; } .ft-b > span { flex: 1; } .ft-b > span:nth-child(1) { border-radius: 9px 0 0 9px; background: #ece8df; } .ft-b > span:nth-child(2) { background: #d5f1ec; } .ft-b > span:nth-child(3) { background: #86d3c5; border-radius: 0 9px 9px 0; }
+    .ft-b b, .ft-b u { position: absolute; top: 50%; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); } .ft-b b { width: 25px; height: 25px; border: 6px solid #18181b; box-shadow: 0 2px 6px rgb(0 0 0 / .25); } .ft-b u { width: 14px; height: 14px; border: 3px solid #71717a; }
+    .ft-draw { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; background: #f1faf8; border-radius: 20px; padding: 10px; } .ft-draw figure { margin: 0; min-width: 0; } .ft-draw svg { width: 100%; max-height: 230px; display: block; } .ft-draw figcaption { text-align: center; font-size: 14px; font-weight: 600; color: #0f4f48; }
+    .ft-how { display: grid; gap: 11px; } .ft-how > div { display: grid; grid-template-columns: 34px 1fr; gap: 11px; line-height: 1.45; font-size: 16px; } .ft-how i { width: 34px; height: 34px; border-radius: 11px; background: #ccefe9; color: #0f4f48; display: grid; place-items: center; font-size: 15px; } .ft-how .err i { background: #fdeed6; color: #92400e; } .ft-how b { display: block; }
+    .ft-opt { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 12px 14px; border-radius: 18px; border: 1px solid #e4e4e7; line-height: 1.25; } .ft-opt:hover { background: #fafafa; }
+    .ft-sel { height: 42px; border: 1px solid #d4d4d8; border-radius: 12px; padding: 0 10px; font-size: 16px; background: #fff; min-width: 0; }
+    .ft-live { position: fixed; inset: 0; z-index: 195; background: #f6f3ec; display: flex; flex-direction: column; overflow: hidden; } .ft-lt { background: #0f766e; color: #fff; padding: 14px 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; } .ft-lp { height: 12px; background: #0b5a54; } .ft-lp > i { display: block; height: 100%; background: #ffd43b; width: 0; }
+    .ft-lg { flex: 1; overflow-y: auto; padding: 14px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); align-content: start; } .ft-lg button { min-height: 76px; border-radius: 18px; background: #fff; border: 1px solid #e4e4e7; padding: 8px; text-align: center; line-height: 1.2; touch-action: manipulation; } .ft-lg button b { display: block; font-size: 17px; } .ft-lg button.out { background: #86d3c5; border-color: #86d3c5; color: #0b3f39; } .ft-lg button.no { background: #e9e6df; color: #71717a; } .ft-lg .val { font-size: 22px; font-weight: 800; }
+    .ft-src { display: flex; align-items: center; gap: 12px; padding: 10px 13px; border-radius: 16px; background: #f1faf8; line-height: 1.3; font-size: 15px; } .ft-src > span { flex: 1; min-width: 0; } .ft-src small { display: block; font-size: 13.5px; color: #52525b; } .ft-src > i { color: #0f766e; }
+    .ft-cut { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .ft-cut th { font-size: 13px; font-weight: 600; color: #52525b; padding: 5px 3px; vertical-align: bottom; } .ft-cut td { padding: 7px 3px; text-align: center; border-top: 1px solid #ececef; font-weight: 700; } .ft-cut th:first-child, .ft-cut td:first-child { text-align: left; }
+    .ft-sw { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 18px; background: #f4f4f5; cursor: pointer; } .ft-sw:has(input:checked) { background: #eaf7f4; } .ft-sw i { width: 52px; height: 32px; border-radius: 99px; background: #d4d4d8; position: relative; flex-shrink: 0; transition: background .2s; } .ft-sw i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .2s; } .ft-sw input:checked + i { background: #0f766e; } .ft-sw input:checked + i::after { transform: translateX(20px); } .ft-sw input:focus-visible + i { outline: 3px solid #60a5fa; outline-offset: 2px; }
+    @media (max-width: 640px) { .ft-r { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 10px 14px; } .ft-r .ft-b { grid-column: 1 / -1; grid-row: 2; margin: 5px 8px 8px; } .ft-p { display: none; } .ft-in { width: 68px; } .ft-t td:first-child, .ft-t th:first-child { min-width: 116px; } .ft-t td:first-child .v-av { display: none; } .ft-lg { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } }
+    /*<FIT*/
     /* Marcador */
     .sc { position: fixed; inset: 0; z-index: 195; overflow: hidden; color: #fff; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-family: -apple-system, system-ui, Inter, 'Segoe UI', Roboto, sans-serif; background: #17171a; }
     .sc button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -1098,6 +1124,8 @@
       <section id="viewFitxa" class="space-y-5 hidden">
         <div id="fitxaContent" class="space-y-5"></div>
       </section>
+
+      <section id="viewFisica" class="space-y-3 hidden"><div id="fisicaContent" class="space-y-3"></div></section>
 
       <!-- VISTA 2: ROSTER D'ALUMNAT -->
       <section id="viewRoster" class="space-y-4 hidden">
@@ -3064,6 +3092,7 @@
             if (window.appState.currentView === 'report') window.renderIndividualReport();
             if (window.appState.currentView === 'stats') window.renderStatsView();
             if (window.appState.currentView === 'planif') window.renderPlanifView();
+            if (window.appState.currentView === 'fisica' && window.renderFisicaView) window.renderFisicaView();
             if (window.appState.currentView === 'diari') {
               const ae = document.activeElement;
               const typing = ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT') && document.getElementById('viewDiari').contains(ae);
@@ -3121,6 +3150,15 @@
       setCloudStatus('syncing');
       const sRef = ref(fbDb, `users/${currentAuthUser}/quadern_data/groups/${groupId}/sessions/${isoDate}`);
       cloudSet(sRef, sessionData ? JSON.parse(JSON.stringify(sessionData)) : null)
+        .then(() => setCloudStatus('online'))
+        .catch(() => setCloudStatus('offline'));
+    };
+
+    window.syncFitToCloud = function(groupId) {
+      if (!currentAuthUser || !fbDb) return;
+      setCloudStatus('syncing');
+      const g = window.appData.groups[groupId];
+      cloudSet(ref(fbDb, `users/${currentAuthUser}/quadern_data/groups/${groupId}/fit`), g && g.fit ? JSON.parse(JSON.stringify(g.fit)) : null)
         .then(() => setCloudStatus('online'))
         .catch(() => setCloudStatus('offline'));
     };
@@ -7963,7 +8001,7 @@
 
     window.switchView = function(view) {
       window.appState.currentView = view;
-      ['sda', 'diari', 'planif', 'roster', 'fitxa', 'trim', 'final', 'report', 'stats', 'aval'].forEach(id => {
+      ['sda', 'diari', 'planif', 'roster', 'fitxa', 'fisica', 'trim', 'final', 'report', 'stats', 'aval'].forEach(id => {
         const btn = document.getElementById(`tabBtn${id.charAt(0).toUpperCase() + id.slice(1)}`);
         const sec = document.getElementById(`view${id.charAt(0).toUpperCase() + id.slice(1)}`);
         if (id === view) {
@@ -7984,6 +8022,7 @@
       if (view === 'planif') renderPlanifView();
       if (view === 'fitxa') renderStudentFitxa();
       if (view === 'aval') renderAvalView();
+      if (view === 'fisica' && window.renderFisicaView) renderFisicaView();
     };
 
     // ================== ALUMNAT ==================
@@ -13810,7 +13849,7 @@
       box.innerHTML = `
         <div class="bg-white border border-zinc-200 rounded-3xl p-4 sm:p-5 flex flex-wrap items-center gap-4">
           <div class="w-14 h-14 rounded-2xl ${theme.avatarBg} flex items-center justify-center text-lg font-black shrink-0">${escapeHtml(initials)}</div>
-          <div class="flex-1 min-w-0">
+          <div class="flex-1 min-w-[190px]">
             <select onchange="window.appState.fitxaStudentId = parseFloat(this.value); renderStudentFitxa();" class="text-xl sm:text-2xl font-black text-zinc-900 bg-transparent outline-none max-w-full truncate cursor-pointer">
               ${students.map(s => `<option value="${s.id}" ${s.id === st.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}
             </select>
@@ -13827,6 +13866,7 @@
           </div>
         </div>
 
+        ${window.FIT_ON ? fitCardHtml(group, st) : ''}
         ${renderInjuryCard(group, st)}
 
         <div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(76px,1fr))">
@@ -14050,7 +14090,7 @@
     window.switchView = function(view) {
       _origSwitchView(view);
       if (['sda', 'trim', 'final', 'aval'].includes(view)) window.appState.lastQuadernView = view;
-      if (['roster', 'fitxa', 'report'].includes(view)) window.appState.lastAlumnesView = view;
+      if (['roster', 'fitxa', 'report', 'fisica'].includes(view)) window.appState.lastAlumnesView = view;
       updateClassTabs(view);
     };
 
@@ -14356,10 +14396,11 @@
     function diariEvalPanel(group, session, sda, evalOptions, evalKeys, students, iso) {
       const att = getAttitudeRule(); const attOn = att.enabled;
       const mode = window.appState.diariGradeInput;
-      if (!evalOptions.length && !attOn) return `<div class="v-empty">Tria la SdA de la sessió a «Veure el pla» per poder posar notes.</div>`;
-      const ids = evalOptions.map(o => o.key).concat(attOn ? ['__act'] : []);
+      const fits = window.FIT_ON ? fitDayTests(group, iso) : [];
+      if (!evalOptions.length && !attOn && !fits.length) return `${window.FIT_ON ? `<div class="v-chips">${fitAddChip()}</div>` : ''}<div class="v-empty">Tria la SdA de la sessió a «Veure el pla» per poder posar notes.</div>`;
+      const ids = fits.map(t => 'fit:' + t).concat(evalOptions.map(o => o.key), attOn ? ['__act'] : []);
       let key = window.appState.diariActiveKey;
-      if (!ids.includes(key)) key = evalKeys[0] || ids[0];
+      if (!ids.includes(key)) key = fits.length ? ids[0] : evalKeys[0] || ids[0];
       const isAct = key === '__act';
       const opt = evalOptions.find(o => o.key === key);
       const clean = l => String(l || '').replace(/^\s*O[AG]\d+\s*[:.\-–]\s*/i, '');
@@ -14376,11 +14417,12 @@
       const missing = !isAct && codes.some(c => !rub[c] || !String(rub[c]).trim());
       const full = window.appState.diariRubFull;
       const chips = `<div class="v-chips">
-        ${evalOptions.map(o => `<button onclick="setDiariActiveKey('${o.key}')" title="${escapeHtml(o.short + ' · ' + clean(o.label))}" class="v-chip ${o.key === key ? 'on' : ''}">${evalKeys.includes(o.key) ? '<span class="v-pin" title="Previst per avui"></span>' : ''}${escapeHtml(short(o.label) || o.short)}</button>`).join('')}
+        ${fits.length ? fitChips(fits, key, group) : ''}${evalOptions.map(o => `<button onclick="setDiariActiveKey('${o.key}')" title="${escapeHtml(o.short + ' · ' + clean(o.label))}" class="v-chip ${o.key === key ? 'on' : ''}">${evalKeys.includes(o.key) ? '<span class="v-pin" title="Previst per avui"></span>' : ''}${escapeHtml(short(o.label) || o.short)}</button>`).join('')}
         ${attOn ? `<button onclick="setDiariActiveKey('__act')" class="v-chip ${isAct ? 'on' : ''}">Actitud</button>` : ''}
         ${acts.map(a => `<button onclick="openActGrade('${sda.id}', '${a.id}')" title="Activitat avaluable" class="v-chip act"><i class="fa-solid fa-clipboard-check"></i>${escapeHtml(a.title)}</button>`).join('')}
-        ${sda ? `<button onclick="openSdaActs('${sda.id}')" title="Activitats avaluables" aria-label="Activitats avaluables" class="v-chip act"><i class="fa-solid fa-plus"></i>${acts.length ? '' : 'Activitat'}</button>` : ''}
+        ${window.FIT_ON ? fitAddChip() : sda ? `<button onclick="openSdaActs('${sda.id}')" title="Activitats avaluables" aria-label="Activitats avaluables" class="v-chip act"><i class="fa-solid fa-plus"></i>${acts.length ? '' : 'Activitat'}</button>` : ''}
       </div>`;
+      if (String(key).startsWith('fit:')) return chips + fitPanel(group, session, students, iso, key.slice(4));
       const rubTools = `<div class="v-rubbar">
         <span class="flex-1 min-w-0 truncate">${isAct ? "<b>Actitud d'avui</b>" : `<b>${opt.short}</b> · ${escapeHtml(clean(opt.label))}`}</span>
         <span class="whitespace-nowrap">${done} de ${here.length} amb nota</span>
@@ -14447,6 +14489,398 @@
         ${rows.length ? twoCols(rows) : '<div class="v-empty">Cap alumne coincideix amb la cerca.</div>'}`;
     }
 
+    /*FIT>*/
+    const FIT_PROTO = {"navette": "Material: espai pla de 20 m, cons i l'àudio oficial de la prova.\nCom es fa: córrer d'una línia a l'altra seguint els senyals sonors. Comença a 8,5 km/h i la velocitat augmenta cada minut.\nIntents: 1.\nQuan s'acaba: quan no arriba a la línia en dos senyals seguits. S'anota l'últim palier completat (es pot anotar mig palier).\nErrors habituals: sortir massa ràpid, girar abans del senyal, no trepitjar la línia.", "slj": "Material: cinta mètrica fixada a terra, superfície que no rellisqui.\nCom es fa: peus junts darrere la línia, impuls amb els braços i salt endavant amb els dos peus alhora.\nIntents: 2, s'anota el millor.\nQuè s'anota: la distància des de la línia fins al taló més proper a la línia.\nErrors habituals: fer una passa abans, caure enrere o recolzar les mans, mesurar a la punta del peu.", "push": "Material: àudio de cadència (una flexió cada 3 s), estoreta.\nCom es fa: mans sota les espatlles i cos recte; baixar fins que el colze fa 90° i pujar seguint la cadència.\nIntents: 1.\nQuan s'acaba: a la segona flexió incorrecta o quan perd la cadència.\nErrors habituals: maluc caigut o enlairat, no baixar fins a 90°.", "curl": "Material: estoreta, tira de mesura (11,4 cm d'ample), àudio de cadència (un abdominal cada 3 s).\nCom es fa: estirat, genolls a uns 140° i peus a terra; lliscar els dits per sobre la tira fins a l'altre extrem i tornar a baixar fins que el cap toca a terra.\nIntents: 1 (màxim 75).\nQuan s'acaba: a la segona repetició incorrecta o quan perd la cadència.\nErrors habituals: aixecar els talons, no tornar a recolzar el cap.", "trunk": "Material: regle o cinta mètrica, estoreta.\nCom es fa: estirat bocaterrosa amb les mans sota les cuixes; aixecar lentament el tronc i aguantar mentre es mesura de terra a la barbeta.\nIntents: 2, s'anota el millor (màxim 30 cm, per seguretat).\nErrors habituals: fer rebots, mirar amunt i forçar el coll.", "bsr": "Material: caixa de flexibilitat de 30 cm.\nCom es fa: una cama estirada amb la planta a la caixa i l'altra flexionada; avançar les mans quatre vegades a poc a poc i mantenir la quarta 1 segon. Es fa amb les dues cames.\nIntents: 1 per cama; s'anota el valor de la cama amb el resultat més baix.\nErrors habituals: doblegar el genoll de la cama estirada, fer rebots."};
+    const FIT_HRD = {crf:["Augmentar l'activitat física aeròbica: moure's cada dia (caminar a bon ritme, bicicleta, nedar, ballar o esports d'equip) i anar allargant el temps de mica en mica.","Ja és a prop de la zona saludable. Fer activitat aeròbica que agradi almenys 3 dies a la setmana ajudarà a arribar-hi."],
+mus:["Incorporar activitats amb salts i canvis de ritme (saltar a corda, jocs de salts, esports com el bàsquet o el voleibol) diverses vegades a la setmana.","Ja és a prop de la zona saludable. Jocs i esports amb salts 2 o 3 dies a la setmana ajudaran a arribar-hi."],
+up:["Fer exercicis senzills amb el propi pes per als braços (per exemple, flexions recolzant les mans en un banc) 2 o 3 dies a la setmana.","Ja és a prop de la zona saludable. Practicar flexions 2 o 3 dies a la setmana, cuidant la tècnica, ajudarà a arribar-hi."],
+core:["Fer exercicis per enfortir l'abdomen (planxa, abdominals suaus) 2 o 3 dies a la setmana, començant per poca durada.","Ja és a prop de la zona saludable. Fer exercicis abdominals 2 o 3 dies a la setmana ajudarà a arribar-hi."],
+back:["Fer exercicis per enfortir l'esquena (per exemple, aixecar braços i cames estirat de bocaterrossa) i cuidar la postura en estar assegut.","Ja és a prop de la zona saludable. Exercicis suaus d'esquena 2 o 3 dies a la setmana ajudaran a arribar-hi."],
+flex:["Fer estiraments suaus cada dia, sobretot de la part posterior de les cames, mantenint cada posició uns 20-30 segons, sense rebots ni dolor.","Ja és a prop de la zona saludable. Estirar uns minuts després de l'activitat física ajudarà a arribar-hi."]};
+    const FIT_NORM={shuttle:{F:[[.9,1.4,1.8,2.4,3.4],[1,1.5,2.1,2.7,3.9],[1.1,1.8,2.4,3.2,4.5],[1.3,2.1,2.9,3.7,5.3],[1.4,2.4,3.3,4.3,5.9],[1.6,2.7,3.6,4.6,6.4],[1.8,2.9,3.8,4.9,6.6],[1.9,3,3.9,4.9,6.6],[1.9,3,3.9,5,6.6],[1.9,3,3.9,5,6.6],[1.9,3,3.9,4.9,6.6],[1.9,3,3.8,4.8,6.4],[1.8,2.9,3.8,4.7,6.3]],
+M:[[.9,1.4,2,2.9,4.2],[1.1,1.7,2.5,3.4,4.9],[1.2,2.1,3,4.1,5.8],[1.5,2.6,3.6,4.9,6.8],[1.7,3,4.2,5.5,7.5],[2,3.4,4.6,6,8],[2.2,3.8,5,6.4,8.5],[2.6,4.2,5.5,7,9],[2.9,4.7,6.1,7.5,9.6],[3.2,5.1,6.5,7.9,10],[3.4,5.2,6.7,8.1,10.1],[3.4,5.3,6.6,8,10],[3.3,5.2,6.5,7.8,9.7]]},
+slj:{F:[[71.1,86.5,96.8,106.9,121.5],[79,94.8,105.5,116,131.6],[87.2,103.4,114.3,125.2,141.4],[95.1,111.6,122.7,134,150.8],[102.3,119.2,130.8,142.5,160],[109.6,127.6,139.9,152.3,170.9],[115.7,134.8,147.8,161,180.7],[120.1,140.2,153.7,167.4,187.9],[122.3,142.9,156.8,170.8,191.6],[122.5,143.3,157.2,171.2,191.8],[121.9,142.7,156.5,170.2,190.5],[122.4,143.1,156.8,170.3,190.3],[124,144.6,158.1,171.5,191]],
+M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,135.7,152.1],[103.9,121.7,133.4,145,162],[110.7,129.1,141.1,153.1,170.7],[117.6,136.9,149.5,162,180.5],[125.9,146.4,159.8,173,192.5],[136.8,159,173.3,187.4,208.2],[148,171.7,186.9,201.7,223.4],[156.9,181.4,197,212.2,234.4],[162.8,187.7,203.4,218.6,240.7],[167.2,192.2,207.8,222.8,244.5],[170.9,195.6,210.9,225.6,246.8]]}};
+    const FIT_HCUT={crf:{M:41.8,F:34.6},slj:{M:[104.5,140.5],F:[81.5,120.5]}};
+    const FIT_HAGES=[10,11,12,13,14,15,16,17],FIT_HFG={push:{M:[7,8,10,12,14,16,18,18],F:[7,7,7,7,7,7,7,7]},curl:{M:[12,15,18,21,24,24,24,24],F:[12,15,18,18,18,18,18,18]},trunk:{M:[22.9,22.9,22.9,22.9,22.9,22.9,22.9,22.9],F:[22.9,22.9,22.9,22.9,22.9,22.9,22.9,22.9]},bsr:{M:[20.3,20.3,20.3,20.3,20.3,20.3,20.3,20.3],F:[25.4,25.4,25.4,25.4,25.4,30.5,30.5,30.5]}};
+    // Dibuixos de les proves: figures fetes amb traços, sense imatges externes
+    const FD = (() => {
+      const N = '#0f766e', F = '#7cc5ba', A = '#e8590c', G = '#c9c4b8';
+      const L = (p, c, w) => `<path d="M${p.map(q => q.join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      // cap, tronc, extremitats de darrere i de davant
+      const man = (h, t, back, front, dx = 0) => `<g transform="translate(${dx} 0)">${back.map(p => L(p, F, 11)).join('')}${L(t, N, 21)}<circle cx="${h[0]}" cy="${h[1]}" r="14.5" fill="${N}"/>${front.map(p => L(p, p.arm ? '#3aa396' : N, 11)).join('')}</g>`;
+      const arm = p => { p.arm = 1; return p; };
+      const T = (x, y, s, c = '#3f3f46', a = 'middle', z = 14) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="700" fill="${c}">${s}</text>`;
+      const gr = (x1 = 8, x2 = 352, y = 182) => `<path d="M${x1} ${y}H${x2}" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`;
+      const ar = (d, both) => `<path d="${d}" fill="none" stroke="${A}" stroke-width="4" stroke-linecap="round" marker-end="url(#fdA)" ${both ? 'marker-start="url(#fdA)"' : ''}/>`;
+      const cone = (x, y = 180) => `<path d="M${x - 9} ${y}L${x} ${y - 25}L${x + 9} ${y}Z" fill="${A}"/>`;
+      const box = (n, cap, s, w = 360) => `<figure><svg viewBox="0 0 ${w} 206" role="img" aria-label="${n}"><defs><marker id="fdA" markerWidth="4.6" markerHeight="4.6" refX="2.2" refY="2.3" orient="auto-start-reverse"><path d="M0 0L4.6 2.3L0 4.6Z" fill="${A}"/></marker></defs>${s}</svg>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+      const run = dx => man([19, 52], [[9, 76], [0, 112]], [arm([[8, 77], [-14, 92], [-24, 110]]), [[-1, 116], [-12, 144], [-40, 148]]], [[[1, 116], [23, 138], [16, 172], [28, 175]], arm([[9, 78], [24, 100], [44, 90]])], dx);
+      const seat = bent => gr() + `<rect x="252" y="122" width="74" height="58" rx="5" fill="#e4dfd3" stroke="${G}" stroke-width="3"/>` + man([192, 94], [[134, 160], [168, 114]], [bent ? [[136, 164], [208, 130], [222, 174], [234, 175]] : [[134, 168], [242, 168], [246, 140]], arm([[170, 116], [262, 114]])], [bent ? [[134, 168], [242, 168], [246, 140]] : [[134, 168], [242, 168], [246, 140]], arm([[170, 118], [276, 117]])]) + ar('M284 104H318');
+      return {
+        navette: () => box('Course Navette', '', gr() + `<path d="M52 60V182M308 60V182" stroke="#27272a" stroke-width="4" stroke-dasharray="7 8"/>` + run(180) + ar('M66 34H294', 1) + T(180, 22, '20 m', '#27272a', 'middle', 17) + T(52, 52, 'línia') + T(308, 52, 'línia') + `<g fill="none" stroke="${A}" stroke-width="4" stroke-linecap="round"><path d="M328 100q8 10 0 20M338 92q14 18 0 36"/></g>`),
+        slj: () => box('Salt horitzontal', '', gr() + `<path d="M96 164V194" stroke="#27272a" stroke-width="5" stroke-linecap="round"/>` + man([98, 80], [[62, 130], [84, 100]], [], [[[60, 134], [86, 148], [70, 172], [86, 176]], arm([[82, 102], [54, 108], [34, 96]])]) + man([262, 72], [[228, 126], [250, 94]], [], [[[228, 130], [260, 140], [262, 172], [278, 175]], arm([[250, 96], [278, 104], [304, 92]])]) + `<path d="M112 66Q170 14 232 48" fill="none" stroke="${A}" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>` + ar('M104 194H250', 1) + T(177, 172, 'del taló a la línia', '#27272a', 'middle', 13.5)),
+        push: () => box('Flexions, dalt', 'Dalt, cos recte', gr() + man([72, 88], [[94, 104], [182, 136]], [], [[[186, 138], [288, 170], [292, 178]], arm([[96, 108], [98, 142], [98, 177]])])) + box('Flexions, baix', 'Baix, colze a 90°', gr() + man([66, 132], [[90, 140], [182, 156]], [], [[[186, 157], [288, 172], [292, 178]], arm([[94, 142], [134, 140], [128, 177]])]) + ar('M34 92V126') + T(154, 128, '90°', A, 'start', 17)),
+        curl: () => box('Abdominal, inici', 'Cap a terra', gr() + `<rect x="196" y="172" width="34" height="9" fill="#ffd43b"/>` + man([52, 160], [[78, 166], [166, 168]], [], [[[170, 168], [246, 104], [296, 172], [312, 175]], arm([[88, 172], [194, 174]])])) + box('Abdominal, dalt', 'Dits fins a l\'altra vora', gr() + `<rect x="196" y="172" width="34" height="9" fill="#ffd43b"/>` + man([72, 116], [[94, 132], [166, 166]], [], [[[170, 168], [246, 104], [296, 172], [312, 175]], arm([[100, 138], [226, 172]])]) + ar('M36 148Q30 124 44 104') + T(214, 194, '11,4 cm', '#3f3f46', 'middle', 12)),
+        trunk: () => box('Extensió de tronc', '', gr() + '<g transform="translate(-26 0)">' + man([264, 98], [[176, 166], [218, 156], [244, 126]], [], [[[172, 168], [60, 172], [42, 176]], arm([[238, 136], [206, 166], [168, 178]])]) + ar('M296 176V122', 1) + `<path d="M276 114H306" stroke="#27272a" stroke-width="2.5" stroke-dasharray="4 5"/>` + T(304, 154, 'de terra', '#27272a', 'start', 13) + T(304, 170, 'a barbeta', '#27272a', 'start', 13) + '</g>'),
+        bsr: () => box('Back-saver sit and reach', '', seat(true))
+      };
+    })();
+    // ---- D'on surten els barems ----
+    const FIT_SRC = {
+      ruiz: ['Ruiz et al. 2016', 'British Journal of Sports Medicine', 'Revisió de 7 estudis amb 9.280 nois i noies de 8 a 19 anys de 14 països.', 'https://doi.org/10.1136/bjsports-2015-095903'],
+      leger: ['Léger et al. 1988', 'Journal of Sports Sciences', 'Protocol de la prova i fórmula que estima el VO₂màx a partir del palier i l\'edat.', 'https://doi.org/10.1080/02640418808729800'],
+      castro: ['Castro-Piñero et al. 2019', 'The Journal of Pediatrics', 'Estudi UP&DOWN, amb nens de 6 a 10 anys i adolescents de 12 a 16.', 'https://doi.org/10.1016/j.jpeds.2018.10.026'],
+      fg: ['FitnessGram', 'The Cooper Institute, Dallas', 'Estàndards de la «Healthy Fitness Zone», per edat i sexe.', 'https://www.isbe.net/Documents/HFZ_Standards.pdf'],
+      ortega: ['Ortega et al. 2023 (FitBack)', 'British Journal of Sports Medicine', 'Gairebé 8 milions de resultats de 34 països europeus. Situa la marca respecte a la seva edat i sexe.', 'https://doi.org/10.1136/bjsports-2022-106176']
+    };
+    const FIT_CUT = { navette: ['ruiz', 'leger', 'ortega'], slj: ['castro', 'ortega'], push: ['fg'], curl: ['fg'], trunk: ['fg'], bsr: ['fg'] };
+    const fitSrcHtml = k => { const s = FIT_SRC[k]; return `<a href="${s[3]}" target="_blank" rel="noopener" class="ft-src"><i class="fa-solid fa-book-open"></i><span><b>${s[0]}</b> · ${s[1]}<small>${s[2]}</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`; };
+    // Mínim per a la zona saludable, de 12 a 17 anys, en la mateixa unitat que s'apunta
+    function fitCutMin(t, sx, a) {
+      if (t === 'slj') return FIT_HCUT.slj[sx][a < 12 ? 0 : 1]; if (t !== 'navette') return FIT_HFG[FIT_T[t].h][sx][Math.max(0, Math.min(7, a - 10))];
+      return Math.ceil((((FIT_HCUT.crf[sx] - 31.025 + 3.248 * a) / (3.238 + .1536 * a)) - 8) / .5 * 2) / 2;
+    }
+    function fitCutTable(t) {
+      const A = [12, 13, 14, 15, 16, 17], T = FIT_T[t], plus = t === 'navette' ? '' : '+';
+      return `<table class="ft-cut"><tr><th>Zona saludable, a partir de (${T.us || T.u})</th>${A.map(a => `<th>${a}${a === 17 ? plus : ''}<span class="sr-only"> anys</span></th>`).join('')}</tr>${[['F', 'Noies'], ['M', 'Nois']].map(([k, l]) => `<tr><td>${l}</td>${A.map(a => `<td>${fitNum(fitCutMin(t, k, a), 1)}</td>`).join('')}</tr>`).join('')}</table>`;
+    }
+    window.openFitSources = function() {
+      const row = (c, ic, q, s) => `<div class="py-3 border-t border-zinc-200 space-y-2"><div class="flex gap-3 items-start"><i class="fa-solid fa-${ic} text-lg w-6 text-center mt-0.5" style="color:#0f766e"></i><div class="flex-1 leading-snug"><b class="text-[17px]">${c}</b><div class="text-[15px] text-zinc-700">${q}</div></div></div>${s.map(fitSrcHtml).join('')}</div>`;
+      fitSheet('Barems', `${fitHead("D'on surten els barems", 'Només hi ha proves amb un barem de font oficial')}<div class="px-5 pb-5">${row('Course Navette', 'heart-pulse', 'VO₂màx estimat de 41,8 o més en nois i de 34,6 o més en noies.', ['ruiz', 'leger'])}${row('Salt horitzontal', 'person-running', '140,5 cm en nois i 120,5 cm en noies a partir de 12 anys.', ['castro'])}${row('Flexions, abdominals, trunk lift i back-saver', 'dumbbell', 'Un mínim per a cada edat i sexe.', ['fg'])}${row('«Dins del rang habitual», «Per sobre de la mitjana»…', 'chart-simple', 'Comparació amb nois i noies europeus de la mateixa edat, a la Navette i al salt.', ['ortega'])}<p class="text-[14px] text-zinc-600 border-t border-zinc-200 pt-3">Toca una prova per veure'n el mínim a cada edat. «A prop» és un criteri de l'app, no dels estudis: fins a un 10% (o 2 repeticions) per sota del mínim.</p></div>`, true);
+    };
+    function fitGuideHtml() {
+      const school = escapeHtml(getSettings().centre || 'Institut Ciutat de Balaguer');
+      const cap = [['Resistència', 'Course Navette', 'Ajuda a tenir un cor sa, ara i d\'adult.', 'Anar a peu o en bici, nedar, ballar, esports d\'equip, sortides en família.'],
+        ['Força de cames', 'Salt horitzontal', 'Enforteix músculs i ossos.', 'Saltar a corda, pujar escales, bàsquet, voleibol.'],
+        ['Força de braços', 'Flexions', 'Facilita les tasques de cada dia.', 'Flexions a la paret o amb genolls, grimpar, nedar.'],
+        ['Core', 'Abdominals', 'Dona estabilitat i millora la postura.', 'Planxa de 20-30 segons, el pont de maluc.'],
+        ['Esquena', 'Extensió de tronc', 'Ajuda a mantenir una bona postura.', 'Nedar i aixecar-se cada 30-45 minuts si s\'està assegut.'],
+        ['Flexibilitat', 'Sit and reach', 'Permet moure\'s amb comoditat.', 'Estiraments suaus de 20-30 segons, sense rebots ni dolor.']];
+      return `<section class="page guia"><header><div><small>${school} · Educació Física</small><h1>Guia per a famílies</h1><p>Com llegir l'informe de condició física</p></div></header>
+        <p class="in">Aquest informe mostra com està la condició física del vostre fill o filla en relació amb la salut, i què pot fer per millorar. <b>No és cap nota ni una comparació amb els companys.</b></p>
+        <h2>Com es llegeix</h2><div class="read"><div class="bar"><span></span><span></span><span></span><i style="left:46%"></i></div><div class="lab"><span>Lluny</span><span>A prop</span><span>Zona saludable</span></div></div>
+        <ul><li><b>El punt</b> és el resultat de l'última prova.</li><li><b>Zona saludable:</b> ja hi és; l'objectiu és mantenir-s'hi. <b>A prop:</b> amb una mica de pràctica hi pot arribar. <b>Lluny:</b> l'informe diu quant li falta.</li><li><b>▲ Millora</b> només surt quan el canvi és clar, no per una petita diferència d'un dia a l'altre.</li></ul>
+        <h2>Què mesura cada prova i com millorar</h2><table>${cap.map(c => `<tr><td><b>${c[0]}</b><small>${c[1]}</small></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</table>
+        <h2>Per a una vida activa</h2><div class="who"><div><b>60 min</b>al dia de mitjana d'activitat moderada o intensa</div><div><b>3 dies</b>a la setmana, activitats que enforteixin músculs i ossos</div><div><b>8-10 h</b>de son cada nit (9-12 h fins als 12 anys)</div><div><b>Menys</b>estona asseguts davant de pantalles</div></div>
+        <h2>D'on surten els valors</h2><p class="src">De centres i estudis que han mirat quin nivell de condició física va lligat a una bona salut en nois i noies: <b>resistència</b>, Ruiz et al. (Br J Sports Med, 2016); <b>salt horitzontal</b>, Castro-Piñero et al. (J Pediatr, 2019); <b>flexions, abdominals, esquena i flexibilitat</b>, FitnessGram (The Cooper Institute). Activitat física: OMS (2020). Son: Acadèmia Americana de Medicina del Son (2016).</p>
+        <footer><b>Teniu dubtes?</b> Parleu amb el professorat d'Educació Física. Aquest informe no és un diagnòstic mèdic: si us preocupa la salut, consulteu el pediatre o el metge de família.</footer></section>`;
+    }
+    // ================== CONDICIÓ FÍSICA (només app del departament) ==================
+    // Marques, no notes: viuen a group.fit, a part de sessions i notes, i no entren a cap càlcul.
+    // Només proves amb un barem de font oficial. group.fit = { day: {iso: {prova: true}}, m: {prova: {iso: {'s'+idAlumne: {v | nr, ev, n}}}}, proto }
+    const FIT_T = {
+      navette: { n: 'Course Navette', s: 'Navette', c: 'Resistència', ic: 'heart-pulse', u: 'palier', us: 'paliers', hi: 1, k: 'crf', nk: 'shuttle', mg: .5, r: [0, 21], st: .5 },
+      slj: { n: 'Salt horitzontal', s: 'Salt horitz.', c: 'Cames', ic: 'person-running', u: 'cm', hi: 1, k: 'mus', nk: 'slj', mg: 6, r: [20, 350] },
+      push: { n: 'Flexions', s: 'Flexions', c: 'Braços', ic: 'dumbbell', u: 'rep.', hi: 1, k: 'up', h: 'push', mg: 2, r: [0, 150], cad: 1 },
+      curl: { n: 'Abdominals (curl-up)', s: 'Abdominals', c: 'Core', ic: 'shield-halved', u: 'rep.', hi: 1, k: 'core', h: 'curl', mg: 3, r: [0, 150], cad: 1 },
+      trunk: { n: 'Trunk lift (extensió de tronc)', s: 'Trunk lift', c: 'Esquena', ic: 'arrow-up-from-bracket', u: 'cm', hi: 1, k: 'back', h: 'trunk', mg: 2.5, r: [0, 60] },
+      bsr: { n: 'Back-saver sit and reach', s: 'Back-saver', c: 'Flexibilitat', ic: 'child-reaching', u: 'cm', hi: 1, k: 'flex', h: 'bsr', mg: 2, r: [-30, 60] }
+    };
+    const FIT_ORDER = Object.keys(FIT_T), FIT_EV = { I: 'Inici de curs', M: 'Mig curs', F: 'Final de curs' }, FIT_NR = { les: 'Lesió o exempció', ref: 'No l\'ha volguda fer', abs: 'Absent' }, FIT_NRS = { les: 'Lesió', ref: 'No feta', abs: 'Absent' };
+    const FIT_CAPN = { crf: 'resistència', mus: 'força de cames', up: 'força de braços', core: 'core', back: 'esquena', flex: 'flexibilitat' }, FIT_ZN = ['Lluny de la zona saludable', 'A prop de la zona saludable', 'Dins de la zona saludable'];
+    const fitOf = g => g.fit || {};
+    const fitTest = (g, t) => FIT_T[t] || null;
+    const fitNum = (v, d = 2) => String(Math.round(v * 10 ** d) / 10 ** d).replace('.', ',').replace('-', '−');
+    const fitVal = (T, v) => `${fitNum(v)} ${T.us && Number(v) !== 1 ? T.us : T.u}`;
+    const fitStage = d => { const m = Number(d.slice(5, 7)); return m >= 9 && m <= 11 ? 'I' : m === 12 || m <= 3 ? 'M' : 'F'; };
+    const fitYear = d => { const y = Number(d.slice(0, 4)); return Number(d.slice(5, 7)) >= 9 ? y : y - 1; };
+    const fitMon = d => { const m = ['gen.', 'febr.', 'març', 'abr.', 'maig', 'juny', 'jul.', 'ag.', 'set.', 'oct.', 'nov.', 'des.'][Number(d.slice(5, 7)) - 1]; return m.charAt(0).toUpperCase() + m.slice(1); };
+    const fitDay = d => d.split('-').reverse().join('/');
+    function fitMarks(g, t, stId) {
+      const m = (fitOf(g).m || {})[t] || {}, k = 's' + stId;
+      return Object.keys(m).filter(iso => m[iso] && m[iso][k]).sort().map(iso => ({ iso, ...m[iso][k], ev: m[iso][k].ev || fitStage(iso) }));
+    }
+    const fitNums = (g, t, stId) => fitMarks(g, t, stId).filter(x => typeof x.v === 'number');
+    function fitDayTests(g, iso) {
+      const f = fitOf(g), d = (f.day || {})[iso] || {}, m = f.m || {};
+      return FIT_ORDER.filter(t => (d[t] || (m[t] && m[t][iso] && Object.keys(m[t][iso]).length)));
+    }
+    function fitAllTests(g) { const m = fitOf(g).m || {}; return FIT_ORDER.filter(t => m[t] && Object.values(m[t]).some(d => d && Object.keys(d).length)); }
+    function fitPut(g, t, iso, stId, val) {
+      const f = g.fit = g.fit || {}, m = f.m = f.m || {}, a = m[t] = m[t] || {}, b = a[iso] = a[iso] || {};
+      if (val) { b['s' + stId] = val; f.day = f.day || {}; (f.day[iso] = f.day[iso] || {})[t] = true; }
+      else { delete b['s' + stId]; if (!Object.keys(b).length) delete a[iso]; if (!Object.keys(a).length) delete m[t]; }
+    }
+    function fitSave(whole) { const gId = window.appData.activeGroupId; saveToStorage(); if (whole) { if (window.syncGroupEntityToCloud) window.syncGroupEntityToCloud(gId); } else if (window.syncFitToCloud) window.syncFitToCloud(gId); }
+    // Canvi real: només quan passa el marge d'error de la prova
+    function fitDiff(T, a, b) { const d = b - a, g = T.hi ? d : -d, mg = T.mg != null ? T.mg : Math.abs(a) * .05; return { d, z: g > mg + 1e-9 ? 1 : g < -mg - 1e-9 ? -1 : 0, txt: d ? (d > 0 ? '+' : '') + fitNum(d) : '=' }; }
+    function fitAge(st, iso) { if (!st.birth) return null; const a = st.birth.split('-').map(Number), b = iso.split('-').map(Number); return b[0] - a[0] - (b[1] < a[1] || (b[1] === a[1] && b[2] < a[2]) ? 1 : 0); }
+    // Zona saludable (Ruiz 2016, Castro-Piñero 2019, FitnessGram)
+    function fitZone(g, t, st, v, iso) {
+      const T = FIT_T[t]; if (!T || !T.k) return null; const a = fitAge(st, iso), sx = st.sex; if (!sx || a === null || a < 6 || a > 19) return { need: !sx || a === null };
+      let val = v, cut, rep = false, miss = '';
+      if (T.k === 'crf') {
+        cut = FIT_HCUT.crf[sx];
+        if (a > 18) return {}; const S = 8 + .5 * v; val = 31.025 + 3.238 * S - 3.248 * a + .1536 * S * a; const sn = (cut - 31.025 + 3.248 * a) / (3.238 + .1536 * a); miss = `${fitNum(Math.max(.5, Math.ceil(((sn - 8) / .5 - v) * 2) / 2))} paliers`;
+      } else if (t === 'slj') { cut = FIT_HCUT.slj[sx][a < 12 ? 0 : 1]; miss = fitNum(cut - v, 1) + ' cm'; }
+      else { if (a < 9) return {}; const i = Math.max(0, Math.min(7, a - 10)); cut = FIT_HFG[T.h][sx][i]; rep = T.u === 'rep.'; miss = rep ? Math.ceil(cut - v) + ' rep.' : fitNum(cut - v, 1) + ' cm'; }
+      const lo = rep ? Math.min(cut * .9, cut - 2) : cut * .9, z = val >= cut ? 2 : val >= lo ? 1 : 0;
+      const third = 100 / 3, pos = z === 2 ? 2 * third + Math.min(1, (val - cut) / (cut * .6)) * 30 : z === 1 ? third + (val - lo) / (cut - lo) * third : Math.max(3, Math.max(0, val) / lo * third * (T.k === 'crf' ? 1 : 1));
+      return { z, pos: Math.max(3, Math.min(97, pos)), miss: z === 2 ? '' : miss };
+    }
+    // Situació per edat i sexe respecte a la població de referència
+    function fitBand(g, t, st, v, iso) {
+      const T = FIT_T[t]; if (!T || !T.nk || !st.birth || !st.sex) return '';
+      const r = FIT_NORM[T.nk][st.sex][fitAge(st, iso) - 6]; if (!r) return '';
+      return v >= r[4] ? 'Destacat per a la seva edat' : v >= r[3] ? 'Per sobre de la mitjana' : v >= r[1] ? 'Dins del rang habitual' : v >= r[0] ? 'En desenvolupament' : 'Aspecte a treballar';
+    }
+    function fitSheet(label, html, wide) { teamSheet(label, html); if (wide) document.querySelector('#teamSheet > div').classList.replace('max-w-md', 'max-w-2xl'); }
+    const fitHead = (t, sub) => `<div class="flex items-start gap-3 px-5 pt-5 pb-3"><div class="flex-1 min-w-0"><b class="text-[22px] leading-tight block">${t}</b>${sub ? `<div class="text-[15px] text-zinc-600">${sub}</div>` : ''}</div><button onclick="closeTeamSheet()" class="v-sq" aria-label="Tancar"><i class="fa-solid fa-xmark"></i></button></div>`;
+
+    // ---- Explicació de la prova ----
+    window.openFitHow = function(t) {
+      const g = getCurrentGroup(), T = fitTest(g, t); if (!T) return;
+      const txt = (fitOf(g).proto || {})[t] || FIT_PROTO[t] || '', ic = { material: 'box-open', 'com es fa': 'person-running', intents: 'repeat', "quan s'acaba": 'flag-checkered', "què s'anota": 'pen', 'errors habituals': 'triangle-exclamation' };
+      const li = txt.split('\n').filter(x => x.trim()).map(l => { const i = l.indexOf(':'), k = i > 0 && i < 26 ? l.slice(0, i) : ''; let b = (k ? l.slice(i + 1) : l).trim(); b = b.charAt(0).toUpperCase() + b.slice(1); return `<div class="${/errors/i.test(k) ? 'err' : ''}"><i class="fa-solid fa-${ic[k.toLowerCase()] || 'circle-info'}"></i><span>${k ? `<b>${escapeHtml(k)}</b>` : ''}${escapeHtml(b)}</span></div>`; }).join('');
+      fitSheet('Com es fa: ' + T.n, `${fitHead(escapeHtml(T.n), `${escapeHtml(T.c || '')} · s'apunta en ${T.u === 'rep.' ? 'repeticions' : T.u === 'palier' ? 'paliers completats' : escapeHtml(T.u)}`)}<div class="px-5 pb-5 space-y-4">${FD[t] ? `<div class="ft-draw">${FD[t]()}</div>` : ''}<div class="ft-how">${li}</div><div class="border-t border-zinc-200 pt-3 space-y-2.5"><b class="text-lg block">D'on surt el barem</b>${fitCutTable(t)}${FIT_CUT[t].map(fitSrcHtml).join('')}${t === 'navette' ? '<p class="text-sm text-zinc-600">El VO₂màx és una estimació, no una mesura de laboratori.</p>' : ''}</div></div>`, true);
+    };
+    window.openFitTests = function() {
+      const g = getCurrentGroup();
+      fitSheet('Proves', `${fitHead('Les proves', 'Toca\'n una per veure com es fa')}<div class="px-5 pb-5 grid gap-2 sm:grid-cols-2">${FIT_ORDER.map(t => { const T = fitTest(g, t); return `<button class="ft-opt" onclick="openFitHow('${t}')"><span class="v-ic" style="background:#ccefe9;color:#0f4f48"><i class="fa-solid fa-${T.ic || 'stopwatch'}"></i></span><span class="min-w-0"><b class="block truncate">${escapeHtml(T.n)}</b><span class="text-sm text-zinc-500">${escapeHtml(T.c || '')}</span></span></button>`; }).join('')}</div>`, true);
+    };
+
+    // ---- Diari › Avaluar ----
+    window.openDayAdd = function() {
+      const g = getCurrentGroup(), iso = window.appState.diariDate, ses = getGroupSessions(g)[iso], sda = ses && (g.sdas || []).find(s => s.id === ses.sdaId), on = fitDayTests(g, iso);
+      const chip = t => `<button onclick="fitAddDay('${t}')" class="v-chip ft-chip ${on.includes(t) ? 'on' : ''}">${on.includes(t) ? '<i class="fa-solid fa-check"></i>' : ''}${escapeHtml(fitTest(g, t).n.replace(/ \(.*/, ''))}</button>`;
+      fitSheet('Què vols afegir?', `${fitHead('Què vols afegir avui?')}<div class="px-5 pb-5 space-y-3">
+        ${sda ? `<button class="ft-opt" onclick="closeTeamSheet(); openSdaActs('${sda.id}')"><span class="v-ic" style="background:#ede9fe;color:#5b21b6"><i class="fa-solid fa-clipboard-check"></i></span><span><b class="block text-[16px]">Activitat avaluable</b><span class="text-sm text-zinc-500">Un treball, un control, una coreografia…</span></span></button>` : ''}
+        <div class="rounded-[18px] p-4 space-y-3" style="background:#f1faf8"><div class="flex items-center gap-3.5"><span class="v-ic" style="background:#ccefe9;color:#0f4f48"><i class="fa-solid fa-heart-pulse"></i></span><span class="leading-tight"><b class="block text-[16px]">Prova física</b><span class="text-sm text-zinc-600">Una marca: no compta per a la nota</span></span></div><div class="flex flex-wrap gap-2">${FIT_ORDER.map(chip).join('')}</div></div></div>`);
+    };
+    window.fitAddDay = function(t) {
+      const g = getCurrentGroup(), iso = window.appState.diariDate; if (!fitDayTests(g, iso).includes(t)) { const f = g.fit = g.fit || {}; f.day = f.day || {}; (f.day[iso] = f.day[iso] || {})[t] = true; fitSave(); }
+      window.appState.diariActiveKey = 'fit:' + t; closeTeamSheet(); renderDiariView();
+    };
+    window.fitDropDay = function(t) {
+      const g = getCurrentGroup(), iso = window.appState.diariDate, f = fitOf(g), n = Object.keys(((f.m || {})[t] || {})[iso] || {}).length;
+      if (n && !confirm(`Treure la prova d'aquest dia? S'esborraran ${n} marques.`)) return;
+      if (f.day && f.day[iso]) { delete f.day[iso][t]; if (!Object.keys(f.day[iso]).length) delete f.day[iso]; }
+      if (f.m && f.m[t]) { delete f.m[t][iso]; if (!Object.keys(f.m[t]).length) delete f.m[t]; }
+      window.appState.diariActiveKey = null; fitSave(); renderDiariView();
+    };
+    const fitChips = (tests, key, g) => tests.map(t => `<button onclick="setDiariActiveKey('fit:${t}')" class="v-chip ft-chip ${key === 'fit:' + t ? 'on' : ''}"><i class="fa-solid fa-heart-pulse"></i>${escapeHtml(fitTest(g, t).n.replace(/ \(.*/, ''))}</button>`).join('');
+    const fitAddChip = () => `<button onclick="openDayAdd()" title="Afegir una activitat o una prova física" class="v-chip act"><i class="fa-solid fa-plus"></i>Afegir</button>`;
+    function fitRowParts(g, t, st, iso) {
+      const T = fitTest(g, t), all = fitMarks(g, t, st.id), cur = all.find(x => x.iso === iso), prev = all.filter(x => x.iso < iso && typeof x.v === 'number').pop();
+      const has = cur && typeof cur.v === 'number', D = has && prev ? fitDiff(T, prev.v, cur.v) : null;
+      return { cur, has, prevTxt: prev ? `${fitMon(prev.iso)} ${fitNum(prev.v)}` : '', dTxt: D ? (D.z === 1 ? '▲ ' : '') + D.txt : '', up: D && D.z === 1 };
+    }
+    function fitPanel(g, session, students, iso, t) {
+      const T = fitTest(g, t), here = (g.students || []).filter(st => !isAbsentCode(getRecord(session, st.id).a)), done = here.filter(st => fitMarks(g, t, st.id).some(x => x.iso === iso)).length;
+      const rows = students.map((st, i) => {
+        const a = getRecord(session, st.id).a, x = fitRowParts(g, t, st, iso), id = escapeHtml(JSON.stringify(st.id));
+        if (isAbsentCode(a) && !x.cur) return `<div class="v-row"><div class="v-line opacity-60">${studentAvatar(st, i)}<div class="v-name">${studentNameHtml(st)}</div><span class="font-semibold text-sm">${a === 'E' ? 'Expulsat' : 'Absent avui'}</span></div></div>`;
+        return `<div class="v-row"><div class="v-line" data-st="${escapeHtml(String(st.id))}">${studentAvatar(st, i)}<div class="v-name">${studentNameHtml(st)}</div><span class="ft-p">${x.prevTxt}</span><span class="ft-d ${x.up ? 'up' : ''}">${x.dTxt}</span><input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" class="ft-in ${x.has ? 'f' : x.cur ? 'nr' : ''}" value="${x.has ? fitNum(x.cur.v).replace('−', '-') : x.cur ? FIT_NRS[x.cur.nr] || '' : ''}" placeholder="–" aria-label="Marca de ${escapeHtml(st.name)}" onfocus="this.select()" onkeydown="fitKey(event)" onchange="fitType(${id}, '${t}', this)"><button onclick="openFitRow(${id}, '${t}')" class="ft-k" aria-label="Més opcions de ${escapeHtml(st.name)}"><i class="fa-solid fa-ellipsis-vertical"></i></button></div></div>`;
+      });
+      return `<div class="v-rubbar flex-wrap"><span class="flex-1 min-w-[190px]"><b>${escapeHtml(T.n)}</b> · <span class="text-zinc-500">no compta per a la nota</span></span><span class="whitespace-nowrap" id="fitCount">${done} de ${here.length}</span>
+        <button onclick="openFitHow('${t}')" class="v-mini"><i class="fa-regular fa-circle-question mr-1.5"></i>Com es fa</button>${t === 'navette' ? '<button onclick="openFitLive()" class="v-mini"><i class="fa-solid fa-play mr-1.5"></i>En directe</button>' : ''}${T.cad ? `<button onclick="fitCadence(this)" title="Una repetició cada 3 segons" class="v-mini"><i class="fa-solid ${fitCad ? 'fa-stop' : 'fa-volume-high'} mr-1.5"></i>${fitCad ? 'Aturar' : 'Cadència'}</button>` : ''}<button onclick="fitDropDay('${t}')" class="v-mini" aria-label="Treure la prova d'aquest dia" title="Treure la prova d'aquest dia"><i class="fa-regular fa-trash-can"></i></button></div>
+        ${rows.length ? twoCols(rows) : '<div class="v-empty">Cap alumne coincideix amb la cerca.</div>'}`;
+    }
+    window.fitKey = function(e) { if (e.key !== 'Enter') return; e.preventDefault(); const l = [...document.querySelectorAll('.ft-in')], n = l[l.indexOf(e.target) + 1]; if (n) n.focus(); else e.target.blur(); };
+    window.fitType = function(stId, t, el) {
+      const g = getCurrentGroup(), T = fitTest(g, t), iso = window.appState.diariDate, raw = el.value.trim().replace('−', '-').replace(',', '.'), old = fitMarks(g, t, stId).find(x => x.iso === iso);
+      if (old && old.nr && raw === FIT_NRS[old.nr]) return;
+      const v = Number(raw), bad = raw !== '' && (!Number.isFinite(v) || (T.r && (v < T.r[0] || v > T.r[1])));
+      el.classList.toggle('bad', bad); if (bad) { el.title = T.r ? `Revisa la marca: ha d'estar entre ${T.r[0]} i ${T.r[1]} ${T.u}` : 'Escriu un número'; const d = el.closest('.v-line').querySelector('.ft-d'); d.textContent = 'Revisa'; d.classList.remove('up'); return; }
+      const nx = raw === '' ? null : { v: Math.round(v * 100) / 100 }; if (nx && old && old.n) nx.n = old.n; if (nx && old && old.ev && old.ev !== fitStage(iso)) nx.ev = old.ev;
+      fitPut(g, t, iso, stId, nx); fitSave(); fitPaintRow(g, t, stId, iso);
+    };
+    function fitPaintRow(g, t, stId, iso) {
+      const st = g.students.find(s => s.id === stId), ln = [...document.querySelectorAll('#diariSessionPanel .v-line[data-st]')].find(x => x.dataset.st === String(stId)); if (!ln) return;
+      const x = fitRowParts(g, t, st, iso), i = ln.querySelector('.ft-in'), d = ln.querySelector('.ft-d'); i.className = 'ft-in ' + (x.has ? 'f' : x.cur ? 'nr' : ''); i.title = ''; i.value = x.has ? fitNum(x.cur.v).replace('−', '-') : x.cur ? FIT_NRS[x.cur.nr] : ''; d.textContent = x.dTxt; d.classList.toggle('up', !!x.up);
+      const ses = getGroupSessions(g)[iso] || {}, here = g.students.filter(s => !isAbsentCode(getRecord(ses, s.id).a)), c = document.getElementById('fitCount'); if (c) c.textContent = `${here.filter(s => fitMarks(g, t, s.id).some(y => y.iso === iso)).length} de ${here.length}`;
+    }
+    window.openFitRow = function(stId, t) {
+      const g = getCurrentGroup(), st = g.students.find(s => s.id === stId), iso = window.appState.diariDate, cur = fitMarks(g, t, stId).find(x => x.iso === iso), id = escapeHtml(JSON.stringify(stId)), [a, b] = splitName(st.name);
+      const o = (k, ic, l) => `<button onclick="fitNr(${id}, '${t}', '${k}')"><i class="fa-solid fa-${ic}"></i>${l}</button>`;
+      fitSheet('Marca', `${fitHead(escapeHtml((a + ' ' + b).trim()), escapeHtml(fitTest(g, t).n))}<div class="v-pop v-sheet !pt-0">${o('les', 'crutch', FIT_NR.les)}${o('ref', 'hand', FIT_NR.ref)}${cur ? `<hr>${`<button onclick="fitNr(${id}, '${t}', '')" class="danger"><i class="fa-regular fa-trash-can"></i>Esborrar la marca d'aquest dia</button>`}` : ''}</div>`);
+    };
+    window.fitNr = function(stId, t, k) { const g = getCurrentGroup(), iso = window.appState.diariDate; fitPut(g, t, iso, stId, k ? { nr: k } : null); fitSave(); closeTeamSheet(); fitPaintRow(g, t, stId, iso); };
+
+    // ---- So: cadència i Course Navette en directe ----
+    let fitCad = null, fitCtx = null, fl = null;
+    async function fitAudio() { fitCtx = fitCtx || new (window.AudioContext || window.webkitAudioContext)(); await fitCtx.resume(); return fitCtx; }
+    function fitBeep(at, f, len) { const c = fitCtx, o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.35, at + .01); g.gain.setValueAtTime(.35, at + len - .02); g.gain.exponentialRampToValueAtTime(.0001, at + len); o.connect(g).connect(c.destination); o.start(at); o.stop(at + len + .02); }
+    function fitCadStop() { if (fitCad) { clearInterval(fitCad); fitCad = null; } }
+    window.fitCadence = async function(b) {
+      if (fitCad) fitCadStop();
+      else { try { await fitAudio(); } catch (e) { alert('Aquest navegador no pot fer sonar la cadència.'); return; } let nx = fitCtx.currentTime + .3, k = 0; fitCad = setInterval(() => { if (!document.querySelector('.ft-in')) return fitCadStop(); while (nx < fitCtx.currentTime + .3) { fitBeep(nx, k++ % 2 ? 1100 : 600, .14); nx += 1.5; } }, 60); }
+      b.innerHTML = `<i class="fa-solid ${fitCad ? 'fa-stop' : 'fa-volume-high'} mr-1.5"></i>${fitCad ? 'Aturar' : 'Cadència'}`;
+    };
+    // Protocol de Léger: 8,5 km/h i +0,5 km/h cada palier d'un minut, en trams de 20 m
+    function fitLiveEvents() { const ev = []; let t = 0; for (let k = 1; k <= 21; k++) { const v = 8 + .5 * k, d = 20 / (v / 3.6), N = Math.round(60 / d); for (let n = 1; n <= N; n++) { t += d; ev.push({ t, k, n, N, v }); } } return ev; }
+    const flNow = () => fitCtx.currentTime - fl.t0;
+    const flCur = () => fl.ev.find(e => e.t > flNow()) || fl.ev[fl.ev.length - 1];
+    const flVal = () => { const c = flCur(); return c.k - 1 + (c.n - 1 >= c.N / 2 ? .5 : 0); };
+    const flSay = t => { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'ca-ES'; speechSynthesis.speak(u); } catch (e) {} };
+    window.openFitLive = function() {
+      const g = getCurrentGroup(), iso = window.appState.diariDate, ses = getGroupSessions(g)[iso] || {};
+      fl = { st: 'ready', g, iso, stops: {}, out: {}, list: g.students.slice(), ev: fitLiveEvents(), si: 0, k: 1 };
+      fl.list.forEach(s => { const r = getRecord(ses, s.id), m = fitMarks(g, 'navette', s.id).find(x => x.iso === iso); if (isAbsentCode(r.a) || r.p || (m && m.nr)) fl.out[s.id] = 1; });
+      const d = document.createElement('div'); d.id = 'fitLive'; d.className = 'ft-live no-print'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Course Navette en directe'); document.body.appendChild(d); document.body.style.overflow = 'hidden'; flPaint();
+    };
+    function flStop() { clearInterval(fl.iv); try { fitCtx && fitCtx.suspend(); } catch (e) {} try { fl.lock && fl.lock.release(); } catch (e) {} fl.lock = null; }
+    window.fitLiveClose = function(force) { if (!force && fl.st !== 'ready' && !confirm('Sortir sense desar els resultats?')) return; flStop(); document.getElementById('fitLive').remove(); document.body.style.overflow = ''; fl = null; };
+    window.fitLiveStart = async function() {
+      if (!fl.list.some(s => !fl.out[s.id])) return; try { await fitAudio(); } catch (e) { alert('Aquest navegador no pot fer sonar els senyals.'); return; }
+      try { if (navigator.wakeLock) fl.lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+      const c = fitCtx.currentTime; fl.t0 = c + 5; [0, 1, 2, 3, 4].forEach(i => fitBeep(c + i + .02, 660, .12)); fitBeep(fl.t0, 1200, .5); fl.st = 'run'; flSay('Preparats'); fl.iv = setInterval(flTick, 80); flPaint();
+    };
+    function flTick() {
+      if (!fl || fl.st !== 'run') return; const ahead = fitCtx.currentTime + .5;
+      while (fl.si < fl.ev.length && fl.t0 + fl.ev[fl.si].t < ahead) { const e = fl.ev[fl.si++], at = Math.max(fitCtx.currentTime, fl.t0 + e.t); if (e.n === e.N) [0, .18, .36].forEach(x => fitBeep(at + x, 1400, .13)); else fitBeep(at, 1000, .16); }
+      const n = flNow(), c = flCur(), p = fl.ev[fl.ev.indexOf(c) - 1], a = p ? p.t : 0; if (c.k !== fl.k && n > 0) { fl.k = c.k; setTimeout(() => flSay('Palier ' + c.k), 700); }
+      const q = s => document.querySelector('#fitLive ' + s); if (!q('.lk')) return;
+      q('.lk').textContent = n < 0 ? String(Math.ceil(-n)) : `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`; q('.lp').innerHTML = n < 0 ? 'Comença de seguida…' : `<b>Palier ${c.k}</b> · tram ${c.n} de ${c.N} · ${fitNum(c.v)} km/h`; q('.ft-lp i').style.width = n < 0 ? 0 : Math.min(100, (n - a) / (c.t - a) * 100) + '%';
+      if (n > fl.ev[fl.ev.length - 1].t) flEnd();
+    }
+    window.fitLiveTap = function(i) {
+      const id = fl.list[i].id; if (fl.st === 'ready') { if (fl.out[id]) delete fl.out[id]; else fl.out[id] = 1; }
+      else if (fl.st === 'run') { if (fl.out[id]) return; if (fl.stops[id] != null) delete fl.stops[id]; else { if (flNow() < 0) return; fl.stops[id] = flVal(); } if (fl.list.every(s => fl.out[s.id] || fl.stops[s.id] != null)) return flEnd(); }
+      flPaint();
+    };
+    window.flEnd = function() { if (fl.st !== 'run') return; const v = flVal(); fl.list.forEach(s => { if (!fl.out[s.id] && fl.stops[s.id] == null) fl.stops[s.id] = v; }); fl.st = 'done'; flStop(); flPaint(); };
+    window.fitLiveAdj = function(i, d) { const id = fl.list[i].id; fl.stops[id] = Math.max(0, Math.min(21, fl.stops[id] + d)); flPaint(); };
+    window.fitLiveSave = function() { const { iso, list, stops } = fl, g = getCurrentGroup(); list.forEach(s => { if (stops[s.id] != null) fitPut(g, 'navette', iso, s.id, { v: stops[s.id] }); }); fitSave(); fitLiveClose(true); renderDiariView(); };
+    function flPaint() {
+      const d = document.getElementById('fitLive'), n = fl.list.filter(s => !fl.out[s.id]).length, on = fl.list.filter(s => !fl.out[s.id] && fl.stops[s.id] == null).length, y = d.querySelector('.ft-lg') ? d.querySelector('.ft-lg').scrollTop : 0;
+      const name = s => { const [a, b] = splitName(s.name); return escapeHtml(b ? `${a} ${b.charAt(0)}.` : a); };
+      const top = fl.st === 'run' ? `<span class="lk text-[46px] font-extrabold leading-none tabular-nums">5</span><span class="lp flex-1 text-lg min-w-[180px]"></span><b class="text-lg">${on} corrent</b><button onclick="flEnd()" class="v-btn">Acabar</button>`
+        : fl.st === 'done' ? `<span class="flex-1 min-w-[200px]"><b class="text-2xl block">Resultats</b>Revisa'ls abans de desar</span><button onclick="fitLiveClose()" class="v-btn">Descartar</button><button onclick="fitLiveSave()" class="v-btn dark"><i class="fa-solid fa-check"></i>Desar</button>`
+          : `<span class="flex-1 min-w-[220px]"><b class="text-2xl block">Course Navette en directe</b>Desmarca qui no corre. Després, toca cada alumne quan s'aturi.</span><button onclick="fitLiveClose()" class="v-btn">Sortir</button><button onclick="fitLiveStart()" class="v-btn dark"><i class="fa-solid fa-play"></i>Començar (${n})</button>`;
+      d.innerHTML = `<div class="ft-lt">${top}</div><div class="ft-lp"><i></i></div><div class="ft-lg">${fl.list.map((s, i) => { const o = fl.out[s.id], v = fl.stops[s.id]; if (fl.st === 'done') return o ? '' : `<div class="v-card p-2.5 text-center"><b class="block text-[17px]">${name(s)}</b><div class="flex items-center justify-center gap-2 mt-1"><button onclick="fitLiveAdj(${i}, -.5)" class="!min-h-0 !w-10 !h-10 !p-0" aria-label="Mig palier menys">−</button><span class="val w-12">${fitNum(v)}</span><button onclick="fitLiveAdj(${i}, .5)" class="!min-h-0 !w-10 !h-10 !p-0" aria-label="Mig palier més">+</button></div></div>`; return `<button onclick="fitLiveTap(${i})" class="${o ? 'no' : v != null ? 'out' : ''}"><b>${name(s)}</b>${o ? 'No corre' : v != null ? `<span class="val">${fitNum(v)}</span>` : fl.st === 'run' ? 'Corrent' : 'Corre'}</button>`; }).join('')}</div>`;
+      d.querySelector('.ft-lg').scrollTop = y;
+    }
+
+    // ---- Alumnes › Condició física ----
+    const FIT_LEG = '<span class="ft-l"><i class="ft-z0"></i>Lluny</span><span class="ft-l"><i class="ft-z1"></i>A prop</span><span class="ft-l"><i class="ft-z2"></i>Zona saludable</span>';
+    const fitMissing = g => (g.students || []).filter(s => !s.birth || !s.sex).length;
+    window.setFitStage = function(k) { window.appState.fitStage = k; renderFisicaView(); };
+    window.renderFisicaView = function() {
+      const g = getCurrentGroup(), box = document.getElementById('fisicaContent'), sts = g.students || [], all = fitAllTests(g);
+      const menu = `<details class="v-menu"><summary class="v-sq" aria-label="Més opcions de condició física"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop"><button onclick="openFitTests()"><i class="fa-regular fa-circle-question"></i>Com es fan les proves</button><button onclick="openFitSources()"><i class="fa-solid fa-book-open"></i>D'on surten els barems</button><button onclick="openFitBirth()"><i class="fa-solid fa-cake-candles"></i>Naixement i sexe</button><button onclick="openFitImport()"><i class="fa-solid fa-file-import"></i>Portar les dades de Seguiment</button></div></details>`;
+      if (!all.length) { box.innerHTML = `<div class="v-empty space-y-3"><i class="fa-solid fa-heart-pulse text-4xl" style="color:#86d3c5"></i><div><b class="block text-lg text-zinc-900">Encara no hi ha cap marca</b>Al Diari, ves a Avaluar i toca «+ Afegir» per fer una prova física. Si en tens a Seguiment, les pots portar aquí.</div><div class="flex flex-wrap justify-center gap-2.5"><button onclick="openFitImport()" class="v-btn dark"><i class="fa-solid fa-file-import"></i>Portar les dades de Seguiment</button><button onclick="openFitTests()" class="v-btn"><i class="fa-regular fa-circle-question"></i>Veure les proves</button></div></div>`; return; }
+      const yr = Math.max(...all.flatMap(t => Object.keys(g.fit.m[t]).map(fitYear))), get = (t, st, e) => { const l = fitMarks(g, t, st.id).filter(x => fitYear(x.iso) === yr && x.ev === e); return l.filter(x => typeof x.v === 'number').pop() || l.pop(); };
+      const has = e => sts.some(st => all.some(t => get(t, st, e))), cur = window.appState.fitStage && has(window.appState.fitStage) ? window.appState.fitStage : ['F', 'M', 'I'].find(has) || 'I', before = { I: [], M: ['I'], F: ['M', 'I'] }[cur];
+      const tests = all.filter(t => sts.some(st => get(t, st, cur))), q = window.appState.searchFilter, miss = fitMissing(g);
+      const cell = (st, t) => { const T = fitTest(g, t), x = get(t, st, cur); if (!x) return '<td><div class="ft-c no">–</div></td>'; if (typeof x.v !== 'number') return `<td><div class="ft-c no" title="${FIT_NR[x.nr] || ''}">${FIT_NRS[x.nr] || '–'}</div></td>`; const z = fitZone(g, t, st, x.v, x.iso), p = before.map(e => get(t, st, e)).find(y => y && typeof y.v === 'number'), D = p && fitDiff(T, p.v, x.v); return `<td><div class="ft-c ${z && z.z != null ? 'ft-z' + z.z : 'ft-zx'}" title="${z && z.z != null ? FIT_ZN[z.z] : z && z.need ? 'Falta la data de naixement o el sexe' : 'Prova sense zona de salut'}">${fitNum(x.v)}${D && D.z === 1 ? '<small aria-label="ha millorat">▲</small>' : ''}</div></td>`; };
+      const foot = tests.map(t => { const zs = sts.map(st => { const x = get(t, st, cur); return x && typeof x.v === 'number' ? fitZone(g, t, st, x.v, x.iso) : null; }).filter(z => z && z.z != null); return `<td><b>${zs.length ? `${zs.filter(z => z.z === 2).length} de ${zs.length}` : ''}</b></td>`; }).join('');
+      box.innerHTML = `<div class="flex flex-wrap items-center gap-x-4 gap-y-2.5"><div class="seg">${[['I', 'Inici'], ['M', 'Mig curs'], ['F', 'Final']].map(([k, l]) => `<button onclick="setFitStage('${k}')" ${has(k) ? '' : 'disabled style="opacity:.45"'} class="${k === cur ? 'active' : ''}">${l}</button>`).join('')}</div>${FIT_LEG}<span class="ft-l">▲ Ha millorat</span><span class="flex-1"></span><button onclick="printFit()" class="v-btn"><i class="fa-solid fa-print"></i>Informes</button>${menu}</div>
+        ${miss ? `<button onclick="openFitBirth()" class="v-pend !rounded-2xl !border !border-amber-200" style="background:#fdf6e3"><i class="fa-solid fa-cake-candles text-amber-700"></i><span><b>Falten dades de ${miss} alumne${miss === 1 ? '' : 's'}.</b> Sense la data de naixement i el sexe no es pot dir la zona saludable. Toca per completar-ho.</span></button>` : ''}
+        <div class="v-card"><div class="ft-tw"><table class="ft-t"><thead><tr><th>${yr}-${String(yr + 1).slice(2)}</th>${tests.map(t => { const T = fitTest(g, t); return `<th><button onclick="openFitHow('${t}')" title="Com es fa la prova">${escapeHtml(T.c || T.n)}<small>${escapeHtml(T.s || T.n)}&nbsp;<i class="fa-regular fa-circle-question"></i></small></button></th>`; }).join('')}</tr></thead><tbody>${sts.map((st, i) => q && !st.name.toLowerCase().includes(q) ? '' : `<tr><td><button onclick="openStudentFitxa(${escapeHtml(JSON.stringify(st.id))})" class="flex items-center gap-2 text-left w-full">${studentAvatar(st, i)}<span class="v-name">${studentNameHtml(st)}</span></button></td>${tests.map(t => cell(st, t)).join('')}</tr>`).join('')}<tr><td class="text-sm text-zinc-500">En zona saludable</td>${foot}</tr></tbody></table></div></div>`;
+    };
+    window.openFitBirth = function() {
+      const g = getCurrentGroup();
+      fitSheet('Naixement i sexe', `${fitHead('Naixement i sexe', 'Fan falta per comparar cada marca amb la seva edat. Es guarden amb les teves dades de la classe.')}<div class="px-5 pb-5"><div class="divide-y divide-zinc-100">${(g.students || []).map((s, i) => `<div class="flex flex-wrap items-center gap-2 py-1.5"><span class="basis-full sm:basis-0 flex-1 min-w-0 truncate font-semibold">${escapeHtml(s.name)}</span><input type="date" class="ft-sel flex-1 sm:flex-none sm:w-[150px]" value="${escapeHtml(s.birth || '')}" aria-label="Data de naixement de ${escapeHtml(s.name)}" onchange="fitBirth(${i}, 'birth', this.value)"><select class="ft-sel" aria-label="Sexe de ${escapeHtml(s.name)}" onchange="fitBirth(${i}, 'sex', this.value)"><option value="">–</option><option value="F" ${s.sex === 'F' ? 'selected' : ''}>Noia</option><option value="M" ${s.sex === 'M' ? 'selected' : ''}>Noi</option></select></div>`).join('')}</div><button onclick="closeTeamSheet(); fitRefresh()" class="v-btn dark w-full justify-center !h-[50px] mt-4">Fet</button></div>`, true);
+    };
+    window.fitBirth = function(i, k, v) { const s = getCurrentGroup().students[i]; if (v) s[k] = v; else delete s[k]; fitSave(true); };
+    window.fitRefresh = function() { const v = window.appState.currentView; if (v === 'fisica') renderFisicaView(); if (v === 'fitxa') renderStudentFitxa(); };
+
+    // ---- Fitxa de l'alumne ----
+    function fitSummary(g, st) {
+      const by = {}; fitAllTests(g).forEach(t => { const l = fitNums(g, t, st.id); if (!l.length) return; const last = l[l.length - 1], y = fitYear(last.iso), first = l.find(x => fitYear(x.iso) === y); by[t] = { t, T: fitTest(g, t), last, first: first !== last ? first : null, z: fitZone(g, t, st, last.v, last.iso) }; });
+      const ks = {}; Object.values(by).forEach(x => { const k = x.T.k; if (k && x.z && x.z.z != null && (!ks[k] || x.last.iso > ks[k].last.iso)) ks[k] = x; });
+      const l = Object.entries(ks); return { rows: Object.values(by), good: l.filter(([, x]) => x.z.z === 2).map(([k]) => k), work: l.filter(([, x]) => x.z.z < 2).sort((a, b) => a[1].z.z - b[1].z.z).map(([k, x]) => ({ k, z: x.z.z })) };
+    }
+    function fitCardHtml(g, st) {
+      const S = fitSummary(g, st), id = escapeHtml(JSON.stringify(st.id));
+      if (!S.rows.length) return `<div class="v-card px-[18px] py-3 flex items-center gap-3"><i class="fa-solid fa-heart-pulse text-xl" style="color:#0f766e"></i><b class="text-lg">Condició física</b><span class="text-zinc-500">Encara sense marques</span></div>`;
+      const need = !st.birth || !st.sex, cap = a => a.map(k => FIT_CAPN[k]).join(', ');
+      return `<div class="v-card"><div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-[18px] py-3"><b class="text-lg flex-1 min-w-[140px]">Condició física</b>${need ? '' : FIT_LEG}<button onclick="openFitHist(${id})" class="v-btn"><i class="fa-solid fa-chart-line"></i>Evolució</button><button onclick="printFit(${id})" class="v-btn"><i class="fa-solid fa-file-lines"></i>Informe</button></div>
+        ${S.rows.map(x => { const p = x.first && fitZone(g, x.t, st, x.first.v, x.first.iso), D = x.first && fitDiff(x.T, x.first.v, x.last.v); return `<div class="ft-r"><button onclick="openFitHow('${x.t}')" title="Com es fa la prova"><i class="fa-solid fa-${x.T.ic || 'stopwatch'} text-lg w-6 text-center" style="color:#0f766e"></i><span><b class="text-[16px] block">${escapeHtml(x.T.c || x.T.n)}</b><span class="text-[13px] text-zinc-500">${escapeHtml(x.T.n.replace(/ \(.*/, ''))}&nbsp;<i class="fa-regular fa-circle-question"></i></span></span></button>${x.z && x.z.z != null ? `<div class="ft-b" role="img" aria-label="${FIT_ZN[x.z.z]}"><span></span><span></span><span></span>${p && p.pos != null && Math.abs(p.pos - x.z.pos) > 2 ? `<u style="left:${p.pos}%"></u>` : ''}<b style="left:${x.z.pos}%"></b></div>` : `<div class="ft-b text-sm text-zinc-500">${D ? (D.z === 1 ? 'Ha millorat durant el curs' : D.z ? 'Ha baixat durant el curs' : 'Es manté') : ''}</div>`}<div class="text-right leading-tight"><b class="text-[17px]">${fitVal(x.T, x.last.v)}</b><div class="text-[13px] text-zinc-500">${x.first ? `${D.z === 1 ? '▲ ' : ''}${fitMon(x.first.iso)} ${fitNum(x.first.v)}` : fitMon(x.last.iso)}</div></div></div>`; }).join('')}
+        ${need ? `<button onclick="openFitBirth()" class="w-full text-left px-[18px] py-3 border-t border-zinc-100 text-[15px]" style="background:#fdf6e3">Falta la data de naixement o el sexe per saber la zona saludable. <b>Completar</b></button>` : S.good.length || S.work.length ? `<div class="px-[18px] py-3 border-t border-zinc-100 text-[15px] leading-snug" style="background:#eaf7f4;color:#0f4f48">${S.good.length ? `<b>En zona saludable:</b> ${cap(S.good)}. ` : ''}${S.work.length ? `<b>Per treballar:</b> ${cap(S.work.map(w => w.k))}. ${escapeHtml(FIT_HRD[S.work[0].k][S.work[0].z])}` : ''}</div>` : ''}</div>`;
+    }
+    window.openFitHist = function(stId) {
+      const g = getCurrentGroup(), st = g.students.find(s => s.id === stId), [a, b] = splitName(st.name);
+      const blk = fitAllTests(g).map(t => { const T = fitTest(g, t), l = fitMarks(g, t, stId); if (!l.length) return ''; const n = l.filter(x => typeof x.v === 'number'), mn = Math.min(...n.map(x => x.v)), mx = Math.max(...n.map(x => x.v)), h = v => 26 + (mx === mn ? .6 : (v - mn) / (mx - mn)) * 46;
+        return `<div class="v-card p-4"><div class="flex items-center gap-2"><b class="flex-1">${escapeHtml(T.n)}</b>${n.length ? `<span class="text-sm text-zinc-500">${fitBand(g, t, st, n[n.length - 1].v, n[n.length - 1].iso)}</span>` : ''}</div><div class="flex items-end gap-2 mt-2 overflow-x-auto">${l.map(x => `<div class="text-center shrink-0 w-[70px]"><b class="text-[15px]">${typeof x.v === 'number' ? fitNum(x.v) : FIT_NRS[x.nr] || '–'}</b><div class="mx-auto w-9 rounded-t-lg mt-1" style="height:${typeof x.v === 'number' ? h(x.v) : 4}px;background:${typeof x.v === 'number' ? '#86d3c5' : '#e4e4e7'}"></div><div class="text-[12px] text-zinc-500 border-t border-zinc-200 pt-1">${fitMon(x.iso)} ${x.iso.slice(2, 4)}</div></div>`).join('')}</div>${T.hi ? '' : '<div class="text-[13px] text-zinc-500 mt-1">En aquesta prova, menys temps és millor.</div>'}</div>`; }).join('');
+      fitSheet('Evolució', `${fitHead(escapeHtml((a + ' ' + b).trim()), 'Totes les marques de condició física')}<div class="px-5 pb-5 space-y-3">${blk}</div>`, true);
+    };
+
+    // ---- Informe imprimible ----
+    function fitReportHtml(g, st) {
+      const S = fitSummary(g, st), yr = Math.max(...S.rows.map(x => fitYear(x.last.iso))), E = escapeHtml, [a, b] = splitName(st.name), age = fitAge(st, todayISO());
+      const v = (t, e) => { const l = fitMarks(g, t, st.id).filter(x => fitYear(x.iso) === yr && x.ev === e), x = l.filter(y => typeof y.v === 'number').pop() || l.pop(); return !x ? '–' : typeof x.v === 'number' ? fitVal(fitTest(g, t), x.v) : FIT_NRS[x.nr] || '–'; };
+      return `<section class="page"><header><div><small>${E(getSettings().centre || 'Institut Ciutat de Balaguer')} · Educació Física</small><h1>${E((a + ' ' + b).trim())}</h1><p>Informe de condició física · ${E(g.name)}${age !== null ? ` · ${age} anys` : ''} · curs ${yr}-${String(yr + 1).slice(2)}</p></div><span>${fitDay(todayISO())}</span></header>
+        <h2>Evolució durant el curs</h2><table><tr><th>Prova</th><th>Inici</th><th>Mig curs</th><th>Final</th><th>Canvi</th><th>Per edat i sexe</th></tr>${fitAllTests(g).filter(t => fitMarks(g, t, st.id).some(x => fitYear(x.iso) === yr)).map(t => { const r = S.rows.find(x => x.t === t), D = r && r.first && fitDiff(r.T, r.first.v, r.last.v); return `<tr><td><b>${E(fitTest(g, t).n)}</b></td><td>${v(t, 'I')}</td><td>${v(t, 'M')}</td><td>${v(t, 'F')}</td><td>${D ? (D.z === 1 ? '▲ Millora' : D.z ? '▼ Baixa' : '= Es manté') : '–'}</td><td>${r ? E(fitBand(g, t, st, r.last.v, r.last.iso)) || '–' : '–'}</td></tr>`; }).join('')}</table>
+        ${S.rows.some(x => x.z && x.z.z != null) ? `<h2>Indicadors de salut</h2>${S.rows.filter(x => x.z && x.z.z != null).map(x => `<div class="r"><b>${E(x.T.c)}</b><div class="bar"><span></span><span></span><span></span><i style="left:${x.z.pos}%"></i></div><em>${x.z.z === 2 ? 'Zona saludable' : (x.z.z ? 'A prop' : 'Lluny') + ` · falten ${x.z.miss}`}</em></div>`).join('')}<div class="r leg"><b></b><div><span>Lluny</span><span>A prop</span><span>Zona saludable</span></div><em></em></div>` : ''}
+        <h2>Recomanacions</h2><ul>${S.work.slice(0, 3).map(w => `<li><b>${E(FIT_CAPN[w.k].charAt(0).toUpperCase() + FIT_CAPN[w.k].slice(1))}.</b> ${E(FIT_HRD[w.k][w.z])}</li>`).join('')}${S.good.length ? `<li><b>Mantenir.</b> Ja és a la zona saludable en: ${S.good.map(k => FIT_CAPN[k]).join(', ')}.</li>` : ''}<li><b>Activitat diària.</b> Almenys 60 minuts al dia d'activitat moderada o intensa, i 3 dies a la setmana activitats que enforteixin músculs i ossos (OMS).</li></ul>
+        <footer><b>No és una qualificació ni un diagnòstic mèdic.</b> Són proves de camp orientatives comparades amb valors de referència per edat i sexe. Les millores només es marquen si superen el marge d'error de la prova. Fonts: Ruiz et al., Br J Sports Med 2016 · Castro-Piñero et al., J Pediatr 2019 · FitnessGram · Ortega et al. (FitBack), Br J Sports Med 2023 · OMS 2020.</footer></section>`;
+    }
+    window.printFit = function(stId) {
+      const g = getCurrentGroup(), l = (g.students || []).filter(s => (stId === undefined || s.id === stId) && fitSummary(g, s).rows.length); if (!l.length) return alert('Encara no hi ha cap marca per fer informes.');
+      let on = true; try { on = localStorage.getItem('EF_FIT_GUIA') !== '0'; } catch (e) {}
+      const [a, b] = splitName(l[0].name);
+      fitSheet('Imprimir informes', `${fitHead(stId === undefined ? 'Imprimir informes' : 'Imprimir informe', stId === undefined ? `${escapeHtml(g.name)} · ${l.length} alumne${l.length === 1 ? '' : 's'} amb marques` : escapeHtml((a + ' ' + b).trim()))}<div class="px-5 pb-5 space-y-3"><label class="ft-sw"><span class="flex-1 leading-snug"><b class="block text-[17px]">Guia per a famílies al darrere</b><span class="text-[15px] text-zinc-600">Un full per alumne: tria «doble cara» en imprimir</span></span><input type="checkbox" id="fitGuia" class="sr-only" ${on ? 'checked' : ''}><i></i></label><button onclick="fitPrintGo(${stId === undefined ? '' : escapeHtml(JSON.stringify(stId))})" class="v-btn dark w-full justify-center !h-[54px] !text-[16px]"><i class="fa-solid fa-print"></i>Imprimir o desar en PDF</button></div>`);
+    };
+    window.fitPrintGo = function(stId) {
+      const guia = document.getElementById('fitGuia').checked; try { localStorage.setItem('EF_FIT_GUIA', guia ? '1' : '0'); } catch (e) {} closeTeamSheet();
+      const g = getCurrentGroup(), l = (g.students || []).filter(s => (stId === undefined || s.id === stId) && fitSummary(g, s).rows.length); if (!l.length) return alert('Encara no hi ha cap marca per fer informes.');
+      const doc = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Condició física · ${escapeHtml(stId === undefined ? g.name : l[0].name)}</title><style>*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font:14px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#18181b;background:#f4f4f5}#pbar{position:sticky;top:0;display:flex;gap:12px;align-items:center;padding:10px 14px;background:#18181b;color:#fff;font-weight:600}#pbar button{background:#86d3c5;color:#0b3f39;border:0;border-radius:10px;padding:10px 18px;font:800 15px system-ui}.page{width:100%;max-width:800px;margin:16px auto;background:#fff;padding:38px 42px}header{display:flex;justify-content:space-between;align-items:flex-start;background:#ccefe9;color:#0f4f48;border-radius:18px;padding:18px 22px}h1{font-size:27px;letter-spacing:-.02em;line-height:1.2;margin:4px 0}header p{margin:0}h2{font-size:17px;margin:24px 0 8px}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12.5px;color:#52525b}td,th{border-bottom:1px solid #e4e4e7;padding:7px 6px}.r{display:grid;grid-template-columns:110px 1fr 205px;gap:16px;align-items:center;padding:8px 0}.r em{font-style:normal}.bar{position:relative;display:flex;height:14px}.bar span{flex:1;background:#ece8df;border-radius:8px 0 0 8px}.bar span:nth-child(2){background:#d5f1ec;border-radius:0}.bar span:nth-child(3){background:#86d3c5;border-radius:0 8px 8px 0}.bar i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;border:5px solid #18181b;background:#fff;transform:translate(-50%,-50%)}.leg{padding:0;font-size:12px;color:#52525b}.leg div{display:flex;text-align:center}.leg span{flex:1}ul{margin:0;padding-left:20px}li{margin:5px 0}footer{margin-top:26px;font-size:11.5px;color:#52525b;border-top:1px solid #e4e4e7;padding-top:12px}.guia .in{font-size:15px;margin:16px 0 0}.guia .read{margin:10px 0 12px}.guia .lab{display:flex;text-align:center;font-size:12.5px;font-weight:600;margin-top:5px}.guia .lab span{flex:1}.guia td{vertical-align:top}.guia td small{display:block;color:#52525b}.guia td:first-child{width:150px}.guia td:nth-child(2){width:215px}.who{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.who div{background:#e6f6f3;border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.35}.who b{display:block;font-size:21px;color:#0f4f48}.guia .src{margin:0;font-size:12.5px}@media print{#pbar{display:none}body{background:#fff}.page{margin:0;max-width:none;padding:0;break-after:page}.page:last-child{break-after:auto}body{font-size:12.5px}h1{font-size:23px}h2{font-size:15px;margin:16px 0 5px}header{padding:12px 18px}td,th{padding:5px 6px}.r{padding:5px 0}li{margin:3px 0}footer{margin-top:16px;font-size:10px;padding-top:8px}@page{size:A4;margin:13mm}}</style></head><body><div id="pbar"><button onclick="window.print()">Imprimir o desar en PDF</button><span>${l.length} informe${l.length === 1 ? '' : 's'}${guia ? ' amb la guia al darrere · tria «doble cara»' : ''}</span></div>${l.map(s => fitReportHtml(g, s) + (guia ? fitGuideHtml() : '')).join('')}</body></html>`;
+      let w; try { w = window.open('', '_blank'); } catch (e) { w = null; } if (w && w.document) { w.document.open(); w.document.write(doc); w.document.close(); } else alert('El navegador ha bloquejat la finestra. Permet les finestres emergents i torna-ho a provar.');
+    };
+
+    // ---- Portar les dades de l'app Seguiment ----
+    let fi = null;
+    const fitFold = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(w => w && !['de', 'del', 'la', 'i', 'el'].includes(w)).sort();
+    function fitTestId(t) { const n = String(t.name || ''); return /navette/i.test(n) ? 'navette' : /salt horitz|long jump/i.test(n) ? 'slj' : /back-?saver/i.test(n) ? 'bsr' : /trunk|extensi.? de tronc/i.test(n) ? 'trunk' : /curl/i.test(n) ? 'curl' : /flexions|push/i.test(n) ? 'push' : null; }
+    window.openFitImport = function() {
+      fi = null;
+      fitSheet('Portar les dades de Seguiment', `${fitHead('Portar les dades de Seguiment')}<div class="px-5 pb-5 space-y-3 text-[16px] leading-snug"><p>1. Obre l'app de Seguiment i busca <b>Còpia de seguretat</b> › <b>Descarregar còpia</b>.</p><p>2. Tria aquí el fitxer que s'ha descarregat (acaba en <b>.json</b>).</p><p class="text-zinc-600">Aparellarem els alumnes pel nom i t'ho ensenyarem abans de desar res. Portarà les marques de les sis proves amb barem oficial, la data de naixement i el sexe de <b>les teves classes</b>. A Seguiment no s'hi canvia res.</p><label class="v-btn dark w-full justify-center !h-[52px] cursor-pointer"><i class="fa-solid fa-file-import"></i>Triar el fitxer<input type="file" accept=".json,application/json" class="sr-only" onchange="fitImportFile(this.files[0])"></label><p id="fitImpErr" class="text-rose-700 font-semibold"></p></div>`);
+    };
+    window.fitImportFile = async function(f) {
+      const err = m => { const e = document.getElementById('fitImpErr'); if (e) e.textContent = m; }; if (!f) return;
+      let d; try { d = JSON.parse(await f.text()); if (typeof d.j === 'string') d = JSON.parse(d.j); } catch (e) { return err('Aquest fitxer no es pot llegir. Ha de ser la còpia .json de Seguiment.'); }
+      if (!d || !Array.isArray(d.stu) || !Array.isArray(d.res) || !Array.isArray(d.tests)) return err('Aquest fitxer no és una còpia de Seguiment.');
+      fitImportPlan(d);
+    };
+    function fitImportPlan(d) {
+      const okT = new Set(d.tests.filter(fitTestId).map(t => t.id)), src = d.stu.map(s => ({ id: s.id, name: s.ln && s.fn ? `${s.ln}, ${s.fn}` : s.name || '', cls: (s.group || '').toLowerCase().startsWith((s.course || '').toLowerCase()) ? s.group || '' : `${s.course} ${s.group || ''}`.trim(), w: fitFold(s.name || `${s.ln} ${s.fn}`), birth: /^\d{4}-\d\d-\d\d$/.test(s.birth || '') ? s.birth : '', sex: ['F', 'M'].includes(s.sex) ? s.sex : '', n: d.res.filter(r => r.sid === s.id && okT.has(r.test)).length }));
+      const groups = Object.entries(window.appData.groups || {}).filter(([, g]) => g && (g.students || []).length).map(([gId, g]) => {
+        const rows = g.students.map(st => { const w = fitFold(st.name), k = w.join(' '), ex = src.filter(s => s.w.join(' ') === k); return { st, w, ex }; });
+        // classe de Seguiment que més s'assembla a aquesta: desempata noms repetits
+        const c = {}; rows.forEach(r => r.ex.forEach(s => { c[s.cls] = (c[s.cls] || 0) + 1; })); const best = Object.keys(c).sort((a, b) => c[b] - c[a])[0];
+        rows.forEach(r => { const inB = r.ex.filter(s => s.cls === best); r.pick = r.ex.length === 1 ? r.ex[0].id : inB.length === 1 ? inB[0].id : ''; r.sure = !!r.pick; });
+        const used = new Set(rows.map(r => r.pick).filter(Boolean));
+        rows.filter(r => !r.pick).forEach(r => { r.opts = src.filter(s => !used.has(s.id)).map(s => ({ s, p: s.w.filter(x => r.w.includes(x)).length + (s.cls === best ? .5 : 0) })).filter(x => x.p >= 1.5).sort((a, b) => b.p - a.p).slice(0, 6).map(x => x.s); if (r.opts.length && r.opts[0].w.filter(x => r.w.includes(x)).length >= 2) r.pick = r.opts[0].id; });
+        return { gId, g, rows, best };
+      }).filter(x => x.rows.some(r => r.sure));
+      fi = { d, src, groups }; fitImportPaint();
+    }
+    window.fitImportPick = function(a, b, v) { fi.groups[a].rows[b].pick = v; };
+    window.fitImportSkip = function(a, on) { fi.groups[a].skip = !on; };
+    function fitImportPaint() {
+      if (!fi.groups.length) return fitSheet('Portar les dades', `${fitHead('Cap alumne coincideix')}<div class="px-5 pb-5">No hem trobat cap alumne de les teves classes amb el mateix nom que a Seguiment.</div>`);
+      const by = Object.fromEntries(fi.src.map(s => [s.id, s]));
+      fitSheet('Revisar els alumnes', `${fitHead('Revisa-ho abans de desar', 'Encara no s\'ha guardat res')}<div class="px-5 pb-5 space-y-3">${fi.groups.map((x, a) => { const ok = x.rows.filter(r => r.sure), du = x.rows.map((r, b) => [r, b]).filter(([r]) => !r.sure && r.opts.length), no = x.rows.filter(r => !r.sure && !r.opts.length), n = ok.reduce((s, r) => s + by[r.pick].n, 0);
+        return `<div class="v-card p-4"><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 accent-zinc-900" ${x.skip ? '' : 'checked'} onchange="fitImportSkip(${a}, this.checked)"><span class="flex-1"><b class="text-lg block leading-tight">${escapeHtml(x.g.name)}</b><span class="text-[15px] text-zinc-600">${ok.length} alumnes trobats · ${n} marques</span></span></label>${du.length ? `<div class="mt-3 text-[15px]"><b>Són aquests?</b>${du.map(([r, b]) => `<div class="flex flex-wrap items-center gap-2 mt-2"><span class="flex-1 min-w-[150px]">${escapeHtml(r.st.name)}</span><select class="ft-sel flex-1 min-w-[190px]" aria-label="Alumne de Seguiment per a ${escapeHtml(r.st.name)}" onchange="fitImportPick(${a}, ${b}, this.value)"><option value="">No és cap d'aquests</option>${r.opts.map(s => `<option value="${escapeHtml(String(s.id))}" ${s.id === r.pick ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.cls)})</option>`).join('')}</select></div>`).join('')}</div>` : ''}${no.length ? `<div class="mt-3 text-[15px] text-zinc-600">No són a Seguiment: ${no.map(r => escapeHtml(r.st.name)).join('; ')}</div>` : ''}</div>`; }).join('')}<button onclick="fitImportSave()" class="v-btn dark w-full justify-center !h-[52px]"><i class="fa-solid fa-check"></i>Desar al Dossier</button></div>`, true);
+    }
+    window.fitImportSave = function() {
+      const { d, src, groups } = fi, tests = Object.fromEntries(d.tests.map(t => [t.id, { ...t, to: fitTestId(t) }])), by = Object.fromEntries(src.map(s => [String(s.id), s])); let nM = 0, nS = 0, bad = 0; const out = {}; const done = [];
+      groups.filter(x => !x.skip).forEach(({ gId, rows }) => {
+        const g = window.appData.groups[gId]; if (!g) return;
+        const f = g.fit = g.fit || {}, had = JSON.parse(JSON.stringify(f.m || {})), at = {}, seen = new Set();
+        rows.forEach(({ st: st0, pick }) => {
+          const st = g.students.find(x => x.id === st0.id), s = by[String(pick)]; if (!st || !s || seen.has(s.id)) return; seen.add(s.id); nS++;
+          if (s.birth && !st.birth) st.birth = s.birth; if (s.sex && !st.sex) st.sex = s.sex;
+          d.res.filter(r => r.sid === s.id).forEach(r => {
+            const T = tests[r.test], iso = String(r.date || '').slice(0, 10); if (!T || !/^\d{4}-\d\d-\d\d$/.test(iso)) { bad++; return; }
+            const t = T.to; if (!t) { out[T.name] = (out[T.name] || 0) + 1; return; } const raw = String(r.value == null ? '' : r.value).trim().replace(',', '.'), v = Number(raw), num = raw !== '' && Number.isFinite(v), nr = FIT_NR[r.nr] ? r.nr : ''; if (!num && !nr) { bad++; return; }
+            if (((had[t] || {})[iso] || {})['s' + st.id]) return;               // el que ja hi ha al Dossier mana
+            const k = `${t}|${iso}|${st.id}`, w = r.at || ''; if (at[k] !== undefined && w < at[k].w) return; if (at[k] === undefined) nM++; at[k] = { w };
+            const m = num && !nr ? { v: Math.round(v * 100) / 100 } : { nr }; if (FIT_EV[r.ev] && r.ev !== fitStage(iso)) m.ev = r.ev; if (r.notes) m.n = String(r.notes).slice(0, 300);
+            fitPut(g, t, iso, st.id, m);
+          });
+        });
+        d.tests.forEach(t => { if (fitTestId(t) && t.proto && String(t.proto).trim() && !/^Defineix el circuit/.test(t.proto)) { f.proto = f.proto || {}; f.proto[fitTestId(t)] = String(t.proto).trim(); } });
+        done.push(gId);
+      });
+      saveToStorage(); if (window.syncGroupEntityToCloud) done.forEach(id => window.syncGroupEntityToCloud(id)); fi = null;
+      fitSheet('Fet', `${fitHead('Ja ho tens al Dossier')}<div class="px-5 pb-5 space-y-4 text-[16px]"><p><b>${nM} marques</b> de ${nS} alumnes.${bad ? ` ${bad === 1 ? 'Una no s\'ha pogut llegir i s\'ha' : `${bad} no s'han pogut llegir i s'han`} deixat fora.` : ''}</p>${Object.keys(out).length ? `<p class="text-zinc-600">No s'han portat, perquè no tenen un barem oficial: ${Object.entries(out).map(([n, c]) => `${escapeHtml(n)} (${c})`).join(', ')}. Continuen a Seguiment.</p>` : ''}<button onclick="closeTeamSheet(); switchView('fisica')" class="v-btn dark w-full justify-center !h-[50px]">Veure la classe</button></div>`); fitRefresh();
+    };
+
+    /*<FIT*/
     // ================== MARCADOR (Diari) ==================
     // No compta per a res: només es recorda en aquest dispositiu, mai a la classe ni al núvol.
     const SC_COL = [['#1f5be0', '#fff'], ['#e8590c', '#fff'], ['#15803d', '#fff'], ['#facc15', '#17171a'], ['#c81e1e', '#fff'], ['#db2777', '#fff'], ['#27272a', '#fff'], ['#71717a', '#fff']];
@@ -16539,12 +16973,12 @@
     };
 
     function updateClassTabs(view) {
-      const tab = ['sda', 'trim', 'final', 'aval'].includes(view) ? 'quadern' : ['roster', 'fitxa', 'report'].includes(view) ? 'alumnes' : view;
+      const tab = ['sda', 'trim', 'final', 'aval'].includes(view) ? 'quadern' : ['roster', 'fitxa', 'report', 'fisica'].includes(view) ? 'alumnes' : view;
       document.querySelectorAll('#classTabs .ctab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       const seg = document.getElementById('classSubSeg');
       const subs = tab === 'quadern'
         ? [['sda', 'Per SdA'], ['trim', 'Trimestre'], ['aval', 'Avaluació'], ['final', 'Final']]
-        : tab === 'alumnes' ? [['roster', 'Llista'], ['fitxa', 'Fitxa'], ['report', 'Butlletins']] : [];
+        : tab === 'alumnes' ? [['roster', 'Llista'], ['fitxa', 'Fitxa'], ['report', 'Butlletins'], ...(window.FIT_ON ? [['fisica', 'Condició física']] : [])] : [];
       seg.innerHTML = subs.map(([v, l]) => `<button onclick="switchView('${v}')" class="${v === view ? 'active' : ''}">${l}</button>`).join('');
       document.querySelectorAll('#classRow2 .only-sda').forEach(e => e.classList.toggle('hidden', view !== 'sda'));
       document.getElementById('classRow2').classList.toggle('hidden', !subs.length);
