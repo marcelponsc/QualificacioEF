@@ -81,93 +81,27 @@
     .plan-chip:hover span { border-color: #a1a1aa; }
     .plan-chip input:checked + span { background: #18181b; color: #fff; border-color: #18181b; }
 
-    /* ===== Fitxa imprimible (pòster) ===== */
-    #sdaPosterOverlay.hidden { display: none; }
-    #sdaPosterOverlay { position: fixed; inset: 0; z-index: 70; overflow: auto; background: #27272a; padding: 64px 16px 32px; }
-    .poster-toolbar { position: fixed; top: 0; left: 0; right: 0; z-index: 71; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: rgba(24,24,27,.95); color: #e4e4e7; font-size: 12px; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .pt-group { display: flex; align-items: center; gap: 4px; padding-left: 8px; border-left: 1px solid #3f3f46; }
-    .pt-group > span { color: #a1a1aa; margin-right: 2px; }
-    .pt-btn { padding: 6px 10px; border-radius: 10px; background: #3f3f46; color: #f4f4f5; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-    .pt-btn:hover { background: #52525b; }
-    .pt-opt.active { background: #f4f4f5; color: #18181b; }
-    .pt-primary { background: #e0a93b; color: #111827; margin-left: auto; }
-    .pt-primary:hover { background: #f0bb4f; }
-    #sdaPosterScaler { margin: 0 auto; width: fit-content; }
-
-    .sp { --bg:#0e1834; --card:#132045; --card2:#18264f; --border:#2b3d70; --text:#dbe3f5; --muted:#93a0c2; --head:#ffffff; --gold:#e8ad3c; --gold-soft:rgba(232,173,60,.15); --pill-bg:rgba(255,255,255,.04);
-      width: 1400px; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 11px; line-height: 1.45; padding: 30px 34px 22px; box-sizing: border-box; }
-    .sp.sp-light { --bg:#ffffff; --card:#f7f8fc; --card2:#eef1f8; --border:#d5dbea; --text:#25304d; --muted:#5f6b8a; --head:#0e1834; --gold:#b9781a; --gold-soft:rgba(185,120,26,.12); --pill-bg:#fff; }
-    .sp * { box-sizing: border-box; }
-    .sp b, .sp strong { color: var(--head); font-weight: 700; }
-    .sp-serif { font-family: 'Roboto Slab', Georgia, serif; }
-    .sp-head { display: flex; align-items: center; gap: 22px; }
-    .sp-logo { width: 62px; height: 62px; border-radius: 999px; border: 2.5px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Roboto Slab', serif; font-weight: 800; font-size: 20px; flex-shrink: 0; }
-    .sp-kicker { color: var(--gold); font-weight: 800; letter-spacing: .22em; font-size: 10.5px; text-transform: uppercase; }
-    .sp-title { font-family: 'Roboto Slab', Georgia, serif; font-weight: 800; color: var(--head); font-size: 34px; line-height: 1.08; margin: 4px 0 2px; }
-    .sp-title .gold { color: var(--gold); }
-    .sp-sub { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
-    .sp-badges { margin-left: auto; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
-    .sp-badge { border: 1.5px solid var(--gold); color: var(--head); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 11px; white-space: nowrap; }
-    .sp-rule { height: 2px; background: var(--gold); opacity: .85; margin: 18px 0 14px; }
-    .sp-flow { display: flex; align-items: stretch; gap: 0; margin-bottom: 14px; }
-    .sp-flow-step { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 9px 10px; text-align: center; }
-    .sp-flow-step .t { color: var(--gold); font-weight: 800; letter-spacing: .14em; font-size: 9.5px; text-transform: uppercase; }
-    .sp-flow-step .d { color: var(--head); font-size: 11px; margin-top: 2px; }
-    .sp-flow-arrow { color: var(--gold); font-weight: 900; display: flex; align-items: center; padding: 0 9px; font-size: 16px; }
-    .sp-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
         .dchip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; background: #fff; border: 1px solid #e4e4e7; border-left: 4px solid #a1a1aa; border-radius: 10px; padding: 5px 7px; transition: box-shadow .15s; }
     .dchip:hover { box-shadow: 0 2px 8px rgba(0,0,0,.08); }
     .dspace { font-size: 10px; font-weight: 700; color: #fff; padding: 1px 6px; border-radius: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dfilter { font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 10px; border: 1px solid #e4e4e7; background: #fff; color: #52525b; display: inline-flex; align-items: center; }
     .dfilter.on { background: #18181b; color: #fff; border-color: #18181b; }
 .target-group-trim.tg-own { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
-    .sp.sp-portrait { width: 1000px; padding: 26px 28px 20px; }
-    .sp-masonry { column-count: var(--cols, 3); column-gap: 14px; }
-    .sp-masonry.sp-masonry-js { column-count: initial; display: flex; gap: 14px; align-items: flex-start; }
-    .sp-masonry-js > .sp-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-    .sp-masonry-js .sp-card { margin: 0 !important; display: block; }
-    .sp-masonry > .sp-card { display: inline-block; width: 100%; margin: 0 0 14px; break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; }
-    .sp-portrait .sp-head { flex-wrap: wrap; }
-    .sp-portrait .sp-flow { flex-wrap: wrap; row-gap: 6px; }
-    .sp-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-    .sp-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 15px; }
-    .sp-card.gold { border-color: var(--gold); border-width: 1.5px; }
-    .sp-num { color: var(--gold); font-weight: 800; font-size: 10px; letter-spacing: .1em; }
-    .sp-h2 { font-family: 'Roboto Slab', Georgia, serif; font-weight: 800; color: var(--head); font-size: 17px; line-height: 1.2; margin: 2px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-    .sp-card.gold .sp-h2 { color: var(--gold); border-bottom: none; padding-bottom: 0; }
-    .sp-h3 { color: var(--gold); font-weight: 800; letter-spacing: .12em; font-size: 9.5px; text-transform: uppercase; margin: 12px 0 5px; }
-    .sp-h3:first-of-type { margin-top: 4px; }
-    .sp-list { list-style: none; margin: 0; padding: 0; }
-    .sp-list li { position: relative; padding-left: 13px; margin-bottom: 4px; }
-    .sp-list li::before { content: '◆'; color: var(--gold); position: absolute; left: 0; top: 0; font-size: 7.5px; line-height: 16px; }
-    .sp-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-    .sp-pill { border: 1px solid var(--border); background: var(--pill-bg); border-radius: 999px; padding: 2px 9px; font-size: 10px; color: var(--text); }
-    .sp-pill.g { border-color: var(--gold); color: var(--head); }
-    .sp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 6px; }
-    .sp-stat { border: 1px solid var(--border); border-radius: 6px; text-align: center; padding: 6px 2px; }
-    .sp-stat .n { font-family: 'Roboto Slab', serif; color: var(--gold); font-size: 21px; font-weight: 800; line-height: 1.1; }
-    .sp-stat .l { color: var(--muted); font-size: 9px; }
-    .sp-ce { border-left: 3px solid var(--gold); padding: 3px 0 3px 9px; margin: 9px 0; }
-    .sp-ce-name { color: var(--head); font-weight: 700; font-size: 11.5px; display: flex; justify-content: space-between; gap: 6px; }
-    .sp-ce-name .w { color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; flex-shrink: 0; }
-    .sp-ce .crit { font-size: 10.3px; margin-top: 3px; }
-    .sp-ce .crit .c { color: var(--gold); font-weight: 800; font-family: 'JetBrains Mono', monospace; margin-right: 3px; }
-    .sp-oa { font-size: 10.3px; color: var(--muted); margin-top: 3px; }
-    .sp-bar { display: flex; height: 22px; border-radius: 5px; overflow: hidden; margin: 4px 0 6px; }
-    .sp-bar div { display: flex; align-items: center; justify-content: center; color: #0e1834; font-weight: 800; font-size: 10px; white-space: nowrap; overflow: hidden; }
-    .sp-legend { font-size: 10px; color: var(--muted); }
-    .sp-phase { margin-bottom: 9px; }
-    .sp-phase-name { display: flex; justify-content: space-between; color: var(--head); font-weight: 800; font-size: 11px; border-bottom: 1px dashed var(--border); padding-bottom: 2px; margin-bottom: 4px; }
-    .sp-phase-name span:last-child { color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 10px; }
-    .sp-act-title { color: var(--head); font-weight: 700; }
-    .sp-act-ses { color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; margin-left: 3px; }
-    .sp-q-kicker { color: var(--muted); font-weight: 800; letter-spacing: .14em; font-size: 9.5px; text-transform: uppercase; }
-    .sp-equation { margin-top: 14px; background: var(--gold); border-radius: 6px; padding: 12px 20px; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; font-family: 'Roboto Slab', Georgia, serif; font-weight: 800; color: #0e1834; font-size: 16px; }
-    .sp-equation .res { background: #0e1834; color: var(--gold); border-radius: 4px; padding: 5px 14px; }
-    .sp-light .sp-equation .res { color: #f4c66b; }
-    .sp-foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border); }
-    .sp-foot b { color: var(--gold); }
-    .sp-empty { color: var(--muted); font-style: italic; }
+    /* ===== Fitxa imprimible de la SdA: un full A4, davant i darrere ===== */
+    #sdaPosterOverlay.hidden { display: none; } #sdaPosterOverlay { position: fixed; inset: 0; z-index: 70; overflow: auto; background: #efebe2; color: #18181b; }
+    .fx-bar { position: sticky; top: 0; left: 0; z-index: 3; display: flex; gap: 9px; align-items: center; padding: 12px 16px; background: rgb(247 244 237 / .96); border-bottom: 1px solid #e6e3da; } .fx-bar .v-pop label { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 12px; font-weight: 600; font-size: 15.5px; cursor: pointer; } .fx-bar .v-pop label:hover { background: #f4f4f5; } .fx-bar .v-pop input { width: 20px; height: 20px; accent-color: #18181b; flex-shrink: 0; }
+    #sdaPosterScaler { margin: 0 auto; width: fit-content; padding: 20px 0 40px; } #sdaPoster { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .fx { --z: 13.8px; width: 794px; height: 1123px; background: #fff; color: #18181b; padding: 26px 32px 18px; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; font-size: var(--z); line-height: 1.35; display: flex; flex-direction: column; text-align: left; overflow: hidden; } .fx * { box-sizing: border-box; } #sdaPoster .fx { box-shadow: 0 6px 24px rgb(0 0 0 / .12); }
+    .fx.tall { height: auto; min-height: 1123px; overflow: visible; } .fx-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; } .fx.tall .fx-body { overflow: visible; } .fx-body > * { flex-shrink: 0; } .fx b { font-weight: 700; }
+    .fx-h { border-radius: 18px; padding: 11px 20px; position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; border: 2px solid transparent; } .fx-h .ic { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); height: 88px; width: 110px; opacity: .15; display: grid; place-items: center; } .fx-h .ic :is(img, svg) { max-height: 88px; max-width: 110px; height: 88px; width: auto; } .fx-h .lo { width: 62px; height: 62px; border-radius: 14px; background: #fff; padding: 5px; flex-shrink: 0; } .fx-h .lo img { width: 100%; height: 100%; object-fit: contain; }
+    .fx-h .m { font-weight: 600; } .fx-h .n { font-size: 1.98em; font-weight: 800; letter-spacing: -.03em; line-height: 1.14; } .fx-h .q { font-size: 1.16em; line-height: 1.3; } .fx-h.s { padding: 8px 20px; align-items: baseline; gap: 13px; } .fx-h.s .n { font-size: 1.45em; }
+    .fx-k { border: 1.5px solid #e6e3da; border-radius: 14px; padding: 9px 13px; min-width: 0; } .fx-k h2 { font-size: 1.12em; font-weight: 800; letter-spacing: -.01em; margin: 0 0 4px; line-height: 1.25; } .fx-k .i + .i { margin-top: 3px; } .fx-k .i.ce + .i.ce { margin-top: 8px; } .fx-g { display: grid; gap: 8px; } .fx-y { border-radius: 14px; padding: 8px 14px; border: 2px solid transparent; background: #ffe9a8; font-size: 1.03em; } .fx-y.r { background: #c9e0fd; color: #1e3a8a; }
+    .fx-f { border-radius: 14px; padding: 8px 12px; border: 2px solid transparent; min-width: 0; } .fx-f .t { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 1.05em; } .fx-f .t span { font-weight: 600; font-size: .94em; white-space: nowrap; } .fx-c { display: inline-block; border-radius: 8px; padding: 1px 8px; font-weight: 700; white-space: nowrap; border: 1.5px solid transparent; line-height: 1.3; } .fx-cr { display: grid; grid-template-columns: 2.1em 1fr; gap: 6px; margin-top: 2px; }
+    .fx-o { padding: 8px 13px; } .fx-o .t { display: flex; gap: 9px; align-items: baseline; font-size: 1.07em; font-weight: 700; } .fx-o .t b { margin-left: auto; } .fx-l { display: grid; grid-template-columns: 50px 1fr; gap: 11px; margin-top: 3px; line-height: 1.3; } .fx-l span { border-radius: 8px; text-align: center; font-weight: 800; font-size: .94em; align-self: start; border: 1px solid transparent; }
+    .fx-s { display: grid; grid-template-columns: 28px 1fr; gap: 11px; padding: 6px 0; border-top: 1.5px solid #efede7; } .fx-k h2 + .i > .fx-s { border-top: 0; padding-top: 1px; } .fx-s > i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; border: 1.5px solid transparent; font-size: .96em; } .fx-ft { display: flex; justify-content: space-between; gap: 14px; color: #63636b; font-size: 11.5px; padding-top: 8px; }
+    .fx.eco :is(.fx-h, .fx-y, .fx-f, .fx-c, .fx-l span, .fx-s > i) { background: #fff !important; border-color: currentColor !important; } .fx.eco.eco .fx-h { border-color: var(--m) !important; } .fx.eco.eco .fx-y { border-color: #d9a92e !important; } .fx.eco.eco .fx-y.r { border-color: #5b8fe0 !important; } .fx.eco.eco .fx-l span { color: #18181b !important; } .fx.eco .fx-k { border-color: #c9c9cf; }
+    .fx.flow { width: 100%; height: auto; min-height: 0; padding: 0; background: none; overflow: visible; font-size: 16px; line-height: 1.42; } #sdaPoster .fx.flow { box-shadow: none; } .fx.flow .fx-body { overflow: visible; gap: 11px; } .fx.flow .fx-k { background: #fff; padding: 13px 15px; } .fx.flow .fx-g { grid-template-columns: 1fr !important; gap: 11px; } .fx.flow .fx-h:not(.s) .n { font-size: 26px; } .fx.flow .fx-h > div:last-child { padding-right: 0 !important; } .fx.flow .fx-h .ic { top: auto; bottom: -58px; right: -12px; opacity: .12; } .fx.flow .fx-ft { flex-wrap: wrap; font-size: 13.5px; } .fx-m { display: none; }
+    @media (max-width: 699px) { #sdaPosterScaler { width: auto; padding: 12px 14px 96px; } .fx-bar { padding: 10px 12px; } .fx-d { display: none !important; } .fx-m { display: grid; grid-template-columns: 1fr 1.5fr; gap: 9px; position: fixed; left: 0; right: 0; bottom: 0; padding: 11px 14px calc(12px + env(safe-area-inset-bottom)); background: rgb(247 244 237 / .96); border-top: 1px solid #e6e3da; z-index: 3; } .fx-m .v-btn { justify-content: center; } }
 
     @media print {
       body { padding: 0 !important; }
@@ -178,11 +112,10 @@
       body.print-planif main > section:not(#screenClassWorkspace), body.print-planif #screenClassWorkspace > *:not(#viewPlanif), body.print-planif #viewPlanif > div:first-child, body.print-planif .planif-noprint, body.print-planif #loginOverlay { display: none !important; }
       body.print-planif main { max-width: none !important; padding: 0 !important; }
       body.poster-mode #sdaPosterOverlay { position: static !important; padding: 0 !important; background: none !important; overflow: visible !important; }
-      body.poster-mode .poster-toolbar { display: none !important; }
-      body.poster-mode #sdaPosterScaler { zoom: 1 !important; margin: 0 auto !important; }
-      body.poster-mode .sp { zoom: var(--print-zoom, 0.8); }
-      body.poster-mode.poster-dark, html.poster-dark { background: #0e1834 !important; }
-      .sp-ce, .sp-phase { break-inside: avoid; }
+      body.poster-mode :is(.fx-bar, .fx-m) { display: none !important; }
+      body.poster-mode #sdaPosterScaler { zoom: 1 !important; margin: 0 !important; padding: 0 !important; }
+      body.poster-mode #sdaPoster { display: block !important; width: auto !important; }
+      body.poster-mode .fx:not(.flow) { height: 1121px; break-after: page; box-shadow: none !important; }
     }
 
     /* ===== Estructura tipus iDoceo ===== */
@@ -2552,31 +2485,15 @@
 
   <!-- FITXA IMPRIMIBLE DE LA SdA -->
   <div id="sdaPosterOverlay" class="hidden">
-    <div class="poster-toolbar">
-      <button type="button" onclick="closeSdaPoster()" class="pt-btn"><i class="fa-solid fa-arrow-left"></i> Tornar</button>
-      <div class="pt-group">
-        <span>Tema:</span>
-        <button type="button" data-theme="dark" onclick="setPosterOption('theme','dark')" class="pt-btn pt-opt">Fosc</button>
-        <button type="button" data-theme="light" onclick="setPosterOption('theme','light')" class="pt-btn pt-opt">Clar (estalvi de tinta)</button>
-      </div>
-      <div class="pt-group">
-        <span>Paper:</span>
-        <button type="button" data-paper="A4" onclick="setPosterOption('paper','A4')" class="pt-btn pt-opt">A4</button>
-        <button type="button" data-paper="A3" onclick="setPosterOption('paper','A3')" class="pt-btn pt-opt">A3</button>
-      </div>
-      <div class="pt-group">
-        <span>Orientació:</span>
-        <button type="button" data-orient="landscape" onclick="setPosterOption('orient','landscape')" class="pt-btn pt-opt">Horitzontal</button>
-        <button type="button" data-orient="portrait" onclick="setPosterOption('orient','portrait')" class="pt-btn pt-opt">Vertical</button>
-      </div>
-      <div class="pt-group">
-        <span>Encaix:</span>
-        <button type="button" data-fit="width" onclick="setPosterOption('fit','width')" class="pt-btn pt-opt">Amplada (lletra gran)</button>
-        <button type="button" data-fit="page" onclick="setPosterOption('fit','page')" class="pt-btn pt-opt">1 sola pàgina</button>
-      </div>
-      <button type="button" onclick="editSdaFromPoster()" class="pt-btn"><i class="fa-solid fa-pen"></i> Editar</button>
-      <button type="button" onclick="makeSdaPosterPdf()" class="pt-btn pt-primary"><i class="fa-solid fa-file-pdf"></i> Desar PDF</button>
-      <button type="button" onclick="printSdaPoster()" class="pt-btn"><i class="fa-solid fa-print"></i> Imprimir</button>
+    <div class="fx-bar">
+      <button type="button" onclick="closeSdaPoster()" class="v-sq" aria-label="Tornar"><i class="fa-solid fa-chevron-left"></i></button>
+      <b class="text-[19px] font-extrabold tracking-tight flex-1 truncate">Fitxa</b>
+      <details class="v-menu"><summary class="v-sq" aria-label="Opcions de la fitxa"><i class="fa-solid fa-sliders"></i></summary><div class="v-pop"><label id="fxAnnexRow"><input type="checkbox" id="fxAnnex" onchange="setPosterOption('annex', this.checked)">Afegir les sessions, una a una</label><label><input type="checkbox" id="fxEco" onchange="setPosterOption('eco', this.checked)">Estalvi de tinta</label><hr class="md:hidden"><button type="button" onclick="printSdaPoster()" class="md:!hidden"><i class="fa-solid fa-print"></i>Imprimir</button></div></details>
+      <button type="button" id="fxEdit" onclick="editSdaFromPoster()" class="v-btn fx-d"></button>
+      <button type="button" onclick="makeSdaPosterPdf()" class="v-btn dark fx-d"><i class="fa-solid fa-file-pdf"></i>PDF</button>
+      <button type="button" onclick="printSdaPoster()" class="v-sq fx-d" aria-label="Imprimir"><i class="fa-solid fa-print"></i></button>
+    </div>
+    <div class="fx-m"><button type="button" id="fxEditM" onclick="editSdaFromPoster()" class="v-btn"></button><button type="button" onclick="makeSdaPosterPdf()" class="v-btn dark"><i class="fa-solid fa-file-pdf"></i>Compartir PDF</button></div>
       <div id="pdfPanel" class="hidden fixed inset-0 z-[80] bg-zinc-900/60 flex items-center justify-center p-4" onclick="if (event.target === this) closePdfPanel()">
         <div class="bg-white rounded-3xl shadow-float w-full max-w-sm p-6 space-y-4 text-zinc-900 text-left">
           <div class="flex items-center justify-between"><h3 class="text-base font-bold"><i class="fa-solid fa-file-pdf text-rose-500 mr-2"></i>Fitxa en PDF</h3>
@@ -2585,11 +2502,10 @@
           <div id="pdfActions" class="hidden space-y-2">
             <button onclick="sharePosterPdf()" class="w-full py-3 rounded-xl bg-zinc-900 text-white font-bold text-sm"><i class="fa-solid fa-arrow-up-from-bracket mr-2"></i>Compartir · Imprimir · Desar a Fitxers</button>
             <button onclick="downloadPosterPdf()" class="w-full py-2.5 rounded-xl bg-zinc-100 text-zinc-700 font-semibold text-sm"><i class="fa-solid fa-download mr-2"></i>Descarregar</button>
-            <p class="text-[11px] text-zinc-400">A l'iPad, al menú Compartir tens <b>Imprimir</b> i <b>Desar a Fitxers</b>. El PDF surt exactament com la fitxa, amb els colors.</p>
+            <p class="text-sm text-zinc-600">A l'iPad, al menú Compartir tens <b>Imprimir</b> i <b>Desar a Fitxers</b>. El PDF surt exactament com la fitxa, amb els colors.</p>
           </div>
         </div>
       </div>
-    </div>
     <div id="sdaPosterScaler"><div id="sdaPoster"></div></div>
   </div>
 
@@ -6745,10 +6661,7 @@
     window.libSharedPoster = function(key) {
       if (!(window.sharedSdaLibrary || {})[key]) return;
       posterSdaRef = { shared: key };
-      document.getElementById('sdaPosterOverlay').classList.remove('hidden');
-      document.body.classList.add('poster-mode');
-      document.body.style.overflow = 'hidden';
-      renderSdaPoster();
+      showPoster();
     };
 
     window.libImportShared = function(key) {
@@ -9798,7 +9711,6 @@
       metodologies: PLAN_METODOLOGIES, agrupaments: PLAN_AGRUPAMENTS,
       instruments: PLAN_INSTRUMENTS, moments: PLAN_MOMENTS
     };
-    const CE_POSTER_COLORS = { CE1: '#7cc4ec', CE2: '#6fd0a8', CE3: '#c4a3f0', CE4: '#f2c46b', CE5: '#f4a0b4' };
     const DEFAULT_CENTRE = window.EDITION === 'individual' ? '' : 'Institut Ciutat de Balaguer';
 
     function getSettings() {
@@ -9814,13 +9726,6 @@
     // Escapa i converteix **text** en negreta
     function richText(str) {
       return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-    }
-
-    // Cada línia d'un camp de text es converteix en un punt de llista
-    function textToBullets(str) {
-      const lines = String(str || '').split(/\r?\n/).map(l => l.replace(/^\s*[-•·*◆]\s+/, '').trim()).filter(Boolean);
-      if (!lines.length) return '';
-      return `<ul class="sp-list">${lines.map(l => `<li>${richText(l)}</li>`).join('')}</ul>`;
     }
 
     function formatDateCa(iso) {
@@ -10436,8 +10341,8 @@
     const posterOptions = loadPosterOptions();
 
     function loadPosterOptions() {
-      try { return { theme: 'dark', paper: 'A4', fit: 'width', orient: 'landscape', ...JSON.parse(localStorage.getItem('EF_POSTER_OPTIONS') || '{}') }; }
-      catch (e) { return { theme: 'dark', paper: 'A4', fit: 'width', orient: 'landscape' }; }
+      try { const o = JSON.parse(localStorage.getItem('EF_POSTER_OPTIONS') || '{}'); return { eco: !!o.eco, annex: !!o.annex }; }
+      catch (e) { return { eco: false, annex: false }; }
     }
 
     // ===== DOCUMENTS DE LES SdA =====
@@ -11897,16 +11802,14 @@
       const sda = (curGroup.sdas || []).find(s => s.id === id);
       if (!sda) return alert("No hi ha cap SdA seleccionada.");
       posterSdaRef = { groupId: window.appData.activeGroupId, sdaId: sda.id };
-      document.getElementById('sdaPosterOverlay').classList.remove('hidden');
-      document.body.classList.add('poster-mode');
-      document.body.style.overflow = 'hidden';
-      renderSdaPoster();
+      showPoster();
     };
 
     window.closeSdaPoster = function() {
       document.getElementById('sdaPosterOverlay').classList.add('hidden');
-      document.body.classList.remove('poster-mode', 'poster-dark');
-      document.documentElement.classList.remove('poster-dark');
+      document.body.classList.remove('poster-mode');
+      const ps = document.getElementById('posterPageStyle'); if (ps) ps.remove();
+      document.getElementById('sdaPoster').innerHTML = '';
       document.body.style.overflow = '';
       posterSdaRef = null;
     };
@@ -11914,10 +11817,10 @@
     window.editSdaFromPoster = function() {
       if (!posterSdaRef) return;
       if (posterSdaRef.shared) { const k = posterSdaRef.shared; closeSdaPoster(); libImportShared(k); return; }
-      const sdaId = posterSdaRef.sdaId;
+      const { sdaId, groupId } = posterSdaRef;
       closeSdaPoster();
-      document.getElementById('sdaSelect').value = sdaId;
-      openSdaModal(false);
+      if (window.appData.groups[groupId]) window.appData.activeGroupId = groupId;
+      openSdaModal(false, sdaId);
     };
 
     window.setPosterOption = function(key, value) {
@@ -11925,50 +11828,6 @@
       try { localStorage.setItem('EF_POSTER_OPTIONS', JSON.stringify(posterOptions)); } catch (e) {}
       renderSdaPoster();
     };
-
-    function applyPosterOptions() {
-      document.querySelectorAll('.poster-toolbar [data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === posterOptions.theme));
-      document.querySelectorAll('.poster-toolbar [data-paper]').forEach(b => b.classList.toggle('active', b.dataset.paper === posterOptions.paper));
-      document.querySelectorAll('.poster-toolbar [data-fit]').forEach(b => b.classList.toggle('active', b.dataset.fit === posterOptions.fit));
-      document.querySelectorAll('.poster-toolbar [data-orient]').forEach(b => b.classList.toggle('active', b.dataset.orient === (posterOptions.orient || 'landscape')));
-      const dark = posterOptions.theme === 'dark';
-      document.body.classList.toggle('poster-dark', dark);
-      document.documentElement.classList.toggle('poster-dark', dark);
-
-      // Mida de pàgina i escala d'impressió (el pòster es dissenya a 1400 px d'amplada; en vertical, a 1000 px)
-      const portrait = posterOptions.orient === 'portrait';
-      const designW = portrait ? 1000 : 1400;
-      const long = posterOptions.paper === 'A3' ? 1587 : 1122, short = posterOptions.paper === 'A3' ? 1120 : 791;
-      const pageWidthPx = portrait ? short + 3 : long;
-      const pageHeightPx = portrait ? long - 2 : short;
-      let printZoom = pageWidthPx / designW;
-      if (posterOptions.fit === 'page') {
-        const sp = document.querySelector('#sdaPoster .sp');
-        const scaler = document.getElementById('sdaPosterScaler');
-        const screenZoom = parseFloat(scaler && scaler.style.zoom) || 1;
-        const posterHeight = sp ? sp.getBoundingClientRect().height / screenZoom : 0;
-        if (posterHeight > 0) printZoom = Math.min(printZoom, (pageHeightPx * 0.96) / posterHeight);
-      }
-      let pageStyle = document.getElementById('posterPageStyle');
-      if (!pageStyle) {
-        pageStyle = document.createElement('style');
-        pageStyle.id = 'posterPageStyle';
-        document.head.appendChild(pageStyle);
-      }
-      pageStyle.textContent = `@media print { @page { size: ${posterOptions.paper} ${portrait ? 'portrait' : 'landscape'}; margin: 0; } body.poster-mode .sp { zoom: ${printZoom.toFixed(3)}; } }`;
-      posterPrintInfo = { zoom: printZoom, paper: posterOptions.paper, orient: portrait ? 'portrait' : 'landscape', designW };
-      fitPosterToScreen();
-    }
-    let posterPrintInfo = { zoom: 0.8, paper: 'A4', orient: 'landscape', designW: 1400 };
-
-    function fitPosterToScreen() {
-      const scaler = document.getElementById('sdaPosterScaler');
-      if (!scaler) return;
-      const available = window.innerWidth - 32;
-      scaler.style.zoom = Math.min(1, available / (posterOptions.orient === 'portrait' ? 1000 : 1400));
-    }
-    window.addEventListener('resize', () => { if (posterSdaRef) fitPosterToScreen(); });
-
 
     // ================== FITXA SdA → PDF (funciona igual a l'iPad i a l'ordinador) ==================
     function loadHtmlToImage() {
@@ -12018,99 +11877,29 @@
       return a;
     }
 
-    // On es pot tallar la pàgina sense partir cap línia de text
-    function findSafeCut(rects, limit, minY) {
-      for (let y = limit; y > minY; y -= 2) {
-        if (!rects.some(r => r.t < y - 1 && r.b > y + 1)) return y;
-      }
-      return limit;
-    }
-
     let posterPdfFile = null;
     window.closePdfPanel = function() { document.getElementById('pdfPanel').classList.add('hidden'); };
-
     window.makeSdaPosterPdf = async function() {
-      const panel = document.getElementById('pdfPanel');
-      const status = document.getElementById('pdfStatus');
-      const actions = document.getElementById('pdfActions');
-      panel.classList.remove('hidden');
-      actions.classList.add('hidden');
-      status.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Preparant el PDF…';
-      posterPdfFile = null;
-      const scaler = document.getElementById('sdaPosterScaler');
-      const prevZoom = scaler ? scaler.style.zoom : '';
-      let restorePosterLayout = () => { if (scaler) scaler.style.zoom = prevZoom; };
+      const src = posterSdaRef && fxSource(); if (!src) return;
+      const status = document.getElementById('pdfStatus'), actions = document.getElementById('pdfActions');
+      document.getElementById('pdfPanel').classList.remove('hidden'); actions.classList.add('hidden'); status.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Preparant el PDF…'; posterPdfFile = null;
+      const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px'; document.body.appendChild(host);
       try {
-        const lib = await loadHtmlToImage();
-        const sp = document.querySelector('#sdaPoster .sp');
-        if (!sp) throw new Error('No hi ha fitxa');
-        const portrait = posterOptions.orient === 'portrait';
-        // Horitzontal: pòster d'una pàgina. Vertical: una sola columna que es reparteix en pàgines sense tallar línies.
-        const multiPage = portrait && posterOptions.fit !== 'page';
-        const masonry = sp.querySelector('.sp-masonry');
-        const prevCols = masonry ? masonry.style.getPropertyValue('--cols') : '';
-        if (scaler) scaler.style.zoom = '1';
-        if (multiPage) layoutPosterMasonry(1);
-        restorePosterLayout = () => { if (scaler) scaler.style.zoom = prevZoom; if (multiPage) layoutPosterMasonry(); };
-        await new Promise(r => setTimeout(r, 60));
-        const W = sp.offsetWidth, H = sp.offsetHeight;
-        const base = sp.getBoundingClientRect();
-        const pw = portrait ? 210 : 297, ph = portrait ? 297 : 210; // mm (A4); A3 té la mateixa proporció
-        const pageHcss = W * ph / pw;
-        // Rectangles de les línies i blocs petits (no es poden partir)
-        const rects = [];
-        sp.querySelectorAll('*').forEach(el => {
-          const r = el.getBoundingClientRect();
-          const h = r.height;
-          if (h > 0 && h < pageHcss * 0.3) rects.push({ t: r.top - base.top, b: r.bottom - base.top });
-        });
-        const bg = getComputedStyle(sp).backgroundColor || '#ffffff';
-        const opts = { pixelRatio: 2, width: W, height: H, backgroundColor: bg, cacheBust: true };
-        await lib.toCanvas(sp, opts).catch(() => null); // primera passada (Safari carrega fonts i imatges)
-        const canvas = await lib.toCanvas(sp, opts);
-        restorePosterLayout();
-        const k = canvas.width / W;
-        const pages = [];
-        const addPage = (sy, sh, fitWhole) => {
-          const pc = document.createElement('canvas');
-          pc.width = canvas.width;
-          pc.height = Math.round(canvas.width * ph / pw);
-          const ctx = pc.getContext('2d');
-          ctx.fillStyle = bg; ctx.fillRect(0, 0, pc.width, pc.height);
-          if (fitWhole) {
-            const s = Math.min(pc.width / canvas.width, pc.height / canvas.height);
-            const dw = canvas.width * s, dh = canvas.height * s;
-            ctx.drawImage(canvas, (pc.width - dw) / 2, Math.max(0, (pc.height - dh) / 2), dw, dh);
-          } else {
-            ctx.drawImage(canvas, 0, Math.round(sy * k), canvas.width, Math.round(sh * k), 0, 0, canvas.width, Math.round(sh * k));
-          }
-          const url = pc.toDataURL('image/jpeg', 0.88);
-          pages.push({ bytes: dataUrlToBytes(url), w: pc.width, h: pc.height });
-        };
-        if (!multiPage || H <= pageHcss * 1.02) {
-          addPage(0, H, H > pageHcss);
-        } else {
-          let y = 0;
-          while (y < H - 4 && pages.length < 12) {
-            const limit = Math.min(H, y + pageHcss);
-            const cut = limit >= H ? H : findSafeCut(rects, limit, y + pageHcss * 0.55);
-            addPage(y, cut - y, false);
-            y = cut;
-          }
+        const lib = await loadHtmlToImage(); if (document.fonts) await document.fonts.ready;
+        const c = fxContent(src), els = fxBuild(c), pages = []; host.append(...els); await new Promise(r => setTimeout(r, 60));
+        for (let i = 0; i < els.length; i++) {
+          const el = els[i], W = 794, H = el.offsetHeight, opts = { pixelRatio: 2.5, width: W, height: H, backgroundColor: '#ffffff', cacheBust: true };
+          if (!i) await lib.toCanvas(el, opts).catch(() => null); // primera passada (Safari carrega fonts i imatges)
+          const cv = await lib.toCanvas(el, opts), pc = document.createElement('canvas'); pc.width = cv.width; pc.height = Math.round(cv.width * 297 / 210);
+          const x = pc.getContext('2d'), k = Math.min(1, pc.height / cv.height); x.fillStyle = '#fff'; x.fillRect(0, 0, pc.width, pc.height); x.drawImage(cv, (pc.width - cv.width * k) / 2, 0, cv.width * k, cv.height * k);
+          pages.push({ bytes: dataUrlToBytes(pc.toDataURL('image/jpeg', 0.9)), w: pc.width, h: pc.height }); cv.width = pc.width = 0;
         }
-        const paperPt = posterOptions.paper === 'A3' ? [1191, 842] : [842, 595];
-        const [wPt, hPt] = portrait ? [paperPt[1], paperPt[0]] : paperPt;
-        const pdf = buildImagePdf(pages, wPt, hPt);
-        const titleEl = sp.querySelector('.sp-title');
-        const name = ((titleEl ? titleEl.textContent : 'SdA').trim().replace(/[\\/:*?"<>|]+/g, '').slice(0, 60) || 'SdA') + '.pdf';
-        posterPdfFile = { name, bytes: pdf };
-        status.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i>PDF a punt · ${pages.length} ${pages.length === 1 ? 'pàgina' : 'pàgines'} ${posterOptions.paper} ${portrait ? 'vertical' : 'horitzontal'}`;
-        actions.classList.remove('hidden');
+        const name = (c.title.trim().replace(/[\\/:*?"<>|]+/g, '').slice(0, 60) || 'SdA') + '.pdf';
+        posterPdfFile = { name, bytes: buildImagePdf(pages, 595, 842) };
+        status.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i>PDF a punt · ${pages.length} ${pages.length === 1 ? 'pàgina' : 'pàgines'} A4${pages.length > 1 ? '. Per tenir-ho en un full, tria «doble cara» en imprimir.' : ''}`; actions.classList.remove('hidden');
       } catch (err) {
-        restorePosterLayout();
-        console.error(err);
-        status.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-500 mr-2"></i>No s'ha pogut crear el PDF. ${escapeHtml((err && err.message) || '')}<br><span class="text-[11px] text-zinc-500">Prova el botó Imprimir, o torna-ho a provar amb connexió a internet.</span>`;
-      }
+        console.error(err); status.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-500 mr-2"></i>No s'ha pogut crear el PDF. ${escapeHtml((err && err.message) || '')}<br><span class="text-sm text-zinc-600">Prova el botó Imprimir, o torna-ho a provar amb connexió a internet.</span>`;
+      } finally { host.remove(); }
     };
 
     window.sharePosterPdf = function() {
@@ -12125,34 +11914,25 @@
       setTimeout(() => URL.revokeObjectURL(url), 8000);
     };
 
-    // Imprimir en una finestra neta (funciona a l'iPad: Safari mostra el diàleg d'impressió o Compartir → Imprimir / Desar a Fitxers)
+    // Imprimir en una finestra neta (a l'iPad: Safari mostra el diàleg d'impressió o Compartir → Imprimir / Desar a Fitxers)
     window.printSdaPoster = function() {
-      applyPosterOptions();
-      const poster = document.getElementById('sdaPoster');
-      const info = posterPrintInfo;
-      const dark = posterOptions.theme === 'dark';
-      const bg = dark ? '#0e1834' : '#ffffff';
-      const titleEl = poster.querySelector('.sp-title');
-      const title = (titleEl ? titleEl.textContent.trim() : 'SdA') + ' · SdA';
-      const styles = Array.from(document.querySelectorAll('head style, head link[rel="stylesheet"], head link[rel="preconnect"]'))
-        .filter(n => n.id !== 'posterPageStyle').map(n => n.outerHTML).join('\n');
+      const src = posterSdaRef && fxSource(); if (!src) return; const c = fxContent(src), html = fxBuild(c).map(p => p.outerHTML).join('\n');
+      const styles = Array.from(document.querySelectorAll('head style, head link[rel="stylesheet"], head link[rel="preconnect"]')).filter(n => n.id !== 'posterPageStyle').map(n => n.outerHTML).join('\n');
       const doc = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(title)}</title>${styles}
+<title>${escapeHtml(c.title)} · SdA</title>${styles}
 <style>
-  html, body { margin: 0 !important; padding: 0 !important; background: ${bg} !important; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #efebe2 !important; overflow: auto !important; height: auto !important; } body::before, body::after { display: none !important; }
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-  #pbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 14px; background: #18181b; color: #e4e4e7; font: 600 13px system-ui, sans-serif; }
-  #pbar button { background: #e8ad3c; color: #18181b; border: 0; border-radius: 10px; padding: 9px 16px; font: 800 14px system-ui, sans-serif; }
-  #pbar span { opacity: .75; font-weight: 500; font-size: 12px; }
-  #wrap { padding: 12px; }
-  .sp { zoom: var(--sz, 1); margin: 0 auto; }
-  @page { size: ${info.paper} ${info.orient}; margin: 0; }
-  @media print { #pbar { display: none !important; } #wrap { padding: 0 !important; } .sp { zoom: ${info.zoom.toFixed(3)} !important; } }
+  #pbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 14px; background: #18181b; color: #fff; font: 600 15px system-ui, sans-serif; }
+  #pbar button { background: #ffe9a8; color: #18181b; border: 0; border-radius: 10px; padding: 10px 18px; font: 800 15px system-ui, sans-serif; }
+  #wrap { padding: 14px 0; } .fx { zoom: var(--sz, 1); margin: 0 auto 14px; }
+  @page { size: A4 portrait; margin: 0; }
+  @media print { html, body { background: #fff !important; } #pbar { display: none !important; } #wrap { padding: 0 !important; } .fx { zoom: 1 !important; margin: 0 !important; height: 1121px; break-after: page; break-inside: avoid; } .fx.tall { height: auto; } .fx:last-child { break-after: auto; } }
 </style></head>
-<body><div id="pbar"><button onclick="window.print()">Imprimir / Desar PDF</button><span>A l'iPad, si no s'obre sol: botó Compartir → Imprimir (o Desar a Fitxers). Pàgina: ${info.paper} ${info.orient === 'portrait' ? 'vertical' : 'horitzontal'}.</span></div>
-<div id="wrap">${poster.innerHTML}</div>
+<body><div id="pbar"><button onclick="window.print()">Imprimir o desar en PDF</button><span>Per tenir-ho en un sol full, tria «doble cara».</span></div>
+<div id="wrap">${html}</div>
 <script>
-  function fit(){ document.documentElement.style.setProperty('--sz', Math.min(1, (window.innerWidth - 24) / ${info.designW})); }
+  function fit(){ document.documentElement.style.setProperty('--sz', Math.min(1, (window.innerWidth - 20) / 794)); }
   fit(); window.addEventListener('resize', fit);
   window.addEventListener('load', function(){ setTimeout(function(){ try { window.print(); } catch(e){} }, 500); });
 <\/script></body></html>`;
@@ -12189,232 +11969,125 @@
       return res.map(r => multi ? `${r.name} (T${r.trim})` : r.name);
     }
 
+    // ---------- Fitxa imprimible: tota la informació en un full A4, davant i darrere ----------
+    // Només llegeix la SdA. Els apartats buits no surten; si no hi cap, continua en una altra pàgina.
+    const FX_SIZES = [16, 15.2, 14.6, 14.2, 13.8, 13.35];
+    const FX_FASE = { inici: '#fdeed0;color:#7c4a03', desenvolupament: '#d3f3dd;color:#14532d', aplicacio: '#fcd3de;color:#881337', tancament: '#ece5fd;color:#4c1d95' };
+    const FX_LV = { NA: '#ffe4e4;color:#991b1b', EPA: '#fdeed0;color:#7c4a03', AS: '#dcebfe;color:#1e3a8a', AN: '#d3f3dd;color:#14532d', AE: '#15803d;color:#fff' };
+    const FX_CE = { CE1: '#dcebfe;color:#1e3a8a', CE2: '#d3f3dd;color:#14532d', CE3: '#fdeed0;color:#7c4a03', CE4: '#ece5fd;color:#4c1d95', CE5: '#fcd3de;color:#881337' };
+    const fxLines = s => String(s || '').split(/\r?\n/).map(l => l.replace(/^\s*[-•·*◆]\s+/, '').trim()).filter(Boolean);
+    const fxDot = x => `<div style="padding-left:.9em;text-indent:-.9em">• ${richText(x)}</div>`;
+    const fxItems = s => { const l = fxLines(s); return l.length > 1 ? l.map(fxDot) : l.map(richText); };
+    const fxJoin = s => fxLines(s).map((l, i, a) => richText(l) + (i < a.length - 1 && !/[.;:!?]$/.test(l) ? ';' : '')).join(' ');
+    const fxRow = (a, b) => b ? [`<b>${a}:</b> ${b}`] : [];
+    const fxList = a => asList(a).map(x => escapeHtml(x)).join(', ');
+    const fxSes = n => `${n} ${n === 1 ? 'sessió' : 'sessions'}`;
+    // La icona es dibuixa com a imatge perquè surti igual al PDF
+    function fxIcon(sda, color) {
+      try {
+        const box = document.createElement('div'); box.style.cssText = `position:fixed;left:-9999px;top:0;color:${color}`; box.innerHTML = window.sdaIconHtml(sda); document.body.appendChild(box);
+        const i = box.querySelector('i'); if (!i) { const h = box.innerHTML; box.remove(); return `<div class="ic" style="color:${color}">${h}</div>`; }
+        const cs = getComputedStyle(i, '::before'), ch = (/^["'](.+?)["']/.exec(cs.content || '') || [])[1], ink = getComputedStyle(box).color, font = `${cs.fontWeight || 900} 200px ${cs.fontFamily}`; box.remove();
+        if (!ch || !document.fonts.check(font, ch)) return '';
+        const c = document.createElement('canvas'), x = c.getContext('2d'); x.font = font; c.width = Math.ceil(x.measureText(ch).width) + 8; c.height = 224; x.font = font; x.fillStyle = ink; x.textBaseline = 'middle'; x.fillText(ch, 4, 114);
+        return `<div class="ic"><img alt="" src="${c.toDataURL()}"></div>`;
+      } catch (e) { return ''; }
+    }
+    function fxSource() {
+      const lib = posterSdaRef.shared ? (window.sharedSdaLibrary || {})[posterSdaRef.shared] : null, group = lib ? null : window.appData.groups[posterSdaRef.groupId];
+      const sda = lib ? { ...lib, id: '__shared', competences: lib.competences || {}, plan: lib.plan || {} } : group && (group.sdas || []).find(s => s.id === posterSdaRef.sdaId);
+      return sda ? { sda, group, lib } : null;
+    }
+    function fxContent({ sda, group, lib }) {
+      const E = escapeHtml, p = sda.plan || {}, comps = sda.competences || {}, st = getSettings(), acts = asList(p.activitats), saved = asList(p.sessionsDesades), total = getSdaTotalSessions(p) || saved.length, batx = sda.etapa === 'batx' || !!(group && isN10(group));
+      const item = lib ? null : collectLibrarySdas().find(i => i.copies.some(c => c.sda.id === sda.id && c.gId === posterSdaRef.groupId)), pal = lib ? pastelOf(sharedItemColor({ key: posterSdaRef.shared, ...lib })) : item ? libItemPastel(item) : ['#d5dffb', '#1e2a63', '#7d95ea'];
+      const iconSrc = lib || (item && item.copies.map(c => c.sda).find(s => s.icon)) || sda, icon = fxIcon(iconSrc, pal[1]), names = lib ? [] : getGroupsSharingSda(sda), dates = [formatDateCa(p.dataInici), formatDateCa(p.dataFi)].filter(Boolean).join(' – ');
+      const meta = [names.length ? names.join(', ') : p.nivell, lib && lib.author && lib.author.name ? 'Autor/a: ' + lib.author.name : '', sda.trim ? `${['', '1r', '2n', '3r'][sda.trim] || sda.trim} trimestre` : '', total ? fxSes(total) : '', dates].filter(Boolean).map(E).join(' · ');
+      const card = (t, items) => { items = items.filter(Boolean); return items.length ? { t, items } : null; };
+      const pair = (a, b) => a && b ? (JSON.stringify([a.items, b.items]).length < 1500 ? [{ pair: [a, b] }] : [a, b]) : [a || b].filter(Boolean);
+      const sub = t => `<div class="fx-h s" style="--m:${pal[2]};background:${pal[0]};color:${pal[1]}"><span class="n">${t}</span><span class="m">${E(sda.title || '')}</span></div>`;
+      const head = `<div class="fx-h" style="--m:${pal[2]};background:${pal[0]};color:${pal[1]}">${icon}${st.logo ? `<div class="lo"><img src="${st.logo}" alt=""></div>` : ''}<div style="position:relative;min-width:0;padding-right:${icon ? 90 : 0}px"><div class="m">${meta || 'Educació Física'}</div><div class="n">${E(sda.title || 'Situació d\'aprenentatge')}</div>${p.pregunta ? `<div class="q">${richText(p.pregunta)}</div>` : ''}</div></div>`;
+
+      // Davant: què farem
+      const A = [], repte = fxJoin(p.repte); if (repte) A.push({ h: `<div class="fx-y r"><b>El repte:</b> ${repte}</div>` });
+      A.push(...pair(card('Per què aquesta SdA', fxItems(p.justificacio)), card('El grup', fxItems(p.contextGrup))));
+      const act = (a, i, l) => `<b>${richText(a.titol || 'Activitat')}${a.sessions && l.length > 1 ? ` (${a.sessions})` : ''}</b>${a.descripcio ? `${/[.!?:]$/.test(a.titol || '') ? '' : '.'} ${fxJoin(a.descripcio)}` : ''}`;
+      const fases = [...PLAN_FASES, { id: '', name: 'Activitats' }].map(f => { const l = acts.filter(a => f.id ? a.fase === f.id : !PLAN_FASES.some(z => z.id === a.fase)), n = l.reduce((x, a) => x + (Number(a.sessions) || 0), 0); return l.length ? { ...f, l, n } : null; }).filter(Boolean);
+      const fTop = f => `<div class="t">${E(f.name)}${f.n ? `<span>${fxSes(f.n)}</span>` : ''}</div>`, fCol = f => FX_FASE[f.id] || '#f4f2ec;color:#3f3f46';
+      if (fases.length) {
+        const big = JSON.stringify(fases.map(f => f.l)).length > 1800 || fases.length === 1;
+        if (big) fases.forEach(f => A.push({ top: fTop(f), css: fCol(f), items: f.l.map(act) }));
+        else A.push({ h: `<div class="fx-g" style="grid-template-columns:${fases.length > 3 ? '1fr 1fr' : fases.map(f => f.l.length > 1 ? '1.5fr' : '1fr').join(' ')}">${fases.map(f => `<div class="fx-f" style="background:${fCol(f)}">${fTop(f)}${f.l.map((a, i) => `<div>${act(a, i, f.l)}</div>`).join('')}</div>`).join('')}</div>` });
+      } else if (saved.length && !posterOptions.annex) A.push(card('Sessions', saved.map((s, i) => `<b>${i + 1}. ${E(s.title || 'Sessió')}</b>${s.objectiu ? ` · ${E(s.objectiu)}` : ''}`)));
+      const ces = CES().filter(c => comps[c.id] && comps[c.id].active), etapa = batx ? 'batx' : 'eso' + sdaCycle(sda, group);
+      A.push(card('Competències i criteris', ces.map(c => { const cf = comps[c.id], cat = getCriteriaForCe(c.id, etapa); return `<div><span class="fx-c" style="background:${FX_CE[c.id] || '#efede7;color:#3f3f46'}">${E(c.id)} · ${cf.weight || 0}%</span> <b>${E(c.name.replace(new RegExp('^' + c.id + '\\s*[.:·-]?\\s*'), ''))}</b></div>${(cf.curricularCriteria || '').split(/[-,\s]+/).filter(Boolean).map(code => { const x = cat.find(z => z.code === code), l = x ? x.label.replace(new RegExp('^' + code.replace('.', '\\.') + '\\.?\\s*'), '') : ''; return `<div class="fx-cr"><b>${E(code)}</b><span>${E(l)}</span></div>`; }).join('')}`; }), 'ce'));
+      if (A[A.length - 1]) A[A.length - 1].cls = 'ce';
+      const sabers = asList(p.sabers), blocs = [...new Set(sabers.map(s => s.bloc))]; A.push(card('Sabers', blocs.flatMap(b => sabers.filter(s => s.bloc === b).map((s, i) => i || !b ? fxDot(s.text) : `<b>${E(b)}.</b> ${richText(s.text)}`))));
+      const met = [fxList(p.metodologies), fxJoin(p.metodologiaText)].filter(Boolean).join('. ');
+      A.push(...pair(card('Com ho fem', [...fxRow('Mètode', met), ...fxRow('Agrupaments', fxList(p.agrupaments)), ...fxRow('Material', fxJoin(p.materials)), ...fxRow('Espais', fxJoin(p.espais)), ...fxRow('Digital', fxJoin(p.tic))]), card('Connexions', [...fxRow('Vectors', fxList(p.vectors)), ...fxRow('Competències clau', asList(p.clau).map(c => E(String(c).split(' · ')[0])).join(', ')), ...fxRow('ODS', fxList(p.ods)), ...fxRow('Altres matèries', fxJoin(p.connexions))])));
+      const dua = [...fxRow('Implicació', fxJoin(p.duaImplicacio)), ...fxRow('Representació', fxJoin(p.duaRepresentacio)), ...fxRow('Acció i expressió', fxJoin(p.duaAccio)), ...fxRow('Suports', fxJoin(p.mesures))];
+      A.push(card('Atenció a tothom (DUA)', dua.length > 1 && dua.every(x => x.length < 150) ? [`<div class="fx-g" style="grid-template-columns:1fr 1fr;gap:2px 18px">${dua.map(x => `<div>${x}</div>`).join('')}</div>`] : dua));
+      const pt = richText(p.producteTitol || ''), pd = fxJoin(p.producte); if (pt || pd) A.push({ h: `<div class="fx-y"><b>Producte final:</b> ${[pt && pd && !/[.!?]$/.test(p.producteTitol) ? pt + '.' : pt, pd].filter(Boolean).join(' ')}</div>` });
+
+      // Darrere: com avaluo
+      const goals = sdaGoals(sda), chip = o => `<span class="fx-c" style="background:${FX_CE[o.ce] || '#efede7;color:#3f3f46'}">${E(o.ce)}</span>`, lvl = o => o.rub ? Object.keys(FX_LV).filter(l => o.rub[l]) : [], B = goals.filter(o => lvl(o).length).map(o => ({ h: `<div class="fx-k fx-o"><div class="t">${chip(o)}<span>${E(o.label)}</span><b>${o.pct}%</b></div>${lvl(o).map(l => `<div class="fx-l"><span style="background:${FX_LV[l]}">${l}</span><div>${richText(o.rub[l])}</div></div>`).join('')}</div>` }));
+      B.push(card(B.length ? 'Altres objectius' : 'Objectius', goals.filter(o => !lvl(o).length).map(o => `<div class="fx-o" style="padding:0"><div class="t" style="font-size:1em">${chip(o)}<span style="font-weight:500">${E(o.label)}</span><b>${o.pct}%</b></div></div>`)));
+      const opts = getSdaEvalOptions(sda), keyName = k => { const o = opts.find(x => x.key === k); return o ? o.short : ''; }; B.push(card('Activitats avaluables', sdaActs(sda).map(a => { const ks = asList(a.keys).map(keyName).filter(Boolean).join(', '); return `<b>${E(a.title || 'Activitat')}</b>${a.date ? ` · ${isoToDate(a.date).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long' })}` : ''}${ks ? ` · ${E(ks)}` : ''}${a.desc ? `. ${fxJoin(a.desc)}` : ''}`; })));
+      const th = gradeThresholds, D = v => String(v).replace('.', ','); B.push(...pair(card('Instruments i moments', [...fxRow('Instruments', fxList(p.instruments)), ...fxRow('Moments', fxList(p.moments)), ...fxRow('Altres notes', fxJoin(p.avaluacioText))]), goals.length ? card('Escala de qualificació', [batx ? 'De 0 a 10.' : `NA, menys de ${D(th.epa)} · EPA, des de ${D(th.epa)} · AS, des de ${D(th.as)} · AN, des de ${D(th.an)} · AE, des de ${D(th.ae)}`]) : null));
+
+      // Annex: sessió a sessió
+      const C = !posterOptions.annex || !saved.length ? [] : [{ items: saved.map((s, i) => { const parts = SESSION_PARTS.map(q => { const z = s.parts && s.parts[q.id]; return z && z.text ? `<b>${q.label}${z.min ? ` (${z.min}&nbsp;min)` : ''}:</b> ${fxJoin(z.text)}${/[.!?]$/.test(z.text.trim()) ? '' : '.'}` : ''; }).filter(Boolean), ev = asList(s.evalKeys).map(keyName).filter(Boolean).join(', '); if (s.material) parts.push(`<b>Material:</b> ${fxJoin(s.material)}${/[.!?]$/.test(s.material.trim()) ? '' : '.'}`); if (ev) parts.push(`<b>Avaluo:</b> ${E(ev)}`); return `<div class="fx-s"><i style="background:${FX_FASE[(acts[s.actIdx] || {}).fase] || '#efede7;color:#3f3f46'}">${i + 1}</i><div><b>${E(s.title || 'Sessió ' + (i + 1))}</b>${s.objectiu ? ` · ${E(s.objectiu)}` : ''}${parts.length ? `<div style="margin-top:2px">${parts.join(' ')}</div>` : ''}</div></div>`; }) }];
+      return { title: sda.title || 'SdA', head, A: A.filter(Boolean), B: B.filter(Boolean), C, subB: sub('Com avaluo'), subC: sub('Sessió a sessió'), nSes: saved.length, foot: [st.centre, 'Curs ' + getSchoolYearLabel(), p.docents].filter(Boolean).map(E).join(' · ') };
+    }
+    function fxBlock(b, items, cont) {
+      if (b.h) return b.h; if (b.pair) return `<div class="fx-g" style="grid-template-columns:1fr 1fr">${b.pair.map(x => fxBlock(x)).join('')}</div>`;
+      const body = (items || b.items).map(x => `<div class="i ${b.cls || ''}">${x}</div>`).join('');
+      return b.top ? `<div class="fx-f" style="background:${b.css}">${b.top}${body}</div>` : `<div class="fx-k">${b.t ? `<h2>${b.t}${cont ? ' (continua)' : ''}</h2>` : ''}${body}</div>`;
+    }
+    // Reparteix els blocs en pàgines A4 sense tallar cap text
+    function fxPages(host, secs, z) {
+      const out = []; let pg, body; const add = html => { const t = document.createElement('div'); t.innerHTML = html; const e = t.firstElementChild; body.appendChild(e); return e; }, over = () => body.lastElementChild.getBoundingClientRect().bottom > body.getBoundingClientRect().bottom - 4;
+      const open = () => { const last = body && body.lastElementChild, carry = last && last.classList.contains('s') && body.children.length > 1 ? last : null; pg = document.createElement('div'); pg.className = `fx ${posterOptions.eco ? 'eco' : ''}`; pg.style.setProperty('--z', z + 'px'); pg.innerHTML = '<div class="fx-body"></div><div class="fx-ft"></div>'; pg.lastElementChild.textContent = 'X'; host.appendChild(pg); body = pg.firstElementChild; if (carry) body.appendChild(carry); out.push(pg); };
+      const alone = () => !body.children.length || (body.children.length === 1 && body.firstElementChild.classList.contains('fx-h'));
+      secs.forEach(s => { open(); s.forEach(b => {
+        if (!b.items) { let e = add(fxBlock(b)); if (over() && body.children.length > 1 && !(body.children.length === 2 && body.firstElementChild.classList.contains('fx-h'))) { e.remove(); open(); e = add(fxBlock(b)); } if (over()) pg.classList.add('tall'); return; }
+        let rest = b.items, cont = false;
+        while (rest.length) {
+          let e = add(fxBlock(b, rest, cont)); if (!over()) break; e.remove();
+          let n = rest.length - 1; for (; n > 0; n--) { e = add(fxBlock(b, rest.slice(0, n), cont)); if (!over()) break; e.remove(); }
+          if (n > 0) { rest = rest.slice(n); cont = true; open(); } else if (!alone()) open(); else { add(fxBlock(b, rest.slice(0, 1), cont)); pg.classList.add('tall'); rest = rest.slice(1); cont = true; if (rest.length) open(); }
+        } }); });
+      return out;
+    }
+    function fxFit(host, secs) { // la lletra més gran que no gasta cap pàgina de més
+      const run = z => { host.innerHTML = ''; return fxPages(host, secs, z); }, min = FX_SIZES[FX_SIZES.length - 1], N = run(min).length;
+      for (const z of FX_SIZES) { const p = run(z); if (p.length === N || z === min) return { p, N, z }; }
+    }
+    function fxBuild(c) {
+      const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px'; document.body.appendChild(host);
+      const top = [{ h: c.head }, ...c.A], back = c.B.length ? [{ h: c.subB }, ...c.B] : [];
+      const a = fxFit(host, [top]), b = back.length ? fxFit(host, [back]) : { p: [], N: 0, z: 16 };
+      let best = { p: [...a.p, ...b.p], N: a.N + b.N };
+      if (back.length) { const q = fxFit(host, [[...top, ...back]]); if (q.N < best.N && (best.N > 2 || q.z >= 14.6)) best = q; }
+      const pages = [...best.p, ...(c.C.length ? fxFit(host, [[{ h: c.subC }, ...c.C]]).p : [])];
+      pages.forEach((p, i) => { p.querySelector('.fx-ft').innerHTML = `<span>${c.foot}</span><span style="white-space:nowrap">Decret 175/2022${pages.length > 1 ? ` · Pàgina ${i + 1} de ${pages.length}` : ''}</span>`; }); host.remove(); return pages;
+    }
+    const fxPhone = () => window.innerWidth < 700;
     function renderSdaPoster() {
-      if (!posterSdaRef) return;
-      const sharedSrc = posterSdaRef.shared ? (window.sharedSdaLibrary || {})[posterSdaRef.shared] : null;
-      const group = sharedSrc ? null : window.appData.groups[posterSdaRef.groupId];
-      const sda = sharedSrc ? { id: '__shared', ...sharedSrc, competences: sharedSrc.competences || {}, plan: sharedSrc.plan || {} }
-        : group && (group.sdas || []).find(s => s.id === posterSdaRef.sdaId);
-      if (!sda) { closeSdaPoster(); return; }
-      applyPosterOptions();
-
-      const plan = sda.plan || {};
-      const settings = getSettings();
-      const comps = sda.competences || {};
-      const activeCes = CES().filter(ce => comps[ce.id] && comps[ce.id].active);
-      const totalSessions = getSdaTotalSessions(plan);
-      const groupsNames = sharedSrc ? [] : getGroupsSharingSda(sda);
-      const nCriteris = activeCes.reduce((acc, ce) => acc + (comps[ce.id].curricularCriteria || '').split(/[-,\s]+/).filter(Boolean).length, 0);
-      const nOas = activeCes.reduce((acc, ce) => acc + (comps[ce.id].oas || []).length, 0);
-      const empty = (txt = 'Pendent de completar') => `<p class="sp-empty">${txt}</p>`;
-      const pills = (arr, gold = false) => (arr && arr.length) ? `<div class="sp-pills">${arr.map(p => `<span class="sp-pill ${gold ? 'g' : ''}">${escapeHtml(p)}</span>`).join('')}</div>` : '';
-      const section = (title, body) => body ? `<div class="sp-h3">${title}</div>${body}` : '';
-
-      // Capçalera
-      const titleWords = (sda.title || 'Situació d\'aprenentatge').trim().split(/\s+/);
-      const splitAt = Math.max(1, Math.ceil(titleWords.length / 2));
-      const titleHtml = titleWords.length > 2
-        ? `${escapeHtml(titleWords.slice(0, splitAt).join(' '))} <span class="gold">${escapeHtml(titleWords.slice(splitAt).join(' '))}</span>`
-        : `<span class="gold">${escapeHtml(titleWords.join(' '))}</span>`;
-      const subParts = ['Educació Física', plan.nivell, groupsNames.length ? groupsNames.join(', ') : (group ? group.name : (sda.author && sda.author.name ? 'Autor/a: ' + sda.author.name : '')), settings.centre, 'Decret 175/2022 (LOMLOE)'].filter(Boolean);
-      const dates = [formatDateCa(plan.dataInici), formatDateCa(plan.dataFi)].filter(Boolean).join(' – ');
-
-      // Flux superior
-      const phasesUsed = PLAN_FASES.map(f => {
-        const acts = (plan.activitats || []).filter(a => a.fase === f.id);
-        return { ...f, acts, ses: acts.reduce((a, b) => a + (b.sessions || 0), 0) };
-      });
-      const hasActs = phasesUsed.some(p => p.acts.length);
-      const flowSteps = hasActs
-        ? phasesUsed.filter(p => p.acts.length).map(p => ({ t: p.name, d: `${p.desc} · ${p.ses || '–'} ses.` }))
-        : [
-            { t: 'Repte', d: 'situació inicial' }, { t: 'Competències', d: `${activeCes.length} CE · ${nCriteris} criteris` },
-            { t: 'Sabers', d: `${(plan.sabers || []).length} sabers` }, { t: 'Activitats', d: 'seqüència didàctica' }, { t: 'Producte', d: plan.producteTitol || 'producte final' }
-          ];
-      if (plan.producteTitol && hasActs) flowSteps.push({ t: 'Producte final', d: plan.producteTitol });
-      const flowHtml = flowSteps.map((s, i) => `
-        ${i > 0 ? '<div class="sp-flow-arrow">➜</div>' : ''}
-        <div class="sp-flow-step"><div class="t">${escapeHtml(s.t)}</div><div class="d">${escapeHtml(s.d)}</div></div>
-      `).join('');
-
-      // Columna 1: context
-      const col1 = `
-        <div class="sp-card">
-          <div class="sp-num">__N__</div>
-          <div class="sp-h2">Context i justificació</div>
-          ${section('Situació / repte', textToBullets(plan.repte))}
-          ${section('Justificació', textToBullets(plan.justificacio))}
-          ${section('Context del grup', textToBullets(plan.contextGrup))}
-          ${section('Vectors del currículum', pills(plan.vectors))}
-          ${section('Competències clau', pills((plan.clau || []).map(c => c.split(' · ')[0]), true))}
-          ${section('ODS', pills((plan.ods || []).map(o => 'ODS ' + o)))}
-          ${!plan.repte && !plan.justificacio && !plan.contextGrup ? empty() : ''}
-        </div>`;
-
-      // Columna 2: competències
-      const totalW = activeCes.reduce((a, ce) => a + (comps[ce.id].weight || 0), 0) || 1;
-      const barHtml = activeCes.length ? `
-        <div class="sp-bar">${activeCes.map(ce => {
-          const w = comps[ce.id].weight || 0;
-          return w > 0 ? `<div style="width:${(w / totalW) * 100}%;background:${CE_POSTER_COLORS[ce.id]}">${ce.id} · ${w}%</div>` : '';
-        }).join('')}</div>
-        <div class="sp-legend">Pes de cada competència en la qualificació de la SdA</div>` : '';
-      const cesHtml = activeCes.map(ce => {
-        const conf = comps[ce.id];
-        const codes = (conf.curricularCriteria || '').split(/[-,\s]+/).filter(Boolean);
-        const catalog = getCriteriaForCe(ce.id, (sda.etapa === 'batx' || (group && isN10(group))) ? 'batx' : 'eso' + sdaCycle(sda, group));
-        const crits = codes.map(code => {
-          const c = catalog.find(x => x.code === code);
-          const label = c ? c.label.replace(new RegExp('^' + code.replace('.', '\\.') + '\\.?\\s*'), '') : '';
-          return `<div class="crit"><span class="c">${escapeHtml(code)}</span>${escapeHtml(label)}</div>`;
-        }).join('');
-        const oas = (conf.oas || []).filter(o => o.label).map(o => `<div class="sp-oa">◇ ${escapeHtml(o.label)} <span style="color:var(--gold)">(${o.weight || 0}%)</span></div>`).join('');
-        return `<div class="sp-ce" style="border-color:${CE_POSTER_COLORS[ce.id]}">
-          <div class="sp-ce-name"><span>${escapeHtml(ce.name)}</span><span class="w">${conf.weight || 0}%</span></div>
-          ${crits}${oas}
-        </div>`;
-      }).join('');
-      const col2 = `
-        <div class="sp-card">
-          <div class="sp-num">__N__</div>
-          <div class="sp-h2">Competències i criteris</div>
-          <div class="sp-stats">
-            <div class="sp-stat"><div class="n">${totalSessions ?? '–'}</div><div class="l">sessions</div></div>
-            <div class="sp-stat"><div class="n">${activeCes.length}</div><div class="l">comp. específ.</div></div>
-            <div class="sp-stat"><div class="n">${nCriteris}</div><div class="l">criteris</div></div>
-            <div class="sp-stat"><div class="n">${nOas}</div><div class="l">objectius</div></div>
-          </div>
-          ${barHtml}
-          ${cesHtml || empty('Cap competència activada')}
-        </div>`;
-
-      // Columna 3: sabers i metodologia
-      const sabersByBloc = [...new Set([...PLAN_BLOCS_SABERS, ...PLAN_BLOCS_SABERS_BATX, ...(plan.sabers || []).map(x => x.bloc)])].map(b => ({ bloc: b, items: (plan.sabers || []).filter(s => s.bloc === b) })).filter(x => x.items.length);
-      const sabersHtml = sabersByBloc.map(x => `
-        <div style="margin-bottom:6px"><div style="color:var(--head);font-weight:700;font-size:10.5px;margin-bottom:2px">${escapeHtml(x.bloc)}</div>
-        <ul class="sp-list">${x.items.map(s => `<li>${richText(s.text)}</li>`).join('')}</ul></div>
-      `).join('');
-      const col3 = `
-        <div class="sp-card">
-          <div class="sp-num">__N__</div>
-          <div class="sp-h2">Sabers i metodologia</div>
-          ${section('Sabers', sabersHtml || empty())}
-          ${section('Metodologies', pills(plan.metodologies, true))}
-          ${section('Agrupaments', pills(plan.agrupaments))}
-          ${section('Estratègies', textToBullets(plan.metodologiaText))}
-          ${section('Connexions interdisciplinars', textToBullets(plan.connexions))}
-        </div>`;
-
-      // Columna 4: seqüència
-      const seqHtml = phasesUsed.filter(p => p.acts.length).map(p => `
-        <div class="sp-phase">
-          <div class="sp-phase-name"><span>${escapeHtml(p.name)}</span><span>${p.ses ? p.ses + ' ses.' : ''}</span></div>
-          <ul class="sp-list">${p.acts.map(a => `
-            <li><span class="sp-act-title">${richText(a.titol || 'Activitat')}</span>${a.sessions ? `<span class="sp-act-ses">${a.sessions}s</span>` : ''}${a.descripcio ? `<br>${richText(a.descripcio).replace(/\r?\n/g, '<br>')}` : ''}</li>
-          `).join('')}</ul>
-        </div>`).join('');
-      const col4 = `
-        <div class="sp-card">
-          <div class="sp-num">__N__</div>
-          <div class="sp-h2">Seqüència d'activitats</div>
-          ${seqHtml || empty()}
-          ${section('Materials', textToBullets(plan.materials))}
-          ${section('Espais', textToBullets(plan.espais))}
-          ${section('Recursos digitals', textToBullets(plan.tic))}
-        </div>`;
-
-      // Fila inferior: preguntes clau
-      const duaHtml = [
-        plan.duaImplicacio ? `<div class="sp-h3">Implicació · el perquè</div>${textToBullets(plan.duaImplicacio)}` : '',
-        plan.duaRepresentacio ? `<div class="sp-h3">Representació · el què</div>${textToBullets(plan.duaRepresentacio)}` : '',
-        plan.duaAccio ? `<div class="sp-h3">Acció i expressió · el com</div>${textToBullets(plan.duaAccio)}` : '',
-        plan.mesures ? `<div class="sp-h3">Suports addicionals</div>${textToBullets(plan.mesures)}` : ''
-      ].join('');
-      const th = gradeThresholds;
-      const avaluacioHtml = `
-        ${sdaActs(sda).length ? section('Activitats avaluables', `<ul class="sp-list">${sdaActs(sda).map(a => { const ks = getSdaEvalOptions(sda).filter(o => a.keys.includes(o.key)).map(o => o.short).join(', '); return `<li><span class="sp-act-title">${escapeHtml(a.title)}</span>${ks ? ` <span style="opacity:.6">(${escapeHtml(ks)})</span>` : ''}${a.desc ? `<br>${escapeHtml(a.desc)}` : ''}</li>`; }).join('')}</ul>`) : ''}
-        ${section('Instruments', pills(plan.instruments, true))}
-        ${section('Moments i agents', pills(plan.moments))}
-        ${textToBullets(plan.avaluacioText) ? `<div style="margin-top:8px">${textToBullets(plan.avaluacioText)}</div>` : ''}
-        <div class="sp-h3">Escala de qualificació</div>
-        <div class="sp-pills">
-          <span class="sp-pill">NA &lt; ${th.epa}</span><span class="sp-pill">EPA ≥ ${th.epa}</span>
-          <span class="sp-pill">AS ≥ ${th.as}</span><span class="sp-pill">AN ≥ ${th.an}</span><span class="sp-pill g">AE ≥ ${th.ae}</span>
-        </div>`;
-      // Només es mostren les caixes amb contingut, i s'encaixen en columnes segons la mida (sense espais buits)
-      const has1 = !!(plan.repte || plan.justificacio || plan.contextGrup || (plan.vectors || []).length || (plan.clau || []).length || (plan.ods || []).length);
-      const has3 = !!((plan.sabers || []).length || (plan.metodologies || []).length || (plan.agrupaments || []).length || plan.metodologiaText || plan.connexions);
-      const has4 = !!(seqHtml || plan.materials || plan.espais || plan.tic);
-      const hasProd = !!(plan.producteTitol || plan.producte);
-      const qCard = (title, body) => `<div class="sp-card gold"><div class="sp-q-kicker">__Q__</div><div class="sp-h2">${title}</div>${body}</div>`;
-      const cards = [
-        [has1, col1], [true, col2], [has3, col3], [has4, col4],
-        [!!duaHtml, qCard('Com aprendrà tothom? (DUA)', duaHtml)],
-        [true, qCard('Com sabrem que ho han après?', avaluacioHtml)],
-        [hasProd, qCard('Què produirà l\'alumnat?', `${plan.producteTitol ? `<div style="font-family:'Roboto Slab',serif;font-weight:800;color:var(--head);font-size:14px;margin-bottom:6px">${escapeHtml(plan.producteTitol)}</div>` : ''}${textToBullets(plan.producte)}`)]
-      ].filter(c => c[0]).map(c => c[1]);
-      let nNum = 0, nQ = 0;
-      const cardsHtml = cards.join('').replace(/__N__/g, () => ++nNum).replace(/__Q__/g, () => 'Pregunta ' + (++nQ));
-      const portraitMode = posterOptions.orient === 'portrait';
-      const nCols = Math.max(1, Math.min(portraitMode ? 2 : 3, cards.length));
-      const bottom = '';
-
-      const mainMethod = (plan.metodologies || [])[0] || 'Metodologia activa';
-      const equation = `
-        <div class="sp-equation">
-          <span>Repte</span><span>+</span><span>${escapeHtml(mainMethod)}</span><span>+</span><span>DUA</span><span>+</span><span>Sabers</span><span>=</span>
-          <span class="res">${escapeHtml(plan.producteTitol || 'Aprenentatge competencial')}</span>
-        </div>`;
-
-      document.getElementById('sdaPoster').innerHTML = `
-        <div class="sp ${posterOptions.theme === 'light' ? 'sp-light' : ''} ${posterOptions.orient === 'portrait' ? 'sp-portrait' : ''}">
-          <div class="sp-head">
-            ${getSettings().logo ? `<div class="sp-logo" style="background:#fff;border-color:var(--gold);overflow:hidden;padding:6px"><img src="${getSettings().logo}" alt="" style="width:100%;height:100%;object-fit:contain"></div>` : '<div class="sp-logo">EF</div>'}
-            <div style="min-width:0">
-              <div class="sp-kicker">Situació d'aprenentatge · Educació Física</div>
-              <div class="sp-title">${titleHtml}</div>
-              ${plan.pregunta ? `<div class="sp-serif" style="color:var(--head);font-size:17px;font-weight:700;margin-top:4px">${escapeHtml(plan.pregunta)}</div>` : ''}
-              <div class="sp-sub">${subParts.map(escapeHtml).join(' · ')}</div>
-            </div>
-            <div class="sp-badges">
-              <span class="sp-badge">${['','1r','2n','3r'][sda.trim] || sda.trim} trimestre${dates ? ' · ' + escapeHtml(dates) : ''}</span>
-              <span class="sp-badge">${totalSessions ? totalSessions + ' sessions' : 'Sessions per definir'}</span>
-            </div>
-          </div>
-          <div class="sp-rule"></div>
-          <div class="sp-flow">${flowHtml}</div>
-          <div class="sp-masonry" style="--cols:${nCols}">${cardsHtml}</div>
-          ${equation}
-          <div class="sp-foot">
-            <span>${escapeHtml(settings.centre || '')}${settings.centre ? ' · ' : ''}Curs ${getSchoolYearLabel()} · Programació de la SdA</span>
-            <span>${plan.docents ? `<b>Docent:</b> ${escapeHtml(plan.docents)}` : ''}</span>
-          </div>
-        </div>`;
-      layoutPosterMasonry();
-      applyPosterOptions();
+      if (!posterSdaRef) return; const src = fxSource(); if (!src) { closeSdaPoster(); return; }
+      const c = fxContent(src), box = document.getElementById('sdaPoster'), sc = document.getElementById('sdaPosterScaler'); posterTitle = c.title;
+      document.getElementById('fxEco').checked = !!posterOptions.eco; document.getElementById('fxAnnex').checked = !!posterOptions.annex; document.getElementById('fxAnnexRow').classList.toggle('hidden', !c.nSes); document.getElementById('fxEdit').innerHTML = document.getElementById('fxEditM').innerHTML = src.lib ? '<i class="fa-solid fa-download"></i>Afegir' : '<i class="fa-solid fa-pen"></i>Editar';
+      if (fxPhone()) { sc.style.zoom = ''; box.innerHTML = `<div class="fx flow ${posterOptions.eco ? 'eco' : ''}"><div class="fx-body">${[{ h: c.head }, ...c.A, ...(c.B.length ? [{ h: c.subB }, ...c.B] : []), ...(c.C.length ? [{ h: c.subC }, ...c.C] : [])].map(b => fxBlock(b)).join('')}</div><div class="fx-ft"><span>${c.foot}</span><span>Decret 175/2022</span></div></div>`; }
+      else { const pages = fxBuild(c); box.replaceChildren(...pages); const two = pages.length > 1 && window.innerWidth >= 1000, w = two ? 1608 : 794; box.style.width = w + 'px'; sc.style.zoom = Math.min(1, (window.innerWidth - 40) / w); }
+      if (fxPhone()) box.style.width = '';
     }
-
-    // Reparteix les caixes en columnes (cadascuna a la columna més curta), sense columnes CSS:
-    // així s'imprimeix i es converteix a PDF igual a tot arreu (Safari de l'iPad inclòs)
-    function layoutPosterMasonry(nOverride) {
-      const m = document.querySelector('#sdaPoster .sp-masonry');
-      if (!m) return;
-      if (!m.dataset.cols) m.dataset.cols = parseInt(m.style.getPropertyValue('--cols')) || 3;
-      const n = nOverride || parseInt(m.dataset.cols) || 3;
-      let cards = Array.from(m.querySelectorAll('.sp-card'));
-      cards.forEach((c, i) => { if (c.dataset.o === undefined) c.dataset.o = i; });
-      cards.sort((a, b) => a.dataset.o - b.dataset.o);
-      m.innerHTML = '';
-      m.classList.add('sp-masonry-js');
-      const cols = Array.from({ length: n }, () => { const c = document.createElement('div'); c.className = 'sp-col'; m.appendChild(c); return c; });
-      const hs = new Array(n).fill(0);
-      cards.forEach(card => {
-        const i = hs.indexOf(Math.min(...hs));
-        cols[i].appendChild(card);
-        hs[i] += card.offsetHeight + 14;
-      });
+    let posterTitle = 'SdA', fxTimer = 0, fxW = window.innerWidth;
+    window.addEventListener('resize', () => { if (!posterSdaRef || window.innerWidth === fxW) return; fxW = window.innerWidth; clearTimeout(fxTimer); fxTimer = setTimeout(renderSdaPoster, 150); });
+    function showPoster() {
+      document.getElementById('sdaPosterOverlay').classList.remove('hidden'); document.getElementById('sdaPosterOverlay').scrollTop = 0; document.body.classList.add('poster-mode'); document.body.style.overflow = 'hidden'; fxW = window.innerWidth;
+      let s = document.getElementById('posterPageStyle'); if (!s) { s = document.createElement('style'); s.id = 'posterPageStyle'; document.head.appendChild(s); } s.textContent = '@media print { @page { size: A4 portrait; margin: 0; } }';
+      renderSdaPoster(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (posterSdaRef) renderSdaPoster(); });
     }
-    window.layoutPosterMasonry = layoutPosterMasonry;
 
     // ================== OBSERVACIONS DEL BUTLLETÍ ==================
 
@@ -15586,7 +15259,7 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
             ${SDA_ICONS.map(([t, l]) => `<div class="text-sm font-semibold text-zinc-500 mt-3 mb-1.5">${t}</div><div class="lk-grid">${l.map(([n, lab]) => `<button onclick='libSetIcon(${k}, "${n}")' title="${lab}" aria-label="${lab}" aria-pressed="${cur === n}" class="${cur === n ? 'on' : ''}" ${cur === n ? `style="background:${p[0]};color:${p[1]}"` : ''}>${sdaIconHtml({ icon: n })}</button>`).join('')}</div>`).join('')}</div>`}
           <div><div class="flex items-center justify-between mb-2"><h3 class="font-extrabold text-lg">Color</h3><button onclick='${pick}(null)' aria-pressed="${!curCol}" class="v-btn ${curCol ? '' : 'dark'}">Automàtic</button></div>
             <div class="lk-grid">${SDA_COLORS.map(c => { const q = pastelOf(c.hex); return `<button onclick='${pick}("${c.id}")' title="${c.name}" aria-label="${c.name}" aria-pressed="${curCol === c.id}" class="${curCol === c.id ? 'on' : ''}" style="background:${q[0]}"><span style="background:${c.hex}"></span></button>`; }).join('')}</div>
-            <p class="text-sm text-zinc-500 mt-2.5">A l'app es veu suau, com el fons. A la fitxa per imprimir es fa servir el color fort del mig.</p>
+            <p class="text-sm text-zinc-500 mt-2.5">A l'app es veu suau, com el fons. A la fitxa per imprimir també surt suau.</p>
             <label class="v-btn mt-3 cursor-pointer"><input type="color" value="${curCol && curCol.charAt(0) === '#' ? curCol : '#2563eb'}" onchange='${pick}(this.value)' class="w-7 h-7 border-0 p-0 bg-transparent">Un altre color</label></div>
         </div></div>`;
       document.body.appendChild(d); d.querySelector('.lk-body').scrollTop = top;
