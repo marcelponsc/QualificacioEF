@@ -386,6 +386,39 @@
     .grid-levels .gc-code { display: flex; } .grid-levels .gc:focus-within .gc-code { display: none; } .grid-levels .gc .grade-cell-input:not(:focus) { color: transparent !important; }
     .g-lvl > span { font-size: 14px !important; font-weight: 800; min-width: 52px; justify-content: center; height: 33px; border-radius: 10px; } .g-sc { font-size: 12.5px; color: #52525b; font-weight: 600; }
     .grid-levels .g-sc { display: none; }
+    /* Marcador */
+    .sc { position: fixed; inset: 0; z-index: 195; overflow: hidden; color: #fff; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-family: -apple-system, system-ui, Inter, 'Segoe UI', Roboto, sans-serif; background: #17171a; }
+    .sc button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .sc-half { position: absolute; transition: background .25s; } .sc-half:active { filter: brightness(1.09); }
+    .sc-half:focus-visible { outline: 5px solid #fff; outline-offset: -14px; }
+    .sc-court { position: absolute; inset: 0; pointer-events: none; }
+    .sc-n { position: absolute; pointer-events: none; transform: translate(-50%, -50%); font-weight: 900; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 .024em 0 rgb(0 0 0 / .16); transition: opacity .3s; }
+    .sc-n > span { display: block; } .sc-n.pop > span { animation: scPop .28s cubic-bezier(.2, 1.6, .4, 1); }
+    @keyframes scPop { 0% { transform: scale(.86); } 100% { transform: scale(1); } }
+    .sc-name { position: absolute; transform: translateX(-50%); display: flex; align-items: center; gap: .4em; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; padding: 4px 10px; border-radius: 16px; transition: opacity .3s; } .sc-name b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sc-lose { opacity: .5; }
+    .sc-sq { position: absolute; display: grid; place-items: center; background: rgb(0 0 0 / .24); color: #fff; font-weight: 800; border-radius: 18px; } .sc-sq:active { background: rgb(0 0 0 / .4); }
+    .sc-clock { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; background: #17171a; color: #fff; box-shadow: 0 0 0 7px #fff, 0 14px 40px rgb(0 0 0 / .3); display: grid; place-items: center; text-align: center; }
+    .sc-clock > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); } .sc-clock > div { position: relative; max-width: 80%; }
+    .sc-t { font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; } .sc-s { font-weight: 700; color: #d4d4d8; margin-top: .4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sc-clock.win { background: #ffd43b; color: #17171a; animation: scPop .45s cubic-bezier(.2, 1.6, .4, 1) backwards; } .sc-clock.win .sc-w { font-weight: 800; letter-spacing: -.03em; line-height: 1.12; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    @keyframes scPopC { 0% { scale: .7; } 100% { scale: 1; } } .sc-clock.win { animation-name: scPopC; }
+    .sc-dock { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: #17171a; border-radius: 24px; padding: 8px; box-shadow: 0 10px 30px rgb(0 0 0 / .3); max-width: calc(100% - 16px); }
+    .sc-dock button { display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; min-width: 52px; padding: 0 17px; border-radius: 17px; font-weight: 700; font-size: 16px; white-space: nowrap; color: #fff; } .sc-dock button.on { background: #fff; color: #17171a; } .sc-dock button.sure { background: #dc2626; color: #fff; }
+    .sc-dock button:not(.on):active { background: #3b3b42; } .sc :is(.sc-dock, .sc-clock, .sc-sq, .sc-name, .sc-sheet button):focus-visible, .sc-dock button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+    .sc.small .sc-dock:not(.time) button:not(.keep) span { display: none; }
+    .sc-bits { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .sc-bits i { position: absolute; top: -30px; border-radius: 2px; animation: scFall linear both; }
+    @keyframes scFall { to { transform: translate(var(--x), 112vh) rotate(var(--r)); } }
+    .sc-back { position: absolute; inset: 0; background: rgb(0 0 0 / .5); display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .sc-sheet { width: 100%; max-width: 760px; max-height: 100%; overflow-y: auto; background: #fff; color: #17171a; border-radius: 28px; padding: 26px; box-shadow: 0 30px 80px rgb(0 0 0 / .4); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .sc-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; } .sc-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 10px; }
+    .sc-cols button { height: 56px; border-radius: 17px; font-size: 23px; } .sc-cols button.on, .sc-tl button.on { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #17171a; }
+    .sc-tl { display: grid; gap: 9px; margin-top: 10px; } .sc-tl button { display: flex; align-items: center; gap: 11px; min-height: 50px; padding: 0 15px; border-radius: 15px; font-weight: 700; font-size: 17px; text-align: left; } .sc-tl b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sc-in { width: 100%; margin-top: 13px; border: 1px solid #d4d4d8; border-radius: 14px; padding: 11px 14px; font-size: 17px; font-weight: 600; background: #fff; }
+    .sc-times { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; margin-top: 10px; } .sc-times button { height: 52px; border-radius: 15px; background: #efede7; font-weight: 700; font-size: 16px; } .sc-times button.on { background: #17171a; color: #fff; }
+    .sc-go { flex: 1; height: 58px; border-radius: 18px; font-size: 18px; font-weight: 800; background: #17171a; color: #fff; } .sc-go.alt { background: #efede7; color: #17171a; }
+    @media (max-width: 640px) { .sc-sheet { padding: 20px 18px; } .sc-sides { grid-template-columns: 1fr; gap: 18px; } .sc-sides.mine { grid-template-columns: 1fr 1fr; gap: 14px; } .sc-cols button { height: 46px; } .sc-times { grid-template-columns: repeat(4, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .sc-bits { display: none; } .sc-n.pop > span, .sc-clock.win { animation: none; } }
     /* Equips */
     .q-g { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } @media (min-width: 768px) { .q-g { grid-template-columns: repeat(var(--m), minmax(0, 1fr)); } } @media (min-width: 1024px) { .q-g { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
     .q-t { background: #fff; border: 1px solid #e4e4e7; border-radius: 20px; overflow: hidden; } .q-h { width: 100%; display: flex; align-items: center; gap: 9px; padding: 10px 12px; min-height: 48px; font-size: 18px; text-align: left; } .q-h i { font-size: 22px; } .q-h b { font-weight: 800; min-width: 0; } .q-h span { margin-left: auto; font-size: 14px; font-weight: 600; white-space: nowrap; }
@@ -1047,6 +1080,7 @@
             <button onclick="setDiariMode('summary')"><i class="fa-solid fa-chart-simple"></i>Resum d'assistència</button>
             <button onclick="openSessionPlanModal(window.appData.activeGroupId, window.appState.diariDate)"><i class="fa-solid fa-calendar-check"></i>Pla de la sessió</button>
             <button onclick="diariAllPresent()" class="needs-session"><i class="fa-solid fa-user-check"></i>Tothom present</button>
+            <button onclick="openScoreboard()"><i class="fa-solid fa-stopwatch"></i>Marcador</button>
             <button onclick="openCancelModal({ gId: window.appData.activeGroupId, iso: window.appState.diariDate, wholeDay: true })"><i class="fa-solid fa-ban"></i>Aquest dia no es fa</button>
             <button onclick="diariDeleteSession()" class="needs-session danger"><i class="fa-regular fa-trash-can"></i>Eliminar la sessió</button>
             <hr><div class="px-3 pt-1 pb-2"><div class="text-[13px] font-semibold text-zinc-500 mb-1.5">Horari de la classe</div><div id="diariScheduleChips" class="flex flex-wrap gap-1.5"></div></div>
@@ -11280,6 +11314,7 @@
           <li><b>Actitud</b>: NA, AS, AN o AE amb la seva rúbrica. La poses a <b>Avaluar › Actitud</b> o al botó ··· de cada alumne, on també hi ha sense roba, lesió, expulsió i observacions. L'actitud del trimestre és la mitjana de les sessions.</li>
           <li><b>Avaluar</b>: tria l'objectiu a dalt, mira la rúbrica i posa la nota de cada alumne. La SdA de la sessió es canvia a «Veure el pla». Si un objectiu l'avalues en diverses sessions, la nota final és la mitjana.</li>
           <li><b>Equips</b>: fes equips equilibrats, a l'atzar o a mà. Poden quedar fixos per a tota la SdA o servir només per a aquella sessió. Toca un alumne per canviar-lo d'equip.</li>
+          <li><b>Marcador</b>: a Equips o al menú «···» del Diari. Toca el camp d'un equip per sumar un punt i «−1» per corregir. Funciona amb equips o sense, i no compta per a cap nota.</li>
           <li><b>Activitats</b>: si la SdA en té, les pots puntuar des d'aquí.</li>
         </ul>
         <p class="tip">El % mínim de pràctica (per defecte 80%) es configura a la vista d'assistència. Les faltes justificades i les lesions no hi compten.</p>` },
@@ -14412,6 +14447,191 @@
         ${rows.length ? twoCols(rows) : '<div class="v-empty">Cap alumne coincideix amb la cerca.</div>'}`;
     }
 
+    // ================== MARCADOR (Diari) ==================
+    // No compta per a res: només es recorda en aquest dispositiu, mai a la classe ni al núvol.
+    const SC_COL = [['#1f5be0', '#fff'], ['#e8590c', '#fff'], ['#15803d', '#fff'], ['#facc15', '#17171a'], ['#c81e1e', '#fff'], ['#db2777', '#fff'], ['#27272a', '#fff'], ['#71717a', '#fff']];
+    const SC_KEY = 'EF_MARCADOR_V1', SC_TIMES = [0, 180, 300, 360, 480, 600];
+    let sc = null, scTick = null, scAudio = null, scLock = null, scSureT = null, scBeep = 0;
+    const scEl = () => document.getElementById('scoreboard');
+    const scNew = () => ({ teams: [{ name: 'Blau', c: 0, s: 0 }, { name: 'Taronja', c: 1, s: 0 }], dur: 360, total: 360, left: 360000, run: false, phase: 'setup', label: '' });
+    const scStore = () => { try { localStorage.setItem(SC_KEY, JSON.stringify({ ...sc, left: scLeft(), run: false, sheet: null, menu: false, at: Date.now() })); } catch (e) {} };
+    function scLoad() {
+      try {
+        const o = JSON.parse(localStorage.getItem(SC_KEY) || 'null');
+        if (o && Array.isArray(o.teams) && o.teams.length === 2 && o.teams.every(t => t && typeof t.name === 'string' && SC_COL[t.c] && Number.isFinite(t.s)) && Number.isFinite(o.dur) && Number.isFinite(o.left)) return o;
+      } catch (e) {}
+      return null;
+    }
+    const scLeft = () => !sc ? 0 : sc.run && sc.dur ? Math.max(0, sc.endAt - Date.now()) : sc.left;
+    const scClockTxt = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    function scUnlock() { try { scAudio = scAudio || new (window.AudioContext || window.webkitAudioContext)(); if (scAudio.state !== 'running') scAudio.resume(); } catch (e) {} }
+    function scSound(list) {
+      if (!scAudio) return;
+      try { list.forEach(([f, at, len]) => { const o = scAudio.createOscillator(), g = scAudio.createGain(), t = scAudio.currentTime + at; o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.3, t + .015); g.gain.setValueAtTime(.3, t + len - .04); g.gain.linearRampToValueAtTime(.0001, t + len); o.connect(g).connect(scAudio.destination); o.start(t); o.stop(t + len); }); } catch (e) {}
+    }
+    async function scAwake(on) {
+      try {
+        if (on && !scLock && navigator.wakeLock && document.visibilityState === 'visible') { const l = await navigator.wakeLock.request('screen'); if (!scEl()) { l.release(); return; } scLock = l; l.addEventListener('release', () => { if (scLock === l) scLock = null; }); }
+        else if (!on && scLock) { const l = scLock; scLock = null; await l.release(); }
+      } catch (e) {}
+    }
+    function scTeamSets() { try { const { group, iso } = teamCtx(); return group && iso ? teamSets(group, iso).filter(x => asList(x.set.teams).length > 1) : []; } catch (e) { return []; } }
+
+    window.openScoreboard = function() {
+      if (scEl()) return;
+      const o = scLoad();
+      sc = o || scNew(); sc.run = false; sc.menu = false;
+      // Un partit a mitges s'espera tal com era; un d'acabat o de fa hores comença de nou amb els mateixos colors i temps
+      if (!o || sc.phase !== 'play' || Date.now() - (sc.at || 0) > 6 * 36e5) scFresh();
+      const d = document.createElement('div'); d.id = 'scoreboard'; d.className = 'sc no-print'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Marcador');
+      document.body.appendChild(d); document.body.style.overflow = 'hidden';
+      scPaint(); scAwake(true);
+    };
+    function scFresh() {
+      const g = getCurrentGroup();
+      sc.label = g ? g.name : ''; sc.phase = 'setup'; sc.run = false; sc.total = sc.dur; sc.left = sc.dur * 1000;
+      sc.teams.forEach(t => { t.s = 0; });
+      sc.sheet = { live: false, mode: 'free', teams: sc.teams.map(t => ({ ...t })), dur: sc.dur, other: !SC_TIMES.includes(sc.dur) };
+    }
+    window.closeScoreboard = function() {
+      const d = scEl(); if (!d) return;
+      scHold(); scStore(); clearInterval(scTick); scTick = null; clearTimeout(scSureT);
+      d.remove(); document.body.style.overflow = ''; scAwake(false); sc = null;
+    };
+    function scHold() { if (sc.run) { sc.left = scLeft(); sc.run = false; } }
+    function scRun() {
+      scUnlock(); sc.phase = 'play'; sc.run = true; sc.endAt = Date.now() + sc.left; scBeep = 0;
+      clearInterval(scTick); scTick = setInterval(scTime, 200); scAwake(true);
+    }
+    window.scPlay = function() { if (!sc || sc.phase !== 'play' || !sc.dur) return; if (sc.run) scHold(); else scRun(); sc.menu = false; scStore(); scPaint(); };
+    window.scPoint = function(i, n) {
+      if (!sc || sc.phase !== 'play') return;
+      const t = sc.teams[i]; t.s = Math.max(0, Math.min(999, t.s + n)); scStore();
+      if (sc.menu) { sc.menu = false; scPaint(); } else scFit();
+      const el = scEl().querySelectorAll('.sc-n')[i]; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    };
+    window.scSwap = function() { sc.teams.reverse(); scStore(); scPaint(); };
+    window.scZero = function(b) {
+      if (!b.classList.contains('sure')) { b.classList.add('sure', 'keep'); b.innerHTML = '<span>Segur?</span>'; clearTimeout(scSureT); scSureT = setTimeout(() => { if (sc) scPaint(); }, 3000); return; }
+      clearTimeout(scSureT); sc.teams.forEach(t => { t.s = 0; }); sc.run = false; sc.total = sc.dur; sc.left = sc.dur * 1000; scStore(); scPaint();
+    };
+    window.scMenu = function() { sc.menu = !sc.menu; scPaint(); };
+    window.scAdd = function(sec) {
+      if (!sc.dur) sc.dur = sc.total = 0;
+      const was = sc.run, over = sc.phase === 'over'; scHold();
+      const left = Math.max(over || !sc.dur ? 0 : 1000, (sc.dur ? sc.left : 0) + sec * 1000);
+      sc.left = Math.min(left, 99 * 60000); if (!sc.dur) sc.dur = sec;
+      sc.total = over ? sec : Math.max(sc.total, Math.ceil(sc.left / 1000)); sc.phase = 'play';
+      if (over) sc.menu = false;
+      if (was) scRun(); scStore(); scPaint();
+    };
+    window.scEnd = function() {
+      scHold(); clearInterval(scTick); scTick = null; clearTimeout(scSureT); sc.phase = 'over'; sc.menu = false; sc.sheet = null;
+      scUnlock(); scSound([[740, 0, .28], [740, .36, .28], [988, .72, .9]]); scStore(); scPaint(true);
+    };
+    window.scAgain = function() { sc.teams.forEach(t => { t.s = 0; }); sc.total = sc.dur; sc.left = sc.dur * 1000; if (sc.dur) scRun(); else sc.phase = 'play'; sc.menu = false; scStore(); scPaint(); };
+    function scTime() {
+      if (!sc || !scEl()) { clearInterval(scTick); scTick = null; return; }
+      if (!sc.run || !sc.dur) return;
+      const ms = scLeft(), s = Math.ceil(ms / 1000), t = scEl().querySelector('.sc-t'), r = scEl().querySelector('.sc-ring');
+      if (ms <= 0) { sc.left = 0; sc.run = false; scEnd(); return; }
+      if (t && t.textContent !== scClockTxt(ms)) { t.textContent = scClockTxt(ms); if (s % 5 === 0) scStore(); }
+      if (r) { const f = Math.min(1, ms / 1000 / (sc.total || 1)); r.style.strokeDasharray = `${f * 283} 400`; r.style.stroke = s <= 10 ? '#ff6b6b' : '#fff'; }
+      if (s <= 3 && scBeep !== s) { scBeep = s; scSound([[620, 0, .12]]); }
+    }
+
+    // ---- Triar qui juga ----
+    window.scSetup = function() { scHold(); sc.menu = false; const live = sc.phase === 'play'; sc.sheet = { live, mode: 'free', teams: sc.teams.map(t => ({ ...t })), dur: sc.dur, other: !SC_TIMES.includes(sc.dur) }; scStore(); scPaint(); };
+    function scReadSheet() { const h = sc.sheet; [0, 1].forEach(i => { const f = document.getElementById('scName' + i); if (f) h.teams[i].name = f.value.trim().slice(0, 24) || TEAM_COLORS[h.teams[i].c][0]; }); const m = document.getElementById('scMin'); if (m) h.dur = Math.max(1, Math.min(90, Math.round(Number(m.value)) || 1)) * 60; }
+    window.scPick = function(i, c) {
+      scReadSheet(); const t = sc.sheet.teams[i], u = sc.sheet.teams[1 - i], old = t.c, dflt = x => x.name === TEAM_COLORS[x.c][0];
+      const set = (x, k) => { if (dflt(x)) x.name = TEAM_COLORS[k][0]; x.c = k; };
+      if (u.c === c) set(u, old); set(t, c); scPaintSheet();
+    };
+    window.scMode = function(m) {
+      scReadSheet(); const h = sc.sheet; if (h.mode === m) return; h.mode = m;
+      if (m === 'mine') { const s = scTeamSets(); h.set = (s.find(x => x.set.id === window.appState.teamSetId) || s[0]).set.id; h.pick = [0, 1]; scMine(); }
+      scPaintSheet();
+    };
+    window.scSet = function(id) { sc.sheet.set = id; sc.sheet.pick = [0, 1]; scMine(); scPaintSheet(); };
+    window.scMinePick = function(i, j) { scReadSheet(); const p = sc.sheet.pick; if (p[1 - i] === j) p[1 - i] = p[i]; p[i] = j; scMine(); scPaintSheet(); };
+    function scMineTeams() { const x = scTeamSets().find(y => y.set.id === sc.sheet.set); return x ? asList(x.set.teams) : []; }
+    function scMine() {
+      const h = sc.sheet, l = scMineTeams();
+      h.pick.forEach((j, i) => { const t = l[j]; if (t) { h.teams[i].name = String(t.name || '').slice(0, 24); h.teams[i].c = SC_COL[t.c] ? t.c : i; } });
+      if (h.teams[0].c === h.teams[1].c) h.teams[1].c = h.teams[0].c === 1 ? 0 : 1;
+    }
+    window.scDur = function(v) { scReadSheet(); const h = sc.sheet; h.other = v === 'x'; if (v !== 'x') h.dur = v; else if (!h.dur) h.dur = 720; scPaintSheet(); if (h.other) { const m = document.getElementById('scMin'); m.focus(); m.select(); } };
+    window.scStart = function(keep) {
+      scReadSheet(); const h = sc.sheet, durSame = h.dur === sc.dur;
+      sc.teams = h.teams.map((t, i) => ({ name: t.name, c: t.c, s: keep ? sc.teams[i].s : 0 })); sc.dur = h.dur; sc.sheet = null;
+      if (!keep || !durSame) { sc.total = sc.dur; sc.left = sc.dur * 1000; }
+      sc.phase = 'play'; if (sc.dur) scRun(); else { sc.run = false; scUnlock(); } scStore(); scPaint();
+    };
+    window.scSheetClose = function() { if (sc.phase === 'setup') closeScoreboard(); else { sc.sheet = null; scPaint(); } };
+    function scPaintSheet() { const b = scEl().querySelector('.sc-back'), y = b ? b.firstElementChild.scrollTop : 0; if (b) b.remove(); scEl().insertAdjacentHTML('beforeend', scSheetHtml()); scEl().querySelector('.sc-sheet').scrollTop = y; }
+    function scSheetHtml() {
+      const h = sc.sheet, sets = scTeamSets(), mine = h.mode === 'mine', port = innerHeight > innerWidth, side = port ? ['A dalt', 'A baix'] : ['Esquerra', 'Dreta'];
+      const free = i => `<div><b class="text-lg">${side[i]}</b><div class="sc-cols">${SC_COL.map((k, c) => `<button onclick="scPick(${i},${c})" class="${h.teams[i].c === c ? 'on' : ''}" aria-pressed="${h.teams[i].c === c}" aria-label="${TEAM_COLORS[c][0]}" style="background:${k[0]};color:${k[1]}"><i class="fa-solid fa-shirt"></i></button>`).join('')}</div><input id="scName${i}" class="sc-in" maxlength="24" aria-label="Nom de l'equip" value="${escapeHtml(h.teams[i].name)}"></div>`;
+      const own = i => `<div class="min-w-0"><b class="text-lg">${side[i]}</b><div class="sc-tl">${scMineTeams().map((t, j) => { const c = teamCol(t); return `<button onclick="scMinePick(${i},${j})" class="min-w-0 ${h.pick[i] === j ? 'on' : ''}" aria-pressed="${h.pick[i] === j}" style="background:${c[2]};color:${c[3]}"><i class="fa-solid fa-shirt" style="color:${c[1]}"></i><b>${escapeHtml(t.name)}</b></button>`; }).join('')}</div></div>`;
+      const time = h.live ? '' : `<b class="text-lg block mt-6">Temps</b><div class="sc-times">${SC_TIMES.map(t => `<button onclick="scDur(${t})" class="${!h.other && h.dur === t ? 'on' : ''}" aria-pressed="${!h.other && h.dur === t}">${t ? t / 60 + ' min' : 'Sense'}</button>`).join('')}<button onclick="scDur('x')" class="${h.other ? 'on' : ''}" aria-pressed="${h.other}">Altre</button></div>${h.other ? `<label class="flex items-center gap-3 mt-3 font-semibold text-[17px]"><input id="scMin" type="number" inputmode="numeric" min="1" max="90" class="sc-in !mt-0 !w-28" value="${Math.round(h.dur / 60)}">minuts</label>` : ''}`;
+      return `<div class="sc-back"><div class="sc-sheet"><div class="flex flex-wrap items-center gap-3 mb-5"><b class="text-[27px] leading-tight tracking-tight flex-1">Qui juga?</b>${sets.length ? `<div class="seg !text-[15px] order-last sm:order-none w-full sm:w-auto"><button onclick="scMode('free')" class="flex-1 ${mine ? '' : 'active'}">Lliure</button><button onclick="scMode('mine')" class="flex-1 ${mine ? 'active' : ''}">Els meus equips</button></div>` : ''}<button onclick="scSheetClose()" class="v-sq shrink-0" aria-label="Tancar"><i class="fa-solid fa-xmark"></i></button></div>
+        ${mine && sets.length > 1 ? `<div class="seg max-w-full overflow-x-auto mb-4">${sets.map(x => `<button onclick="scSet('${x.set.id}')" class="${x.set.id === h.set ? 'active' : ''}">${escapeHtml(x.set.name)}</button>`).join('')}</div>` : ''}
+        <div class="sc-sides ${mine ? 'mine' : ''}">${mine ? own(0) + own(1) : free(0) + free(1)}</div>${time}
+        <div class="flex gap-3 mt-6">${h.live ? '<button onclick="scStart(0)" class="sc-go alt">Partit nou</button><button onclick="scStart(1)" class="sc-go"><i class="fa-solid fa-play mr-2.5"></i>Continuar</button>' : '<button onclick="scStart(0)" class="sc-go"><i class="fa-solid fa-play mr-2.5"></i>Començar</button>'}</div></div></div>`;
+    }
+
+    // ---- Dibuix ----
+    function scPaint(party) {
+      const d = scEl(); if (!d) return; clearTimeout(scSureT);
+      const over = sc.phase === 'over', [a, b] = sc.teams, tie = a.s === b.s, w = tie ? null : a.s > b.s ? 0 : 1, ink = i => SC_COL[sc.teams[i].c][1];
+      const lose = i => over && !tie && w !== i ? 'sc-lose' : '', ringT = sc.dur && !over, f = Math.min(1, scLeft() / 1000 / (sc.total || 1));
+      const bt = (fn, ic, tx, cls = '') => `<button onclick="${fn}" class="${cls}" aria-label="${tx}"><i class="fa-solid fa-${ic}"></i><span>${tx}</span></button>`;
+      const sm = innerWidth < 760, dock = over ? bt('scAgain()', 'play', 'Partit nou', 'on keep') + bt('scMenu()', 'clock', 'Afegir temps') + bt('scSetup()', 'shirt', 'Canviar equips')
+        : (sc.dur ? bt('scPlay()', sc.run ? 'pause' : 'play', sc.run ? 'Pausa' : 'Continuar', 'on') : bt('scEnd()', 'flag-checkered', 'Acabar', 'on keep')) + bt('scMenu()', 'clock', 'Temps') + bt('scSwap()', 'right-left', sm ? 'Canviar' : 'Canviar de camp') + bt('scZero(this)', 'rotate-left', sm ? 'Zero' : 'Tornar a zero');
+      const m = (s, t) => `<button onclick="scAdd(${s})">${t}</button>`;
+      const menu = !sc.menu ? '' : `<div class="sc-dock time">${over || !sc.dur ? m(60, '1 min') + m(120, '2 min') + m(180, '3 min') + m(300, '5 min') : m(-60, '−1 min') + m(60, '+1 min') + m(300, '+5 min') + '<button onclick="scEnd()">Acabar</button>'}</div>`;
+      const clock = over ? `<div class="sc-clock win" role="status"><div><i class="fa-solid ${tie ? 'fa-handshake' : 'fa-trophy'}"></i><div class="sc-w">${tie ? 'Empat' : 'Guanya ' + escapeHtml(sc.teams[w].name)}</div></div></div>`
+        : `<button class="sc-clock" ${sc.dur ? `onclick="scPlay()" aria-label="${sc.run ? 'Pausa' : 'Continuar'}"` : 'disabled'}>${ringT ? `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45.05" fill="none" stroke="#3b3b42" stroke-width="3.3"/><circle class="sc-ring" cx="50" cy="50" r="45.05" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" style="stroke-dasharray:${f * 283} 400"/></svg>` : ''}<div>${sc.dur ? `<div class="sc-t">${scClockTxt(scLeft())}</div>` : '<i class="fa-solid fa-futbol"></i>'}<div class="sc-s">${sc.dur && !sc.run && sc.phase === 'play' ? 'En pausa' : escapeHtml(sc.label || '')}</div></div></button>`;
+      d.classList.toggle('small', innerWidth < 640);
+      d.innerHTML = [0, 1].map(i => `<button class="sc-half" onclick="scPoint(${i},1)" ${over ? 'disabled' : ''} aria-label="Sumar un punt a ${escapeHtml(sc.teams[i].name)}" style="background:${SC_COL[sc.teams[i].c][0]}"></button>`).join('') + '<svg class="sc-court" aria-hidden="true"></svg>'
+        + (party && !tie ? `<div class="sc-bits" aria-hidden="true">${Array.from({ length: 80 }, (_, k) => `<i style="left:${Math.random() * 100}%;width:${9 + k % 5}px;height:${14 + k % 7}px;background:${['#fff', '#ffd43b', '#8ec5ff', '#69db7c', '#ffa8c5'][k % 5]};animation-duration:${(2.4 + Math.random() * 2.6).toFixed(2)}s;animation-delay:${(Math.random() * 1.6).toFixed(2)}s;--x:${Math.round(Math.random() * 160 - 80)}px;--r:${Math.round(Math.random() * 1200 - 600)}deg"></i>`).join('')}</div>` : '')
+        + [0, 1].map(i => `<div class="sc-n ${lose(i)}" style="color:${ink(i)}" aria-live="polite"><span></span></div><button class="sc-name ${lose(i)}" onclick="scSetup()" title="Canviar equips" style="color:${ink(i)}"><i class="fa-solid fa-shirt"></i><b>${escapeHtml(sc.teams[i].name)}</b></button>${over ? '' : `<button class="sc-sq sc-less" onclick="scPoint(${i},-1)" aria-label="Treure un punt a ${escapeHtml(sc.teams[i].name)}">−1</button>`}`).join('')
+        + clock + `<button class="sc-sq sc-x" onclick="closeScoreboard()" aria-label="Tancar el marcador"><i class="fa-solid fa-xmark"></i></button>${sc.phase === 'setup' ? '' : `<div class="sc-dock main">${dock}</div>`}${menu}${sc.sheet ? scSheetHtml() : ''}`;
+      scFit();
+    }
+    // Col·loca-ho tot segons la pantalla, perquè res no es trepitgi amb una, dues o tres xifres
+    function scFit() {
+      const d = scEl(); if (!d) return;
+      const W = d.clientWidth, H = d.clientHeight, port = H > W, q = s => [...d.querySelectorAll(s)], min = Math.min(W, H), big = min > 560;
+      const put = (el, o) => { if (el) Object.entries(o).forEach(([k, v]) => { el.style[k] = typeof v === 'number' ? v + 'px' : v; }); };
+      const r = min * (port ? .2 : .185), dockB = big ? 34 : 14, dockTop = H - dockB - 66, nm = big ? 42 : port ? 25 : 22, nh = nm * 1.15 + 8, halves = q('.sc-half');
+      put(halves[0], port ? { left: 0, top: 0, width: W, height: H / 2 } : { left: 0, top: 0, width: W / 2, height: H }); put(halves[1], port ? { left: 0, top: H / 2, width: W, height: H / 2 } : { left: W / 2, top: 0, width: W / 2, height: H });
+      const e = big ? 20 : 9, L = 'fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="' + (big ? 5 : 3.5) + '"'; let s = `<rect x="${e}" y="${e}" width="${W - 2 * e}" height="${H - 2 * e}" rx="6" ${L}/>`;
+      if (port) s += `<path d="M${e} ${H / 2}H${W - e}" ${L}/>`; else { const k = H * .2, x = W * .085; s += `<path d="M${W / 2} ${e}V${H - e}" ${L}/>` + [[e, 1], [W - e, -1]].map(([a, z]) => `<path d="M${a} ${H / 2 - k}H${a + z * x}V${H / 2 + k}H${a}" ${L}/><path d="M${a + z * x} ${H / 2 - k * .62}A${k * .62} ${k * .62} 0 0 ${z > 0 ? 1 : 0} ${a + z * x} ${H / 2 + k * .62}" ${L}/>`).join(''); }
+      const ct = d.querySelector('.sc-court'); ct.setAttribute('viewBox', `0 0 ${W} ${H}`); ct.innerHTML = s;
+      const nameT = big ? 40 : port ? 24 : 12, nameB = dockTop - 12 - nh;
+      const nmOf = i => nm * Math.max(.58, Math.min(1, (port ? 14 : 11) / (sc.teams[i].name.length || 1)));
+      q('.sc-name').forEach((x, i) => put(x, port ? { left: W / 2, top: i ? nameB : nameT, fontSize: nmOf(i), maxWidth: W - (big ? 220 : 150) } : { left: i ? W * .75 + W * .02 : W * .25 - W * .02 + (big ? 0 : 20), top: nameT, fontSize: nmOf(i), maxWidth: 2 * (W * .23 - (big ? 106 : 54)) }));
+      // Zona lliure per al número de cada camp
+      const box = port ? [[nameT + nh, H / 2 - r - 14], [H / 2 + r + 14, nameB]] : [[nameT + nh, dockTop], [nameT + nh, dockTop]];
+      q('.sc-n').forEach((x, i) => {
+        const v = String(sc.teams[i].s); x.firstChild.textContent = v;
+        const cx = port ? W / 2 : i ? W - (W / 2 - r) / 2 : (W / 2 - r) / 2, aw = port ? W - 60 : W / 2 - r - (big ? 56 : 36), n = Math.max(...sc.teams.map(t => String(t.s).length));
+        const cy = port ? (box[i][0] + box[i][1]) / 2 : H / 2, ah = port ? Math.min(...box.map(z => z[1] - z[0])) - (big ? 28 : 16) : 2 * Math.min(H / 2 - box[i][0], box[i][1] - H / 2) - 12;
+        put(x, { left: cx, top: cy, fontSize: Math.min(ah / .76, aw / (n * .64), port ? W * .62 : H * .53) });
+      });
+      q('.sc-less').forEach((x, i) => put(x, { width: big ? 78 : 62, height: big ? 56 : 48, fontSize: big ? 25 : 20, ...(port ? { right: big ? 46 : 22, top: i ? H / 2 + (big ? 36 : 20) : H / 2 - (big ? 92 : 68) } : { [i ? 'right' : 'left']: big ? 52 : 20, top: dockTop + (big ? 5 : 9) }) }));
+      put(d.querySelector('.sc-x'), { left: big ? 42 : 20, top: big ? 42 : port ? 20 : 16, width: big ? 54 : 46, height: big ? 54 : 46, fontSize: 20 });
+      const c = d.querySelector('.sc-clock'), win = c.classList.contains('win'); put(c, { left: W / 2, top: H / 2, width: 2 * r, height: 2 * r, boxShadow: big ? '' : '0 0 0 5px #fff, 0 10px 26px rgb(0 0 0 / .3)' });
+      const long = sc.dur && scLeft() > 599999; put(c.querySelector('.sc-t'), { fontSize: r * (long ? .5 : .62) }); put(c.querySelector('.sc-s'), { fontSize: Math.max(12, r * .11) });
+      put(c.querySelector('i.fa-solid'), { fontSize: r * (win ? .5 : .7), lineHeight: '1' }); put(c.querySelector('.sc-w'), { fontSize: Math.max(13, r * .19), marginTop: r * .08 });
+      put(d.querySelector('.sc-dock.main'), { top: dockTop }); put(d.querySelector('.sc-dock.time'), { top: dockTop - 74 });
+    }
+    window.addEventListener('resize', () => { if (sc && scEl()) { if (document.activeElement && document.activeElement.matches('.sc-in')) scFit(); else scPaint(); } });
+    document.addEventListener('visibilitychange', () => { if (!sc || !scEl()) return; if (document.visibilityState === 'visible') { scAwake(true); scTime(); } else scStore(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && sc && scEl()) { if (sc.sheet) scSheetClose(); else if (sc.menu) scMenu(); else closeScoreboard(); } });
+
     // ================== EQUIPS (Diari › Equips) ==================
     // group.teams = { fixed: { sdaId: [set] }, day: { iso: { sets: [set], moves: { setId: { s<stId>: nº d'equip } } } } }
     // set = { id, name, teams: [{ name, c, ids: [stId] }] }. No es desa dins la sessió: fer equips no compta com a passar llista.
@@ -14592,7 +14812,7 @@
     function diariTeamsPanel(group, iso) {
       const sda = teamSdaOf(group, iso), sets = teamSets(group, iso), ses = (group.sessions || {})[iso];
       const bar = t => `<div class="v-plan" style="${groupStyle(group)}"><div class="v-planbar"><span class="text-2xl leading-none shrink-0">${sdaIconHtml(sda || {})}</span><span class="flex-1 min-w-0 truncate">${sda ? `<b>${escapeHtml(sda.title)}</b> · ` : ''}${t}</span></div></div>`;
-      if (!sets.length) return `${bar('Encara sense equips')}<div class="v-empty space-y-3"><i class="fa-solid fa-shirt text-4xl text-zinc-300"></i><div><b class="block text-lg text-zinc-900">Fem els equips</b>Els pots deixar fixos per a tota la SdA o fer-los només per avui.</div><button onclick="openTeamCreate()" class="v-btn dark"><i class="fa-solid fa-plus"></i>Crear equips</button></div>`;
+      if (!sets.length) return `${bar('Encara sense equips')}<div class="v-empty space-y-3"><i class="fa-solid fa-shirt text-4xl text-zinc-300"></i><div><b class="block text-lg text-zinc-900">Fem els equips</b>Els pots deixar fixos per a tota la SdA o fer-los només per avui.</div><div class="flex flex-wrap justify-center gap-2.5"><button onclick="openTeamCreate()" class="v-btn dark"><i class="fa-solid fa-plus"></i>Crear equips</button><button onclick="openScoreboard()" class="v-btn"><i class="fa-solid fa-stopwatch"></i>Marcador</button></div></div>`;
       const x = sets.find(y => y.set.id === window.appState.teamSetId) || sets[0]; window.appState.teamSetId = x.set.id;
       const { teams, out, loose } = teamCompose(group, iso, x.set), k = teams.length, absent = st => ses && isAbsentCode(getRecord(ses, st.id).a);
       const moved = out.concat([loose]).flat().some(y => y.today), short = st => { const [a, b] = splitName(st.name); return b ? `${a} ${b.charAt(0)}.` : a; };
@@ -14601,7 +14821,7 @@
       return `${bar(x.day ? 'Equips només per a aquesta sessió' : 'Equips fixos de la SdA')}
         <div class="flex flex-wrap items-center gap-2.5">${sets.length > 1 ? `<div class="seg max-w-full overflow-x-auto">${sets.map(y => `<button onclick="setTeamSet('${y.set.id}')" class="whitespace-nowrap ${y === x ? 'active' : ''}">${escapeHtml(y.set.name)}${y.day ? ' <small>avui</small>' : ''}</button>`).join('')}</div>` : `<b class="text-lg">${escapeHtml(x.set.name)}</b>`}
           <span class="hidden lg:inline text-sm text-zinc-500">Toca un alumne per canviar-lo d'equip</span>
-          <div class="flex gap-2 ml-auto"><button onclick="openTeamCreate('${x.set.id}')" class="v-btn"><i class="fa-solid fa-shuffle"></i><span class="hidden sm:inline">Tornar a repartir</span><span class="sm:hidden">Repartir</span></button>
+          <div class="flex gap-2 ml-auto"><button onclick="openScoreboard()" class="v-btn"><i class="fa-solid fa-stopwatch"></i>Marcador</button><button onclick="openTeamCreate('${x.set.id}')" class="v-btn"><i class="fa-solid fa-shuffle"></i><span class="hidden sm:inline">Tornar a repartir</span><span class="sm:hidden">Repartir</span></button>
           <details class="v-menu"><summary class="v-sq" aria-label="Més opcions dels equips"><i class="fa-solid fa-ellipsis"></i></summary><div class="v-pop"><button onclick="openTeamCreate()"><i class="fa-solid fa-plus"></i>Crear uns altres equips</button>
             ${x.day && sda ? `<button onclick="teamAction('fix')"><i class="fa-solid fa-thumbtack"></i>Deixar fixos per a tota la SdA</button>` : ''}
             ${moved && !x.day ? `<button onclick="teamAction('keep')"><i class="fa-solid fa-thumbtack"></i>Deixar fixos els canvis d'avui</button><button onclick="teamAction('reset')"><i class="fa-solid fa-rotate-left"></i>Treure els canvis d'avui</button>` : ''}
