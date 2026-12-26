@@ -445,6 +445,9 @@
     .pl-body { display: block; width: 100%; text-align: left; padding: 10px 12px; } .pl-body:hover { background: #fafafa; } .pl-body b { font-size: 15px; }
     .pl-add { width: 100%; min-height: 42px; border-radius: 12px; border: 1.5px dashed #ecc15c; background: #fffbeb; color: #92400e; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .pl-o { width: 100%; display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 12px; border-radius: 14px; background: #f1efe9; border: 1.5px dashed #cfcabd; color: #52525b; font-size: 14px; font-weight: 600; }
+    .pm-h { font-weight: 700; font-size: 15px; text-align: center; } .pm-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .pm-c { background: #fff; border: 1px solid #e6e3da; border-radius: 16px; padding: 7px 8px 9px; min-height: 104px; min-width: 0; } .pm-c.h { background: #efede7; border-color: transparent; } .pm-c.out { opacity: .5; } .pm-d { font-weight: 800; font-size: 15px; min-width: 32px; height: 28px; padding: 0 8px; border-radius: 9px; text-align: center; } .pm-d:hover { background: #f4f2ec; } .pm-d.t { background: #18181b; color: #fff; }
+    .pm-p { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 30px; border-radius: 9px; padding: 3px 8px; font-size: 13.5px; font-weight: 600; margin-top: 4px; line-height: 1.35; border: 1.5px solid transparent; text-align: left; } .pm-p:hover { filter: brightness(.97); } .pm-p b { font-weight: 800; white-space: nowrap; } .pm-p span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pm-p.no { opacity: .6; } .pm-p.no span { text-decoration: line-through; } .pm-p.buit { background: #fffaeb; border: 1.5px dashed #e5b454; color: #8a4b08; }
+    .pm-s { grid-column: 1 / -1; background: #efede7; color: #55555c; border-radius: 14px; padding: 9px 14px; font-weight: 600; font-size: 14.5px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-height: 40px; } .pm-w { color: #92400e; font-weight: 700; font-size: 13.5px; text-align: left; text-decoration: underline; text-underline-offset: 3px; min-height: 28px; } .pm-m { height: 54px; border-radius: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-weight: 700; font-size: 17px; background: #fff; border: 1px solid #e6e3da; } .pm-m.h { background: #efede7; border-color: transparent; color: #6b6b72; } .pm-m.out { opacity: .45; } .pm-m.t { box-shadow: inset 0 0 0 2px #18181b; } .pm-m.s { background: #18181b; color: #fff; opacity: 1; } .pm-m > span { display: flex; gap: 4px; height: 9px; } .pm-m i { width: 9px; height: 9px; border-radius: 50%; }
     .pl-hol { background: rgba(240,237,229,.9); border-radius: 17px; padding: 26px 10px; text-align: center; } .pl-none { text-align: center; color: #71717a; font-size: 14px; padding: 14px 0; } .pl-note { font-size: 13px; font-weight: 600; line-height: 1.3; padding: 7px 10px; border-radius: 12px; }
     @media (min-width: 768px) and (max-width: 1099px) { .tt-grid { gap: 6px; } .tt-c .tt-n { font-size: 14.5px; padding-right: 0; } .tt-main { padding: 7px 8px; } .tt-tools { top: auto; bottom: 1px; right: 1px; } .tt-st { right: 32px; } .tt-l { font-size: 12.5px; } .tt-day { font-size: 14px; }
       .pl-ic { display: none; } .pl-h { padding: 7px 1px 7px 9px; gap: 2px; font-size: 14px; } .pl-h .tt-dots { width: 27px; } .pl-body { padding: 9px; } .pl-add { font-size: 13px; gap: 5px; } .pl-o { padding: 0 8px; font-size: 13px; gap: 6px; } }
@@ -682,6 +685,7 @@
           <div class="seg" id="plannerModeSeg">
             <button data-m="day" onclick="setPlannerMode('day')">Dia</button>
             <button data-m="week" onclick="setPlannerMode('week')">Setmana</button>
+            <button data-m="month" onclick="setPlannerMode('month')">Mes</button>
             <button data-m="class" onclick="setPlannerMode('class')">Per classe</button>
           </div>
           <button onclick="openDayOffModal()" class="v-btn"><i class="fa-solid fa-ban text-rose-600"></i>Dia sense classe</button>
@@ -11301,7 +11305,7 @@
         </ul>
         <p>La nota entra a la mitjana de cada objectiu, igual que una sessió més. Pots marcar «No lliurat». Avaluar per objectius al Diari continua funcionant igual: les activitats són opcionals.</p>` },
       { id: 'planner', icon: 'fa-calendar-week', title: 'Planner i horari', html: `
-        <p><b>Horari</b>: la teva setmana amb totes les classes. <b>Planner</b>: les sessions planificades dia a dia.</p>
+        <p><b>Horari</b>: la teva setmana amb totes les classes. <b>Planner</b>: les sessions planificades, per dia, setmana o mes. A la vista <b>Mes</b>, el groc és el que falta planificar i la icona de full marca una activitat avaluable; toca una classe per obrir-ne el pla.</p>
         <ul>
           <li>Des de l'editor de la SdA pots <b>repartir les sessions</b> al Planner triant els dies de la setmana.</li>
           <li>Si un dia no hi ha classe (excursió, festiu…), marca'l com a <b>«No es fa»</b> o «Dia sense classe» i la planificació es mou sola.</li>
@@ -15184,6 +15188,47 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
           ${d.hol ? `<div class="pl-hol"><i class="fa-solid fa-umbrella-beach"></i>${escapeHtml(d.hol.label)}</div>` : ''}${by[i].map(e => plannerCardHtml(e, d)).join('') || (d.hol ? '' : '<div class="pl-none">Sense classes</div>')}</div>`).join('')}</div>
         <div class="md:hidden space-y-3">${days.map((d, i) => note(d) + dayRowsHtml(d, by[i], 'pl')).join('')}</div>`;
     }
+    // Mes: només llegeix l'horari, els plans i els festius
+    window.setPlannerMonthClass = function(g) { window.appState.plannerMonthClass = g || null; renderPlanner(); };
+    window.pickPlannerDay = function(iso) { window.appState.plannerDate = iso; renderPlanner(); };
+    window.openPlannerDay = function(iso) { window.appState.plannerDate = iso; setPlannerMode('day'); };
+    function renderPlannerMonth(content) {
+      const groups = window.appData.groups || {}, today = todayISO(), ref = isoToDate(window.appState.plannerDate), M = ref.getMonth(), Y = ref.getFullYear(), E = escapeHtml, sub = document.getElementById('plannerSub');
+      document.getElementById('plannerLabel').textContent = capFirst(ref.toLocaleDateString('ca-ES', { month: 'long' })) + ' ' + Y;
+      if (!getAllEntries().length) { sub.textContent = ''; content.innerHTML = plannerEmptyState(); return; }
+      if (!groups[window.appState.plannerMonthClass]) window.appState.plannerMonthClass = null; const only = window.appState.plannerMonthClass;
+      const cur = new Date(Y, M, 1); cur.setDate(cur.getDate() + (cur.getDay() === 6 ? 2 : cur.getDay() === 0 ? 1 : 1 - cur.getDay()));
+      const weeks = []; let tot = 0, done = 0;
+      while (cur < new Date(Y, M + 1, 1)) {
+        const w = []; for (let i = 0; i < 5; i++) {
+          const date = new Date(cur); date.setDate(cur.getDate() + i); const iso = dateToISO(date), hol = getHoliday(iso), out = date.getMonth() !== M;
+          window.appState.deptRefIso = iso; const list = getAllEntries().filter(e => e.day === i + 1 && (!only || e.gId === only)); window.appState.deptRefIso = null;
+          const cls = list.filter(e => e.kind === 'class').map(e => { const p = getSessionPlan(e.group, iso), has = planHasContent(p), no = getCancellation(e.id, iso, e.gId), sda = planSdaFind(e.group, p); return { e, p, has, no, sda, ev: (e.group.sdas || []).some(s => sdaActs(s).some(a => a.date === iso)) }; });
+          if (!hol && !out) cls.forEach(c => { if (!c.no) { tot++; if (c.has) done++; } });
+          w.push({ ...TT_DAYS[i], iso, date, hol, out, list, cls, lost: hol ? cls.filter(c => c.has) : [] });
+        } weeks.push(w); cur.setDate(cur.getDate() + 7);
+      }
+      sub.textContent = tot ? `${done} de ${tot} sessions planificades` : 'Aquest mes no hi ha classes';
+      const lost = l => l.length ? `<button onclick="openPlanShift('${l[0].c.e.gId}','${l[0].iso}')" class="pm-w">${l.length === 1 ? '1 sessió per moure' : l.length + ' sessions per moure'}</button>` : '', lostOf = ds => ds.flatMap(d => d.lost.map(c => ({ c, iso: d.iso })));
+      const dm = d => d.date.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }).replace(/ (de |d['’])/, ' '), nm = g => shortCls(g.name).replace(/\s*\(demo\)/, '');
+      const strip = ds => `<div class="pm-s"><b class="text-zinc-800">${dm(ds[0])} – ${dm(ds[ds.length - 1])}</b><i class="fa-solid fa-umbrella-beach opacity-60"></i><span>${E(ds[0].hol.label)}</span>${lost(lostOf(ds))}</div>`;
+      const pill = (c, d) => { const g = c.e.group, n = only ? '' : `<b>${E(nm(g))}</b>`, name = c.has ? (only || !c.sda ? c.p.title || 'Sessió planificada' : String(c.sda.title).split(':')[0]) : '', full = `${g.name}, ${c.e.start}. `;
+        if (c.no) return `<button onclick="openSlotSheet('${c.e.gId}','${c.e.id}','${d.iso}')" class="pm-p no" style="${groupStyle(g)}" title="${E(full)}No es fa: ${E(cancelReasonLabel(c.no))}">${n}<span>${E(cancelReasonLabel(c.no))}</span></button>`;
+        if (!c.has) return `<button onclick="openSessionPlanModal('${c.e.gId}','${d.iso}')" class="pm-p buit" title="${E(full)}Sense planificar">${n}<span>Planificar</span>${c.ev ? evI : ''}</button>`;
+        return `<button onclick="openSessionPlanModal('${c.e.gId}','${d.iso}')" class="pm-p" style="${groupStyle(g)}" title="${E(full)}${E(c.p.title || '')}">${n}<span>${E(name)}</span>${c.ev ? evI : ''}</button>`; };
+      const evI = '<i class="fa-solid fa-clipboard-check" title="Activitat avaluable"></i>';
+      const cell = d => `<div class="pm-c ${d.hol ? 'h' : ''} ${d.out ? 'out' : ''}"><button onclick="openPlannerDay('${d.iso}')" class="pm-d ${d.iso === today ? 't' : ''}" aria-label="Veure ${E(d.l)} ${dm(d)}">${d.date.getDate()}</button>${getNoticesForDate(d.iso).map(n => `<div title="${E(n.text)}" class="pl-note truncate !py-1 mt-1 ${n.level === 'important' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}"><i class="fa-solid fa-bullhorn mr-1"></i>${E(n.text)}</div>`).join('')}${d.hol ? `<div class="text-sm font-semibold text-zinc-600 px-1 leading-snug">${E(d.hol.label)}</div>${lost(lostOf([d]))}` : d.cls.map(c => pill(c, d)).join('')}</div>`;
+      let sel = weeks.flat().find(d => d.iso === window.appState.plannerDate); if (!sel) { const l = weeks.flat().filter(d => !d.out); sel = l.find(d => d.iso > window.appState.plannerDate) || l[l.length - 1]; }
+      const dot = c => `<i style="${!c.has && !c.no ? 'border:2px solid #dc9a26' : `background:${groupHex(c.e.group)[2]}`}${c.no ? ';opacity:.3' : ''}"></i>`;
+      const mini = d => `<button onclick="pickPlannerDay('${d.iso}')" aria-pressed="${d === sel}" aria-label="${E(d.l)} ${dm(d)}${d.hol ? ', ' + E(d.hol.label) : `, ${d.cls.length} ${d.cls.length === 1 ? 'classe' : 'classes'}`}" class="pm-m ${d.hol ? 'h' : ''} ${d.out ? 'out' : ''} ${d.iso === today ? 't' : ''} ${d === sel ? 's' : ''}">${d.date.getDate()}<span>${d.hol ? '' : d.cls.slice(0, 5).map(dot).join('')}</span></button>`;
+      // Les setmanes senceres del mateix festiu s'ajunten en una línia
+      const rows = f => { let h = '', run = []; const flush = () => { if (run.length) { h += strip(run); run = []; } }; weeks.forEach(w => { const full = w.every(d => d.hol && d.hol.label === w[0].hol.label); if (full) { if (run.length && run[0].hol.label !== w[0].hol.label) flush(); run.push(...w); } else { flush(); h += w.map(f).join(''); } }); flush(); return h; };
+      const chip = (id, t, st) => `<button onclick="setPlannerMonthClass('${id}')" aria-pressed="${(only || '') === id}" class="px-3.5 py-2 rounded-xl text-[15px] font-bold ${(only || '') === id ? 'ring-2 ring-zinc-900' : ''}" style="${st}">${t}</button>`;
+      content.innerHTML = `${tot ? `<div class="pl-bar"><div style="width:${Math.round(done / tot * 100)}%"></div></div>` : ''}
+        ${Object.keys(groups).length > 1 ? `<div class="flex flex-wrap gap-2 mb-3">${chip('', 'Totes', 'background:#fff')}${Object.keys(groups).map(g => chip(g, E(nm(groups[g])), groupStyle(groups[g]))).join('')}</div>` : ''}
+        <div class="hidden md:block"><div class="pm-g mb-1.5">${TT_DAYS.map(d => `<div class="pm-h">${d.l}</div>`).join('')}</div><div class="pm-g">${rows(cell)}</div></div>
+        <div class="md:hidden"><div class="pm-g !gap-1.5 mb-1.5">${['dl.', 'dt.', 'dc.', 'dj.', 'dv.'].map(d => `<div class="pm-h">${d}</div>`).join('')}</div><div class="pm-g !gap-1.5 mb-3.5">${rows(mini)}</div>${sel ? dayRowsHtml(sel, sel.list, 'pl') : ''}</div>`;
+    }
     function renderPlannerDay(content) {
       let iso = window.appState.plannerDate; const dw = isoToDate(iso).getDay();
       if (dw === 0 || dw === 6) { iso = dateToISO(mondayOf(iso)); window.appState.plannerDate = iso; }
@@ -17159,7 +17204,11 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
     window.movePlanner = function(dir) {
       if (dir === 0) { window.appState.plannerDate = todayISO(); renderPlanner(); return; }
       const d = isoToDate(window.appState.plannerDate);
-      if (window.appState.plannerMode === 'week') d.setDate(d.getDate() + 7 * dir);
+      if (window.appState.plannerMode === 'month') {
+        d.setDate(1); d.setMonth(d.getMonth() + dir);
+        const t = isoToDate(todayISO()); if (t.getMonth() === d.getMonth() && t.getFullYear() === d.getFullYear()) d.setDate(t.getDate());
+        else while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      } else if (window.appState.plannerMode === 'week') d.setDate(d.getDate() + 7 * dir);
       else {
         do { d.setDate(d.getDate() + dir); } while (d.getDay() === 0 || d.getDay() === 6);
       }
@@ -17211,6 +17260,7 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
       }
 
       if (mode === 'day') renderPlannerDay(content);
+      else if (mode === 'month') renderPlannerMonth(content);
       else renderPlannerWeek(content);
     };
 
