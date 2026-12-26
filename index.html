@@ -360,10 +360,29 @@
     #sdaModal { z-index: 49; padding: 0; background: #f7f4ed; backdrop-filter: none; align-items: stretch; } .se { width: 100%; display: flex; flex-direction: column; min-height: 0; font-size: 16px; } .se-h { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 14px 20px 12px; }
     .se-g { flex: 1; min-height: 0; display: grid; grid-template-columns: 268px 1fr; gap: 16px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px 16px; } .se-n { background: #fff; border: 1px solid #e6e3da; border-radius: 22px; padding: 10px; align-self: start; max-height: 100%; overflow-y: auto; } .se-p { background: #fff; border: 1px solid #e6e3da; border-radius: 22px; overflow-y: auto; min-height: 0; padding: 22px 24px; display: flex; flex-direction: column; }
     #sdaModal .sda-tab-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 15px; font-weight: 600; font-size: 16px; color: #18181b; text-align: left; } #sdaModal .sda-tab-btn.active { color: #fff; } .sda-tab-btn i.se-i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; flex-shrink: 0; background: #efede7; color: #71717a; } .sda-tab-btn i.se-i.y { background: #d3f3dd; color: #14532d; } .sda-tab-btn i.se-i.m { background: #fdeed0; color: #7c4a03; }
-    .se-p h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; } .se-p h2 + p { font-size: 15.5px; color: #52525b; margin-top: 2px; } .se-p :is(label, span, div).font-semibold, .se-p :is(.text-xs, .text-sm) { font-size: 15px; } .se-p [class*="text-[11px]"], .se-p [class*="text-[10px]"]:not(i) { font-size: 14px; } .se-p .uppercase { text-transform: none; letter-spacing: 0; font-size: 16px !important; } .se-p .text-zinc-400:not(i):not(button) { color: #71717a; }
-    .se-p :is(input[type=text], input[type=number], input[type=date], input:not([type]), select, textarea) { font-size: 16px !important; border-radius: 13px; border-color: #d9d9de; font-family: inherit; } .se-p .plan-textarea { padding: 11px 13px; line-height: 1.45; } .se-p .target-group-trim { font-size: 14px !important; } .se-p input[type=number] { min-width: 68px; } .se-p .plan-chip span { font-size: 14.5px; padding: 7px 13px; } .se-p input[type=checkbox] { width: 19px; height: 19px; flex-shrink: 0; accent-color: #18181b; } .se-p .max-h-36 { max-height: 15rem; } .se-p button { min-height: 32px; } .se-p .oa-rub-btn { font-size: 13px; } .se-p .modal-oa-item { flex-wrap: wrap; } .se-p .modal-oa-item input[type=text] { min-width: 200px; }
     .se-f { margin-top: auto; padding-top: 22px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    @media (max-width: 820px) { .se-h { padding: 10px 12px; gap: 9px; } .se-g { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 10px; padding: 0 12px 10px; } .se-n { display: flex; gap: 4px; overflow-x: auto; overflow-y: hidden; padding: 6px; scrollbar-width: none; align-self: auto; } #sdaModal .sda-tab-btn { width: auto; padding: 7px 12px 7px 8px; gap: 8px; font-size: 15px; } #seLeft { display: none; } .se-p :is(.flex.justify-between, .flex.items-center.justify-between) { flex-wrap: wrap; } .se-p { padding: 18px 16px; } }
+    @media (max-width: 820px) { .se-h { padding: 10px 12px; gap: 9px; } .se-g { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 10px; padding: 0 12px 10px; } .se-n { display: flex; gap: 4px; overflow-x: auto; overflow-y: hidden; padding: 6px; scrollbar-width: none; align-self: auto; } #sdaModal .sda-tab-btn { width: auto; padding: 7px 12px 7px 8px; gap: 8px; font-size: 15px; } #seLeft { display: none; } }
+    .se-p { padding: 16px; } .se-p .sda-tab-panel:not(.hidden) { display: flex; flex-direction: column; gap: 12px; } .se-p > .sda-tab-panel > * { flex-shrink: 0; }
+    .n-h { border-radius: 20px; padding: 15px 20px; position: relative; overflow: hidden; display: flex; align-items: center; gap: 15px; } .n-h > .bi { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 92px; line-height: 1; opacity: .13; pointer-events: none; } .n-h h2 { font-size: 25px; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; } .n-h p { font-size: 15.5px; } .n-h > .q { width: 50px; height: 50px; border-radius: 15px; background: #fff; display: grid; place-items: center; font-size: 21px; flex-shrink: 0; }
+    .n-k { border: 1.5px solid #ebe8df; border-radius: 20px; padding: 14px 16px; min-width: 0; } .n-k h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; } .n-k h3 small { font-weight: 500; color: #63636b; font-size: 14.5px; } .n-k h3 .r { margin-left: auto; font-size: 14.5px; font-weight: 700; } .n-t { border-radius: 20px; padding: 15px 17px; } .n-t > b, .n-t > div > b { font-size: 17px; font-weight: 800; }
+    .n-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .n-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .n-w { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .n-l { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; } .n-l + .n-l { margin-top: 8px; }
+    .se-p :where(input[type=text], input[type=url], input[type=search], input[type=number], input[type=date], input:not([type]), select, textarea) { font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; background: #fff; color: #18181b; border: 1.5px solid #dcdad2; border-radius: 13px; padding: 10px 13px; outline: none; width: 100%; min-width: 0; } .se-p :is(input, select, textarea):focus { border-color: #18181b; box-shadow: 0 0 0 1px #18181b; } .se-p ::placeholder { color: #7a7a82; opacity: 1; } .se-p textarea { resize: none; overflow: hidden; display: block; } .se-p .big { font-size: 21px; font-weight: 800; letter-spacing: -.02em; } .se-p :where(select) { appearance: none; -webkit-appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2352525b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; cursor: pointer; }
+    .se-p .n-t :is(input, textarea) { border-color: transparent; } .n-b { border-radius: 12px; padding: 8px 14px; min-height: 40px; font-weight: 700; font-size: 15px; display: inline-flex; gap: 8px; align-items: center; justify-content: center; background: #fff; border: 1.5px solid #dcdad2; white-space: nowrap; cursor: pointer; } .n-b:hover { background: #faf9f5; } .n-b.d { background: #18181b; border-color: #18181b; color: #fff; } .n-b.s { border-color: transparent; } .n-add { border: 1.5px dashed #cfcabd; border-radius: 18px; padding: 12px; width: 100%; text-align: center; font-weight: 700; font-size: 16px; } .n-add:hover, .n-i:hover { background: #faf9f5; } .n-i { border-radius: 12px; padding: 7px 12px; min-height: 38px; font-weight: 600; font-size: 14.5px; line-height: 1.25; background: #fff; border: 1.5px dashed #cfcabd; color: #45454d; display: inline-flex; align-items: center; gap: 7px; text-align: left; } .n-t .n-i { background: rgb(255 255 255 / .72); border: 1.5px solid transparent; color: inherit; }
+    .n-s { display: inline-flex; align-items: center; border-radius: 13px; background: #f4f2ec; overflow: hidden; flex-shrink: 0; } .n-s button { width: 40px; height: 44px; font-size: 14px; } .n-s button:hover { background: rgb(0 0 0 / .06); } .se-p .n-s input { width: 50px; padding: 0; height: 44px; border: 0; background: none; text-align: center; font-size: 18px; font-weight: 800; box-shadow: none; -moz-appearance: textfield; appearance: textfield; } .n-s input::-webkit-inner-spin-button, .n-s input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; } .n-s span { font-weight: 800; margin: 0 2px 0 -6px; } .n-s.w { background: rgb(255 255 255 / .8); } .n-s.w button { width: 34px; height: 40px; } .se-p .n-s.w input { width: 40px; height: 40px; font-size: 17px; } .n-s:focus-within { box-shadow: 0 0 0 1.5px #18181b; }
+    .n-tr button { border-radius: 14px; padding: 9px 4px; min-height: 58px; text-align: center; font-weight: 800; font-size: 17px; background: #f4f2ec; line-height: 1.25; } .n-tr button span { display: block; font-size: 13.5px; font-weight: 500; } .n-tr button.on { background: #18181b; color: #fff; } .n-sw { width: 32px; height: 32px; border-radius: 50%; } .n-sw.on { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #18181b; }
+    .tg-item { border-radius: 16px; display: flex; align-items: center; gap: 8px; padding-right: 9px; border: 1.5px dashed #cfcabd; min-width: 0; } .tg-item label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; min-height: 50px; padding-left: 13px; font-weight: 700; font-size: 16.5px; cursor: pointer; color: #55555c; } .tg-item label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tg-item label i::before { content: '\f111'; font-weight: 400; } .tg-item.on { background: var(--b); border: 1.5px solid transparent; } .tg-item.on label { color: var(--i); font-weight: 800; } .tg-item.on label i::before { content: '\f058'; font-weight: 900; } .se-p .tg-item select { display: none; width: auto; font-size: 14px; font-weight: 650; padding: 6px 27px 6px 10px; border-color: transparent; background-color: rgb(255 255 255 / .75); color: var(--i); background-position: right 9px center; } .se-p .tg-item.on select { display: block; } .se-p .tg-item select.tg-own { border-color: #d99a1c; }
+    .se-p input.n-vh, .n-vh { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; } .n-vh:focus-visible + * { outline: 2.5px solid #18181b; outline-offset: 2px; }
+    .se-p .plan-chip { position: relative; } .se-p .plan-chip input { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; min-width: 0; padding: 0; } .se-p .plan-chip span { border-radius: 12px; padding: 8px 13px; min-height: 38px; font-weight: 600; font-size: 15px; line-height: 1.25; background: #f4f2ec; color: #3f3f46; border: 1.5px solid transparent; display: inline-flex; align-items: center; gap: 8px; } .se-p .plan-chip:hover span { border-color: #d8d4c8; } .se-p .plan-chip input:checked + span { background: var(--b, #18181b); color: var(--i, #fff); border-color: transparent; font-weight: 700; } .se-p .plan-chip span i { display: none; font-size: 13px; } .se-p .plan-chip input:checked + span i { display: block; } .se-p .plan-chip input:focus-visible + span { outline: 2.5px solid #18181b; } .plan-chip b { background: rgb(255 255 255 / .8); border-radius: 7px; min-width: 26px; padding: 2px 5px; text-align: center; font-weight: 800; }
+    .fold.some :is(.plan-chip, .crit):not(:has(input:checked)) { display: none; }
+    .n-bar { display: flex; gap: 4px; height: 46px; border-radius: 14px; overflow: hidden; font-weight: 700; font-size: 14.5px; background: #f4f2ec; } .n-bar > span { display: grid; place-items: center; min-width: 0; padding: 0 6px; overflow: hidden; } .n-bar > span > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #modalCeCardsContainer { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ce-c.on { width: 100%; border-radius: 20px; padding: 14px 16px; background: var(--b); color: var(--i); } .ce-c:not(.on) { order: 2; border: 1.5px dashed #cfcabd; border-radius: 14px; } .ce-c:not(.on) label.h { padding: 9px 14px; font-weight: 650; font-size: 15px; color: #45454d; } .ce-c:not(.on) .on-only { display: none; } .ce-c.on .off-only { display: none; } .ce-c label.h { display: flex; align-items: center; gap: 11px; cursor: pointer; flex: 1; min-width: 0; font-weight: 800; font-size: 17.5px; line-height: 1.25; } .ce-c.on label.h { cursor: default; pointer-events: none; } .ce-c.on label.h b { background: #fff; border-radius: 10px; padding: 4px 11px; } .crit { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; line-height: 1.4; cursor: pointer; } .crit i { margin-top: 3px; } .crit i::before { content: '\f111'; font-weight: 400; } .crit input:checked + i::before { content: '\f058'; font-weight: 900; } .crit:not(:has(input:checked)) { opacity: .72; } .crit input:focus-visible + i { outline: 2.5px solid; border-radius: 50%; }
+    .ce-l { font-weight: 700; font-size: 14.5px; min-height: 36px; display: inline-flex; align-items: center; gap: 7px; } .modal-oa-item { background: #fff; border-radius: 14px; padding: 7px 8px 7px 7px; display: flex; align-items: center; gap: 8px; margin-top: 7px; color: #18181b; } .se-p .oa-t { border-color: transparent; font-weight: 600; flex: 1; padding: 8px 7px; } .se-p .oa-t:focus { border-color: #18181b; } .modal-oa-item .n-s input { width: 38px; } .oa-of { font-weight: 800; font-size: 15px; min-width: 42px; text-align: right; } .oa-rub-btn { border-radius: 12px; padding: 7px 11px; min-height: 40px; font-weight: 700; font-size: 14.5px; border: 1.5px solid #f0d08e; color: #7c4a03; background: #fff; display: inline-flex; gap: 7px; align-items: center; white-space: nowrap; flex-shrink: 0; } .oa-rub-btn.ok { border-color: #bfe6cb; color: #14532d; } .n-x { width: 36px; height: 40px; border-radius: 11px; color: #71717a; flex-shrink: 0; } .n-x:hover { background: rgb(0 0 0 / .06); color: #be123c; }
+    .plan-saber-row { display: flex; gap: 8px; align-items: flex-start; background: var(--b, #fff); border-radius: 15px; padding: 8px; margin-top: 7px; } .se-p .plan-saber-text { flex: 1; border-color: transparent; font-size: 15px; background: rgb(255 255 255 / .82); padding: 8px 11px; } .se-p .plan-saber-bloc { width: 46px; height: 40px; padding: 0; color: transparent; border-color: transparent; background-color: rgb(255 255 255 / .82); background-position: center; flex-shrink: 0; } .se-p .plan-saber-bloc option { color: #18181b; } .sb-b { border-radius: 16px; background: var(--b); color: var(--i); } .sb-b > button { width: 100%; display: flex; align-items: center; gap: 13px; padding: 12px 15px; min-height: 50px; text-align: left; font-weight: 800; font-size: 16px; } .sb-i { display: flex; width: 100%; gap: 10px; text-align: left; font-size: 15px; line-height: 1.4; font-weight: 500; padding: 9px 12px; border-radius: 12px; background: rgb(255 255 255 / .82); color: #27272a; } .sb-i i { margin-top: 4px; } .sb-i.on { background: #fff; font-weight: 700; box-shadow: inset 0 0 0 1.5px currentColor; color: var(--i); }
+    .plan-act-row { border-radius: 20px; padding: 12px 14px; background: var(--b); color: var(--i); } .plan-act-row .h { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; } .se-p .plan-act-fase { width: auto; border-color: transparent; background-color: rgb(255 255 255 / .75); color: inherit; font-weight: 700; font-size: 14.5px; padding: 8px 29px 8px 11px; } .se-p .plan-act-titol { flex: 1; border-color: transparent; background: none; color: inherit; font-weight: 800; font-size: 18px; letter-spacing: -.01em; padding: 7px 8px; } .se-p .plan-act-titol:focus { background: #fff; border-color: #18181b; } .se-p .plan-act-desc { border-color: transparent; background: rgb(255 255 255 / .82); }
+    .plan-ses-row { border-radius: 16px; background: var(--b, #f4f2ec); color: var(--i, #3f3f46); overflow: hidden; } .plan-ses-row summary { display: flex; align-items: center; gap: 11px; padding: 9px 9px 9px 12px; min-height: 52px; cursor: pointer; list-style: none; } .plan-ses-row summary::-webkit-details-marker { display: none; } .plan-ses-num { width: 30px; height: 30px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14.5px; flex-shrink: 0; } .plan-ses-head { flex: 1; min-width: 0; font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .plan-ses-tot { font-size: 14px; font-weight: 600; white-space: nowrap; } .plan-ses-row > div { background: #fff; margin: 0 4px 4px; border-radius: 13px; padding: 13px; display: grid; gap: 12px; color: #18181b; } .plan-ses-row .pl { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+    .n-doc { border: 1.5px solid #ebe8df; border-radius: 18px; padding: 11px; display: flex; gap: 11px; align-items: center; min-width: 0; } .n-doc > span { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 21px; flex-shrink: 0; } .se-p .n-doc input { border-color: transparent; background: none; padding: 3px 6px; margin-left: -6px; font-weight: 700; text-overflow: ellipsis; } .se-p .n-doc input:focus { border-color: #18181b; } .n-drop { border: 2px dashed #c4cad4; border-radius: 20px; padding: 22px; text-align: center; background: #f8f9fb; } .n-drop.over { background: #e4e8ee; border-color: #64748b; } details.n-d > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; min-height: 28px; } details.n-d > summary::-webkit-details-marker { display: none; }
+    @media (max-width: 820px) { .se-p { padding: 11px; } .n-h h2 { font-size: 22px; } .n-h > .bi { font-size: 70px; right: -8px; opacity: .1; } .n-lt { display: none; } }
+    @media (max-width: 640px) { .n-2, .n-3:not(.n-tr) { grid-template-columns: minmax(0, 1fr); } .n-h { padding: 13px 15px; } .n-k, .n-t { padding: 13px; } .plan-act-row .h { flex-wrap: wrap; } .se-p .plan-act-titol { order: -2; flex: 1 0 70%; } .plan-act-row .n-x { order: -1; } .plan-act-row .n-s { margin-left: auto; } .modal-oa-item { flex-wrap: wrap; } .se-p .oa-t { flex: 1 0 75%; order: -2; } .modal-oa-item .n-x { order: -1; } .modal-oa-item .n-s { margin-left: auto; } .modal-oa-item .n-s button { width: 29px; } .ce-h { flex-wrap: wrap; } .ce-c.on .ce-h label.h { flex: 1 0 100%; } .ce-c.on .ce-h .n-s { margin-left: auto; } .plan-ses-row .mv { display: none; } .modal-oa-item { gap: 6px 5px; } .oa-rub-btn { padding: 7px 8px; font-size: 14px; gap: 5px; } .oa-of { min-width: 0; padding-right: 3px; } .plan-saber-row { flex-wrap: wrap; } .se-p .plan-saber-text { flex: 1 0 100%; order: -1; } .plan-saber-row select + textarea + .n-x { margin-left: auto; } }
     /* Horari del departament */
     .dz-g { display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); column-gap: 8px; } .dz-h { padding: 9px 4px; border-radius: 14px; text-align: center; font-weight: 700; font-size: 16px; } .dz-h.t { background: #18181b; color: #fff; }
     .dz-r { font-weight: 800; font-size: 15px; line-height: 1.15; padding-top: 9px; font-variant-numeric: tabular-nums; } .dz-r small { display: block; font-weight: 500; color: #71717a; font-size: 13px; }
@@ -1733,272 +1752,66 @@
           <div id="seLeft" class="text-[14.5px] leading-snug mx-1.5 mt-3 mb-1.5 pt-3 border-t border-zinc-200 text-zinc-600"></div>
         </nav>
         <div class="se-p">
-          <div data-panel="basics" class="sda-tab-panel space-y-5 ">
-          <div><h2>Dades i classes</h2><p>Com es diu, quan es fa i amb qui.</p></div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <div class="sm:col-span-2">
-              <div class="flex items-center justify-between mb-1"><label class="font-semibold text-zinc-700">Títol de la SdA</label>
-                <span class="inline-flex rounded-lg bg-zinc-100 p-0.5 text-[11px] font-semibold border border-zinc-200" title="Currículum que fa servir aquesta SdA">
-                  <button type="button" id="sdaEtapaEso" onclick="setSdaEditorEtapa('eso')" class="px-2.5 py-0.5 rounded-md">ESO</button>
-                  <button type="button" id="sdaEtapaBatx" onclick="setSdaEditorEtapa('batx')" class="px-2.5 py-0.5 rounded-md">Batxillerat</button>
-                </span>
-              </div>
-              <input type="text" id="modalSdaTitle" placeholder="Ex: Ens posem en forma!" class="w-full text-sm border border-zinc-200 rounded-xl p-2.5 outline-none font-semibold focus:ring-2 focus:ring-zinc-900">
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Trimestre</label>
-              <select id="modalSdaTrim" class="w-full text-sm border border-zinc-200 rounded-xl p-2.5 outline-none font-semibold bg-white cursor-pointer focus:ring-2 focus:ring-zinc-900">
-                <option value="1">1r Trimestre</option>
-                <option value="2">2n Trimestre</option>
-                <option value="3">3r Trimestre</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-800 mb-1">Pes al Trimestre (%)</label>
-              <input type="number" id="modalSdaTrimWeight" value="50" min="0" max="100" class="w-full text-sm border border-zinc-200 rounded-xl p-2.5 text-center font-mono font-bold">
-            </div>
+          <div data-panel="basics" class="sda-tab-panel "><div id="seLook" class="n-h !items-start !py-[18px]"><i class="bi hidden"></i><div id="seLookIc" class="absolute right-6 top-1/2 -translate-y-1/2 text-[118px] leading-none opacity-[.14] pointer-events-none"></div><div class="relative flex-1 min-w-0">
+            <label for="modalSdaTitle" class="block font-bold mb-1.5">Com es diu</label><input type="text" id="modalSdaTitle" class="big !border-transparent max-w-[620px]" placeholder="Ex.: Ens posem en forma!">
+            <div class="n-w mt-3"><button type="button" data-ui onclick="seIcons()" id="seIcBtn" class="n-b s" aria-expanded="false"><span id="seIcNow" class="text-lg leading-none"></span>Canviar el dibuix</button><span id="seSw" class="n-w !gap-2.5 pl-1"></span></div>
+          </div></div>
+          <div id="seIcBox" class="n-k hidden"></div>
+          <div class="n-2">
+            <div class="n-k" style=""><h3>Quan es fa</h3><select id="modalSdaTrim" class="!hidden"><option value="1">1r Trimestre</option><option value="2">2n Trimestre</option><option value="3">3r Trimestre</option></select><div id="seTr" class="n-3 n-tr !gap-2"></div>
+              <div class="grid grid-cols-2 gap-2 mt-3"><label class="text-[14.5px] font-semibold">Comença<input type="date" id="plan_dataInici" class="mt-1"></label><label class="text-[14.5px] font-semibold">Acaba<input type="date" id="plan_dataFi" class="mt-1"></label></div></div>
+            <div class="n-k" style=""><h3>Quant dura i quant compta</h3><div class="n-l"><span>Sessions</span><span class="n-s "><button type="button" data-ui onclick="seInc(this,-1)" aria-label="Menys"><i class="fa-solid fa-minus"></i></button><input type="number" id="plan_sessions" inputmode="decimal" min="0" placeholder="Auto" data-auto="1"><button type="button" data-ui onclick="seInc(this,1)" aria-label="Més"><i class="fa-solid fa-plus"></i></button></span></div><div class="n-l"><span>Pes dins el trimestre</span><span class="n-s "><button type="button" data-ui onclick="seInc(this,-5)" aria-label="Menys"><i class="fa-solid fa-minus"></i></button><input type="number" id="modalSdaTrimWeight" inputmode="decimal" min="0" max="100" value="50"><span>%</span><button type="button" data-ui onclick="seInc(this,5)" aria-label="Més"><i class="fa-solid fa-plus"></i></button></span></div><p id="seAuto" class="text-[14px] text-zinc-600 mt-2"></p></div>
           </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Nivell / curs</label>
-              <input type="text" id="plan_nivell" oninput="refreshSdaCritBoxes()" onchange="refreshSdaCritBoxes()" placeholder="Ex: 1r ESO" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-medium focus:ring-2 focus:ring-zinc-900">
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Nº de sessions</label>
-              <input type="number" id="plan_sessions" min="0" placeholder="Auto" class="w-full border border-zinc-200 rounded-xl p-2.5 text-center font-mono font-bold outline-none focus:ring-2 focus:ring-zinc-900">
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Data d'inici</label>
-              <input type="date" id="plan_dataInici" class="w-full border border-zinc-200 rounded-xl p-2 outline-none focus:ring-2 focus:ring-zinc-900">
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Data de final</label>
-              <input type="date" id="plan_dataFi" class="w-full border border-zinc-200 rounded-xl p-2 outline-none focus:ring-2 focus:ring-zinc-900">
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Centre <span class="font-normal text-zinc-400">(comú a totes les SdAs)</span></label>
-              <input type="text" id="settings_centre" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-medium focus:ring-2 focus:ring-zinc-900">
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Docent(s)</label>
-              <input type="text" id="plan_docents" placeholder="Ex: Departament d'Educació Física" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-medium focus:ring-2 focus:ring-zinc-900">
-            </div>
-          </div>
-
-          <div class="bg-zinc-50 border border-zinc-200 p-3.5 rounded-2xl space-y-2">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-zinc-700 text-[11px] uppercase tracking-wider">A quins grups s'aplica?</span>
-              <div class="flex gap-2 text-[11px]">
-                <button type="button" onclick="selectAllModalGroups(true)" class="font-semibold text-zinc-900 hover:underline">Totes</button>
-                <span class="text-zinc-300">|</span>
-                <button type="button" onclick="selectAllModalGroups(false)" class="font-semibold text-zinc-400 hover:underline">Cap</button>
-              </div>
-            </div>
-            <div id="modalTargetGroupsContainer" class="flex flex-wrap gap-2 pt-1"></div>
-            <p class="text-[11px] text-zinc-400 mt-2">Al costat de cada grup pots triar un <b>trimestre diferent</b> (p. ex. natació: un grup al T1 i un altre al T2). És la mateixa SdA: si l'edites, canvia a tots els grups.</p>
-          </div>
-          <label id="modalShareWrap" class="dept-only flex items-start gap-3 bg-indigo-50/60 border border-indigo-200 rounded-2xl p-3 cursor-pointer">
-            <input type="checkbox" id="modalSdaShare" class="mt-0.5 w-4 h-4 accent-indigo-600 shrink-0">
-            <span class="text-xs">
-              <span class="font-bold text-indigo-900"><i class="fa-solid fa-people-group mr-1"></i>Compartir a la biblioteca del departament</span>
-              <span id="modalShareHint" class="block text-[11px] text-indigo-700/80 mt-0.5">La veuran i la podran copiar els altres professors d'EF. No es comparteixen alumnes ni notes.</span>
-            </span>
+          <div class="n-k" style=""><h3>A quines classes <small><span id="seGn"></span></small><button type="button" onclick="selectAllModalGroups(this.dataset.all === '1')" id="seAll" class="r ce-l">Totes</button></h3><div id="modalTargetGroupsContainer" class="n-3 !gap-[9px]"></div><p class="text-[14px] text-zinc-600 mt-2.5">Pots triar un trimestre diferent per a cada classe. És la mateixa SdA: si la canvies, canvia a totes.</p></div>
+          <label id="modalShareWrap" class="dept-only n-k flex items-center gap-3 cursor-pointer !border-transparent" style="background:#ece5fd;color:#4c1d95">
+            <input type="checkbox" id="modalSdaShare" class="w-5 h-5 shrink-0" style="accent-color:#4c1d95;width:20px"><span class="leading-snug"><b class="block text-[16px]">Compartir a la biblioteca del departament</b><span id="modalShareHint" class="text-[14.5px]">La veuran i la podran copiar els altres professors d'EF. No es comparteixen alumnes ni notes.</span></span>
           </label>
-          <p class="text-[11px] text-zinc-400"><i class="fa-regular fa-lightbulb mr-1"></i>Als camps de text llargs, <b>cada línia es converteix en un punt</b> a la fitxa impresa. Pots posar <b>**paraules**</b> entre dos asteriscs per destacar-les.</p>
-        </div>
+          <details id="seMore" class="n-k n-d" style="background:#faf9f5"><summary data-ui><b>Etapa, curs, centre i docents</b><span id="seMoreT" class="text-zinc-600 flex-1 min-w-0 truncate"></span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="n-2 mt-3"><div><div class="text-[14.5px] font-semibold mb-1">Etapa</div><div class="seg"><button type="button" id="sdaEtapaEso" onclick="setSdaEditorEtapa('eso')">ESO</button><button type="button" id="sdaEtapaBatx" onclick="setSdaEditorEtapa('batx')">Batxillerat</button></div></div>
+            <label class="text-[14.5px] font-semibold">Nivell o curs<input type="text" id="plan_nivell" oninput="refreshSdaCritBoxes()" onchange="refreshSdaCritBoxes()" placeholder="Ex.: 1r ESO" class="mt-1"></label>
+            <label class="text-[14.5px] font-semibold">Centre <span class="font-normal text-zinc-600">(el mateix a totes les SdA)</span><input type="text" id="settings_centre" class="mt-1"></label><label class="text-[14.5px] font-semibold">Docents<input type="text" id="plan_docents" placeholder="Ex.: Departament d'Educació Física" class="mt-1"></label></div></details>
+          <p class="text-[14px] text-zinc-600 px-1">Als textos llargs, cada línia surt com un punt a la fitxa. Si poses <b>**paraules**</b> entre dos asteriscs, surten en negreta.</p></div>
 
-          <div data-panel="context" class="sda-tab-panel space-y-5 hidden">
-          <div><h2>Repte i pregunta</h2><p>El que farà que l'alumnat hi vulgui entrar.</p></div>
-          <div>
-            <label class="block font-semibold text-zinc-700 mb-1">Pregunta generadora / lema <span class="font-normal text-zinc-400">(surt destacada a la capçalera)</span></label>
-            <input type="text" id="plan_pregunta" placeholder="Ex: Com puc estar en forma tota la vida?" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-medium focus:ring-2 focus:ring-zinc-900">
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Situació / repte inicial</label>
-              <textarea id="plan_repte" rows="5" placeholder="Descriu la situació o el repte que es planteja a l'alumnat..." class="plan-textarea"></textarea>
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Justificació</label>
-              <textarea id="plan_justificacio" rows="5" placeholder="Per què aquesta SdA? Relació amb el currículum, l'entorn i els interessos de l'alumnat..." class="plan-textarea"></textarea>
-            </div>
-          </div>
-          <div>
-            <label class="block font-semibold text-zinc-700 mb-1">Context del grup-classe</label>
-            <textarea id="plan_contextGrup" rows="3" placeholder="Característiques del grup, coneixements previs, necessitats..." class="plan-textarea"></textarea>
-          </div>
-          <div>
-            <span class="block font-semibold text-zinc-700 mb-1.5">Vectors del currículum</span>
-            <div id="plan_chips_vectors" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div>
-            <span class="block font-semibold text-zinc-700 mb-1.5">Competències clau</span>
-            <div id="plan_chips_clau" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div>
-            <span class="block font-semibold text-zinc-700 mb-1.5">ODS relacionats <span class="font-normal text-zinc-400">(opcional)</span></span>
-            <div id="plan_chips_ods" class="flex flex-wrap gap-1.5"></div>
-          </div>
-        </div>
+          <div data-panel="context" class="sda-tab-panel hidden"><div class="n-h" style="background:#c9e0fd;color:#1e3a8a"><i class="bi fa-solid fa-lightbulb"></i><span class="q"><i class="fa-solid fa-lightbulb"></i></span><div class="relative min-w-0"><h2>Repte i pregunta</h2><p>El que farà que l'alumnat hi vulgui entrar.</p></div></div>
+          <div class="n-t" style="background:#eaf3ff;color:#1e3a8a"><b>La pregunta</b><textarea rows="1" id="plan_pregunta" class="big mt-2" placeholder="Ex.: Com puc estar en forma tota la vida?" onkeydown="if (event.key === 'Enter') event.preventDefault()"></textarea><div class="n-w mt-2.5" data-seeds="plan_pregunta"><span class="text-[14.5px]">Per començar:</span><button type="button" class="n-i" onclick="seSeed(this)" data-t="Com podem"><i class="fa-solid fa-plus"></i>Com podem…</button><button type="button" class="n-i" onclick="seSeed(this)" data-t="Què passaria si"><i class="fa-solid fa-plus"></i>Què passaria si…</button><button type="button" class="n-i" onclick="seSeed(this)" data-t="Per què"><i class="fa-solid fa-plus"></i>Per què…</button></div></div>
+          <div class="n-2"><div class="n-k" style="color:#1e3a8a"><h3><i class="fa-solid fa-mountain-sun"></i>El repte</h3><textarea id="plan_repte" rows="3" placeholder="Quina situació o repte els planteges?"></textarea></div><div class="n-k" style="color:#14532d"><h3><i class="fa-solid fa-seedling"></i>Per què aquesta SdA</h3><textarea id="plan_justificacio" rows="3" placeholder="Quina relació té amb el que els interessa, amb el currículum o amb el que passa al centre?"></textarea></div></div>
+          <div class="n-k" style=""><h3><i class="fa-solid fa-users"></i>El grup <small>opcional</small></h3><textarea id="plan_contextGrup" rows="2" placeholder="Com són, què saben ja, què necessiten…"></textarea></div>
+          <div class="n-k" style="--b:#c9e0fd;--i:#1e3a8a"><h3>Vectors del currículum</h3><div id="plan_chips_vectors" class="n-w"></div></div>
+          <div class="n-k" style="--b:#c9e0fd;--i:#1e3a8a"><h3>Competències clau<button type="button" data-ui data-fold="plan_chips_clau" data-lab="Veure'ls tots" onclick="seFold(this)" class="r ce-l"></button></h3><div id="plan_chips_clau" class="n-w fold"></div></div><div class="n-k" style="--b:#d3f3dd;--i:#14532d"><h3>Objectius de Desenvolupament Sostenible <small>opcional</small><button type="button" data-ui data-fold="plan_chips_ods" data-lab="Veure'ls tots" onclick="seFold(this)" class="r ce-l"></button></h3><div id="plan_chips_ods" class="n-w fold"></div></div></div>
 
-          <div data-panel="ces" class="sda-tab-panel space-y-5 hidden">
-          <div><h2>Què avaluo</h2><p>Competències, criteris, objectius i el pes de cadascun.</p></div>
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-zinc-800 text-[11px] uppercase tracking-wider">Competències Específiques, criteris i OAs</span>
-            <button type="button" onclick="fillDraftRubrics()" class="ml-auto mr-2 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-dashed border-violet-300 text-violet-700 hover:bg-violet-50"><i class="fa-solid fa-wand-magic-sparkles text-[10px] mr-1"></i>Omplir rúbriques buides</button>
-            <span id="modalWeightSumBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded-md">Total: 0%</span>
-          </div>
-          <p class="text-[11px] text-zinc-400">Aquesta part defineix com es qualifica la SdA a la graella i també surt a la fitxa impresa.</p>
-          <div id="modalCeCardsContainer" class="space-y-3.5"></div>
-        
-          <div class="border-t border-zinc-200 pt-5 mt-5 space-y-5"><div id="plan_actsBox"></div><div class="space-y-3">
-              <div>
-                <span class="block font-semibold text-zinc-700 mb-1.5">Instruments d'avaluació</span>
-                <div id="plan_chips_instruments" class="flex flex-wrap gap-1.5"></div>
-              </div>
-              <div>
-                <span class="block font-semibold text-zinc-700 mb-1.5">Moments i agents</span>
-                <div id="plan_chips_moments" class="flex flex-wrap gap-1.5"></div>
-              </div>
-              <div>
-                <label class="block font-semibold text-zinc-700 mb-1">Notes sobre l'avaluació</label>
-                <textarea id="plan_avaluacioText" rows="3" placeholder="Com i quan s'aplicaran els instruments..." class="plan-textarea"></textarea>
-              </div>
-            </div></div></div>
+          <div data-panel="ces" class="sda-tab-panel hidden"><div class="n-h" style="background:#ece5fd;color:#4c1d95"><i class="bi fa-solid fa-clipboard-check"></i><span class="q"><i class="fa-solid fa-clipboard-check"></i></span><div class="relative min-w-0"><h2>Què avaluo</h2><p>Quina part de la nota val cada cosa.</p></div></div>
+          <div class="n-k"><h3>Repartiment de la nota<span id="modalWeightSumBadge" class="r"></span></h3><div id="seBar" class="n-bar"></div><button type="button" id="seFillR" onclick="fillDraftRubrics()" class="n-b mt-2.5 hidden" style="border-color:#f0d08e;color:#7c4a03"><i class="fa-solid fa-wand-magic-sparkles"></i><span></span></button></div>
+          <div id="modalCeCardsContainer"></div>
+          <div id="plan_actsBox"></div>
+          <div class="n-k" style="--b:#ece5fd;--i:#4c1d95"><h3>Amb quins instruments</h3><div id="plan_chips_instruments" class="n-w"></div><h3 class="!mt-4">Quan i qui avalua</h3><div id="plan_chips_moments" class="n-w"></div><h3 class="!mt-4">Notes <small>opcional</small></h3><textarea id="plan_avaluacioText" rows="2" placeholder="Com i quan faràs servir els instruments…"></textarea></div></div>
 
-          <div data-panel="sabers" class="sda-tab-panel space-y-5 hidden">
-          <div><h2>Sabers i mètode</h2><p>Què aprendran i com treballareu.</p></div>
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-semibold text-zinc-700">Sabers <span class="font-normal text-zinc-400">(per blocs del Decret 175/2022)</span></span>
-            </div>
-            <div id="plan_saberPicker" class="mb-3"></div>
-            <div class="flex items-center justify-between mb-1.5 mt-4">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Sabers d'aquesta SdA <span class="font-normal normal-case tracking-normal text-zinc-400">· els pots retocar</span></span>
-              <button type="button" onclick="addPlanSaberRow()" class="text-zinc-900 hover:text-zinc-600 font-semibold flex items-center gap-1 text-xs"><i class="fa-solid fa-pen text-[10px]"></i> Escriure'n un de propi</button>
-            </div>
-            <div id="plan_sabersList" class="space-y-2"></div>
-          </div>
-          <div>
-            <span class="block font-semibold text-zinc-700 mb-1.5">Metodologies</span>
-            <div id="plan_chips_metodologies" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div>
-            <span class="block font-semibold text-zinc-700 mb-1.5">Agrupaments</span>
-            <div id="plan_chips_agrupaments" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Estratègies metodològiques</label>
-              <textarea id="plan_metodologiaText" rows="4" placeholder="Com s'organitzaran les sessions, rols, feedback..." class="plan-textarea"></textarea>
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Connexions interdisciplinars</label>
-              <textarea id="plan_connexions" rows="4" placeholder="Ex: Biologia (aparell locomotor), Tecnologia (apps de registre)..." class="plan-textarea"></textarea>
-            </div>
-          </div>
-        </div>
+          <div data-panel="sabers" class="sda-tab-panel hidden"><div class="n-h" style="background:#d5f1ec;color:#134e4a"><i class="bi fa-solid fa-book-open"></i><span class="q"><i class="fa-solid fa-book-open"></i></span><div class="relative min-w-0"><h2>Sabers i mètode</h2><p>Què aprendran i com treballareu.</p></div></div>
+          <div class="n-t" style="background:#e6f7f4;color:#134e4a"><div class="flex flex-wrap items-center gap-x-3"><b class="flex-1">Els que has triat <span id="seSn" class="font-medium"></span></b><button type="button" onclick="addPlanSaberRow()" class="ce-l"><i class="fa-solid fa-pen"></i>Escriure'n un</button></div><div id="plan_sabersList"></div><p id="seS0" class="text-[15px] mt-1">Encara cap. Tria'ls aquí sota amb un toc.</p></div>
+          <div class="n-k"><h3>Afegir sabers <small>del Decret 175/2022</small><span id="seSl" class="r seg !text-[14px]"></span></h3><input type="search" id="plan_saberSearch" data-noauto oninput="renderSaberPicker()" placeholder="Cercar un saber" aria-label="Cercar un saber"><div id="plan_saberPicker" class="grid gap-2 mt-2.5"></div></div>
+          <div class="n-k" style="--b:#d5f1ec;--i:#134e4a"><h3>Com treballareu</h3><div id="plan_chips_metodologies" class="n-w"></div><h3 class="!mt-4">Agrupaments</h3><div id="plan_chips_agrupaments" class="n-w"></div></div>
+          <div class="n-2"><div class="n-k" style=""><h3><i class="fa-solid fa-people-arrows"></i>Organització <small>opcional</small></h3><textarea id="plan_metodologiaText" rows="3" placeholder="Rols, com dónes les indicacions, com roten…"></textarea></div><div class="n-k" style=""><h3><i class="fa-solid fa-link"></i>Altres matèries <small>opcional</small></h3><textarea id="plan_connexions" rows="3" placeholder="Ex.: Biologia (aparell locomotor)…"></textarea></div></div></div>
 
-          <div data-panel="activitats" class="sda-tab-panel space-y-5 hidden">
-          <div><h2>Activitats i sessions</h2><p>Primer el camí de la SdA; després, si vols, cada sessió.</p></div>
-          <div class="flex items-center justify-between">
-            <span class="font-semibold text-zinc-700">Activitats per fases</span>
-            <div class="flex items-center gap-3">
-              <span id="plan_activitatsSessionsBadge" class="text-[11px] font-mono font-bold text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-md">0 sessions</span>
-              <button type="button" onclick="addPlanActivityRow()" class="text-zinc-900 hover:text-zinc-600 font-semibold flex items-center gap-1"><i class="fa-solid fa-plus text-[10px]"></i> Afegir activitat</button>
-            </div>
-          </div>
-          <div id="plan_activitatsList" class="space-y-2.5"></div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-zinc-100">
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Materials</label>
-              <textarea id="plan_materials" rows="3" placeholder="Pilotes, cons, pulsòmetres..." class="plan-textarea"></textarea>
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Espais</label>
-              <textarea id="plan_espais" rows="3" placeholder="Gimnàs, pista exterior, parc..." class="plan-textarea"></textarea>
-            </div>
-            <div>
-              <label class="block font-semibold text-zinc-700 mb-1">Recursos digitals</label>
-              <textarea id="plan_tic" rows="3" placeholder="Classroom, Kahoot, apps..." class="plan-textarea"></textarea>
-            </div>
-          </div>
-        
-          <div id="seSes" class="border-t border-zinc-200 pt-5 mt-5 space-y-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex-1 min-w-[200px]">
-              <div class="font-semibold text-zinc-700">Sessions de la SdA <span id="plan_sesCount" class="ml-1 text-[11px] font-mono font-bold text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-md">0</span></div>
-              <div class="text-[11px] text-zinc-500">Escriu cada sessió (escalfament, part principal, tornada a la calma i material). Després es posen soles al Planner amb «Repartir una SdA».</div>
-            </div>
-            <button type="button" onclick="planSesFromActivities()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"><i class="fa-solid fa-list-ol text-[10px] mr-1"></i>Completar des de la seqüència</button>
-            <button type="button" onclick="addPlanSesRow(null, true)" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white"><i class="fa-solid fa-plus text-[10px] mr-1"></i>Afegir sessió</button>
-          </div>
-          <div id="plan_sesList" class="space-y-2"></div>
-          <div id="plan_sesEmpty" class="text-center text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-6">Encara no hi ha sessions. Afegeix-ne una o crea-les a partir de la seqüència d'activitats.</div>
-        </div></div>
+          <div data-panel="activitats" class="sda-tab-panel hidden"><div class="n-h" style="background:#fdeed0;color:#7c4a03"><i class="bi fa-solid fa-route"></i><span class="q"><i class="fa-solid fa-route"></i></span><div class="relative min-w-0"><h2>Activitats i sessions</h2><p>Primer el camí de la SdA; després, si vols, cada sessió.</p></div></div>
+          <div class="n-k"><h3>El camí <small id="plan_activitatsSessionsBadge"></small></h3><div id="sePath" class="n-bar !h-12"></div></div>
+          <div id="plan_activitatsList" class="grid gap-2.5"></div>
+          <button type="button" onclick="addPlanActivityRow()" class="n-add"><i class="fa-solid fa-plus"></i>&nbsp; Afegir una activitat</button>
+          <div class="n-3"><div class="n-k" style=""><h3><i class="fa-solid fa-volleyball"></i>Material</h3><textarea id="plan_materials" rows="2" placeholder="Pilotes, cons, petos…"></textarea></div><div class="n-k" style=""><h3><i class="fa-solid fa-location-dot"></i>Espais</h3><textarea id="plan_espais" rows="2" placeholder="Pavelló, pista…"></textarea></div><div class="n-k" style=""><h3><i class="fa-solid fa-tablet-screen-button"></i>Digital</h3><textarea id="plan_tic" rows="2" placeholder="Apps, vídeos…"></textarea></div></div>
+          <div id="seSes" class="n-k"><h3>Sessió a sessió <small><span id="plan_sesCount">0</span> escrites · opcional</small></h3><p id="plan_sesEmpty" class="text-[15px] text-zinc-600 mb-3">Escriu què fareu cada dia i després posa-ho tot al Planner amb «Repartir una SdA».</p>
+            <div id="plan_sesList" class="grid gap-2"></div><div class="n-w mt-2.5"><button type="button" onclick="addPlanSesRow(null, true)" class="n-b d"><i class="fa-solid fa-plus"></i>Afegir una sessió</button><button type="button" onclick="planSesFromActivities()" class="n-b"><i class="fa-solid fa-wand-magic-sparkles"></i>Crear-les des del camí</button></div></div></div>
 
-          <div data-panel="dua" class="sda-tab-panel space-y-5 hidden">
-          <div><h2>Atenció a tothom</h2><p>Disseny Universal per a l'Aprenentatge (DUA) i mesures de suport.</p></div>
-          <div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
-                <label class="block font-semibold text-zinc-700 mb-1">Implicació <span class="font-normal text-zinc-400">(el perquè)</span></label>
-                <textarea id="plan_duaImplicacio" rows="4" placeholder="Motivació, elecció, reptes graduats..." class="plan-textarea"></textarea>
-              </div>
-              <div>
-                <label class="block font-semibold text-zinc-700 mb-1">Representació <span class="font-normal text-zinc-400">(el què)</span></label>
-                <textarea id="plan_duaRepresentacio" rows="4" placeholder="Demostracions, vídeos, fitxes visuals..." class="plan-textarea"></textarea>
-              </div>
-              <div>
-                <label class="block font-semibold text-zinc-700 mb-1">Acció i expressió <span class="font-normal text-zinc-400">(el com)</span></label>
-                <textarea id="plan_duaAccio" rows="4" placeholder="Diferents maneres de demostrar l'aprenentatge..." class="plan-textarea"></textarea>
-              </div>
-            </div>
-          </div>
-          <div>
-            <label class="block font-semibold text-zinc-700 mb-1">Mesures i suports addicionals / intensius</label>
-            <textarea id="plan_mesures" rows="2" placeholder="Adaptacions per a alumnat amb NESE, exempcions parcials, rols alternatius..." class="plan-textarea"></textarea>
-          </div>
-          </div>
+          <div data-panel="dua" class="sda-tab-panel hidden"><div class="n-h" style="background:#fcd3de;color:#881337"><i class="bi fa-solid fa-hands-holding-circle"></i><span class="q"><i class="fa-solid fa-hands-holding-circle"></i></span><div class="relative min-w-0"><h2>Atenció a tothom</h2><p>Que cadascú hi pugui participar i aprendre (DUA).</p></div></div>
+          <div class="n-3 max-[1000px]:!grid-cols-1"><div class="n-t" style="background:#fdeed0;color:#7c4a03"><div class="flex items-center gap-3 mb-2.5"><span class="w-[42px] h-[42px] rounded-[13px] bg-white grid place-items-center text-lg shrink-0"><i class="fa-solid fa-heart"></i></span><div class="leading-tight"><b class="text-[17px] font-extrabold block">Implicació</b><span class="text-[14.5px]">Com els engresques</span></div></div><textarea id="plan_duaImplicacio" rows="4" placeholder="Escriu-ho o tria una idea"></textarea><div class="n-w mt-2.5" data-ideas="plan_duaImplicacio"><button type="button" class="n-i" onclick="seIdea(this)" data-t="Trien el rol dins l'equip"><i class="fa-solid fa-plus"></i>Trien el rol dins l'equip</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Reptes de diferents nivells"><i class="fa-solid fa-plus"></i>Reptes de diferents nivells</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Trien amb qui treballen"><i class="fa-solid fa-plus"></i>Trien amb qui treballen</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Es marquen un objectiu propi"><i class="fa-solid fa-plus"></i>Es marquen un objectiu propi</button></div></div><div class="n-t" style="background:#c9e0fd;color:#1e3a8a"><div class="flex items-center gap-3 mb-2.5"><span class="w-[42px] h-[42px] rounded-[13px] bg-white grid place-items-center text-lg shrink-0"><i class="fa-solid fa-eye"></i></span><div class="leading-tight"><b class="text-[17px] font-extrabold block">Representació</b><span class="text-[14.5px]">Com ho expliques</span></div></div><textarea id="plan_duaRepresentacio" rows="4" placeholder="Escriu-ho o tria una idea"></textarea><div class="n-w mt-2.5" data-ideas="plan_duaRepresentacio"><button type="button" class="n-i" onclick="seIdea(this)" data-t="Demostració pràctica"><i class="fa-solid fa-plus"></i>Demostració pràctica</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Normes amb imatges"><i class="fa-solid fa-plus"></i>Normes amb imatges</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Vídeo curt"><i class="fa-solid fa-plus"></i>Vídeo curt</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Paraules clau a la pissarra"><i class="fa-solid fa-plus"></i>Paraules clau a la pissarra</button></div></div><div class="n-t" style="background:#d3f3dd;color:#14532d"><div class="flex items-center gap-3 mb-2.5"><span class="w-[42px] h-[42px] rounded-[13px] bg-white grid place-items-center text-lg shrink-0"><i class="fa-solid fa-person-running"></i></span><div class="leading-tight"><b class="text-[17px] font-extrabold block">Acció i expressió</b><span class="text-[14.5px]">Com ho demostren</span></div></div><textarea id="plan_duaAccio" rows="4" placeholder="Escriu-ho o tria una idea"></textarea><div class="n-w mt-2.5" data-ideas="plan_duaAccio"><button type="button" class="n-i" onclick="seIdea(this)" data-t="Ho demostren jugant"><i class="fa-solid fa-plus"></i>Ho demostren jugant</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Ho expliquen de paraula"><i class="fa-solid fa-plus"></i>Ho expliquen de paraula</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Arbitren o anoten"><i class="fa-solid fa-plus"></i>Arbitren o anoten</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Graven un vídeo"><i class="fa-solid fa-plus"></i>Graven un vídeo</button></div></div></div>
+          <div class="n-k"><h3><i class="fa-solid fa-life-ring"></i>Suports concrets</h3><textarea id="plan_mesures" rows="2" placeholder="Adaptacions, exempcions parcials, material alternatiu…"></textarea><div class="n-w mt-2.5" data-ideas="plan_mesures"><button type="button" class="n-i" onclick="seIdea(this)" data-t="Pilota més tova"><i class="fa-solid fa-plus"></i>Pilota més tova</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Espai més petit"><i class="fa-solid fa-plus"></i>Espai més petit</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Rol d'àrbitre o anotador"><i class="fa-solid fa-plus"></i>Rol d'àrbitre o anotador</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Company de suport"><i class="fa-solid fa-plus"></i>Company de suport</button><button type="button" class="n-i" onclick="seIdea(this)" data-t="Més temps"><i class="fa-solid fa-plus"></i>Més temps</button></div></div></div>
 
-          <div data-panel="producte" class="sda-tab-panel space-y-5 hidden">
-          <div><h2>Producte final</h2><p>Què faran o demostraran al final.</p></div><div class="space-y-3">
-              <div>
-                <label class="block font-semibold text-zinc-700 mb-1">Producte final <span class="font-normal text-zinc-400">(títol curt)</span></label>
-                <input type="text" id="plan_producteTitol" placeholder="Ex: El meu pla d'entrenament" class="w-full border border-zinc-200 rounded-xl p-2.5 outline-none font-semibold focus:ring-2 focus:ring-zinc-900">
-              </div>
-              <div>
-                <label class="block font-semibold text-zinc-700 mb-1">Descripció del producte final</label>
-                <textarea id="plan_producte" rows="6" placeholder="Què elaborarà o demostrarà l'alumnat al final de la SdA..." class="plan-textarea"></textarea>
-              </div>
-            </div></div>
+          <div data-panel="producte" class="sda-tab-panel hidden"><div class="n-h" style="background:#ffe9a8;color:#5f4a00"><i class="bi fa-solid fa-trophy"></i><span class="q"><i class="fa-solid fa-trophy"></i></span><div class="relative min-w-0"><h2>Producte final</h2><p>Què faran o demostraran al final.</p></div></div>
+          <div class="n-t" style="background:#fff6da;color:#5f4a00"><b>Què serà</b><textarea rows="1" id="plan_producteTitol" class="big mt-2" placeholder="Ex.: El meu pla d'entrenament" onkeydown="if (event.key === 'Enter') event.preventDefault()"></textarea><div class="n-w mt-2.5" data-seeds="plan_producteTitol"><span class="text-[14.5px]">Idees:</span><button type="button" class="n-i" onclick="seSeed(this)" data-t="Torneig"><i class="fa-solid fa-plus"></i>Torneig</button><button type="button" class="n-i" onclick="seSeed(this)" data-t="Coreografia"><i class="fa-solid fa-plus"></i>Coreografia</button><button type="button" class="n-i" onclick="seSeed(this)" data-t="Circuit propi"><i class="fa-solid fa-plus"></i>Circuit propi</button><button type="button" class="n-i" onclick="seSeed(this)" data-t="Vídeo"><i class="fa-solid fa-plus"></i>Vídeo</button><button type="button" class="n-i" onclick="seSeed(this)" data-t="Joc inventat"><i class="fa-solid fa-plus"></i>Joc inventat</button></div></div>
+          <div class="n-k" style=""><h3>Com serà</h3><textarea id="plan_producte" rows="5" placeholder="Què faran, com ho presentaran i a qui…"></textarea></div><div id="seProdA"></div></div>
 
-          <div data-panel="docs" class="sda-tab-panel space-y-5 hidden">
-          <div><h2>Documents</h2><p>Tot el que fas servir en aquesta SdA.</p></div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex-1 min-w-[200px]">
-              <div class="font-semibold text-zinc-700">Documents de la SdA <span id="plan_docsCount" class="ml-1 text-[11px] font-mono font-bold text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-md">0</span></div>
-              <div class="text-[11px] text-zinc-500">Diari de l'alumne, fitxes, rúbriques, fotos… Queden guardats amb la SdA i els tindràs cada any que la facis servir. Màxim 10 MB per fitxer.</div>
-            </div>
-            <input type="file" id="plan_docsFile" multiple class="hidden" onchange="planDocFilesChosen(this)">
-            <button type="button" onclick="planDocPickFiles()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white"><i class="fa-solid fa-upload text-[10px] mr-1"></i>Pujar fitxers</button>
-          </div>
-          <div id="plan_docsList" class="space-y-2"></div>
-          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3 space-y-2">
-            <div class="font-semibold text-zinc-600"><i class="fa-solid fa-link mr-1 text-zinc-400"></i>O afegeix un enllaç (Google Drive, Docs, un vídeo…)</div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="plan_docLinkName" placeholder="Nom (ex.: Diari d'aprenentatge)" class="sm:w-1/3 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none">
-              <input id="plan_docLinkUrl" placeholder="https://drive.google.com/…" class="flex-1 border border-zinc-200 rounded-lg px-2.5 py-2 bg-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();planDocAddLink();}">
-              <button type="button" onclick="planDocAddLink()" class="px-3 py-2 rounded-lg bg-white border border-zinc-300 font-semibold text-zinc-700 hover:bg-zinc-100"><i class="fa-solid fa-plus text-[10px] mr-1"></i>Afegir</button>
-            </div>
-          </div>
-        </div>
-
+          <div data-panel="docs" class="sda-tab-panel hidden"><div class="n-h" style="background:#e4e8ee;color:#2f3a4a"><i class="bi fa-solid fa-folder-open"></i><span class="q"><i class="fa-solid fa-folder-open"></i></span><div class="relative min-w-0"><h2>Documents</h2><p>Tot el que fas servir en aquesta SdA.</p></div></div>
+          <div class="n-drop" id="seDrop"><i class="fa-solid fa-cloud-arrow-up text-[30px] text-slate-500"></i><div class="font-extrabold text-lg mt-1.5">Afegeix un document</div><p class="text-[15px] text-zinc-600 mb-3">Diari de l'alumne, fitxes, fotos… Màxim 10 MB. Es guarden amb la SdA.</p>
+            <input type="file" id="plan_docsFile" multiple class="hidden" onchange="planDocFilesChosen(this)"><div class="n-w justify-center"><button type="button" onclick="planDocPickFiles()" class="n-b d"><i class="fa-solid fa-arrow-up-from-bracket"></i>Triar un fitxer</button><button type="button" data-ui onclick="document.getElementById('seLinkBox').classList.toggle('hidden'); document.getElementById('plan_docLinkUrl').focus()" class="n-b"><i class="fa-solid fa-link"></i>Enganxar un enllaç</button></div>
+            <div id="seLinkBox" class="hidden mt-3 flex flex-col sm:flex-row gap-2 text-left"><input type="url" id="plan_docLinkUrl" data-noauto placeholder="https://…" aria-label="Enllaç" onkeydown="if(event.key==='Enter'){event.preventDefault();planDocAddLink();}"><input type="text" id="plan_docLinkName" data-noauto placeholder="Nom (opcional)" aria-label="Nom de l'enllaç"><button type="button" onclick="planDocAddLink()" class="n-b">Afegir</button></div></div>
+          <span id="plan_docsCount" class="hidden"></span><div id="plan_docsList" class="n-2"></div></div>
           <div id="seFoot" class="se-f"></div>
         </div>
       </div>
@@ -8213,16 +8026,12 @@
         const own = copyTrim && copyTrim !== currentTrim;
 
         return `
-          <span class="tg-item inline-flex items-center gap-1.5 bg-white pl-3 pr-1 py-1 rounded-xl border ${isChecked ? 'border-zinc-400' : 'border-zinc-200'} transition">
-            <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" value="${gId}" ${isChecked ? 'checked' : ''} onchange="this.closest('.tg-item').classList.toggle('border-zinc-400', this.checked)" class="target-group-checkbox rounded text-zinc-900 focus:ring-zinc-900 w-3.5 h-3.5">
-              <span class="font-semibold text-zinc-800 text-xs">${escapeHtml(group.name)}</span>
-            </label>
-            <select data-gid="${gId}" data-own="${own ? '1' : '0'}" onchange="this.dataset.own = (this.value !== document.getElementById('modalSdaTrim').value) ? '1' : '0'; this.classList.toggle('tg-own', this.dataset.own === '1')" title="Trimestre en què fas aquesta SdA amb ${escapeHtml(group.name)}"
-              class="target-group-trim ${own ? 'tg-own' : ''} text-[11px] font-bold rounded-lg border border-zinc-200 bg-zinc-50 px-1 py-0.5 outline-none">
-              ${[1, 2, 3].map(n => `<option value="${n}" ${n === t ? 'selected' : ''}>T${n}</option>`).join('')}
+          <div class="tg-item ${isChecked ? 'on' : ''}" style="--b:${groupHex(group)[0]};--i:${groupHex(group)[1]}">
+            <label><input type="checkbox" value="${gId}" ${isChecked ? 'checked' : ''} class="target-group-checkbox n-vh"><i class="fa-solid"></i><span>${escapeHtml(group.name)}</span></label>
+            <select data-gid="${gId}" data-own="${own ? '1' : '0'}" onchange="this.dataset.own = (this.value !== document.getElementById('modalSdaTrim').value) ? '1' : '0'; this.classList.toggle('tg-own', this.dataset.own === '1')" aria-label="Trimestre de ${escapeHtml(group.name)}" class="target-group-trim ${own ? 'tg-own' : ''}">
+              ${[1, 2, 3].map(n => `<option value="${n}" ${n === t ? 'selected' : ''}>${n}${['', 'r', 'n', 'r'][n]} trim.</option>`).join('')}
             </select>
-          </span>
+          </div>
         `;
       }).join('');
     }
@@ -8236,6 +8045,7 @@
 
     window.selectAllModalGroups = function(checked) {
       document.querySelectorAll('.target-group-checkbox').forEach(cb => cb.checked = checked);
+      seTouch();
     };
 
     window.closeSdaModal = function() {
@@ -8245,7 +8055,7 @@
 
     function paintSdaEtapa() {
       const et = window.appState.sdaEditorEtapa || 'eso';
-      const on = 'px-2.5 py-0.5 rounded-md bg-zinc-900 text-white shadow-subtle', off = 'px-2.5 py-0.5 rounded-md text-zinc-500';
+      const on = 'active', off = '';
       const a = document.getElementById('sdaEtapaEso'), b = document.getElementById('sdaEtapaBatx');
       if (a) a.className = et === 'eso' ? on : off;
       if (b) b.className = et === 'batx' ? on : off;
@@ -8276,14 +8086,16 @@
         const box = document.getElementById(`crit_box_${ce.id}`); if (!box) return;
         const sel = new Set(Array.from(box.querySelectorAll('input[type=checkbox]:checked')).map(i => i.value));
         const list = getCriteriaForCe(ce.id);
-        box.innerHTML = list.length ? list.map(crit => `
-          <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-zinc-50 cursor-pointer text-zinc-700">
-            <input type="checkbox" name="crit_checkbox_${ce.id}" value="${crit.code}" ${sel.has(crit.code) ? 'checked' : ''} class="rounded text-zinc-900 focus:ring-zinc-900 mt-0.5">
-            <span class="text-[11px] leading-snug"><b class="font-mono text-zinc-900">${crit.code}:</b> ${crit.label.replace(crit.code + '. ', '')}</span>
-          </label>`).join('') : '<span class="text-[11px] text-zinc-400 italic p-1 block">Sense criteris creats per aquesta competència.</span>';
+        box.innerHTML = list.length ? list.map(crit => critRowHtml(ce.id, crit, sel.has(crit.code))).join('') : '<span class="text-[15px]">Sense criteris creats per aquesta competència.</span>';
       });
       if (typeof renderSaberPicker === 'function') { window.appState.saberLevel = null; renderSaberPicker(); }
     };
+    const critRowHtml = (ceId, crit, on) => `<label class="crit"><input type="checkbox" name="crit_checkbox_${ceId}" value="${escapeHtml(crit.code)}" ${on ? 'checked' : ''} class="n-vh"><i class="fa-solid"></i><span><b>${escapeHtml(crit.code)}</b> ${escapeHtml(crit.label.replace(crit.code + '. ', ''))}</span></label>`;
+    const oaRowHtml = (ceId, oaId, label, weight) => `<textarea rows="1" class="oa-t" placeholder="Què ha de saber fer l'alumne?" aria-label="Objectiu" onkeydown="if (event.key === 'Enter') event.preventDefault()">${escapeHtml(label || '')}</textarea>
+        <button type="button" data-ui onclick="editOaRubric('${ceId}', this)" class="oa-rub-btn ${oaRubClass(ceId, oaId)}">${oaRubText(ceId, oaId)}</button>
+        <span class="n-s w" title="Quant pesa dins la ${ceId}"><button type="button" data-ui onclick="seInc(this,-5)" aria-label="Menys pes"><i class="fa-solid fa-minus"></i></button><input type="number" value="${weight}" min="0" max="100" aria-label="Pes dins la ${ceId}"><button type="button" data-ui onclick="seInc(this,5)" aria-label="Més pes"><i class="fa-solid fa-plus"></i></button></span>
+        <span class="oa-of" title="Quant val de la nota de la SdA"></span>
+        <button type="button" onclick="if (!this.parentElement.querySelector('.oa-t').value.trim() || confirm('Vols treure aquest objectiu?')) { this.parentElement.remove(); updateModalWeightSum(); }" class="n-x" aria-label="Treure l'objectiu"><i class="fa-regular fa-trash-can"></i></button>`;
     function renderModalCeCards(sda) {
       window.appState.lastCritCycle = curStage() === 'batx' ? null : curCycle();
       // Esborrany de rúbriques dels OAs mentre s'edita la SdA: { 'CE1|oa1': { NA, EPA, AS, AN, AE } }
@@ -8296,58 +8108,17 @@
         const currentCriteriaCodes = (conf.curricularCriteria || "").split(/[-,\s]+/).map(c => c.trim()).filter(c => c.length > 0);
 
         return `
-          <div class="border border-zinc-200/80 rounded-2xl p-4 bg-zinc-50/50" id="ce_card_${ce.id}">
-            <div class="flex items-center justify-between gap-4">
-              <label class="flex items-center gap-2.5 cursor-pointer font-bold text-zinc-900">
-                <input type="checkbox" id="check_${ce.id}" ${conf.active ? 'checked' : ''} onchange="toggleCeInModal('${ce.id}')" class="rounded text-zinc-900 focus:ring-zinc-900 w-4 h-4">
-                <span>${ce.name}</span>
-              </label>
-              <div class="flex items-center gap-1.5">
-                <span class="text-zinc-400 font-medium text-xs">Pes:</span>
-                <input type="number" id="weight_${ce.id}" value="${conf.weight || 0}" min="0" max="100" ${!conf.active ? 'disabled' : ''} onchange="updateModalWeightSum()" class="w-16 p-1.5 border border-zinc-300 rounded-xl text-center font-mono font-bold text-zinc-900 bg-white focus:ring-2 focus:ring-zinc-900 outline-none text-xs">
-                <span class="text-zinc-400 font-mono text-xs">%</span>
-              </div>
+          <div class="ce-c ${conf.active ? 'on' : ''}" id="ce_card_${ce.id}" style="--b:${SE_CE[ce.id] || SE_BLOC[0]}">
+            <div class="ce-h flex items-center gap-2.5">
+              <label class="h"><input type="checkbox" id="check_${ce.id}" ${conf.active ? 'checked' : ''} onchange="toggleCeInModal('${ce.id}')" class="n-vh"><i class="off-only fa-solid fa-plus text-[13px]"></i><b>${ce.id}</b><span>${escapeHtml(ce.name.replace(/^CE\d+[.:]?\s*/, ''))}</span></label>
+              <span class="n-s w on-only"><button type="button" data-ui onclick="seInc(this,-5)" aria-label="Menys pes"><i class="fa-solid fa-minus"></i></button><input type="number" id="weight_${ce.id}" value="${conf.weight || 0}" min="0" max="100" ${!conf.active ? 'disabled' : ''} onchange="updateModalWeightSum()" aria-label="Pes de la ${ce.id}"><span>%</span><button type="button" data-ui onclick="seInc(this,5)" aria-label="Més pes"><i class="fa-solid fa-plus"></i></button></span>
+              <button type="button" data-ui onclick="seDropCe('${ce.id}')" class="n-x on-only !text-inherit" aria-label="Treure la ${ce.id}"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <div id="details_${ce.id}" class="mt-3 pl-6 space-y-3.5 ${!conf.active ? 'hidden' : ''}">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="font-semibold text-zinc-700 text-xs">Criteris d'Avaluació Registrats:</label>
-                  <button type="button" onclick="openCriteriaModal('${ce.id}')" class="text-[11px] font-semibold text-zinc-500 hover:text-zinc-900 underline flex items-center gap-1">
-                    <i class="fa-solid fa-pen-to-square text-[10px]"></i> Modificar catàleg
-                  </button>
-                </div>
-                <div id="crit_box_${ce.id}" class="bg-white border border-zinc-200 rounded-xl p-2 space-y-1 max-h-36 overflow-y-auto">
-                  ${availableCriteria.length > 0 ? availableCriteria.map(crit => `
-                    <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-zinc-50 cursor-pointer text-zinc-700">
-                      <input type="checkbox" name="crit_checkbox_${ce.id}" value="${crit.code}" ${currentCriteriaCodes.includes(crit.code) ? 'checked' : ''} class="rounded text-zinc-900 focus:ring-zinc-900 mt-0.5">
-                      <span class="text-[11px] leading-snug"><b class="font-mono text-zinc-900">${crit.code}:</b> ${crit.label.replace(crit.code + '. ', '')}</span>
-                    </label>
-                  `).join('') : '<span class="text-[11px] text-zinc-400 italic p-1 block">Sense criteris creats per aquesta competència.</span>'}
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-1.5">
-                  <span class="font-medium text-zinc-600 text-xs">Objectius d'Aprenentatge (OAs):</span>
-                  <button type="button" onclick="addOaToModal('${ce.id}')" class="text-zinc-900 hover:text-zinc-600 font-semibold text-xs flex items-center gap-1">
-                    <i class="fa-solid fa-plus text-[10px]"></i> Afegir OA
-                  </button>
-                </div>
-                <div id="oas_box_${ce.id}" class="space-y-2">
-                  ${(conf.oas || []).map((oa, idx) => `
-                    <div class="flex items-center gap-2 modal-oa-item" data-id="${oa.id || 'oa_' + idx}">
-                      <input type="text" value="${oa.label || ''}" placeholder="Descripció..." class="flex-1 p-1.5 border border-zinc-200 rounded-xl bg-white text-xs outline-none">
-                      <input type="number" value="${oa.weight !== undefined ? oa.weight : 25}" min="0" max="100" class="w-14 p-1.5 border border-zinc-200 rounded-xl text-center text-xs font-mono font-semibold">
-                      <span class="text-zinc-400 font-mono text-[11px]">%</span>
-                      <button type="button" onclick="editOaRubric('${ce.id}', this)" title="Rúbrica d'aquest objectiu" class="oa-rub-btn shrink-0 px-2 py-1 rounded-lg border text-[10px] font-bold ${oaRubClass(ce.id, oa.id || 'oa_' + idx)}"><i class="fa-solid fa-table-list mr-0.5"></i>Rúbrica</button>
-                      <button type="button" onclick="this.parentElement.remove(); updateModalWeightSum();" class="text-zinc-400 hover:text-rose-500 p-1">
-                        <i class="fa-regular fa-trash-can"></i>
-                      </button>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
+            <div id="details_${ce.id}" class="${!conf.active ? 'hidden' : ''}">
+              <div id="crit_box_${ce.id}" class="fold mt-2">${availableCriteria.length ? availableCriteria.map(crit => critRowHtml(ce.id, crit, currentCriteriaCodes.includes(crit.code))).join('') : '<span class="text-[15px]">Sense criteris creats per aquesta competència.</span>'}</div>
+              <div class="flex flex-wrap gap-x-5"><button type="button" data-ui data-fold="crit_box_${ce.id}" data-lab="Veure tots els criteris" onclick="seFold(this)" class="ce-l"></button><button type="button" data-ui onclick="openCriteriaModal('${ce.id}')" class="ce-l">Editar els criteris</button></div>
+              <div class="flex items-center justify-between mt-1.5"><b class="font-extrabold">Objectius</b><button type="button" onclick="addOaToModal('${ce.id}')" class="ce-l"><i class="fa-solid fa-plus"></i>Afegir</button></div>
+              <div id="oas_box_${ce.id}">${(conf.oas || []).map((oa, idx) => `<div class="modal-oa-item" data-id="${escapeHtml(oa.id || 'oa_' + idx)}">${oaRowHtml(ce.id, oa.id || 'oa_' + idx, oa.label, oa.weight !== undefined ? oa.weight : 25)}</div>`).join('')}</div>
             </div>
           </div>
         `;
@@ -8370,36 +8141,17 @@
       const box = document.getElementById(`oas_box_${ceId}`);
       if (!box) return;
       const div = document.createElement('div');
-      div.className = "flex items-center gap-2 modal-oa-item";
-      div.setAttribute('data-id', 'oa_' + Date.now());
-      div.innerHTML = `
-        <input type="text" placeholder="Descripció..." class="flex-1 p-1.5 border border-zinc-200 rounded-xl bg-white text-xs outline-none">
-        <input type="number" value="25" min="0" max="100" class="w-14 p-1.5 border border-zinc-200 rounded-xl text-center text-xs font-mono font-semibold">
-        <span class="text-zinc-400 font-mono text-[11px]">%</span>
-        <button type="button" onclick="editOaRubric('${ceId}', this)" title="Rúbrica d'aquest objectiu" class="oa-rub-btn shrink-0 px-2 py-1 rounded-lg border text-[10px] font-bold ${oaRubClass(ceId, null)}"><i class="fa-solid fa-table-list mr-0.5"></i>Rúbrica</button>
-        <button type="button" onclick="this.parentElement.remove(); updateModalWeightSum();" class="text-zinc-400 hover:text-rose-500 p-1">
-          <i class="fa-regular fa-trash-can"></i>
-        </button>
-      `;
+      div.className = 'modal-oa-item';
+      const oaId = 'oa_' + Date.now();
+      div.setAttribute('data-id', oaId);
+      const rest = 100 - Array.from(box.querySelectorAll('.modal-oa-item input[type=number]')).reduce((a, x) => a + (parseFloat(x.value) || 0), 0);
+      div.innerHTML = oaRowHtml(ceId, oaId, '', rest > 0 ? rest : 25);
       box.appendChild(div);
+      div.querySelector('.oa-t').focus();
     };
 
     window.updateModalWeightSum = function() {
-      let sum = 0;
-      CES().forEach(ce => {
-        const chk = document.getElementById(`check_${ce.id}`);
-        const wEl = document.getElementById(`weight_${ce.id}`);
-        if (chk && chk.checked && wEl) {
-          sum += parseFloat(wEl.value) || 0;
-        }
-      });
-      const badge = document.getElementById('modalWeightSumBadge');
-      if (badge) {
-        badge.textContent = `Total: ${sum}%`;
-        badge.className = sum === 100 
-          ? "text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200" 
-          : "text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 ring-1 ring-amber-200";
-      }
+      if (se && seOpen()) seDecor();
     };
 
     window.saveSdaFromModal = function(openPosterAfter = false) {
@@ -8438,7 +8190,7 @@
           const oas = [];
           
           document.querySelectorAll(`#oas_box_${ce.id} .modal-oa-item`).forEach(el => {
-            const inputs = el.querySelectorAll('input');
+            const inputs = el.querySelectorAll('.oa-t, input');
             if (inputs && inputs.length >= 2) {
               oas.push({
                 id: el.getAttribute('data-id') || ('oa_' + Date.now()),
@@ -8520,6 +8272,7 @@
             etapa: etapaSda
           };
           if (window.appState.modalSourceSda && window.appState.modalSourceSda.icon) targetSda.icon = window.appState.modalSourceSda.icon;
+          if (window.appState.modalSourceSda && window.appState.modalSourceSda.color) targetSda.color = window.appState.modalSourceSda.color;
           grp.sdas.push(targetSda);
           created[gId] = targetSda.id;
         } else {
@@ -8534,6 +8287,8 @@
         }
 
         targetSda.linkId = linkId;
+        const LK = window.appState.lookDraft || {};
+        ['icon', 'color'].forEach(k => { if (k in LK) { if (LK[k]) targetSda[k] = LK[k]; else delete targetSda[k]; } });
         if (!isEditing && window.appState.modalSharedFrom) targetSda.sharedFrom = window.appState.modalSharedFrom;
         if (gId === window.appData.activeGroupId) activeGroupSdaId = targetSda.id;
         savedCopies.push({ gId, sda: targetSda });
@@ -9745,9 +9500,8 @@
       const cont = document.getElementById(`plan_chips_${field}`);
       if (!cont) return;
       const sel = new Set(selected || []);
-      cont.innerHTML = PLAN_CHIP_FIELDS[field].map(opt => `
-        <label class="plan-chip"><input type="checkbox" name="plan_${field}" value="${escapeHtml(opt)}" ${sel.has(opt) ? 'checked' : ''}><span>${escapeHtml(opt)}</span></label>
-      `).join('');
+      const opts = [...PLAN_CHIP_FIELDS[field], ...[...sel].filter(x => !PLAN_CHIP_FIELDS[field].includes(x))]; // el que ja estava desat no es perd mai
+      cont.innerHTML = opts.map(opt => { const m = field === 'ods' && /^(\d+) (.+)$/.exec(opt); return `<label class="plan-chip"><input type="checkbox" name="plan_${field}" value="${escapeHtml(opt)}" ${sel.has(opt) ? 'checked' : ''}><span><i class="fa-solid fa-check"></i>${m ? `<b>${m[1]}</b>${escapeHtml(m[2])}` : escapeHtml(opt)}</span></label>`; }).join('');
     }
 
 
@@ -10048,60 +9802,31 @@
       const chosen = new Set(currentPlanSabers().map(s => s.text));
       const open = window.appState.saberOpen || {};
       const custom = getCustomSabers();
+      const q = ((document.getElementById('plan_saberSearch') || {}).value || '').trim(), norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), hit = t => !q || norm(t).includes(norm(q));
       const chip = (bloc, text, removable = false) => {
-        const on = chosen.has(text);
-        const t = escapeHtml(JSON.stringify(text)), b = escapeHtml(JSON.stringify(bloc));
-        return `<span class="inline-flex items-stretch rounded-xl border overflow-hidden ${on ? 'bg-zinc-900 border-zinc-900 text-white' : 'bg-white border-zinc-200 text-zinc-700 hover:border-zinc-400'}">
-          <button type="button" onclick="pickSaber(${b}, ${t})" class="text-left text-[11px] leading-snug px-2.5 py-1.5 font-medium">${on ? '<i class="fa-solid fa-check text-[9px] mr-1"></i>' : '<i class="fa-solid fa-plus text-[9px] mr-1 opacity-40"></i>'}${escapeHtml(text)}</button>
-          ${removable ? `<button type="button" onclick="removeCustomSaber(${t})" title="Treure dels meus sabers" class="px-1.5 border-l ${on ? 'border-zinc-700 text-zinc-400' : 'border-zinc-200 text-zinc-300 hover:text-rose-500'}"><i class="fa-solid fa-xmark text-[10px]"></i></button>` : ''}
-        </span>`;
+        const on = chosen.has(text), t = escapeHtml(JSON.stringify(text)), b = escapeHtml(JSON.stringify(bloc));
+        return `<div class="flex gap-1.5"><button type="button" onclick="pickSaber(${b}, ${t})" aria-pressed="${on}" class="sb-i ${on ? 'on' : ''}"><i class="fa-solid ${on ? 'fa-check' : 'fa-plus'} text-[13px]"></i><span>${escapeHtml(text)}</span></button>${removable ? `<button type="button" data-ui onclick="removeCustomSaber(${t})" class="n-x" aria-label="Treure dels meus sabers"><i class="fa-solid fa-xmark"></i></button>` : ''}</div>`;
       };
-      box.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-[11px] text-zinc-500"><i class="fa-solid fa-hand-pointer mr-1"></i>Toca un saber per afegir-lo o treure'l</span>
-          <div class="inline-flex rounded-lg bg-zinc-100 p-0.5 text-[11px] font-semibold border border-zinc-200">
-            ${(curStage() === 'batx' ? [['12', '1r Batxillerat']] : [['12', '1r i 2n'], ['34', '3r i 4t'], ['all', 'Tots']]).map(([k, l]) => `<button type="button" onclick="setSaberLevel('${k}')" class="px-2.5 py-1 rounded-md ${level === k ? 'bg-white shadow-subtle text-zinc-900' : 'text-zinc-500'}">${l}</button>`).join('')}
-          </div>
-        </div>
-        <div class="space-y-1.5">
-          ${sabersCatalog().map((B, i) => {
-            const mine = custom.filter(c => c.bloc === B.bloc);
-            const nSel = currentPlanSabers().filter(s => s.bloc === B.bloc).length;
-            const isOpen = open[i] !== undefined ? open[i] : i === 0;
-            return `<div class="border border-zinc-200 rounded-xl bg-zinc-50/60">
-              <button type="button" onclick="toggleSaberBloc(${i})" class="w-full flex items-center gap-2 px-3 py-2 text-left">
-                <i class="fa-solid fa-chevron-${isOpen ? 'down' : 'right'} text-[9px] text-zinc-400 w-3"></i>
-                <span class="flex-1 text-xs font-bold text-zinc-800">${escapeHtml(B.bloc)}</span>
-                ${nSel ? `<span class="text-[10px] font-bold font-mono bg-zinc-900 text-white rounded-md px-1.5 py-0.5">${nSel}</span>` : ''}
-              </button>
-              ${isOpen ? `<div class="px-3 pb-3 space-y-2.5">
-                ${B.groups.map(G => {
-                  const items = level === '12' ? G.c12 : level === '34' ? G.c34 : [...new Set([...G.c12, ...G.c34])];
-                  if (!items.length) return '';
-                  return `<div><div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">${escapeHtml(G.name)}</div>
-                    <div class="flex flex-wrap gap-1.5">${items.map(t => chip(B.bloc, t)).join('')}</div></div>`;
-                }).join('')}
-                ${mine.length ? `<div><div class="text-[10px] font-bold uppercase tracking-wider text-amber-600 mb-1"><i class="fa-solid fa-star mr-1"></i>Els meus sabers</div>
-                  <div class="flex flex-wrap gap-1.5">${mine.map(c => chip(B.bloc, c.text, true)).join('')}</div></div>` : ''}
-              </div>` : ''}
-            </div>`;
-          }).join('')}
-        </div>`;
+      const seg = document.getElementById('seSl'); if (seg) seg.innerHTML = (curStage() === 'batx' ? [['12', '1r Batx.']] : [['12', '1r i 2n'], ['34', '3r i 4t'], ['all', 'Tots']]).map(([k, l]) => `<button type="button" data-ui onclick="setSaberLevel('${k}')" class="${level === k ? 'active' : ''}">${l}</button>`).join('');
+      const IC = [/saludable/i, 'heart-pulse', /situacions motrius/i, 'bolt', /expressives/i, 'masks-theater', /entorn/i, 'tree', /valors/i, 'handshake', /./, 'flag'], ic = b => { for (let k = 0; k < IC.length; k += 2) if (IC[k].test(b)) return IC[k + 1]; };
+      box.innerHTML = sabersCatalog().map((B, i) => {
+        const mine = custom.filter(c => c.bloc === B.bloc && hit(c.text)), nSel = currentPlanSabers().filter(s => s.bloc === B.bloc).length, isOpen = q ? true : !!open[i];
+        const gr = B.groups.map(G => { const items = (level === '12' ? G.c12 : level === '34' ? G.c34 : [...new Set([...G.c12, ...G.c34])]).filter(hit); return items.length ? `<div class="grid gap-1.5"><b class="text-[15px]">${escapeHtml(G.name)}</b>${items.map(t => chip(B.bloc, t)).join('')}</div>` : ''; }).join('');
+        if (q && !gr && !mine.length) return '';
+        return `<div class="sb-b" style="${saberTint(B.bloc)}"><button type="button" data-ui onclick="toggleSaberBloc(${i})" aria-expanded="${isOpen}"><i class="fa-solid fa-${ic(B.bloc)} w-6 text-center text-lg"></i><span class="flex-1">${escapeHtml(B.bloc)}</span>${nSel ? `<b class="bg-white rounded-[9px] px-2.5 py-0.5">${nSel}</b>` : ''}<i class="fa-solid fa-chevron-${isOpen ? 'up' : 'down'} text-sm"></i></button>${isOpen ? `<div class="px-3 pb-3 grid gap-3">${gr}${mine.length ? `<div class="grid gap-1.5"><b class="text-[15px]"><i class="fa-solid fa-star mr-1"></i>Els meus sabers</b>${mine.map(c => chip(B.bloc, c.text, true)).join('')}</div>` : ''}</div>` : ''}</div>`;
+      }).join('') || '<p class="text-[15px] text-zinc-600">No hi ha cap saber amb aquesta paraula.</p>';
+      if (se && seOpen()) seDecor();
     }
     window.renderSaberPicker = renderSaberPicker;
 
     window.addPlanSaberRow = function(saber = null) {
       const list = document.getElementById('plan_sabersList');
       const row = document.createElement('div');
-      row.className = 'plan-saber-row flex flex-col sm:flex-row gap-2 bg-zinc-50 border border-zinc-200 rounded-xl p-2';
-      row.innerHTML = `
-        <select class="plan-saber-bloc sm:w-64 border border-zinc-200 rounded-lg p-1.5 bg-white text-[11px] font-semibold outline-none">
-          ${sabersBlocs().map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('')}
-        </select>
-        <input type="text" class="plan-saber-text flex-1 border border-zinc-200 rounded-lg p-1.5 bg-white text-xs outline-none" placeholder="Ex: Escalfament general i específic, autonomia en la seva execució">
-        <button type="button" onclick="saveSaberToCatalog(this)" title="Desar als meus sabers (per triar-lo amb un clic a altres SdA)" class="text-zinc-300 hover:text-amber-500 px-1.5"><i class="fa-regular fa-star"></i></button>
-        <button type="button" onclick="this.parentElement.remove(); renderSaberPicker();" class="text-zinc-400 hover:text-rose-500 px-2"><i class="fa-regular fa-trash-can"></i></button>
-      `;
+      row.className = 'plan-saber-row';
+      row.innerHTML = `<select class="plan-saber-bloc" aria-label="Bloc del saber" title="Canviar de bloc">${sabersBlocs().map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('')}</select>
+        <textarea rows="1" class="plan-saber-text" placeholder="Escriu el saber" onkeydown="if (event.key === 'Enter') event.preventDefault()"></textarea>
+        <button type="button" data-ui onclick="saveSaberToCatalog(this)" title="Desar als meus sabers, per triar-lo amb un toc a altres SdA" aria-label="Desar als meus sabers" class="n-x"><i class="fa-regular fa-star"></i></button>
+        <button type="button" onclick="this.parentElement.remove(); renderSaberPicker();" class="n-x" aria-label="Treure el saber"><i class="fa-solid fa-xmark"></i></button>`;
       list.appendChild(row);
       if (saber) {
         row.querySelector('.plan-saber-bloc').value = sabersBlocs().includes(saber.bloc) ? saber.bloc : sabersBlocs()[0];
@@ -10116,21 +9841,9 @@
     window.addPlanActivityRow = function(act = null) {
       const list = document.getElementById('plan_activitatsList');
       const row = document.createElement('div');
-      row.className = 'plan-act-row bg-zinc-50 border border-zinc-200 rounded-xl p-2.5 space-y-2';
-      row.innerHTML = `
-        <div class="flex flex-wrap gap-2 items-center">
-          <select class="plan-act-fase border border-zinc-200 rounded-lg p-1.5 bg-white text-[11px] font-semibold outline-none">
-            ${PLAN_FASES.map(f => `<option value="${f.id}">${f.name}</option>`).join('')}
-          </select>
-          <input type="text" class="plan-act-titol flex-1 min-w-[160px] border border-zinc-200 rounded-lg p-1.5 bg-white text-xs font-semibold outline-none" placeholder="Títol de l'activitat">
-          <div class="flex items-center gap-1">
-            <input type="number" min="0" step="0.5" class="plan-act-ses w-14 border border-zinc-200 rounded-lg p-1.5 bg-white text-xs text-center font-mono font-bold outline-none" oninput="updatePlanSessionsBadge()">
-            <span class="text-[11px] text-zinc-400">ses.</span>
-          </div>
-          <button type="button" onclick="this.closest('.plan-act-row').remove(); updatePlanSessionsBadge();" class="text-zinc-400 hover:text-rose-500 px-1"><i class="fa-regular fa-trash-can"></i></button>
-        </div>
-        <textarea rows="2" class="plan-act-desc plan-textarea" placeholder="Descripció breu: què fan, com s'organitzen..."></textarea>
-      `;
+      row.className = 'plan-act-row';
+      row.innerHTML = `<div class="h"><select class="plan-act-fase" aria-label="Fase">${PLAN_FASES.map(f => `<option value="${f.id}">${f.name}</option>`).join('')}</select><input type="text" class="plan-act-titol" placeholder="Nom de l'activitat" aria-label="Nom de l'activitat"><span class="n-s w" title="Sessions"><button type="button" data-ui onclick="seInc(this,-1)" aria-label="Una sessió menys"><i class="fa-solid fa-minus"></i></button><input type="number" min="0" step="0.5" class="plan-act-ses" oninput="updatePlanSessionsBadge()" aria-label="Sessions"><button type="button" data-ui onclick="seInc(this,1)" aria-label="Una sessió més"><i class="fa-solid fa-plus"></i></button></span><button type="button" data-ui onclick="seDelAct(this)" class="n-x !text-inherit" aria-label="Treure l'activitat"><i class="fa-regular fa-trash-can"></i></button></div>
+        <textarea rows="1" class="plan-act-desc" placeholder="Què fan i com s'organitzen?"></textarea>`;
       list.appendChild(row);
       if (act) {
         row.querySelector('.plan-act-fase').value = act.fase || 'desenvolupament';
@@ -10196,34 +9909,16 @@
     window.addPlanSesRow = function(ses = null, open = false) {
       const list = document.getElementById('plan_sesList');
       const row = document.createElement('details');
-      row.className = 'plan-ses-row bg-zinc-50 border border-zinc-200 rounded-xl overflow-hidden';
+      row.className = 'plan-ses-row';
       if (open) row.open = true;
-      row.innerHTML = `
-        <summary class="flex items-center gap-2 px-3 py-2.5 cursor-pointer select-none list-none">
-          <span class="plan-ses-num w-6 h-6 rounded-lg bg-zinc-900 text-white text-[11px] font-mono font-bold flex items-center justify-center shrink-0">1</span>
-          <span class="plan-ses-head flex-1 min-w-0 truncate font-semibold text-zinc-800">Sessió sense títol</span>
-          <span class="plan-ses-tot text-[10px] font-mono text-zinc-400"></span>
-          <button type="button" onclick="event.preventDefault(); movePlanSes(this, -1)" class="text-zinc-400 hover:text-zinc-900 px-1" title="Pujar"><i class="fa-solid fa-arrow-up text-[10px]"></i></button>
-          <button type="button" onclick="event.preventDefault(); movePlanSes(this, 1)" class="text-zinc-400 hover:text-zinc-900 px-1" title="Baixar"><i class="fa-solid fa-arrow-down text-[10px]"></i></button>
-          <button type="button" onclick="event.preventDefault(); dupPlanSes(this)" class="text-zinc-400 hover:text-zinc-900 px-1" title="Duplicar"><i class="fa-regular fa-copy text-[10px]"></i></button>
-          <button type="button" onclick="event.preventDefault(); if (confirm('Esborrar aquesta sessió?')) { this.closest('.plan-ses-row').remove(); renumberPlanSes(); }" class="text-zinc-400 hover:text-rose-500 px-1" title="Esborrar"><i class="fa-regular fa-trash-can text-[11px]"></i></button>
-        </summary>
-        <div class="px-3 pb-3 space-y-2 border-t border-zinc-200 pt-2.5 bg-white">
-          <div class="flex flex-wrap gap-2">
-            <input type="text" class="plan-ses-title flex-1 min-w-[180px] border border-zinc-200 rounded-lg p-2 text-xs font-semibold outline-none focus:ring-2 focus:ring-zinc-900" placeholder="Títol de la sessió" oninput="updatePlanSesHead(this.closest('.plan-ses-row'))">
-            <select class="plan-ses-act border border-zinc-200 rounded-lg p-2 bg-white text-[11px] outline-none max-w-[220px]" onfocus="this.innerHTML = planSesActOptions(parseInt(this.value))">${planSesActOptions(-1)}</select>
-          </div>
-          <input type="text" class="plan-ses-obj w-full border border-zinc-200 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-zinc-900" placeholder="Objectiu de la sessió">
-          ${SESSION_PARTS.map(pp => `
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="font-semibold text-zinc-700"><i class="fa-solid ${pp.icon} text-[10px] text-zinc-400 mr-1"></i>${pp.label}</span>
-                <input type="number" min="0" class="plan-ses-min plan-ses-min-${pp.id} w-14 border border-zinc-200 rounded-lg p-1 text-[11px] text-center font-mono outline-none" value="${pp.def}" oninput="updatePlanSesHead(this.closest('.plan-ses-row'))"><span class="text-[10px] text-zinc-400">min</span>
-              </div>
-              <textarea rows="${pp.id === 'principal' ? 3 : 2}" class="plan-ses-txt-${pp.id} plan-textarea" placeholder="${pp.ph}"></textarea>
-            </div>`).join('')}
-          <input type="text" class="plan-ses-mat w-full border border-zinc-200 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-zinc-900" placeholder="Material i espai">
-        </div>`;
+      row.innerHTML = `<summary><span class="plan-ses-num">1</span><span class="plan-ses-head">Sessió sense títol</span><span class="plan-ses-tot"></span>
+          <button type="button" onclick="event.preventDefault(); movePlanSes(this, -1)" class="n-x mv !text-inherit" aria-label="Pujar"><i class="fa-solid fa-arrow-up"></i></button><button type="button" onclick="event.preventDefault(); movePlanSes(this, 1)" class="n-x mv !text-inherit" aria-label="Baixar"><i class="fa-solid fa-arrow-down"></i></button><button type="button" onclick="event.preventDefault(); dupPlanSes(this)" class="n-x mv !text-inherit" aria-label="Duplicar"><i class="fa-regular fa-copy"></i></button>
+          <button type="button" onclick="event.preventDefault(); if (confirm('Esborrar aquesta sessió?')) { this.closest('.plan-ses-row').remove(); renumberPlanSes(); }" class="n-x !text-inherit" aria-label="Esborrar"><i class="fa-regular fa-trash-can"></i></button></summary>
+        <div><div class="n-2 !gap-2.5"><input type="text" class="plan-ses-title" placeholder="Títol de la sessió" aria-label="Títol de la sessió" oninput="updatePlanSesHead(this.closest('.plan-ses-row'))"><select class="plan-ses-act" aria-label="Activitat" onfocus="this.innerHTML = planSesActOptions(parseInt(this.value))">${planSesActOptions(-1)}</select></div>
+          <input type="text" class="plan-ses-obj" placeholder="Objectiu de la sessió" aria-label="Objectiu de la sessió">
+          ${SESSION_PARTS.map(pp => `<div><div class="pl"><i class="fa-solid ${pp.icon} w-5 text-center text-zinc-500"></i><span class="flex-1">${pp.label}</span><input type="number" min="0" class="plan-ses-min plan-ses-min-${pp.id} !w-[62px] !py-1.5 !px-1 text-center" value="${pp.def}" aria-label="Minuts" oninput="updatePlanSesHead(this.closest('.plan-ses-row'))"><span class="font-medium">min</span></div><textarea rows="${pp.id === 'principal' ? 3 : 2}" class="plan-ses-txt-${pp.id}" placeholder="${pp.ph}"></textarea></div>`).join('')}
+          <input type="text" class="plan-ses-mat" placeholder="Material i espai" aria-label="Material i espai"></div>`;
+      row.addEventListener('toggle', () => { if (row.open) row.querySelectorAll('textarea').forEach(seGrow); });
       list.appendChild(row);
       if (ses) {
         row.querySelector('.plan-ses-title').value = ses.title || '';
@@ -10269,7 +9964,7 @@
       let total = 0;
       document.querySelectorAll('#plan_activitatsList .plan-act-ses').forEach(i => total += parseFloat(i.value) || 0);
       const badge = document.getElementById('plan_activitatsSessionsBadge');
-      if (badge) badge.textContent = `${total} sessions`;
+      if (badge) badge.textContent = total ? `${String(total).replace('.', ',')} ${total === 1 ? 'sessió' : 'sessions'}` : '';
     };
 
     function fillPlanEditor(plan) {
@@ -10393,17 +10088,9 @@
       const box = document.getElementById('plan_docsList'); if (!box) return;
       const list = window.appState.sdaDocsDraft || [];
       const cnt = document.getElementById('plan_docsCount'); if (cnt) cnt.textContent = list.length;
-      box.innerHTML = list.length ? list.map(d => { const [ic, col] = docIcon(d); return `
-        <div class="flex items-center gap-3 bg-white border border-zinc-200 rounded-xl px-3 py-2.5">
-          <i class="${ic} ${col} text-lg w-5 text-center"></i>
-          <div class="flex-1 min-w-0">
-            <input value="${escapeHtml(d.name || '')}" onchange="planDocRename('${d.id}', this.value)" class="w-full font-semibold text-zinc-800 bg-transparent outline-none focus:bg-zinc-50 rounded px-1 -mx-1 text-[13px]">
-            <div class="text-[10px] text-zinc-400 truncate">${d.kind === 'link' ? escapeHtml(d.url || '') : `${fmtSize(d.size)}${d.pending ? ' · <span class="text-amber-600 font-semibold">pujant…</span>' : ''}`}</div>
-          </div>
-          <button type="button" onclick="openSdaDocItem(null, '${d.id}')" class="w-8 h-8 rounded-lg text-zinc-500 hover:bg-zinc-100" title="Obrir"><i class="fa-solid fa-up-right-from-square text-xs"></i></button>
-          <button type="button" onclick="planDocRemove('${d.id}')" class="w-8 h-8 rounded-lg text-rose-400 hover:bg-rose-50 hover:text-rose-600" title="Treure de la SdA"><i class="fa-regular fa-trash-can text-xs"></i></button>
-        </div>`; }).join('')
-        : '<div class="text-center text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-6">Encara no hi ha documents. Puja el diari, fitxes, rúbriques, vídeos curts… o afegeix un enllaç de Drive.</div>';
+      box.innerHTML = list.map(d => { const [ic] = docIcon(d), ti = d.kind === 'link' ? '#c9e0fd;color:#1e3a8a' : /pdf/.test(ic) ? '#fcd3de;color:#881337' : /image|video/.test(ic) ? '#d3f3dd;color:#14532d' : /word/.test(ic) ? '#dbe4fb;color:#1e2a63' : '#fdeed0;color:#7c4a03'; return `<div class="n-doc"><span style="background:${ti}"><i class="${ic}"></i></span><div class="flex-1 min-w-0"><input type="text" value="${escapeHtml(d.name || '')}" onchange="planDocRename('${d.id}', this.value)" aria-label="Nom del document"><div class="text-[14px] text-zinc-600 truncate">${d.kind === 'link' ? escapeHtml(d.url || '') : `${fmtSize(d.size)}${d.pending ? ' · <b class="text-amber-800">pujant…</b>' : ''}`}</div></div>
+        <button type="button" data-ui onclick="openSdaDocItem(null, '${d.id}')" class="n-x" aria-label="Obrir"><i class="fa-solid fa-up-right-from-square"></i></button><button type="button" onclick="planDocRemove('${d.id}')" class="n-x" aria-label="Treure de la SdA"><i class="fa-regular fa-trash-can"></i></button></div>`; }).join('');
+      if (se && seOpen()) sePaint();
     }
     window.renderPlanDocs = renderPlanDocs;
     window.planDocRename = function(id, v) { const d = (window.appState.sdaDocsDraft || []).find(x => x.id === id); if (d && v.trim()) d.name = v.trim(); };
@@ -10432,7 +10119,7 @@
           try { await window.cloudFilePut(key, rec, false); } catch (e) { console.warn(e); alert(`No s'ha pogut pujar «${file.name}» al núvol. De moment queda guardat en aquest dispositiu.`); }
           delete doc.pending;
         }
-        renderPlanDocs();
+        renderPlanDocs(); seTouch();
       }
     };
     window.planDocAddLink = function() {
@@ -10444,7 +10131,7 @@
       if (!window.appState.sdaDocsDraft) window.appState.sdaDocsDraft = [];
       window.appState.sdaDocsDraft.push({ id: 'd' + Math.random().toString(36).slice(2, 9), kind: 'link', name, url, addedAt: Date.now() });
       nameEl.value = ''; urlEl.value = '';
-      renderPlanDocs();
+      renderPlanDocs(); seTouch();
     };
 
     // --- Accés ràpid (Quadern i Diari) ---
@@ -10681,17 +10368,8 @@
       const sda = window.appState.editingSdaId ? window.appState.modalSourceSda : null;
       const acts = sdaActs(sda);
       const opts = sda ? getSdaEvalOptions(sda) : [];
-      box.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="font-bold text-zinc-800 text-[11px] uppercase tracking-wider"><i class="fa-solid fa-clipboard-check text-violet-500 mr-1"></i>Activitats avaluables <span class="ml-1 font-mono text-zinc-500 bg-zinc-100 px-1.5 py-0.5 rounded-md">${acts.length}</span></span>
-          ${sda ? `<button type="button" onclick="openSdaActs('${sda.id}')" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-violet-600 text-white"><i class="fa-solid fa-plus text-[10px] mr-1"></i>${acts.length ? 'Afegir o editar' : 'Crear activitat'}</button>` : ''}
-        </div>
-        ${!sda ? '<div class="text-[11px] text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-3">Desa la SdA primer i després hi podràs afegir les activitats avaluables (coreografia, prova, diari…).</div>'
-          : acts.length ? `<div class="space-y-1.5">${acts.map(a => `<div class="flex items-center gap-2 bg-white border border-zinc-200 rounded-xl px-3 py-2">
-              <div class="flex-1 min-w-0"><div class="font-semibold text-zinc-800 text-[13px] truncate">${escapeHtml(a.title)}</div>
-              <div class="text-[10px] text-zinc-400">${a.date ? isoToDate(a.date).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }) + ' · ' : ''}${a.mode === 'perOa' ? 'Una nota per objectiu' : 'Una nota per a tota l\'activitat'} · ${opts.filter(o => a.keys.includes(o.key)).map(o => o.short).join(', ')}</div></div>
-            </div>`).join('')}</div>`
-          : '<div class="text-[11px] text-zinc-400 bg-zinc-50 border border-dashed border-zinc-200 rounded-xl p-3">Encara no n\'hi ha. Crea\'n una per puntuar una tasca que avalua diversos objectius alhora.</div>'}`;
+      box.innerHTML = `<div class="n-k"><h3>Activitats avaluables${sda ? `<button type="button" data-ui onclick="seActs('${sda.id}')" class="r n-b">${acts.length ? 'Afegir o editar' : '<i class="fa-solid fa-plus"></i>Crear-ne una'}</button>` : ''}</h3>${!sda ? '<p class="text-[15px] text-zinc-600">Primer desa la SdA i després hi podràs afegir la coreografia, la prova, el diari…</p>' : acts.length ? `<div class="grid gap-2">${acts.map(a => `<div class="rounded-[14px] px-4 py-2.5" style="background:#ece5fd;color:#4c1d95"><b class="text-[16px]">${escapeHtml(a.title)}</b><div class="text-[14.5px]">${[a.date ? isoToDate(a.date).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long' }) : '', a.mode === 'perOa' ? 'una nota per objectiu' : 'una nota per a tota l\'activitat', opts.filter(o => (a.keys || []).includes(o.key)).map(o => o.short).join(', ')].filter(Boolean).join(' · ')}</div></div>`).join('')}</div>` : '<p class="text-[15px] text-zinc-600">Serveixen per puntuar una tasca que avalua diversos objectius alhora: un torneig, una coreografia, un diari…</p>'}</div>`;
+      if (se && seOpen()) seDecor();
     }
     window.renderPlanActs = renderPlanActs;
     window.actStartEdit = function(sdaId, actId) { window.appState.actEdit = { sdaId, actId }; openSdaActs(sdaId); };
@@ -13272,14 +12950,15 @@
     function oaRubFilled(r) { return r && LEVEL_CODES.every(c => r[c] && String(r[c]).trim()); }
     window.oaRubClass = function(ceId, oaId) {
       const r = oaId ? (window.appState.rubricDraft || {})[`${ceId}|${oaId}`] : null;
-      return oaRubFilled(r) ? 'bg-violet-600 text-white border-violet-600' : (r && Object.keys(r).length) ? 'bg-violet-50 text-violet-700 border-violet-300' : 'bg-white text-zinc-400 border-zinc-200 hover:border-violet-300';
+      return oaRubFilled(r) ? 'ok' : '';
     };
+    window.oaRubText = function(ceId, oaId) { const r = (window.appState.rubricDraft || {})[`${ceId}|${oaId}`]; return oaRubFilled(r) ? '<i class="fa-solid fa-check"></i>Rúbrica' : `<i class="fa-solid fa-wand-magic-sparkles"></i>${r && Object.keys(r).length ? 'Acabar la rúbrica' : '<span>Fer la rúbrica</span>'}`; };
     function oaRowInfo(btn) {
       const row = btn.closest('.modal-oa-item');
       const ceId = row.parentElement.id.replace('oas_box_', '');
-      return { row, ceId, oaId: row.getAttribute('data-id'), label: (row.querySelector('input') || {}).value || '' };
+      return { row, ceId, oaId: row.getAttribute('data-id'), label: (row.querySelector('.oa-t') || {}).value || '' };
     }
-    function paintOaRubBtn(btn, ceId, oaId) { btn.className = 'oa-rub-btn shrink-0 px-2 py-1 rounded-lg border text-[10px] font-bold ' + oaRubClass(ceId, oaId); }
+    function paintOaRubBtn(btn, ceId, oaId) { btn.className = 'oa-rub-btn ' + oaRubClass(ceId, oaId); btn.innerHTML = oaRubText(ceId, oaId); if (window.seTouch) seTouch(true); }
     window.editOaRubric = function(ceId, btn) {
       const { oaId, label } = oaRowInfo(btn);
       rubricEditing = { draft: true, ceId, oaId, label, btn };
@@ -15435,12 +15114,86 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
       if (!se) return; const c = seCheck(), miss = SE_TABS.filter(([k]) => c[k] === false).length, t = document.getElementById('seTitle'); if (t) t.textContent = seVal('modalSdaTitle') || 'SdA nova';
       document.querySelectorAll('#sdaModalTabs .sda-tab-btn').forEach(b => { const v = c[b.dataset.tab], i = b.querySelector('.se-i'); i.className = 'se-i ' + (v ? 'y' : v === false ? 'm' : ''); i.innerHTML = `<span class="fa-solid ${v ? 'fa-check' : v === false ? 'fa-exclamation' : 'fa-paperclip'}"></span>`; i.title = v ? 'Fet' : v === false ? 'Per completar' : 'Opcional'; });
       const l = document.getElementById('seLeft'); if (l) l.innerHTML = miss ? `${miss === 1 ? 'Falta' : 'Falten'} <b class="text-zinc-900">${miss} apartat${miss === 1 ? '' : 's'}</b>. Els pots deixar per més endavant.` : '<b class="text-zinc-900">Tot complet.</b>';
-      const ed = !!window.appState.editingSdaId; document.getElementById('seState').textContent = !ed ? 'Encara no està desada' : se.dirty ? (se.tab === 'ces' ? 'Es desa en canviar d\'apartat' : 'Desant…') : se.saved ? 'Desat' : 'Els canvis es desen sols'; document.getElementById('seDone').textContent = ed ? 'Fet' : 'Desar la SdA'; document.getElementById('seUndo').classList.toggle('hidden', !ed || !se.snap); document.getElementById('modalDeleteSdaBtn').classList.toggle('hidden', !ed);
+      const ed = !!window.appState.editingSdaId; document.getElementById('seState').textContent = !ed ? 'Encara no està desada' : se.dirty ? (se.tab === 'ces' ? 'Es desa en canviar d\'apartat' : 'Desant…') : se.saved ? 'Desat' : 'Els canvis es desen sols'; document.getElementById('seDone').textContent = ed ? 'Fet' : 'Desar la SdA'; document.getElementById('seUndo').classList.toggle('hidden', !ed || !se.snap); document.getElementById('modalDeleteSdaBtn').classList.toggle('hidden', !ed); seDecor();
     }
     function seStart() {
       const o = window.appState.editingSdaOriginal, snap = o ? collectLibrarySdas().flatMap(i => i.copies).filter(c => c.sda.id === o.id || (o.linkId && c.sda.linkId === o.linkId) || (!o.linkId && !c.sda.linkId && c.sda.title === o.title && c.sda.trim === o.trim)).map(c => ({ gId: c.gId, id: c.sda.id, json: JSON.stringify(c.sda) })) : null;
-      if (se) clearTimeout(se.timer); se = { snap, made: {}, dirty: false, saved: false, tab: 'basics' }; sePaint();
+      if (se) clearTimeout(se.timer); seLookStart(); $e('sdaModalTabs').scrollLeft = 0; se = { snap, made: {}, dirty: false, saved: false, tab: 'basics' }; sePaint();
     }
+    // ---------- Aspecte de l'editor: només pinta a partir dels camps, que són els que es desen ----------
+    const SE_BLOC = ['#c9e0fd;--i:#1e3a8a', '#d3f3dd;--i:#14532d', '#ece5fd;--i:#4c1d95', '#fdeed0;--i:#7c4a03', '#fcd3de;--i:#881337'];
+    const SE_CE = { CE1: SE_BLOC[0], CE2: SE_BLOC[1], CE3: SE_BLOC[3], CE4: SE_BLOC[2], CE5: SE_BLOC[4] };
+    const SE_FASE = { inici: SE_BLOC[3], desenvolupament: SE_BLOC[1], aplicacio: SE_BLOC[4], tancament: SE_BLOC[2] };
+    const saberTint = b => { const l = sabersBlocs(), n = Math.max(0, l.indexOf(b)); return `--b:${SE_BLOC[l.length < 5 && n === 3 ? 4 : n % 5]}`; };
+    const SE_SW = ['blue', 'sky', 'teal', 'green', 'lime', 'amber', 'red', 'pink', 'purple', 'gray'];
+    const $e = id => document.getElementById(id);
+    const seNum = v => String(Math.round(v * 10) / 10).replace('.', ',');
+    window.seInc = function(btn, d) {
+      const n = btn.closest('.n-s').querySelector('input'), auto = n.dataset.auto && n.value === '' ? seAutoSes() : 0, mn = n.min === '' ? 0 : +n.min, mx = n.max === '' ? 999 : +n.max, by = Math.abs(d), cur = parseFloat(n.value); if (n.disabled) return;
+      let v = (isNaN(cur) ? auto : cur) + d; if (by > 1) v = d > 0 ? Math.floor(v / by) * by : Math.ceil(v / by) * by;
+      n.value = Math.max(mn, Math.min(mx, v)); n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const seAutoSes = () => { let t = 0; document.querySelectorAll('#plan_activitatsList .plan-act-ses').forEach(x => t += parseFloat(x.value) || 0); return t || document.querySelectorAll('#plan_sesList .plan-ses-row').length; };
+    window.seTrim = function(t) { const s = $e('modalSdaTrim'); s.value = t; s.dispatchEvent(new Event('change', { bubbles: true })); };
+    window.seFold = function(b) { const f = $e(b.dataset.fold); f.dataset.open = f.classList.contains('some') ? '1' : ''; seDecor(); };
+    window.seIdea = function(b) { const t = $e(b.closest('[data-ideas]').dataset.ideas); t.value = (t.value.trim() ? t.value.replace(/\s+$/, '') + '\n' : '') + b.dataset.t; t.dispatchEvent(new Event('change', { bubbles: true })); };
+    window.seSeed = function(b) { const id = b.closest('[data-seeds]').dataset.seeds, t = $e(id); t.value = b.dataset.t + (id === 'plan_pregunta' ? ' ' : ''); t.focus(); t.setSelectionRange(t.value.length, t.value.length); t.dispatchEvent(new Event('input', { bubbles: true })); };
+    // Dibuix i color: es desen amb la resta de la SdA, només si es toquen
+    function seLookNow() {
+      const L = window.appState.lookDraft || {}, src = window.appState.modalSourceSda || {}, title = seVal('modalSdaTitle'), icon = 'icon' in L ? L.icon : L.icon0, color = 'color' in L ? L.color : L.color0;
+      const g = window.appData.groups[(document.querySelector('.target-group-checkbox:checked') || {}).value] || getCurrentGroup(), lv = (window.appData.levelColors || {})[groupLevelName(g || {})], hex = (color && sdaColorHex(color)) || (lv && sdaColorHex(lv));
+      return { icon, color, pal: hex ? pastelOf(hex) : g ? groupHex(g) : ['#d5dffb', '#1e2a63', '#7d95ea'], html: sdaIconHtml(icon ? { icon } : { title: title || src.title }), name: sdaIconName(icon ? { icon } : { title }) };
+    }
+    function seLookStart() {
+      const src = window.appState.modalSourceSda, it = src && window.appState.editingSdaId ? collectLibrarySdas().find(i => i.copies.some(c => c.sda.id === src.id)) : null, l = it ? it.copies.map(c => c.sda) : src ? [src] : [];
+      window.appState.lookDraft = { icon0: l.map(x => x.icon).find(Boolean) || null, color0: l.map(x => x.color).find(Boolean) || null }; $e('seIcBox').classList.add('hidden');
+      document.querySelectorAll('#sdaModal .fold').forEach(f => { f.dataset.open = ''; }); $e('plan_saberSearch').value = ''; $e('seLinkBox').classList.add('hidden'); $e('seMore').open = !seVal('plan_nivell') && !!window.appState.editingSdaId;
+    }
+    window.seSetLook = function(k, v) { window.appState.lookDraft[k] = v || null; if (k === 'icon') seIcons(true); seTouch(); };
+    window.seIcons = function(keep) {
+      const b = $e('seIcBox'), show = keep || b.classList.contains('hidden'); b.classList.toggle('hidden', !show); $e('seIcBtn').setAttribute('aria-expanded', show); if (!show) return;
+      const L = seLookNow(), top = b.querySelector('.lk') ? b.querySelector('.lk').scrollTop : 0;
+      b.innerHTML = `<h3>Tria un dibuix<button type="button" onclick="seSetLook('icon', null)" class="r ce-l">${L.icon ? 'Automàtic' : '<i class="fa-solid fa-check"></i>Automàtic'}</button></h3><div class="lk max-h-72 overflow-y-auto pr-1">${SDA_ICONS.map(([t, l]) => `<div class="text-[14.5px] font-semibold text-zinc-600 mt-2 mb-1.5">${t}</div><div class="lk-grid">${l.map(([n, lab]) => `<button type="button" onclick="seSetLook('icon', '${n}')" title="${lab}" aria-label="${lab}" aria-pressed="${L.name === n}" class="${L.name === n ? 'on' : ''}" ${L.name === n ? `style="background:${L.pal[0]};color:${L.pal[1]}"` : ''}>${sdaIconHtml({ icon: n })}</button>`).join('')}</div>`).join('')}</div>`; b.querySelector('.lk').scrollTop = top;
+    };
+    const seGrow = el => { if (!el.offsetParent) return; el.style.height = 'auto'; el.style.height = el.scrollHeight + 3 + 'px'; };
+    function seGrowAll() { document.querySelectorAll('.sda-tab-panel:not(.hidden) textarea').forEach(seGrow); }
+    window.seActs = function(sdaId) { if (se && se.dirty) seCommit(); openSdaActs(sdaId); };
+    function seDecor() {
+      const E = escapeHtml, on = (e, c, v) => e && e.classList.toggle(c, !!v), L = seLookNow(), kids = s => [...document.querySelectorAll('#sdaModal ' + s)];
+      $e('seLook').style.cssText = `background:${L.pal[0]};color:${L.pal[1]}`; $e('seLookIc').innerHTML = L.html; $e('seIcNow').innerHTML = L.html;
+      const cols = SE_SW.includes(L.color) || !L.color ? SE_SW : [L.color, ...SE_SW], sw = `${L.color}|${cols.length}`; if ($e('seSw').dataset.k !== sw) { $e('seSw').dataset.k = sw; $e('seSw').innerHTML = cols.map(c => { const h = sdaColorHex(c), q = h ? pastelOf(h) : ['#eee'], n = (SDA_COLORS.find(x => x.id === c) || { name: 'Color propi' }).name; return `<button type="button" onclick="seSetLook('color', '${E(c)}')" class="n-sw ${L.color === c ? 'on' : ''}" style="background:${q[2] || q[0]}" title="${n}" aria-label="${n}" aria-pressed="${L.color === c}"></button>`; }).join('') + (L.color ? '<button type="button" onclick="seSetLook(\'color\', null)" class="ce-l">Automàtic</button>' : ''); }
+      const T = $e('modalSdaTrim').value, ends = getTermEnds(), mo = md => new Date(2026, Number(md.slice(0, 2)) - 1, 1).toLocaleDateString('ca-ES', { month: 'short' }), rg = { 1: `set. – ${mo(ends[1])}`, 2: `gen. – ${mo(ends[2])}`, 3: `abr. – ${mo(ends[3])}` };
+      $e('seTr').innerHTML = [1, 2, 3].map(t => `<button type="button" onclick="seTrim(${t})" aria-pressed="${String(t) === T}" class="${String(t) === T ? 'on' : ''}">${t}${['', 'r', 'n', 'r'][t]}<span>${rg[t]}</span></button>`).join('');
+      const au = seAutoSes(), ps = $e('plan_sessions'), pn = parseFloat(ps.value); ps.placeholder = au || '–'; $e('seAuto').textContent = ps.value === '' ? (au ? 'Les sessions es compten soles a partir de les activitats.' : 'Les sessions es comptaran soles quan posis les activitats.') : au && pn !== au ? `Les activitats en sumen ${seNum(au)}.` : '';
+      const tg = kids('.tg-item'), n = tg.filter(x => x.querySelector('input').checked).length; tg.forEach(x => on(x, 'on', x.querySelector('input').checked)); $e('seGn').textContent = n ? `${n} ${n === 1 ? 'triada' : 'triades'}` : 'Tria\'n almenys una'; const al = $e('seAll'); al.dataset.all = n < tg.length ? '1' : '0'; al.textContent = n < tg.length ? 'Totes' : 'Cap';
+      $e('seMoreT').textContent = [seVal('plan_nivell') || 'Falta el curs', seVal('settings_centre')].filter(Boolean).join(' · ');
+      // Llistes plegades: si hi ha res triat, només es veu el que està triat
+      kids('.fold').forEach(f => { const c = f.querySelectorAll('input:checked').length, all = f.querySelectorAll('input').length; on(f, 'some', c && c < all && f.dataset.open !== '1'); const b = document.querySelector(`[data-fold="${f.id}"]`); if (b) { b.classList.toggle('hidden', !c || c === all); b.textContent = f.classList.contains('some') ? `${b.dataset.lab} (${all})` : 'Veure només els triats'; } });
+      kids('[data-seeds]').forEach(w => on(w, '!hidden', seVal(w.dataset.seeds))); kids('[data-ideas]').forEach(w => { const v = seVal(w.dataset.ideas); w.querySelectorAll('button').forEach(b => on(b, '!hidden', v.includes(b.dataset.t))); });
+      // Repartiment de la nota
+      const seg = [], act = CES().filter(c => ($e('check_' + c.id) || {}).checked), W = act.reduce((a, c) => a + (parseFloat(seVal('weight_' + c.id)) || 0), 0); let noR = 0;
+      CES().forEach(c => on($e('ce_card_' + c.id), 'on', act.includes(c)));
+      act.forEach(c => { const w = parseFloat(seVal('weight_' + c.id)) || 0, rows = [...document.querySelectorAll(`#oas_box_${c.id} .modal-oa-item`)], num = r => parseFloat(r.querySelector('input[type=number]').value) || 0, S = rows.reduce((a, r) => a + num(r), 0) || 1;
+        rows.forEach((r, k) => { const v = w * num(r) / S, name = r.querySelector('.oa-t').value.replace(/^\s*O[AG]\s*\d+\s*[:.\-]\s*/i, ''); r.querySelector('.oa-of').textContent = seNum(Math.round(v)) + '%'; seg.push([v, name || 'Objectiu', c.id, k]); if (name && !r.querySelector('.oa-rub-btn').classList.contains('ok')) noR++; }); if (!rows.length) seg.push([w, c.name.replace(/^CE\d+[.:]?\s*/, ''), c.id, 0]); });
+      const bg = $e('modalWeightSumBadge'); bg.innerHTML = !act.length ? 'Tria una competència' : Math.abs(W - 100) < .5 ? '<i class="fa-solid fa-circle-check"></i> Suma 100%' : `Suma ${seNum(W)}%, i ha de ser 100%`; bg.style.color = act.length && Math.abs(W - 100) < .5 ? '#15803d' : '#9a5b00';
+      $e('seBar').innerHTML = seg.filter(x => x[0] > 0).map(([v, t, ce, k]) => `<span style="flex:${v} 1 0;--b:${SE_CE[ce]};background:var(--b);color:var(--i);${k % 2 ? 'filter:brightness(.94)' : ''}" title="${E(t)} · ${Math.round(v)}%"><span><span class="n-lt">${E(t)} </span>${Math.round(v)}%</span></span>`).join(''); const fr = $e('seFillR'); on(fr, 'hidden', !noR); fr.lastElementChild.textContent = noR === 1 ? 'Proposar la rúbrica que falta' : `Proposar les ${noR} rúbriques que falten`;
+      // Sabers, camí i sessions
+      const sr = kids('.plan-saber-row'); sr.forEach(r => { r.style.cssText = saberTint(r.querySelector('.plan-saber-bloc').value); }); $e('seSn').textContent = sr.length ? `· ${sr.length}` : ''; on($e('seS0'), 'hidden', sr.length);
+      const ar = kids('.plan-act-row'), A = ar.map(r => ({ f: r.querySelector('.plan-act-fase').value, t: seRowTitle(r), n: parseFloat(r.querySelector('.plan-act-ses').value) || 0 })); ar.forEach((r, k) => { r.style.cssText = `--b:${SE_FASE[A[k].f] || SE_BLOC[0]}`; });
+      $e('sePath').innerHTML = A.filter(a => a.n).map(a => `<span style="flex:${a.n} 1 0;--b:${SE_FASE[a.f] || SE_BLOC[0]};background:var(--b);color:var(--i)" title="${E(a.t)} · ${a.n}"><span><span class="n-lt">${E(a.t)}${a.t ? ' · ' : ''}</span>${seNum(a.n)}</span></span>`).join('') || '<span class="flex-1 text-zinc-600 font-medium">Afegeix activitats i veuràs el camí de la SdA</span>';
+      kids('.plan-ses-row').forEach(r => { const a = A[parseInt(r.querySelector('.plan-ses-act').value)]; r.style.cssText = a ? `--b:${SE_FASE[a.f] || SE_BLOC[0]}` : ''; });
+      const sda = window.appState.editingSdaId ? window.appState.modalSourceSda : null, na = sdaActs(sda).length; $e('seProdA').innerHTML = sda ? `<div class="n-k flex items-center gap-3"><span class="w-11 h-11 rounded-[13px] grid place-items-center shrink-0" style="background:#ece5fd;color:#4c1d95"><i class="fa-solid fa-clipboard-check"></i></span><div class="flex-1 min-w-0 leading-snug"><b>Vols posar-li nota?</b><div class="text-[15px] text-zinc-600">${na ? `Tens ${na} ${na === 1 ? 'activitat avaluable' : 'activitats avaluables'}.` : 'Crea una activitat avaluable amb els seus objectius.'}</div></div><button type="button" data-ui onclick="seActs('${sda.id}')" class="n-b">${na ? 'Obrir' : 'Crear'}</button></div>` : '';
+      seGrowAll();
+    }
+    const seRowTitle = r => r.querySelector('.plan-act-titol').value.trim();
+    // En treure una activitat, les sessions escrites segueixen apuntant a la seva
+    window.seDelAct = function(btn) {
+      const row = btn.closest('.plan-act-row'), rows = [...document.querySelectorAll('#plan_activitatsList .plan-act-row')], k = rows.indexOf(row), t = seRowTitle(row); if ((t || row.querySelector('.plan-act-desc').value.trim()) && !confirm(`Vols treure l'activitat${t ? ` «${t}»` : ''}?`)) return;
+      const v = [...document.querySelectorAll('#plan_sesList .plan-ses-act')].map(s => [s, parseInt(s.value)]); row.remove(); v.forEach(([s, x]) => { s.innerHTML = planSesActOptions(x === k ? -1 : x > k ? x - 1 : x); }); updatePlanSessionsBadge(); seTouch();
+    };
+    window.seDropCe = function(id) { if (document.querySelector(`#oas_box_${id} .modal-oa-item`) && !confirm(`Vols treure la ${id} d'aquesta SdA? Els seus objectius deixaran de comptar per a la nota.`)) return; const c = $e('check_' + id); c.checked = false; c.dispatchEvent(new Event('change', { bubbles: true })); };
+    { const d = $e('seDrop'); ['dragover', 'dragleave', 'drop'].forEach(t => d.addEventListener(t, e => { e.preventDefault(); d.classList.toggle('over', t === 'dragover'); if (t === 'drop' && e.dataTransfer.files.length && !(window.demoBlock && demoBlock('Pujar fitxers'))) planDocFilesChosen({ files: e.dataTransfer.files }).then(() => seTouch()); })); window.addEventListener('resize', () => { if (se && seOpen()) seGrowAll(); }); }
+
     // Desa sense tancar. Una SdA nova no es crea fins que es prem «Desar la SdA».
     function seCommit() {
       if (!se) return; clearTimeout(se.timer); if (!se.dirty || !window.appState.editingSdaId) return;
@@ -15487,7 +15240,7 @@ M:[[77.8,94.1,104.6,114.9,129.7],[87,103.8,114.7,125.5,141.1],[95.9,113.2,124.6,
       wrap('closeSdaModal', () => { if (se) clearTimeout(se.timer); }, () => { se = null; document.body.style.overflow = ''; });
       wrap('libDuplicate', null, () => { if (seOpen()) seStart(); });
       wrap('openCriteriaModal', () => { if (seOpen()) seCommit(); });
-      const m = document.getElementById('sdaModal'); m.addEventListener('input', () => seTouch(true)); m.addEventListener('change', () => seTouch()); m.addEventListener('click', e => { const b = e.target.closest('.se-p button'); if (b && !b.closest('#seFoot')) setTimeout(() => { if (seOpen()) seTouch(); }, 0); });
+      const m = document.getElementById('sdaModal'); m.addEventListener('input', e => { if (e.target.matches('textarea')) seGrow(e.target); if (!e.target.closest('[data-noauto]')) seTouch(true); }); m.addEventListener('change', e => { if (!e.target.closest('[data-noauto]')) seTouch(); }); m.addEventListener('click', e => { const b = e.target.closest('.se-p button'); if (b && !b.closest('#seFoot, [data-ui]')) setTimeout(() => { if (seOpen()) seTouch(); }, 0); }, true);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && se && seOpen()) seCommit(); }); window.addEventListener('pagehide', () => { if (se && seOpen()) seCommit(); });
       const oGo = window.goToSdaLibrary; if (oGo) window.goToSdaLibrary = function() { window.appState.sdaPage = null; return oGo.apply(this, arguments); };
     }
